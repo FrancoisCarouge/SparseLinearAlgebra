@@ -137,6 +137,28 @@ struct total {
 
     return result;
   }
+
+  //! @brief The counts of an expression, of the matrix it evaluates to.
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto multiplications(const Expression &value)
+      -> std::size_t {
+    return multiplications(value.eval());
+  }
+
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto additions(const Expression &value)
+      -> std::size_t {
+    return additions(value.eval());
+  }
+
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto divisions(const Expression &value)
+      -> std::size_t {
+    return divisions(value.eval());
+  }
 };
 
 //! @brief The operands of the divisions.
@@ -220,6 +242,19 @@ static_assert(total::additions(storage<dense<3, 3>>{} +
 static_assert(total::additions(storage<first_row>{} + storage<last_row>{}) ==
               0);
 
+//! @test Verifies a fused tree of element-wise operations computes exactly the
+//! operations it combines, one at a time: an element stored by one operand only
+//! is copied, or negated, never added to a zero.
+static_assert(sparse_linear_algebra::internal::is_fused<
+              decltype(storage<dense<3, 3>>{} + storage<dense<3, 3>>{} +
+                       storage<tridiagonal<3>>{})>);
+static_assert(total::additions(storage<dense<3, 3>>{} + storage<dense<3, 3>>{} +
+                               storage<tridiagonal<3>>{}) == 16);
+static_assert(total::additions(storage<diagonal<3>>{} -
+                               storage<tridiagonal<3>>{} +
+                               storage<diagonal<3>>{} * counted{.value = 2.}) ==
+              6);
+
 //! @test Verifies the dot product only multiplies the elements stored by both
 //! vectors.
 inline constexpr sparse::pattern sparse_column_pattern{
@@ -260,10 +295,12 @@ inline constexpr sparse::pattern first_of_row{sparse::shape<1, 3>, {{0, 0}}};
 
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::lower_triangular<3>>())
+                  .eval()
                   .data()[0]
                   .divisions == 1);
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::upper_triangular<3>>())
+                  .eval()
                   .data()[1]
                   .multiplications == 1);
 } // namespace

@@ -80,6 +80,13 @@ struct differential {
     return result;
   }
 
+  //! @brief An expression as an explicit dense array, of its evaluation.
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static constexpr auto to_reference(const Expression &value) {
+    return to_reference(value.eval());
+  }
+
   //! @brief The sum, the difference, the transposition, and the negation.
   template <auto Lhs, auto Rhs>
     requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
@@ -334,13 +341,14 @@ static_assert([] -> bool {
 
   // Products of more elementary products than a product expands, of sparse,
   // dense, and vector results, and a sparse product, expanded, against its
-  // dense one, accumulated.
+  // dense one, accumulated: 38 is the least size of more than 4096 products of
+  // a dense matrix and a tridiagonal one.
   differential::verify_product<sparse::banded<48, 48, 8, 8>,
                                sparse::banded<48, 48, 8, 8>>();
   differential::verify_product<sparse::dense<17, 17>, sparse::dense<17, 17>>();
   differential::verify_product<sparse::dense<8, 600>, sparse::dense<600, 1>>();
-  differential::verify_dense<sparse::tridiagonal<64>,
-                             sparse::tridiagonal<64>>();
+  differential::verify_dense<sparse::tridiagonal<38>,
+                             sparse::tridiagonal<38>>();
 
   return 0;
 }()};

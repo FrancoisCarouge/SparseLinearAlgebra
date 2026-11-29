@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -51,24 +52,39 @@ namespace fcarouge {
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  constexpr const auto &bounds{sla::row_bounds<Pattern>};
-  Type result{};
-  const auto elements{value.data()};
+  if constexpr (sla::is_plain<Pattern>) {
+    constexpr const auto &bounds{sla::row_bounds<Pattern>};
+    Type result{};
+    const auto elements{value.data()};
 
-  // The stored elements of a row are contiguous: each row sum accumulates in
-  // turn, rather than into an array of sums indexed by the row of each
-  // position.
-  for (std::size_t row{0}; row < Pattern.rows; ++row) {
-    Type sum{};
+    // The stored elements of a row are contiguous: each row sum accumulates in
+    // turn, rather than into an array of sums indexed by the row of each
+    // position.
+    for (std::size_t row{0}; row < Pattern.rows; ++row) {
+      Type sum{};
 
-    for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sla::absolute(elements[i]);
+      for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
+        sum += sla::absolute(elements[i]);
+      }
+
+      result = result < sum ? sum : result;
     }
 
-    result = result < sum ? sum : result;
+    return result;
+  } else {
+    return matrix_inf_norm(sla::expand(value));
   }
-
-  return result;
+}
+//! @brief Infinity norm of an expression, evaluated first.
+//!
+//! @complexity That of the evaluation, then linear in the counts of stored
+//! elements and of rows, `O(nnz + r)`. Constant space beyond the evaluation,
+//! `O(1)`.
+template <typename Value>
+  requires sla::is_expression<Value>
+[[nodiscard]] constexpr auto matrix_inf_norm(const Value &value)
+    -> sla::element_t<Value> {
+  return matrix_inf_norm(value.eval());
 }
 } // namespace fcarouge
 

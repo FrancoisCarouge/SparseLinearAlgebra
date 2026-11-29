@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -93,9 +94,13 @@ template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
-  // A small transposition expands its copies at compile time, in a single fold
-  // expression, within Clang's expression nesting limit; a larger one loops.
-  if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
+  if constexpr (not sla::is_plain<Pattern>) {
+    return sla::evaluate_unary<sparse::pattern_transpose<Pattern>, true,
+                               sla::unary::copy>(value, {});
+  } else if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
+    // A small transposition expands its copies at compile time, in a single
+    // fold expression, within Clang's expression nesting limit; a larger one
+    // loops.
     return sla::transpose_fold<Pattern>(
         value, std::make_index_sequence<sla::position_count<Pattern>>{});
   } else {
@@ -123,6 +128,18 @@ transposed(const sparse_matrix<Type, Pattern> &value)
 
     return result;
   }
+}
+
+//! @brief Transposition of an expression, evaluated first.
+//!
+//! @complexity That of the evaluation, then linear in the count of stored
+//! elements, `O(nnz)`. Constant space beyond the evaluation, `O(1)`.
+template <typename Value>
+  requires sla::is_expression<Value>
+[[nodiscard]] constexpr auto transposed(const Value &value)
+    -> sparse_matrix<sla::element_t<Value>,
+                     sparse::pattern_transpose<Value::structure>> {
+  return transposed(value.eval());
 }
 } // namespace fcarouge
 

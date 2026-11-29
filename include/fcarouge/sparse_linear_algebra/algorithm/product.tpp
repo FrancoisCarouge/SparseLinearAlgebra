@@ -32,6 +32,8 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -51,7 +53,7 @@ inline constexpr auto product_terms{
     [] -> std::array<term, sparse::product_term_count<Lhs, Rhs>> {
       constexpr auto result_pattern{sparse::pattern_product<Lhs, Rhs>};
       std::array<term, sparse::product_term_count<Lhs, Rhs>> listed{};
-      std::array<std::size_t, result_pattern.stored + 1> next{};
+      std::array<std::size_t, sla::position_count<result_pattern> + 1> next{};
       std::size_t index{0};
 
       for (std::size_t i{0}; i < position_count<Lhs>; ++i) {
@@ -70,7 +72,7 @@ inline constexpr auto product_terms{
 
       // A stable counting sort by result element: the first position of each
       // group, then the terms in their listed order.
-      for (std::size_t i{0}; i < result_pattern.stored; ++i) {
+      for (std::size_t i{0}; i < sla::position_count<result_pattern>; ++i) {
         next[i + 1] += next[i];
       }
 
@@ -227,6 +229,98 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 
   return result;
 }
+
+//! @brief The operation of a matrix product.
+struct multiplication {
+  //! @brief The structure of the result.
+  template <auto Lhs, auto Rhs>
+  static constexpr auto structure{sparse::pattern_product<Lhs, Rhs>};
+
+  //! @brief Evaluate the operation of two matrices.
+  template <typename Type, auto Lhs, auto Rhs>
+  [[nodiscard]] static constexpr auto
+  operator()(const sparse_matrix<Type, Lhs> &lhs,
+             const sparse_matrix<Type, Rhs> &rhs)
+      -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
+    if constexpr (not is_plain<Lhs> or not is_plain<Rhs>) {
+      return evaluate_product<sparse::pattern_product<Lhs, Rhs>>(lhs, rhs);
+    } else if constexpr (sparse::product_term_count<Lhs, Rhs> <=
+                         unrolled_term_limit) {
+      return product(lhs, rhs,
+                     std::make_index_sequence<product_fold_count<Lhs, Rhs>>{});
+    } else {
+      return row_product(lhs, rhs);
+    }
+  }
+};
+
+//! @brief The operation of a scaling by a factor on the right.
+template <typename Type> struct right_scaling {
+  //! @brief The factor.
+  Type factor;
+
+  //! @brief The structure of the result.
+  template <auto Pattern>
+  static constexpr auto structure{sparse::pattern_scaled<Pattern>};
+
+  //! @brief The element of a position.
+  [[nodiscard]] constexpr auto apply(const Type &element) const -> Type {
+    return element * factor;
+  }
+
+  //! @brief Evaluate the operation of a matrix.
+  template <auto Pattern>
+  [[nodiscard]] constexpr auto
+  operator()(const sparse_matrix<Type, Pattern> &lhs) const
+      -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
+    if constexpr (is_plain<Pattern>) {
+      sparse_matrix<Type, Pattern> result{lhs};
+
+      for (Type &element : result.data()) {
+        element = element * factor;
+      }
+
+      return result;
+    } else {
+      return evaluate_unary<sparse::pattern_scaled<Pattern>, false,
+                            unary::right_scaling>(lhs, factor);
+    }
+  }
+};
+
+//! @brief The operation of a scaling by a factor on the left.
+template <typename Type> struct left_scaling {
+  //! @brief The factor.
+  Type factor;
+
+  //! @brief The structure of the result.
+  template <auto Pattern>
+  static constexpr auto structure{sparse::pattern_scaled<Pattern>};
+
+  //! @brief The element of a position.
+  [[nodiscard]] constexpr auto apply(const Type &element) const -> Type {
+    return factor * element;
+  }
+
+  //! @brief Evaluate the operation of a matrix.
+  template <auto Pattern>
+  [[nodiscard]] constexpr auto
+  operator()(const sparse_matrix<Type, Pattern> &rhs) const
+      -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
+    if constexpr (is_plain<Pattern>) {
+      sparse_matrix<Type, Pattern> result{rhs};
+
+      for (Type &element : result.data()) {
+        element = factor * element;
+      }
+
+      return result;
+    } else {
+      return evaluate_unary<sparse::pattern_scaled<Pattern>, false,
+                            unary::left_scaling>(rhs, factor);
+    }
+  }
+};
 } // namespace sparse_linear_algebra::internal
 
 //! @brief Matrix multiplication, of matrices and vectors of compatible shapes,
@@ -240,26 +334,23 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 //! elementary products `t`, `product_term_count`, `O(nnz(result) + t)`.
 //! Constant space up to 4096 elementary products, `O(1)`, expanded at compile
 //! time, linear in the count of columns of the result beyond, `O(c)`, an
-//! accumulator each. At compile time, slightly more than linear in the count of
-//! elementary products, `O(t log t)`, up to 4096 of them, about 800000 steps,
-//! near Clang's default limit of 1048576, and that of its pattern,
-//! `sparse::pattern_product`, `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires(Lhs.columns == Rhs.rows)
-[[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
-                                       const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
-  if constexpr (sparse::product_term_count<Lhs, Rhs> <=
-                sla::unrolled_term_limit) {
-    return sla::product(
-        lhs, rhs,
-        std::make_index_sequence<sla::product_fold_count<Lhs, Rhs>>{});
-  } else {
-    return sla::row_product(lhs, rhs);
-  }
+//! accumulator each. At compile time, of factors of stored elements of their
+//! own, slightly more than linear in the count of elementary products,
+//! `O(t log t)`, up to 4096 of them, about 800000 steps, near Clang's default
+//! limit of 1048576, and that of its pattern, `sparse::pattern_product`,
+//! `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Rhs>
+  requires sla::multipliable<Lhs, Rhs>
+[[nodiscard]] constexpr auto operator*(const Lhs &lhs, const Rhs &rhs)
+    -> sparse_expression<sla::multiplication, Lhs, Rhs> {
+  return sparse_expression<sla::multiplication, Lhs, Rhs>{{}, lhs, rhs};
 }
 
-//! @brief Scaling by a scalar factor, on the right, of the same pattern.
+//! @brief Scaling by a scalar factor, on the right, of the same pattern, or of
+//! the structure of `pattern_scaled`.
 //!
 //! @details The factor converts to the element type without a loss: a
 //! scalar the element type would not hold exactly does not compile, for
@@ -270,22 +361,21 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sla::is_lossless<Scalar, Type>
-[[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
-                                       const Scalar &rhs)
-    -> sparse_matrix<Type, Pattern> {
-  const Type factor{static_cast<Type>(rhs)};
-  sparse_matrix<Type, Pattern> result{lhs};
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Scalar>
+  requires(sla::operand<Lhs> and sla::is_lossless<Scalar, sla::element_t<Lhs>>)
+[[nodiscard]] constexpr auto operator*(const Lhs &lhs, const Scalar &rhs)
+    -> sparse_expression<sla::right_scaling<sla::element_t<Lhs>>, Lhs> {
+  using type = sla::element_t<Lhs>;
 
-  for (Type &element : result.data()) {
-    element = element * factor;
-  }
-
-  return result;
+  return sparse_expression<sla::right_scaling<type>, Lhs>{
+      {static_cast<type>(rhs)}, lhs};
 }
 
-//! @brief Scaling by a scalar factor, on the left, of the same pattern.
+//! @brief Scaling by a scalar factor, on the left, of the same pattern, or of
+//! the structure of `pattern_scaled`.
 //!
 //! @details The factor converts to the element type without a loss: a
 //! scalar the element type would not hold exactly does not compile, for
@@ -296,19 +386,17 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sla::is_lossless<Scalar, Type>
-[[nodiscard]] constexpr auto operator*(const Scalar &lhs,
-                                       const sparse_matrix<Type, Pattern> &rhs)
-    -> sparse_matrix<Type, Pattern> {
-  const Type factor{static_cast<Type>(lhs)};
-  sparse_matrix<Type, Pattern> result{rhs};
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Scalar, typename Rhs>
+  requires(sla::operand<Rhs> and sla::is_lossless<Scalar, sla::element_t<Rhs>>)
+[[nodiscard]] constexpr auto operator*(const Scalar &lhs, const Rhs &rhs)
+    -> sparse_expression<sla::left_scaling<sla::element_t<Rhs>>, Rhs> {
+  using type = sla::element_t<Rhs>;
 
-  for (Type &element : result.data()) {
-    element = factor * element;
-  }
-
-  return result;
+  return sparse_expression<sla::left_scaling<type>, Rhs>{
+      {static_cast<type>(lhs)}, rhs};
 }
 } // namespace fcarouge
 

@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -136,8 +137,28 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type {
-  return sla::dot_product(
-      lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  if constexpr (sla::is_plain<Lhs> and sla::is_plain<Rhs>) {
+    return sla::dot_product(
+        lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  } else {
+    return dot(sla::expand(lhs), sla::expand(rhs));
+  }
+}
+//! @brief Dot product of vectors, an expression among them evaluated first.
+//!
+//! @complexity That of the evaluations, then linear in the count `t` of
+//! elementary products, `O(t)`. Constant space beyond the evaluations, `O(1)`.
+template <typename Lhs, typename Rhs>
+  requires(sla::operand<Lhs> and sla::operand<Rhs> and
+           sla::any_expression<Lhs, Rhs> and
+           std::same_as<sla::element_t<Lhs>, sla::element_t<Rhs>> and
+           (Lhs::structure.rows == 1 or Lhs::structure.columns == 1) and
+           (Rhs::structure.rows == 1 or Rhs::structure.columns == 1) and
+           Lhs::structure.rows * Lhs::structure.columns ==
+               Rhs::structure.rows * Rhs::structure.columns)
+[[nodiscard]] constexpr auto dot(const Lhs &lhs, const Rhs &rhs)
+    -> sla::element_t<Lhs> {
+  return dot(sla::materialize(lhs), sla::materialize(rhs));
 }
 } // namespace fcarouge
 

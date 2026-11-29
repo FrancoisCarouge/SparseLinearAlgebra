@@ -140,7 +140,7 @@ namespace {
   assert((band * (scale_matrix + band) == band * scale_matrix + band * band));
 
   // A zero matrix absorbs.
-  const auto none{band * sparse_matrix<double, sparse::zero<3, 3>>{}};
+  const auto none{(band * sparse_matrix<double, sparse::zero<3, 3>>{}).eval()};
 
   static_assert(decltype(none)::structure.stored == 0);
   assert((none.at<1, 1>() == 0.));

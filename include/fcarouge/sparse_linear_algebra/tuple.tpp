@@ -55,9 +55,10 @@ template <std::size_t Index, typename Type, auto Pattern>
   requires(fcarouge::sla::pattern_rank<Pattern> <= 1 and
            (Index < Pattern.rows * Pattern.columns))
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>> {
-  using type = std::conditional_t<Pattern.stores(Index / Pattern.columns,
-                                                 Index % Pattern.columns),
-                                  Type, std::add_const_t<Type>>;
+  using type = std::conditional_t<
+      fcarouge::sla::reads_as_is<Pattern, Index / Pattern.columns,
+                                 Index % Pattern.columns>,
+      Type, std::add_const_t<Type>>;
 };
 
 namespace fcarouge {

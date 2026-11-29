@@ -76,5 +76,14 @@ static_assert(
 static_assert(counts_agree<
               sparse::pattern_quotient<listed, sparse::lower_triangular<4>>>);
 static_assert(counts_agree<sparse::pattern_cholesky<sparse::tridiagonal<4>>>);
+
+inline constexpr auto symmetric{sparse::symmetric<sparse::dense<3, 3>>};
+
+//! @test Verifies a pattern of shared elements lists more positions than it
+//! stores elements: a symmetric pattern lists every position and stores its
+//! upper triangle.
+static_assert(sparse_linear_algebra::internal::position_count<symmetric> == 9);
+static_assert(symmetric.stored == 6);
+static_assert(not counts_agree<symmetric>);
 } // namespace
 } // namespace fcarouge::test

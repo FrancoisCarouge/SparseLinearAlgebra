@@ -32,9 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
 #include <cstdint>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -63,8 +61,7 @@ static_assert(
 
   const auto divided{value / 2.};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(divided)>, tridiagonal_matrix>);
+  static_assert(decltype(divided)::structure == tridiagonal_matrix::structure);
   assert((divided.at<0, 0>() == 0.5));
   assert((divided.at<1, 2>() == 2.5));
   assert((divided.at<2, 0>() == 0.));
