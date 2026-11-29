@@ -32,8 +32,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -62,10 +60,8 @@ namespace {
   // An element stored by the right term only is negated, not copied.
   const auto difference{lhs - rhs};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(difference)>,
-                   sparse_matrix<double, sparse::pattern_union<first_row,
-                                                               first_column>>>);
+  static_assert(decltype(difference)::structure ==
+                sparse::pattern_union<first_row, first_column>);
   assert((difference.at<0, 0>() == -2.));
   assert((difference.at<0, 1>() == 2.));
   assert((difference.at<1, 0>() == -4.));

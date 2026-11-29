@@ -52,7 +52,7 @@ struct differential {
       -> sparse_matrix<double, Pattern> {
     sparse_matrix<double, Pattern> result;
 
-    for (std::size_t i{0}; i < Pattern.count; ++i) {
+    for (std::size_t i{0}; i < Pattern.stored; ++i) {
       const double value{seed + static_cast<double>(i)};
 
       result.values.at(i) = i % 2 == 0 ? value : -value;
@@ -75,6 +75,13 @@ struct differential {
     }
 
     return result;
+  }
+
+  //! @brief An expression as an explicit dense array, of its evaluation.
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static constexpr auto to_reference(const Expression &value) {
+    return to_reference(value.eval());
   }
 
   //! @brief The sum, the difference, the transposition, and the negation.
@@ -140,7 +147,7 @@ struct differential {
       -> sparse_matrix<double, Pattern> {
     sparse_matrix<double, Pattern> result{fill<Pattern>(11.)};
 
-    for (std::size_t i{0}; i < Pattern.count; ++i) {
+    for (std::size_t i{0}; i < Pattern.stored; ++i) {
       if (Pattern.positions.at(i).row == Pattern.positions.at(i).column) {
         result.values.at(i) += 1000.;
       }

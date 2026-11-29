@@ -66,6 +66,8 @@ concept sparsity_pattern = requires(std::remove_cv_t<Type> *value) {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 class sparse_matrix;
+
+template <typename Operation, typename... Operands> class sparse_expression;
 } // namespace fcarouge
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORWARD_HPP

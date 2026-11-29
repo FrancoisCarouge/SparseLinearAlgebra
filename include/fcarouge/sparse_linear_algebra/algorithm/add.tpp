@@ -33,6 +33,11 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_ADD_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
+#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
+#include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 namespace fcarouge::sparse_linear_algebra::internal {
 //! @brief The sum of the elements stored by both terms.
@@ -50,22 +55,62 @@ template <typename Type>
 inline constexpr auto identity{[](const Type &right) -> Type { return right; }};
 } // namespace fcarouge::sparse_linear_algebra::internal
 
+namespace fcarouge::sparse_linear_algebra::internal {
+//! @brief The operation of an addition: the sum of two matrices of the same
+//! shape.
+struct addition {
+  //! @brief The structure of the result.
+  template <auto Lhs, auto Rhs>
+  static constexpr auto structure{sparse::pattern_sum<Lhs, Rhs>};
+
+  //! @brief The element of a position both operands store.
+  template <typename Type>
+  [[nodiscard]] static constexpr auto apply(const Type &lhs, const Type &rhs)
+      -> Type {
+    return lhs + rhs;
+  }
+
+  //! @brief The element of a position the right operand only stores,
+  //! copied.
+  template <typename Type>
+  [[nodiscard]] static constexpr auto apply_rhs_only(const Type &rhs) -> Type {
+    return rhs;
+  }
+
+  //! @brief Evaluate the operation of two matrices.
+  template <typename Type, auto Lhs, auto Rhs>
+  [[nodiscard]] static constexpr auto
+  operator()(const sparse_matrix<Type, Lhs> &lhs,
+             const sparse_matrix<Type, Rhs> &rhs)
+      -> sparse_matrix<Type, sparse::pattern_sum<Lhs, Rhs>> {
+    if constexpr (is_plain<Lhs> and is_plain<Rhs>) {
+      return combine(lhs, rhs, sum<Type>, identity<Type>);
+    } else {
+      return evaluate_combine<sparse::pattern_sum<Lhs, Rhs>, false>(lhs, rhs);
+    }
+  }
+};
+} // namespace fcarouge::sparse_linear_algebra::internal
+
 namespace fcarouge {
 //! @brief Addition of two matrices of the same shape, of any patterns.
 //!
 //! @details The result stores the union of the terms' patterns. An element
 //! stored by both terms costs one addition, an element stored by one term only
-//! is copied.
+//! is copied. Of terms with structural constants or shared elements, the
+//! result is of their structure, `pattern_sum`, computed from the values of
+//! their positions.
 //!
 //! @complexity Linear in the count of stored elements of the result.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
-[[nodiscard]] constexpr auto operator+(const sparse_matrix<Type, Lhs> &lhs,
-                                       const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
-  return sparse_linear_algebra::internal::combine(
-      lhs, rhs, sparse_linear_algebra::internal::sum<Type>,
-      sparse_linear_algebra::internal::identity<Type>);
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Rhs>
+  requires sparse_linear_algebra::internal::same_shape<Lhs, Rhs>
+[[nodiscard]] constexpr auto operator+(const Lhs &lhs, const Rhs &rhs)
+    -> sparse_expression<sparse_linear_algebra::internal::addition, Lhs, Rhs> {
+  return sparse_expression<sparse_linear_algebra::internal::addition, Lhs, Rhs>{
+      {}, lhs, rhs};
 }
 } // namespace fcarouge
 

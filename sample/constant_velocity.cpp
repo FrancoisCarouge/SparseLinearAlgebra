@@ -80,9 +80,10 @@ namespace {
 
   // The prediction of the uncertainty: upper triangular by diagonal by lower
   // triangular, plus diagonal, is dense.
-  const auto propagated{model * uncertainty * transposed(model) + process};
+  const auto propagated{
+      (model * uncertainty * transposed(model) + process).eval()};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(predicted)>, state>);
+  static_assert(decltype(predicted)::structure == state::structure);
   static_assert(
       std::same_as<std::remove_cvref_t<decltype(propagated)>, covariance>);
 

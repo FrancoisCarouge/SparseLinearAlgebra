@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -53,13 +54,29 @@ namespace fcarouge {
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  Type result{};
+  if constexpr (sparse_linear_algebra::internal::is_plain<Pattern>) {
+    Type result{};
 
-  for (const Type &element : value.values) {
-    result += element * element;
+    for (const Type &element : value.values) {
+      result += element * element;
+    }
+
+    return sparse_linear_algebra::internal::square_root(result);
+  } else {
+    return matrix_frob_norm(sparse_linear_algebra::internal::expand(value));
   }
-
-  return sparse_linear_algebra::internal::square_root(result);
+}
+//! @brief Frobenius norm of an expression, evaluated first.
+//!
+//! @complexity That of the evaluation, then linear in the count of stored
+//! elements.
+template <typename Value>
+  requires(
+      sparse_linear_algebra::internal::is_expression<Value> and
+      std::floating_point<sparse_linear_algebra::internal::element_t<Value>>)
+[[nodiscard]] constexpr auto matrix_frob_norm(const Value &value)
+    -> sparse_linear_algebra::internal::element_t<Value> {
+  return matrix_frob_norm(value.eval());
 }
 } // namespace fcarouge
 

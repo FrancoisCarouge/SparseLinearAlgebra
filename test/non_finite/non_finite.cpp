@@ -57,8 +57,8 @@ namespace {
 
   // Scaling.
   const auto scaled{value * infinity};
-  const auto dense_scaled{sparse_matrix<double, sparse::dense<2, 2>>{value} *
-                          infinity};
+  const auto dense_scaled{
+      (sparse_matrix<double, sparse::dense<2, 2>>{value} * infinity).eval()};
 
   assert((scaled.at<0, 0>() == infinity));
   assert((scaled.at<0, 1>() == 0.));
@@ -74,7 +74,8 @@ namespace {
   using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
 
   const auto quotient{unbounded / value};
-  const auto dense_quotient{dense_matrix{unbounded} / dense_matrix{value}};
+  const auto dense_quotient{
+      (dense_matrix{unbounded} / dense_matrix{value}).eval()};
 
   assert((quotient.at<0, 0>() == infinity));
   assert((quotient.at<0, 1>() == 0.));
@@ -104,8 +105,9 @@ namespace {
 
   const auto large_product{unbounded_band * ones};
   const auto dense_large_product{
-      sparse_matrix<double, sparse::dense<48, 48>>{unbounded_band} *
-      sparse_matrix<double, sparse::dense<48, 48>>{ones}};
+      (sparse_matrix<double, sparse::dense<48, 48>>{unbounded_band} *
+       sparse_matrix<double, sparse::dense<48, 48>>{ones})
+          .eval()};
 
   assert((large_product.at<0, 0>() == infinity));
   assert((large_product.at<0, 16>() == 1.));
