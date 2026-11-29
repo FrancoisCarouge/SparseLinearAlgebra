@@ -225,7 +225,7 @@ function(bench NAME SIZE)
   target_link_libraries(
     ${BENCH_TARGET}_driver
     PRIVATE
-      slinalg sparse_linear_algebra_options sparse_linear_algebra_realtime
+      slinalg sparse_linear_algebra_realtime sparse_linear_algebra_options
       nanobench::nanobench)
   if(IPO_SUPPORTED)
     set_target_properties(
