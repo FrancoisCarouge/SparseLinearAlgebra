@@ -393,7 +393,7 @@ Thank you to everyone who has contributed code, tests, or documentation!
 
 - [François Carouge](https://github.com/FrancoisCarouge) — creator and maintainer.
 
-See [CONTRIBUTORS.md](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/CONTRIBUTORS.md) for the full, credited list.
+See [CONTRIBUTORS.md](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/CONTRIBUTORS.md) for the full, credited list, [CHANGELOG.md](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/CHANGELOG.md) for notable changes, and [CONTRIBUTING.md](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/CONTRIBUTING.md) to join.
 
 ### Sponsors
 
