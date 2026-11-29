@@ -32,7 +32,6 @@ var annotated_dup =
         ] ],
         [ "counted", "structfcarouge_1_1test_1_1counted.xhtml", "structfcarouge_1_1test_1_1counted" ]
       ] ],
-      [ "not_realtime", "classfcarouge_1_1not__realtime.xhtml", "classfcarouge_1_1not__realtime" ],
       [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml", "classfcarouge_1_1sparse__matrix" ]
     ] ]
 ];

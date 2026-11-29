@@ -8,7 +8,6 @@ var namespacefcarouge =
     [ "sparse", "namespacefcarouge_1_1sparse.xhtml", "namespacefcarouge_1_1sparse" ],
     [ "sparse_linear_algebra", "namespacefcarouge_1_1sparse__linear__algebra.xhtml", "namespacefcarouge_1_1sparse__linear__algebra" ],
     [ "test", "namespacefcarouge_1_1test.xhtml", "namespacefcarouge_1_1test" ],
-    [ "not_realtime", "classfcarouge_1_1not__realtime.xhtml", "classfcarouge_1_1not__realtime" ],
     [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml", "classfcarouge_1_1sparse__matrix" ],
     [ "sparsity_pattern", "conceptfcarouge_1_1sparsity__pattern.xhtml", null ],
     [ "dot", "namespacefcarouge.xhtml#ae2a6bc01c911af73ac553f0e33ce3c7a", null ],

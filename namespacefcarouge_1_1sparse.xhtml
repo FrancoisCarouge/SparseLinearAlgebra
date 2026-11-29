@@ -363,7 +363,7 @@ template&lt;std::size_t Rows, std::size_t Columns, sparse_linear_algebra::intern
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00118">118</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00615">fcarouge::sparse_linear_algebra::internal::augment()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00939">fcarouge::sparse_linear_algebra::internal::cholesky_columns()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00752">fcarouge::sparse_linear_algebra::internal::close_component()</a>, <a class="el" href="pattern_8hpp_source.xhtml#l00270">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00670">fcarouge::sparse_linear_algebra::internal::maximum_matching()</a>, and <a class="el" href="pattern_8hpp_source.xhtml#l00282">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::stores()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00136">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::at()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00615">fcarouge::sparse_linear_algebra::internal::augment()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00939">fcarouge::sparse_linear_algebra::internal::cholesky_columns()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00752">fcarouge::sparse_linear_algebra::internal::close_component()</a>, <a class="el" href="pattern_8hpp_source.xhtml#l00270">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00670">fcarouge::sparse_linear_algebra::internal::maximum_matching()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00075">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, and <a class="el" href="pattern_8hpp_source.xhtml#l00282">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::stores()</a>.</p>
 
 </div>
 </div>
@@ -665,6 +665,8 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">87</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00108">fcarouge::sparse_linear_algebra::internal::product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">fcarouge::sparse_linear_algebra::internal::row_product()</a>.</p>
+
 </div>
 </div>
 <a id="a51dcae7ae15de5fe60e3532356e5328d" name="a51dcae7ae15de5fe60e3532356e5328d"></a>
@@ -698,6 +700,8 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 <p>A position is stored whenever the solution reaches it from a stored element of the numerator: a diagonal denominator keeps the numerator's pattern, a triangular one closes it along its substitution, and an irreducible diagonal block of the denominator's block triangular form fills every row of the numerator it reaches. A position is stored even if its value cancels out at run time. </p>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00115">115</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00317">fcarouge::sparse_linear_algebra::internal::divide_block()</a>.</p>
 
 </div>
 </div>
@@ -797,6 +801,8 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00078">78</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>.</p>
+
 </div>
 </div>
 <a id="afc86d359c92e4aed11bb24af084e9a13" name="afc86d359c92e4aed11bb24af084e9a13"></a>
@@ -858,8 +864,6 @@ template&lt;sparsity_pattern auto Pattern&gt; </div>
 <p>The rank of a matrix is at most the structural rank of its pattern, and equal to it for almost every value of its stored elements. A square matrix of a pattern of a structural rank below its size is singular, whatever the values of its stored elements. </p>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00100">100</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="namespacefcarouge.xhtml#a30acf224875ca6ff385c49e5866fbf4f">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>

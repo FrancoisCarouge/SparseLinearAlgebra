@@ -2,7 +2,6 @@ var hierarchy =
 [
     [ "fcarouge::test::counted", "structfcarouge_1_1test_1_1counted.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{differential.cpp}::differential", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml", null ],
-    [ "fcarouge::not_realtime", "classfcarouge_1_1not__realtime.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", null ],
     [ "fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1sparse_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{access.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1pattern.xhtml", null ],

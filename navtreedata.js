@@ -59,6 +59,7 @@ var NAVTREE =
     [ "Embedded Footprint", "footprint.xhtml", null ],
     [ "Unit Test Code Coverage", "unit_test_coverage.xhtml", null ],
     [ "Compile-Time Traces", "time_trace.xhtml", null ],
+    [ "Run-Time Call Traces", "call_trace.xhtml", null ],
     [ "Installation", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml", [
       [ "Development Build &amp; Run", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#development-build--run", [
         [ "Tests &amp; Samples", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#tests--samples", null ],
@@ -99,10 +100,10 @@ var NAVTREE =
     [ "Files", "files.xhtml", [
       [ "File List", "files.xhtml", "files_dup" ],
       [ "File Members", "globals.xhtml", [
-        [ "All", "globals.xhtml", "globals_dup" ],
+        [ "All", "globals.xhtml", null ],
         [ "Functions", "globals_func.xhtml", null ],
-        [ "Variables", "globals_vars.xhtml", "globals_vars" ],
-        [ "Typedefs", "globals_type.xhtml", null ]
+        [ "Typedefs", "globals_type.xhtml", null ],
+        [ "Macros", "globals_defs.xhtml", null ]
       ] ]
     ] ],
     [ "Examples", "examples.xhtml", "examples" ]
@@ -112,9 +113,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "access_8cpp.xhtml",
-"index.xhtml#cmake",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#afc86d359c92e4aed11bb24af084e9a13",
-"pattern_8hpp_source.xhtml",
+"large_8cpp.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02assign__fail_8cpp_03.xhtml",
+"pattern__algebra_8hpp.xhtml",
 "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e"
 ];
 

@@ -122,30 +122,44 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:element" id="r_element"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>element</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The element type of a sparse matrix. <br /></td></tr>
-<tr class="memitem:element_3C_20sparse_5Fmatrix_3C_20Type_2C_20Pattern_20_3E_20_3E" id="r_element_3C_20sparse_5Fmatrix_3C_20Type_2C_20Pattern_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>element&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;</b></td></tr>
-<tr class="memitem:structural_5Fzero" id="r_structural_5Fzero"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>structural_zero</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The type of the value of a structural zero in a construction from every row, the result of the <span class="tt">_o</span> literal. <br /></td></tr>
-<tr class="memitem:row" id="r_row"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>row</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stored elements of a row of a matrix, given at every column: a value of exactly the element type at a stored element, the <span class="tt">0_o</span> literal at a structural zero. <br /></td></tr>
-<tr class="memitem:storage" id="r_storage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>storage</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The storage of a matrix, and its construction from every row. <br /></td></tr>
-<tr class="memitem:storage_3C_20Type_2C_20Pattern_2C_20std_3A_3Aindex_5Fsequence_3C_20Rows_2E_2E_2E_20_3E_20_3E" id="r_storage_3C_20Type_2C_20Pattern_2C_20std_3A_3Aindex_5Fsequence_3C_20Rows_2E_2E_2E_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>storage&lt; Type, Pattern, std::index_sequence&lt; Rows... &gt; &gt;</b></td></tr>
-<tr class="memitem:position_5Flist" id="r_position_5Flist"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>position_list</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A growing list of positions, of a known maximum size, from which the pattern of an operation's result is sized. <br /></td></tr>
-<tr class="memitem:term" id="r_term"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>term</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An elementary product of a matrix product, or of a dot product: the index of the result element it accumulates into, and the indexes of its two factors. Or an element of an element-wise operation: the index of its result element, and the indexes of its two operands. <br /></td></tr>
-<tr class="memitem:stored_5Fcounts" id="r_stored_5Fcounts"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>stored_counts</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of positions of a pattern stored by both of two other patterns, by the left one only, and by the right one only. <br /></td></tr>
-<tr class="memitem:stored_5Ftable" id="r_stored_5Ftable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>stored_table</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elements of an element-wise operation, grouped by the operands storing them. <br /></td></tr>
-<tr class="memitem:matching" id="r_matching"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>matching</b></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A maximum matching of the rows and the columns of a pattern: the row matched to each column, or <span class="tt">absent</span>, and the count of matched pairs. <br /></td></tr>
 <tr class="memitem:block_5Ftriangular" id="r_block_5Ftriangular"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>block_triangular</b></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The block triangular form of the system <span class="tt">x * rhs = lhs</span>, of a square denominator of full structural rank, read as the system <span class="tt">rhsᵀ * xᵀ = lhsᵀ</span> of an equation per column of the denominator and an unknown per row. <br /></td></tr>
 <tr class="memitem:component_5Fsearch" id="r_component_5Fsearch"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>component_search</b></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The state of the search for the strongly connected components of the dependencies of the unknowns: Tarjan's algorithm. <br /></td></tr>
+<tr class="memitem:constant_5Fblock" id="r_constant_5Fblock"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>constant_block</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A block of a division of constant table ranges: the ends of the tables of the blocks solved before it, and its own. <br /></td></tr>
+<tr class="memitem:division_5Fblock" id="r_division_5Fblock"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>division_block</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A diagonal block of a division: its count of unknowns, the width of the rows of its elimination buffer, and the end of its transfers and of its updates in the tables. <br /></td></tr>
+<tr class="memitem:division_5Fcounts" id="r_division_5Fcounts"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>division_counts</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of the entries of the tables of a division, and the size of the largest elimination buffer of its blocks. <br /></td></tr>
+<tr class="memitem:division_5Ftables" id="r_division_5Ftables"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>division_tables</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tables of a division, block by block: the stored elements of the denominator and of the numerator loaded into the elimination buffer, the updates by the unknowns already solved, and the stores of the solution into the quotient. <br /></td></tr>
+<tr class="memitem:element" id="r_element"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>element</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The element type of a sparse matrix. <br /></td></tr>
+<tr class="memitem:element_3C_20sparse_5Fmatrix_3C_20Type_2C_20Pattern_20_3E_20_3E" id="r_element_3C_20sparse_5Fmatrix_3C_20Type_2C_20Pattern_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>element&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;</b></td></tr>
+<tr class="memitem:matching" id="r_matching"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>matching</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A maximum matching of the rows and the columns of a pattern: the row matched to each column, or <span class="tt">absent</span>, and the count of matched pairs. <br /></td></tr>
+<tr class="memitem:position_5Flist" id="r_position_5Flist"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>position_list</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A growing list of positions, of a known maximum size, from which the pattern of an operation's result is sized. <br /></td></tr>
+<tr class="memitem:row" id="r_row"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>row</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stored elements of a row of a matrix, given at every column: a value of exactly the element type at a stored element, the <span class="tt">0_o</span> literal at a structural zero. <br /></td></tr>
+<tr class="memitem:run_5Ftime_5Fblock" id="r_run_5Ftime_5Fblock"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>run_time_block</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A block of a division of run-time table ranges: the ends of the tables of the blocks solved before it, and its own. <br /></td></tr>
+<tr class="memitem:storage" id="r_storage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>storage</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The storage of a matrix, and its construction from every row. <br /></td></tr>
+<tr class="memitem:storage_3C_20Type_2C_20Pattern_2C_20std_3A_3Aindex_5Fsequence_3C_20Rows_2E_2E_2E_20_3E_20_3E" id="r_storage_3C_20Type_2C_20Pattern_2C_20std_3A_3Aindex_5Fsequence_3C_20Rows_2E_2E_2E_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>storage&lt; Type, Pattern, std::index_sequence&lt; Rows... &gt; &gt;</b></td></tr>
+<tr class="memitem:stored_5Fcounts" id="r_stored_5Fcounts"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>stored_counts</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of positions of a pattern stored by both of two other patterns, by the left one only, and by the right one only. <br /></td></tr>
+<tr class="memitem:stored_5Ftable" id="r_stored_5Ftable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>stored_table</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elements of an element-wise operation, grouped by the operands storing them. <br /></td></tr>
+<tr class="memitem:structural_5Fzero" id="r_structural_5Fzero"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>structural_zero</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The type of the value of a structural zero in a construction from every row, the result of the <span class="tt">_o</span> literal. <br /></td></tr>
+<tr class="memitem:term" id="r_term"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>term</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An elementary product of a matrix product, or of a dot product: the index of the result element it accumulates into, and the indexes of its two factors. Or an element of an element-wise operation: the index of its result element, and the indexes of its two operands. <br /></td></tr>
+<tr class="memitem:transfer" id="r_transfer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>transfer</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A copy of a stored element into the elimination buffer of a block, or out of it. <br /></td></tr>
+<tr class="memitem:update" id="r_update"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><b>update</b></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subtraction from an element of the elimination buffer of a block of the elementary product of a stored element of the denominator and of an element of the quotient, of an unknown of a block solved before. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -155,6 +169,30 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a165b87cfdd2e0dc9e5823e0041463d71" id="r_a165b87cfdd2e0dc9e5823e0041463d71"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Tables&gt; </td></tr>
+<tr class="memitem:a165b87cfdd2e0dc9e5823e0041463d71 template"><td class="memItemLeft">consteval void&#160;</td><td class="memItemRight"><a class="el" href="#a165b87cfdd2e0dc9e5823e0041463d71">plan_division</a> (Tables &amp;tables)</td></tr>
+<tr class="memdesc:a165b87cfdd2e0dc9e5823e0041463d71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plan the division <span class="tt">x * rhs = lhs</span>, block by block of the block triangular form of the denominator, into counts or tables.  <br /></td></tr>
+<tr class="memitem:ad9cebffebae64c041ff7ddd744e15439" id="r_ad9cebffebae64c041ff7ddd744e15439"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t BufferSize, typename Range&gt; </td></tr>
+<tr class="memitem:ad9cebffebae64c041ff7ddd744e15439 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ad9cebffebae64c041ff7ddd744e15439">divide_block</a> (<a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a51dcae7ae15de5fe60e3532356e5328d">sparse::pattern_quotient</a>&lt; Lhs, Rhs &gt; &gt; &amp;result, std::array&lt; Type, BufferSize &gt; &amp;buffer, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, const Range &amp;range)</td></tr>
+<tr class="memdesc:ad9cebffebae64c041ff7ddd744e15439"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve a block of a division into the quotient.  <br /></td></tr>
+<tr class="memitem:aecf1b3f5159e8e7edd6e1763d65069e5" id="r_aecf1b3f5159e8e7edd6e1763d65069e5"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Blocks&gt; </td></tr>
+<tr class="memitem:aecf1b3f5159e8e7edd6e1763d65069e5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aecf1b3f5159e8e7edd6e1763d65069e5">divide</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Blocks... &gt; blocks) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a51dcae7ae15de5fe60e3532356e5328d">sparse::pattern_quotient</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
+<tr class="memdesc:aecf1b3f5159e8e7edd6e1763d65069e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve a division block by block.  <br /></td></tr>
+<tr class="memitem:a2be98ff5a73861a2f01940999cb12398" id="r_a2be98ff5a73861a2f01940999cb12398"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... Terms&gt; </td></tr>
+<tr class="memitem:a2be98ff5a73861a2f01940999cb12398 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a2be98ff5a73861a2f01940999cb12398">dot_fold</a> (const Type &amp;sum, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms) -&gt; Type</td></tr>
+<tr class="memdesc:a2be98ff5a73861a2f01940999cb12398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a run of elementary products of a dot product to a partial sum.  <br /></td></tr>
+<tr class="memitem:a98744a66b47c2bb28445161a9fcc4371" id="r_a98744a66b47c2bb28445161a9fcc4371"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </td></tr>
+<tr class="memitem:a98744a66b47c2bb28445161a9fcc4371 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a98744a66b47c2bb28445161a9fcc4371">dot_product</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; Type</td></tr>
+<tr class="memdesc:a98744a66b47c2bb28445161a9fcc4371"><td class="mdescLeft">&#160;</td><td class="mdescRight">A dot product, the sum of all its elementary products from zero.  <br /></td></tr>
+<tr class="memitem:aa1e43045da4eca8246889671e17649fa" id="r_aa1e43045da4eca8246889671e17649fa"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... Terms&gt; </td></tr>
+<tr class="memitem:aa1e43045da4eca8246889671e17649fa template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#aa1e43045da4eca8246889671e17649fa">product_fold</a> (<a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt; &amp;result, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms)</td></tr>
+<tr class="memdesc:aa1e43045da4eca8246889671e17649fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulate a run of elementary products into their result elements.  <br /></td></tr>
+<tr class="memitem:a6a13db8ca763e55e71f3000e8b0a571e" id="r_a6a13db8ca763e55e71f3000e8b0a571e"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type&gt; </td></tr>
+<tr class="memitem:a6a13db8ca763e55e71f3000e8b0a571e template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6a13db8ca763e55e71f3000e8b0a571e">row_product</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
+<tr class="memdesc:a6a13db8ca763e55e71f3000e8b0a571e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A matrix product, of all its elementary products, accumulated a row of the result at a time.  <br /></td></tr>
+<tr class="memitem:a4874e78c5cb3383a399ee4a66cf03aa8" id="r_a4874e78c5cb3383a399ee4a66cf03aa8"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </td></tr>
+<tr class="memitem:a4874e78c5cb3383a399ee4a66cf03aa8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4874e78c5cb3383a399ee4a66cf03aa8">product</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
+<tr class="memdesc:a4874e78c5cb3383a399ee4a66cf03aa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">A matrix product, of all its elementary products.  <br /></td></tr>
 <tr class="memitem:a621210bcd7e88cd78ca6fe883d85a5b5" id="r_a621210bcd7e88cd78ca6fe883d85a5b5"><td class="memTemplParams" colspan="2">template&lt;typename Type, auto Lhs, auto Rhs&gt; </td></tr>
 <tr class="memitem:a621210bcd7e88cd78ca6fe883d85a5b5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a621210bcd7e88cd78ca6fe883d85a5b5">combine</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, const auto &amp;both, const auto &amp;rhs_only) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#ab8975278c1d8ae0036b49bea78bbe8b5">sparse::pattern_union</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
 <tr class="memdesc:a621210bcd7e88cd78ca6fe883d85a5b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combine the elements stored by either matrix of the same shape, into the union of their patterns.  <br /></td></tr>
@@ -220,6 +258,55 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:ab29c044c7041cca53f5b6dbf705a5e03" id="r_ab29c044c7041cca53f5b6dbf705a5e03"><td class="memTemplParams" colspan="2">template&lt;typename Type&gt; </td></tr>
+<tr class="memitem:ab29c044c7041cca53f5b6dbf705a5e03 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ab29c044c7041cca53f5b6dbf705a5e03">sum</a></td></tr>
+<tr class="memdesc:ab29c044c7041cca53f5b6dbf705a5e03"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sum of the elements stored by both terms.  <br /></td></tr>
+<tr class="memitem:a138b455fcfbbbd8f2656304038c95732" id="r_a138b455fcfbbbd8f2656304038c95732"><td class="memTemplParams" colspan="2">template&lt;typename Type&gt; </td></tr>
+<tr class="memitem:a138b455fcfbbbd8f2656304038c95732 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a138b455fcfbbbd8f2656304038c95732">identity</a> {[](const Type &amp;right) -&gt; Type { return right; }}</td></tr>
+<tr class="memdesc:a138b455fcfbbbd8f2656304038c95732"><td class="mdescLeft">&#160;</td><td class="mdescRight">The element stored by the right term only, copied.  <br /></td></tr>
+<tr class="memitem:a12395ab66eb98e0632f05bc6213e2029" id="r_a12395ab66eb98e0632f05bc6213e2029"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a12395ab66eb98e0632f05bc6213e2029 template"><td class="memItemLeft">constexpr division_counts&#160;</td><td class="memItemRight"><a class="el" href="#a12395ab66eb98e0632f05bc6213e2029">division_count</a></td></tr>
+<tr class="memdesc:a12395ab66eb98e0632f05bc6213e2029"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of the entries of the tables of a division.  <br /></td></tr>
+<tr class="memitem:ac9ba3baec48f9c2cb5edb88971df130d" id="r_ac9ba3baec48f9c2cb5edb88971df130d"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:ac9ba3baec48f9c2cb5edb88971df130d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ac9ba3baec48f9c2cb5edb88971df130d">division_plan</a></td></tr>
+<tr class="memdesc:ac9ba3baec48f9c2cb5edb88971df130d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tables of a division.  <br /></td></tr>
+<tr class="memitem:af11c29881c31e6b81f8b572ea8ec66ec" id="r_af11c29881c31e6b81f8b572ea8ec66ec"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#af11c29881c31e6b81f8b572ea8ec66ec">division_constant_blocks</a> {16}</td></tr>
+<tr class="memdesc:af11c29881c31e6b81f8b572ea8ec66ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The largest count of blocks of a division solved block by block of their constant sizes and table ranges.  <br /></td></tr>
+<tr class="memitem:abf8156b1b004025c1038bc0a14ad2ada" id="r_abf8156b1b004025c1038bc0a14ad2ada"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:abf8156b1b004025c1038bc0a14ad2ada template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#abf8156b1b004025c1038bc0a14ad2ada">division_block_count</a></td></tr>
+<tr class="memdesc:abf8156b1b004025c1038bc0a14ad2ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of blocks of a division.  <br /></td></tr>
+<tr class="memitem:a4271b6541e9a63accb80c29e552ce4aa" id="r_a4271b6541e9a63accb80c29e552ce4aa"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a4271b6541e9a63accb80c29e552ce4aa template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a4271b6541e9a63accb80c29e552ce4aa">division_constant_count</a></td></tr>
+<tr class="memdesc:a4271b6541e9a63accb80c29e552ce4aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of blocks of a division of constant table ranges: all of them, or none beyond the bound.  <br /></td></tr>
+<tr class="memitem:a8d5e598eb7e5138d42a26ddd4be3d996" id="r_a8d5e598eb7e5138d42a26ddd4be3d996"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a8d5e598eb7e5138d42a26ddd4be3d996 template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8d5e598eb7e5138d42a26ddd4be3d996">dot_term_count</a> {<a class="el" href="#a88c2d25e777e6730b2b1b20c342c2584">dot_terms</a>&lt;Lhs, Rhs&gt;.size()}</td></tr>
+<tr class="memdesc:a8d5e598eb7e5138d42a26ddd4be3d996"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of elementary products of a dot product.  <br /></td></tr>
+<tr class="memitem:a14784f856c2099387bbb9291b23693ae" id="r_a14784f856c2099387bbb9291b23693ae"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a14784f856c2099387bbb9291b23693ae template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a14784f856c2099387bbb9291b23693ae">dot_fold_count</a></td></tr>
+<tr class="memdesc:a14784f856c2099387bbb9291b23693ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of fold expressions expanding the elementary products of a dot product.  <br /></td></tr>
+<tr class="memitem:abda46351e2236c70ba12ade8717632a3" id="r_abda46351e2236c70ba12ade8717632a3"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </td></tr>
+<tr class="memitem:abda46351e2236c70ba12ade8717632a3 template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#abda46351e2236c70ba12ade8717632a3">dot_fold_term_count</a></td></tr>
+<tr class="memdesc:abda46351e2236c70ba12ade8717632a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of elementary products of a fold expression of a dot product.  <br /></td></tr>
+<tr class="memitem:aba40f2cfd04875adc022c8d799bae415" id="r_aba40f2cfd04875adc022c8d799bae415"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:aba40f2cfd04875adc022c8d799bae415 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aba40f2cfd04875adc022c8d799bae415">product_terms</a></td></tr>
+<tr class="memdesc:aba40f2cfd04875adc022c8d799bae415"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elementary products of a matrix product, grouped by result element, in the order of the stored elements of the left factor within each group.  <br /></td></tr>
+<tr class="memitem:a35caa9462c0379023cc902ac29420336" id="r_a35caa9462c0379023cc902ac29420336"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a35caa9462c0379023cc902ac29420336 template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a35caa9462c0379023cc902ac29420336">product_fold_count</a></td></tr>
+<tr class="memdesc:a35caa9462c0379023cc902ac29420336"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of fold expressions expanding the elementary products of a matrix product.  <br /></td></tr>
+<tr class="memitem:a52354c9751451152f2df21def771fe2a" id="r_a52354c9751451152f2df21def771fe2a"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </td></tr>
+<tr class="memitem:a52354c9751451152f2df21def771fe2a template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a52354c9751451152f2df21def771fe2a">product_fold_term_count</a></td></tr>
+<tr class="memdesc:a52354c9751451152f2df21def771fe2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of elementary products of a fold expression of a matrix product.  <br /></td></tr>
+<tr class="memitem:a92764c97516df80a7a6acb2e8cdbe442" id="r_a92764c97516df80a7a6acb2e8cdbe442"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a92764c97516df80a7a6acb2e8cdbe442">unrolled_term_limit</a> {4096}</td></tr>
+<tr class="memdesc:a92764c97516df80a7a6acb2e8cdbe442"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most elementary products a matrix product expands at compile time, beyond which it accumulates them in a loop.  <br /></td></tr>
+<tr class="memitem:abaf16f4fbfb6ea5cec56b2838be74d3d" id="r_abaf16f4fbfb6ea5cec56b2838be74d3d"><td class="memTemplParams" colspan="2">template&lt;typename Type&gt; </td></tr>
+<tr class="memitem:abaf16f4fbfb6ea5cec56b2838be74d3d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#abaf16f4fbfb6ea5cec56b2838be74d3d">difference</a></td></tr>
+<tr class="memdesc:abaf16f4fbfb6ea5cec56b2838be74d3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The difference of the elements stored by both terms.  <br /></td></tr>
+<tr class="memitem:a80a9c999679ea896e70af624be78df2d" id="r_a80a9c999679ea896e70af624be78df2d"><td class="memTemplParams" colspan="2">template&lt;typename Type&gt; </td></tr>
+<tr class="memitem:a80a9c999679ea896e70af624be78df2d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a80a9c999679ea896e70af624be78df2d">negation</a></td></tr>
+<tr class="memdesc:a80a9c999679ea896e70af624be78df2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The element stored by the right term only, negated.  <br /></td></tr>
+<tr class="memitem:adae05f22d4f85bfc67d67e6ccb02ec47" id="r_adae05f22d4f85bfc67d67e6ccb02ec47"><td class="memTemplParams" colspan="2">template&lt;auto Pattern&gt; </td></tr>
+<tr class="memitem:adae05f22d4f85bfc67d67e6ccb02ec47 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#adae05f22d4f85bfc67d67e6ccb02ec47">transpose_indexes</a></td></tr>
+<tr class="memdesc:adae05f22d4f85bfc67d67e6ccb02ec47"><td class="mdescLeft">&#160;</td><td class="mdescRight">For each stored element of the transposed pattern, the index of its mirrored stored element.  <br /></td></tr>
 <tr class="memitem:aec6da8ad8086d592f3d49182ea4e68b4" id="r_aec6da8ad8086d592f3d49182ea4e68b4"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
 <tr class="memitem:aec6da8ad8086d592f3d49182ea4e68b4 template"><td class="memItemLeft">constexpr const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aec6da8ad8086d592f3d49182ea4e68b4">union_terms</a></td></tr>
 <tr class="memdesc:aec6da8ad8086d592f3d49182ea4e68b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The positions of the union of two patterns, grouped by the patterns storing them.  <br /></td></tr>
@@ -364,7 +451,7 @@ template&lt;typename Type&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01004">absolute()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01004">absolute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01004">absolute()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>, <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00052">fcarouge::matrix_inf_norm()</a>, and <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00053">fcarouge::matrix_one_norm()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -375,7 +462,7 @@ template&lt;typename Type&gt; </div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>
 <div id="dynsection-1-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad5e85e15da93dcf0a935faa06a0c25c1_icgraph.svg" width="211" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad5e85e15da93dcf0a935faa06a0c25c1_icgraph.svg" width="100%" height="473"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -862,7 +949,7 @@ template&lt;typename Type, auto Lhs, auto Rhs&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="combine_8hpp_source.xhtml#l00060">combine()</a>, and <a class="el" href="combine_8hpp_source.xhtml#l00048">union_terms</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00060">combine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00060">combine()</a>, <a class="el" href="add_8tpp_source.xhtml#l00063">fcarouge::operator+()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00064">fcarouge::operator-()</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -873,7 +960,7 @@ template&lt;typename Type, auto Lhs, auto Rhs&gt; </div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
 <div id="dynsection-13-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a621210bcd7e88cd78ca6fe883d85a5b5_icgraph.svg" width="211" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a621210bcd7e88cd78ca6fe883d85a5b5_icgraph.svg" width="606" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -938,6 +1025,387 @@ template&lt;std::size_t Rows, std::size_t Columns, position_predicate Predicate&
 
 </div>
 </div>
+<a id="aecf1b3f5159e8e7edd6e1763d65069e5" name="aecf1b3f5159e8e7edd6e1763d65069e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecf1b3f5159e8e7edd6e1763d65069e5">&#9670;&#160;</a></span>divide()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Blocks&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::divide </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Blocks... &gt;</td>          <td class="paramname"><span class="paramname"><em>blocks</em></span>&#160;) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a51dcae7ae15de5fe60e3532356e5328d">sparse::pattern_quotient</a>&lt; Lhs, Rhs &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solve a division block by block. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00405">405</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  408</span>                                                             {</div>
+<div class="line"><span class="lineno">  409</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(blocks);</div>
+<div class="line"><span class="lineno">  410</span> </div>
+<div class="line"><span class="lineno">  411</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;plan{<a class="code hl_variable" href="#ac9ba3baec48f9c2cb5edb88971df130d">division_plan&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  412</span>  <span class="keyword">constexpr</span> std::size_t buffer_size{<a class="code hl_variable" href="#a12395ab66eb98e0632f05bc6213e2029">division_count&lt;Lhs, Rhs&gt;</a>.buffer_size};</div>
+<div class="line"><span class="lineno">  413</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_quotient&lt;Lhs, Rhs&gt;</a>&gt; result;</div>
+<div class="line"><span class="lineno">  414</span>  std::array&lt;Type, buffer_size&gt; buffer{};</div>
+<div class="line"><span class="lineno">  415</span> </div>
+<div class="line"><span class="lineno">  416</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="#abf8156b1b004025c1038bc0a14ad2ada">division_block_count&lt;Lhs, Rhs&gt;</a> &lt;= <a class="code hl_variable" href="#af11c29881c31e6b81f8b572ea8ec66ec">division_constant_blocks</a>) {</div>
+<div class="line"><span class="lineno">  417</span>    (<a class="code hl_function" href="#ad9cebffebae64c041ff7ddd744e15439">divide_block&lt;Lhs, Rhs&gt;</a>(result, buffer, lhs, rhs,</div>
+<div class="line"><span class="lineno">  418</span>                            constant_block&lt;Lhs, Rhs, Blocks&gt;{}),</div>
+<div class="line"><span class="lineno">  419</span>     ...);</div>
+<div class="line"><span class="lineno">  420</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  421</span>    run_time_block range{};</div>
+<div class="line"><span class="lineno">  422</span> </div>
+<div class="line"><span class="lineno">  423</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> division_block &amp;block : plan.blocks) {</div>
+<div class="line"><span class="lineno">  424</span>      range.end = block;</div>
+<div class="line"><span class="lineno">  425</span>      <a class="code hl_function" href="#ad9cebffebae64c041ff7ddd744e15439">divide_block&lt;Lhs, Rhs&gt;</a>(result, buffer, lhs, rhs, range);</div>
+<div class="line"><span class="lineno">  426</span>      range.start = block;</div>
+<div class="line"><span class="lineno">  427</span>    }</div>
+<div class="line"><span class="lineno">  428</span>  }</div>
+<div class="line"><span class="lineno">  429</span> </div>
+<div class="line"><span class="lineno">  430</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  431</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a12395ab66eb98e0632f05bc6213e2029"><div class="ttname"><a href="#a12395ab66eb98e0632f05bc6213e2029">fcarouge::sparse_linear_algebra::internal::division_count</a></div><div class="ttdeci">constexpr division_counts division_count</div><div class="ttdoc">The counts of the entries of the tables of a division.</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00249">divide.tpp:249</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_abf8156b1b004025c1038bc0a14ad2ada"><div class="ttname"><a href="#abf8156b1b004025c1038bc0a14ad2ada">fcarouge::sparse_linear_algebra::internal::division_block_count</a></div><div class="ttdeci">constexpr std::size_t division_block_count</div><div class="ttdoc">The count of blocks of a division.</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00282">divide.tpp:282</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ac9ba3baec48f9c2cb5edb88971df130d"><div class="ttname"><a href="#ac9ba3baec48f9c2cb5edb88971df130d">fcarouge::sparse_linear_algebra::internal::division_plan</a></div><div class="ttdeci">constexpr auto division_plan</div><div class="ttdoc">The tables of a division.</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00259">divide.tpp:259</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ad9cebffebae64c041ff7ddd744e15439"><div class="ttname"><a href="#ad9cebffebae64c041ff7ddd744e15439">fcarouge::sparse_linear_algebra::internal::divide_block</a></div><div class="ttdeci">constexpr void divide_block(sparse_matrix&lt; Type, sparse::pattern_quotient&lt; Lhs, Rhs &gt; &gt; &amp;result, std::array&lt; Type, BufferSize &gt; &amp;buffer, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, const Range &amp;range)</div><div class="ttdoc">Solve a block of a division into the quotient.</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00317">divide.tpp:317</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_af11c29881c31e6b81f8b572ea8ec66ec"><div class="ttname"><a href="#af11c29881c31e6b81f8b572ea8ec66ec">fcarouge::sparse_linear_algebra::internal::division_constant_blocks</a></div><div class="ttdeci">constexpr std::size_t division_constant_blocks</div><div class="ttdoc">The largest count of blocks of a division solved block by block of their constant sizes and table ran...</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00278">divide.tpp:278</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00282">division_block_count</a>, <a class="el" href="divide_8tpp_source.xhtml#l00278">division_constant_blocks</a>, <a class="el" href="divide_8tpp_source.xhtml#l00249">division_count</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00259">division_plan</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00461">fcarouge::operator/()</a>.</p>
+<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary">
+</div>
+<div id="dynsection-16-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aecf1b3f5159e8e7edd6e1763d65069e5_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
+</div>
+<div id="dynsection-17-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aecf1b3f5159e8e7edd6e1763d65069e5_icgraph.svg" width="582" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad9cebffebae64c041ff7ddd744e15439" name="ad9cebffebae64c041ff7ddd744e15439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9cebffebae64c041ff7ddd744e15439">&#9670;&#160;</a></span>divide_block()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Type, std::size_t BufferSize, typename Range&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fcarouge::sparse_linear_algebra::internal::divide_block </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a51dcae7ae15de5fe60e3532356e5328d">sparse::pattern_quotient</a>&lt; Lhs, Rhs &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::array&lt; Type, BufferSize &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Range &amp;</td>          <td class="paramname"><span class="paramname"><em>range</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solve a block of a division into the quotient. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00317">317</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  320</span>                                                                      {</div>
+<div class="line"><span class="lineno">  321</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;plan{<a class="code hl_variable" href="#ac9ba3baec48f9c2cb5edb88971df130d">division_plan&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  322</span>  <span class="keyword">const</span> std::size_t size{range.end.size};</div>
+<div class="line"><span class="lineno">  323</span>  <span class="keyword">const</span> std::size_t width{range.end.width};</div>
+<div class="line"><span class="lineno">  324</span> </div>
+<div class="line"><span class="lineno">  325</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a> * width; ++i) {</div>
+<div class="line"><span class="lineno">  326</span>    buffer[i] = Type{};</div>
+<div class="line"><span class="lineno">  327</span>  }</div>
+<div class="line"><span class="lineno">  328</span> </div>
+<div class="line"><span class="lineno">  329</span>  <span class="keywordflow">for</span> (std::size_t i{range.start.denominator_end};</div>
+<div class="line"><span class="lineno">  330</span>       i &lt; range.end.denominator_end; ++i) {</div>
+<div class="line"><span class="lineno">  331</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [index, element]{plan.denominator_loads[i]};</div>
+<div class="line"><span class="lineno">  332</span> </div>
+<div class="line"><span class="lineno">  333</span>    buffer[index] = <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[element];</div>
+<div class="line"><span class="lineno">  334</span>  }</div>
+<div class="line"><span class="lineno">  335</span> </div>
+<div class="line"><span class="lineno">  336</span>  <span class="keywordflow">for</span> (std::size_t i{range.start.numerator_end}; i &lt; range.end.numerator_end;</div>
+<div class="line"><span class="lineno">  337</span>       ++i) {</div>
+<div class="line"><span class="lineno">  338</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [index, element]{plan.numerator_loads[i]};</div>
+<div class="line"><span class="lineno">  339</span> </div>
+<div class="line"><span class="lineno">  340</span>    buffer[index] = <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.values[element];</div>
+<div class="line"><span class="lineno">  341</span>  }</div>
+<div class="line"><span class="lineno">  342</span> </div>
+<div class="line"><span class="lineno">  343</span>  <span class="keywordflow">for</span> (std::size_t i{range.start.update_end}; i &lt; range.end.update_end; ++i) {</div>
+<div class="line"><span class="lineno">  344</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [index, denominator, quotient]{plan.updates[i]};</div>
+<div class="line"><span class="lineno">  345</span> </div>
+<div class="line"><span class="lineno">  346</span>    buffer[index] =</div>
+<div class="line"><span class="lineno">  347</span>        buffer[index] - (<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[denominator] * result.values[quotient]);</div>
+<div class="line"><span class="lineno">  348</span>  }</div>
+<div class="line"><span class="lineno">  349</span> </div>
+<div class="line"><span class="lineno">  350</span>  <span class="keywordflow">for</span> (std::size_t pivot{0}; pivot &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++pivot) {</div>
+<div class="line"><span class="lineno">  351</span>    std::size_t largest{pivot};</div>
+<div class="line"><span class="lineno">  352</span> </div>
+<div class="line"><span class="lineno">  353</span>    <span class="keywordflow">for</span> (std::size_t row{pivot + 1}; row &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++row) {</div>
+<div class="line"><span class="lineno">  354</span>      <span class="keywordflow">if</span> (<a class="code hl_function" href="#ad5e85e15da93dcf0a935faa06a0c25c1">sparse_linear_algebra::internal::absolute</a>(</div>
+<div class="line"><span class="lineno">  355</span>              buffer[(largest * width) + pivot]) &lt;</div>
+<div class="line"><span class="lineno">  356</span>          <a class="code hl_function" href="#ad5e85e15da93dcf0a935faa06a0c25c1">sparse_linear_algebra::internal::absolute</a>(</div>
+<div class="line"><span class="lineno">  357</span>              buffer[(row * width) + pivot])) {</div>
+<div class="line"><span class="lineno">  358</span>        largest = row;</div>
+<div class="line"><span class="lineno">  359</span>      }</div>
+<div class="line"><span class="lineno">  360</span>    }</div>
+<div class="line"><span class="lineno">  361</span> </div>
+<div class="line"><span class="lineno">  362</span>    <span class="keywordflow">if</span> (largest != pivot) {</div>
+<div class="line"><span class="lineno">  363</span>      <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{pivot}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> &lt; width; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) {</div>
+<div class="line"><span class="lineno">  364</span>        std::swap(buffer[(pivot * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>],</div>
+<div class="line"><span class="lineno">  365</span>                  buffer[(largest * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]);</div>
+<div class="line"><span class="lineno">  366</span>      }</div>
+<div class="line"><span class="lineno">  367</span>    }</div>
+<div class="line"><span class="lineno">  368</span> </div>
+<div class="line"><span class="lineno">  369</span>    <span class="keywordflow">for</span> (std::size_t row{pivot + 1}; row &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++row) {</div>
+<div class="line"><span class="lineno">  370</span>      <span class="keyword">const</span> Type factor{buffer[(row * width) + pivot] /</div>
+<div class="line"><span class="lineno">  371</span>                        buffer[(pivot * width) + pivot]};</div>
+<div class="line"><span class="lineno">  372</span> </div>
+<div class="line"><span class="lineno">  373</span>      <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{pivot + 1}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> &lt; width; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) {</div>
+<div class="line"><span class="lineno">  374</span>        buffer[(row * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] =</div>
+<div class="line"><span class="lineno">  375</span>            buffer[(row * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] -</div>
+<div class="line"><span class="lineno">  376</span>            (factor * buffer[(pivot * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]);</div>
+<div class="line"><span class="lineno">  377</span>      }</div>
+<div class="line"><span class="lineno">  378</span>    }</div>
+<div class="line"><span class="lineno">  379</span>  }</div>
+<div class="line"><span class="lineno">  380</span> </div>
+<div class="line"><span class="lineno">  381</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++i) {</div>
+<div class="line"><span class="lineno">  382</span>    <span class="keyword">const</span> std::size_t row{<a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a> - 1 - i};</div>
+<div class="line"><span class="lineno">  383</span> </div>
+<div class="line"><span class="lineno">  384</span>    <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{<a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> &lt; width; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) {</div>
+<div class="line"><span class="lineno">  385</span>      Type <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a>{buffer[(row * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]};</div>
+<div class="line"><span class="lineno">  386</span> </div>
+<div class="line"><span class="lineno">  387</span>      <span class="keywordflow">for</span> (std::size_t inner{row + 1}; inner &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++inner) {</div>
+<div class="line"><span class="lineno">  388</span>        <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a> = <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a> - (buffer[(row * width) + inner] *</div>
+<div class="line"><span class="lineno">  389</span>                         buffer[(inner * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]);</div>
+<div class="line"><span class="lineno">  390</span>      }</div>
+<div class="line"><span class="lineno">  391</span> </div>
+<div class="line"><span class="lineno">  392</span>      buffer[(row * width) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] = value / buffer[(row * width) + row];</div>
+<div class="line"><span class="lineno">  393</span>    }</div>
+<div class="line"><span class="lineno">  394</span>  }</div>
+<div class="line"><span class="lineno">  395</span> </div>
+<div class="line"><span class="lineno">  396</span>  <span class="keywordflow">for</span> (std::size_t i{range.start.store_end}; i &lt; range.end.store_end; ++i) {</div>
+<div class="line"><span class="lineno">  397</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [index, element]{plan.stores[i]};</div>
+<div class="line"><span class="lineno">  398</span> </div>
+<div class="line"><span class="lineno">  399</span>    result.values[element] = buffer[index];</div>
+<div class="line"><span class="lineno">  400</span>  }</div>
+<div class="line"><span class="lineno">  401</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a48621d648e237026057c7fcb583db9b5"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">fcarouge::benchmark::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The order of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00038">configuration.cpp:38</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ad5e85e15da93dcf0a935faa06a0c25c1"><div class="ttname"><a href="#ad5e85e15da93dcf0a935faa06a0c25c1">fcarouge::sparse_linear_algebra::internal::absolute</a></div><div class="ttdeci">constexpr auto absolute(const Type &amp;value) -&gt; Type</div><div class="ttdoc">The absolute value, without a hosted implementation.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01004">utility.hpp:1004</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_xhtml_ae9ff9b80da2adc1c37c8cb190f72e388"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">fcarouge::test::anonymous_namespace{duplicate_fail.cpp}::value</a></div><div class="ttdeci">constexpr sparse::pattern value</div><div class="ttdef"><b>Definition</b> <a href="duplicate__fail_8cpp_source.xhtml#l00040">duplicate_fail.cpp:40</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01004">absolute()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00259">division_plan</a>, and <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00115">fcarouge::sparse::pattern_quotient</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>.</p>
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary">
+</div>
+<div id="dynsection-18-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad9cebffebae64c041ff7ddd744e15439_cgraph.svg" width="484" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
+</div>
+<div id="dynsection-19-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad9cebffebae64c041ff7ddd744e15439_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a2be98ff5a73861a2f01940999cb12398" name="a2be98ff5a73861a2f01940999cb12398"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2be98ff5a73861a2f01940999cb12398">&#9670;&#160;</a></span>dot_fold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... Terms&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::dot_fold </td>
+          <td>(</td>
+          <td class="paramtype">const Type &amp;</td>          <td class="paramname"><span class="paramname"><em>sum</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Terms... &gt;</td>          <td class="paramname"><span class="paramname"><em>terms</em></span>&#160;) -&gt; Type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add a run of elementary products of a dot product to a partial sum. </p>
+<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory. The products add to the partial sum in the order of the stored elements. </p>
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00069">69</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   73</span>            {</div>
+<div class="line"><span class="lineno">   74</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#a88c2d25e777e6730b2b1b20c342c2584">dot_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">   77</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#ab29c044c7041cca53f5b6dbf705a5e03">sum</a> + ... +</div>
+<div class="line"><span class="lineno">   80</span>          (lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">   81</span>           rhs.values[table[first + Terms].rhs]));</div>
+<div class="line"><span class="lineno">   82</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a88c2d25e777e6730b2b1b20c342c2584"><div class="ttname"><a href="#a88c2d25e777e6730b2b1b20c342c2584">fcarouge::sparse_linear_algebra::internal::dot_terms</a></div><div class="ttdeci">constexpr auto dot_terms</div><div class="ttdoc">The elementary products of the dot product of two vectors, of the same size and of any orientation.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00566">utility.hpp:566</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a916c5fe6220ce11555ba59cd64e3a1a2"><div class="ttname"><a href="#a916c5fe6220ce11555ba59cd64e3a1a2">fcarouge::sparse_linear_algebra::internal::fold_size</a></div><div class="ttdeci">constexpr std::size_t fold_size</div><div class="ttdoc">The most elementary products a fold expression expands.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00469">utility.hpp:469</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ab29c044c7041cca53f5b6dbf705a5e03"><div class="ttname"><a href="#ab29c044c7041cca53f5b6dbf705a5e03">fcarouge::sparse_linear_algebra::internal::sum</a></div><div class="ttdeci">constexpr auto sum</div><div class="ttdoc">The sum of the elements stored by both terms.</div><div class="ttdef"><b>Definition</b> <a href="add_8tpp_source.xhtml#l00045">add.tpp:45</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00566">dot_terms</a>, <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">sum</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary">
+</div>
+<div id="dynsection-20-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a2be98ff5a73861a2f01940999cb12398_cgraph.svg" width="207" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary">
+</div>
+<div id="dynsection-21-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a2be98ff5a73861a2f01940999cb12398_icgraph.svg" width="100%" height="372"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a98744a66b47c2bb28445161a9fcc4371" name="a98744a66b47c2bb28445161a9fcc4371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98744a66b47c2bb28445161a9fcc4371">&#9670;&#160;</a></span>dot_product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::dot_product </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Folds... &gt;</td>          <td class="paramname"><span class="paramname"><em>folds</em></span>&#160;) -&gt; Type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A dot product, the sum of all its elementary products from zero. </p>
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00086">86</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   89</span>            {</div>
+<div class="line"><span class="lineno">   90</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>  Type result{};</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>  ((result = <a class="code hl_function" href="#a2be98ff5a73861a2f01940999cb12398">dot_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
+<div class="line"><span class="lineno">   95</span>        result, lhs, rhs,</div>
+<div class="line"><span class="lineno">   96</span>        std::make_index_sequence&lt;<a class="code hl_variable" href="#abda46351e2236c70ba12ade8717632a3">dot_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{})),</div>
+<div class="line"><span class="lineno">   97</span>   ...);</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  100</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a2be98ff5a73861a2f01940999cb12398"><div class="ttname"><a href="#a2be98ff5a73861a2f01940999cb12398">fcarouge::sparse_linear_algebra::internal::dot_fold</a></div><div class="ttdeci">constexpr auto dot_fold(const Type &amp;sum, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms) -&gt; Type</div><div class="ttdoc">Add a run of elementary products of a dot product to a partial sum.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00069">dot.tpp:69</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_abda46351e2236c70ba12ade8717632a3"><div class="ttname"><a href="#abda46351e2236c70ba12ade8717632a3">fcarouge::sparse_linear_algebra::internal::dot_fold_term_count</a></div><div class="ttdeci">constexpr std::size_t dot_fold_term_count</div><div class="ttdoc">The count of elementary products of a fold expression of a dot product.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00059">dot.tpp:59</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00059">dot_fold_term_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00114">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-22-summary" class="dynsummary">
+</div>
+<div id="dynsection-22-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a98744a66b47c2bb28445161a9fcc4371_cgraph.svg" width="428" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-23-summary" class="dynsummary">
+</div>
+<div id="dynsection-23-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a98744a66b47c2bb28445161a9fcc4371_icgraph.svg" width="432" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a6568827e87d652e67f2c7e999927bb2d" name="a6568827e87d652e67f2c7e999927bb2d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6568827e87d652e67f2c7e999927bb2d">&#9670;&#160;</a></span>enter_component()</h2>
 
@@ -982,16 +1450,16 @@ template&lt;std::size_t Size&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00739">enter_component()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00739">enter_component()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00798">visit_component()</a>.</p>
-<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary">
+<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-24-summary" class="dynsummary">
 </div>
-<div id="dynsection-16-content" class="dyncontent hidden">
+<div id="dynsection-24-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a6568827e87d652e67f2c7e999927bb2d_cgraph.svg" width="188" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary">
+<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-25-summary" class="dynsummary">
 </div>
-<div id="dynsection-17-content" class="dyncontent hidden">
+<div id="dynsection-25-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a6568827e87d652e67f2c7e999927bb2d_icgraph.svg" width="410" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1055,16 +1523,16 @@ template&lt;auto Pattern&gt; </div>
 <p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00118">fcarouge::sparse::absent</a>, <a class="el" href="utility_8hpp_source.xhtml#l00615">augment()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00670">maximum_matching()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00670">maximum_matching()</a>.</p>
-<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-18-summary" class="dynsummary">
+<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-26-summary" class="dynsummary">
 </div>
-<div id="dynsection-18-content" class="dyncontent hidden">
+<div id="dynsection-26-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa841c042225e0a9c3abcf9c8f3f18038_cgraph.svg" width="471" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary">
+<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-27-summary" class="dynsummary">
 </div>
-<div id="dynsection-19-content" class="dyncontent hidden">
+<div id="dynsection-27-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa841c042225e0a9c3abcf9c8f3f18038_icgraph.svg" width="222" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1128,17 +1596,138 @@ template&lt;auto Lhs, auto Rhs, bool KeepAll&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00272">merge_positions()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00272">merge_positions()</a>.</p>
-<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-20-summary" class="dynsummary">
+<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary">
 </div>
-<div id="dynsection-20-content" class="dyncontent hidden">
+<div id="dynsection-28-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a226b2f8eabf880917ed494bc82f5fdb7_cgraph.svg" width="196" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-21-summary" class="dynsummary">
+<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-29-summary" class="dynsummary">
 </div>
-<div id="dynsection-21-content" class="dyncontent hidden">
+<div id="dynsection-29-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a226b2f8eabf880917ed494bc82f5fdb7_icgraph.svg" width="196" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a165b87cfdd2e0dc9e5823e0041463d71" name="a165b87cfdd2e0dc9e5823e0041463d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a165b87cfdd2e0dc9e5823e0041463d71">&#9670;&#160;</a></span>plan_division()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Tables&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fcarouge::sparse_linear_algebra::internal::plan_division </td>
+          <td>(</td>
+          <td class="paramtype">Tables &amp;</td>          <td class="paramname"><span class="paramname"><em>tables</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel consteval">consteval</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plan the division <span class="tt">x * rhs = lhs</span>, block by block of the block triangular form of the denominator, into counts or tables. </p>
+<p>The elimination buffer of a block holds a row per unknown of the block, for its matched equation: the stored elements of the equation at the unknowns of the block, then the right-hand side at the rows of the quotient the block reaches, the stored elements of the numerator less the updates by the unknowns of the blocks solved before. After the elimination, a row holds the solution of its unknown. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00179">179</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  179</span>                                             {</div>
+<div class="line"><span class="lineno">  180</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> form{<a class="code hl_variable" href="#a9499df9582503d9e3410b496afc451f4">block_triangular_form&lt;Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  181</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> reached{<a class="code hl_variable" href="#acf4b5c478bb1b1121931c610348de9c6">quotient_reach&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  182</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>{</div>
+<div class="line"><span class="lineno">  183</span>      <a class="code hl_function" href="#a1097908a93a1910a5b93197def52dfe8">to_pattern</a>&lt;Rhs.columns, Rhs.rows, <a class="code hl_function" href="#a7851858e5ca3e63cf777631cdcf9f0c1">transpose_positions&lt;Rhs&gt;</a>()&gt;()};</div>
+<div class="line"><span class="lineno">  184</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> lhs_transposed{</div>
+<div class="line"><span class="lineno">  185</span>      <a class="code hl_function" href="#a1097908a93a1910a5b93197def52dfe8">to_pattern</a>&lt;Lhs.columns, Lhs.rows, <a class="code hl_function" href="#a7851858e5ca3e63cf777631cdcf9f0c1">transpose_positions&lt;Lhs&gt;</a>()&gt;()};</div>
+<div class="line"><span class="lineno">  186</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> quotient{</div>
+<div class="line"><span class="lineno">  187</span>      <a class="code hl_function" href="#a1097908a93a1910a5b93197def52dfe8">to_pattern</a>&lt;Lhs.rows, Rhs.columns, <a class="code hl_function" href="#a04bdb935278c02c96b7a2eb5403418c6">quotient_positions&lt;Lhs, Rhs&gt;</a>()&gt;()};</div>
+<div class="line"><span class="lineno">  188</span> </div>
+<div class="line"><span class="lineno">  189</span>  <span class="keywordflow">for</span> (std::size_t block{0}; block &lt; form.blocks; ++block) {</div>
+<div class="line"><span class="lineno">  190</span>    <span class="keyword">const</span> std::size_t first{form.begin[block]};</div>
+<div class="line"><span class="lineno">  191</span>    <span class="keyword">const</span> std::size_t <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>{form.begin[block + 1] - first};</div>
+<div class="line"><span class="lineno">  192</span>    std::array&lt;std::size_t, Lhs.rows&gt; rows{};</div>
+<div class="line"><span class="lineno">  193</span>    std::array&lt;std::size_t, Lhs.rows&gt; column_of{};</div>
+<div class="line"><span class="lineno">  194</span>    std::size_t reached_count{0};</div>
+<div class="line"><span class="lineno">  195</span> </div>
+<div class="line"><span class="lineno">  196</span>    <span class="keywordflow">for</span> (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</div>
+<div class="line"><span class="lineno">  197</span>      <span class="keywordflow">if</span> (reached[form.order[first]][row]) {</div>
+<div class="line"><span class="lineno">  198</span>        rows[reached_count] = row;</div>
+<div class="line"><span class="lineno">  199</span>        column_of[row] = <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a> + reached_count;</div>
+<div class="line"><span class="lineno">  200</span>        ++reached_count;</div>
+<div class="line"><span class="lineno">  201</span>      }</div>
+<div class="line"><span class="lineno">  202</span>    }</div>
+<div class="line"><span class="lineno">  203</span> </div>
+<div class="line"><span class="lineno">  204</span>    <span class="keyword">const</span> std::size_t width{<a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a> + reached_count};</div>
+<div class="line"><span class="lineno">  205</span> </div>
+<div class="line"><span class="lineno">  206</span>    <span class="keywordflow">for</span> (std::size_t k{0}; k &lt; <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>; ++k) {</div>
+<div class="line"><span class="lineno">  207</span>      <span class="keyword">const</span> std::size_t unknown{form.order[first + k]};</div>
+<div class="line"><span class="lineno">  208</span>      <span class="keyword">const</span> std::size_t equation{form.equation[unknown]};</div>
+<div class="line"><span class="lineno">  209</span>      <span class="keyword">const</span> std::size_t end{<a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>.lower_bound({equation + 1, 0})};</div>
+<div class="line"><span class="lineno">  210</span>      <span class="keyword">const</span> std::size_t lhs_end{lhs_transposed.lower_bound({equation + 1, 0})};</div>
+<div class="line"><span class="lineno">  211</span> </div>
+<div class="line"><span class="lineno">  212</span>      <span class="keywordflow">for</span> (std::size_t i{<a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>.lower_bound({equation, 0})}; i &lt; end; ++i) {</div>
+<div class="line"><span class="lineno">  213</span>        <span class="keyword">const</span> std::size_t dependency{<a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>.positions[i].column};</div>
+<div class="line"><span class="lineno">  214</span>        <span class="keyword">const</span> std::size_t element{Rhs.index_of(dependency, equation)};</div>
+<div class="line"><span class="lineno">  215</span> </div>
+<div class="line"><span class="lineno">  216</span>        <span class="keywordflow">if</span> (form.block[dependency] == block) {</div>
+<div class="line"><span class="lineno">  217</span>          tables.load_denominator((k * width) + form.rank[dependency] - first,</div>
+<div class="line"><span class="lineno">  218</span>                                  element);</div>
+<div class="line"><span class="lineno">  219</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  220</span>          <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; reached_count; ++j) {</div>
+<div class="line"><span class="lineno">  221</span>            <span class="keywordflow">if</span> (reached[dependency][rows[j]]) {</div>
+<div class="line"><span class="lineno">  222</span>              tables.subtract((k * width) + size + j, element,</div>
+<div class="line"><span class="lineno">  223</span>                              quotient.index_of(rows[j], dependency));</div>
+<div class="line"><span class="lineno">  224</span>            }</div>
+<div class="line"><span class="lineno">  225</span>          }</div>
+<div class="line"><span class="lineno">  226</span>        }</div>
+<div class="line"><span class="lineno">  227</span>      }</div>
+<div class="line"><span class="lineno">  228</span> </div>
+<div class="line"><span class="lineno">  229</span>      <span class="keywordflow">for</span> (std::size_t i{lhs_transposed.lower_bound({equation, 0})};</div>
+<div class="line"><span class="lineno">  230</span>           i &lt; lhs_end; ++i) {</div>
+<div class="line"><span class="lineno">  231</span>        <span class="keyword">const</span> std::size_t row{lhs_transposed.positions[i].column};</div>
+<div class="line"><span class="lineno">  232</span> </div>
+<div class="line"><span class="lineno">  233</span>        tables.load_numerator((k * width) + column_of[row],</div>
+<div class="line"><span class="lineno">  234</span>                              Lhs.index_of(row, equation));</div>
+<div class="line"><span class="lineno">  235</span>      }</div>
+<div class="line"><span class="lineno">  236</span> </div>
+<div class="line"><span class="lineno">  237</span>      <span class="keywordflow">for</span> (std::size_t j{0}; j &lt; reached_count; ++j) {</div>
+<div class="line"><span class="lineno">  238</span>        tables.store((k * width) + size + j,</div>
+<div class="line"><span class="lineno">  239</span>                     quotient.index_of(rows[j], unknown));</div>
+<div class="line"><span class="lineno">  240</span>      }</div>
+<div class="line"><span class="lineno">  241</span>    }</div>
+<div class="line"><span class="lineno">  242</span> </div>
+<div class="line"><span class="lineno">  243</span>    tables.close_block(size, width);</div>
+<div class="line"><span class="lineno">  244</span>  }</div>
+<div class="line"><span class="lineno">  245</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a04bdb935278c02c96b7a2eb5403418c6"><div class="ttname"><a href="#a04bdb935278c02c96b7a2eb5403418c6">fcarouge::sparse_linear_algebra::internal::quotient_positions</a></div><div class="ttdeci">consteval auto quotient_positions()</div><div class="ttdoc">The positions of the quotient x of x * rhs = lhs, in ascending order.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00915">utility.hpp:915</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a1097908a93a1910a5b93197def52dfe8"><div class="ttname"><a href="#a1097908a93a1910a5b93197def52dfe8">fcarouge::sparse_linear_algebra::internal::to_pattern</a></div><div class="ttdeci">consteval auto to_pattern() -&gt; sparse::pattern&lt; Rows, Columns, List.size &gt;</div><div class="ttdoc">The pattern of the positions of a list.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00254">utility.hpp:254</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a7851858e5ca3e63cf777631cdcf9f0c1"><div class="ttname"><a href="#a7851858e5ca3e63cf777631cdcf9f0c1">fcarouge::sparse_linear_algebra::internal::transpose_positions</a></div><div class="ttdeci">consteval auto transpose_positions()</div><div class="ttdoc">The positions of a transposed pattern, in ascending order.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00330">utility.hpp:330</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9499df9582503d9e3410b496afc451f4"><div class="ttname"><a href="#a9499df9582503d9e3410b496afc451f4">fcarouge::sparse_linear_algebra::internal::block_triangular_form</a></div><div class="ttdeci">constexpr auto block_triangular_form</div><div class="ttdoc">The block triangular form of the division by a square matrix of the pattern, of full structural rank.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00847">utility.hpp:847</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_acf4b5c478bb1b1121931c610348de9c6"><div class="ttname"><a href="#acf4b5c478bb1b1121931c610348de9c6">fcarouge::sparse_linear_algebra::internal::quotient_reach</a></div><div class="ttdeci">constexpr auto quotient_reach</div><div class="ttdoc">The rows of the quotient x of x * rhs = lhs storing each of its columns, the unknowns.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00874">utility.hpp:874</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div><div class="ttdoc">The transposed matrix, of the transposed pattern.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00067">transposed.tpp:67</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00847">block_triangular_form</a>, <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00874">quotient_reach</a>, <a class="el" href="utility_8hpp_source.xhtml#l00254">to_pattern()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00330">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00067">fcarouge::transposed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>.</p>
+<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary">
+</div>
+<div id="dynsection-30-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a165b87cfdd2e0dc9e5823e0041463d71_cgraph.svg" width="440" height="392"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-31-summary" class="dynsummary">
+</div>
+<div id="dynsection-31-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a165b87cfdd2e0dc9e5823e0041463d71_icgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1163,17 +1752,161 @@ template&lt;auto Lhs, auto Rhs, bool KeepAll&gt; </div>
 <p class="reference">References <a class="el" href="#ad0931c574cdfeef4a8bab784750ed93a">position_out_of_range_or_duplicate()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="pattern_8hpp_source.xhtml#l00198">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::pattern()</a>, and <a class="el" href="#ad0931c574cdfeef4a8bab784750ed93a">position_out_of_range_or_duplicate()</a>.</p>
-<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-22-summary" class="dynsummary">
+<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary">
 </div>
-<div id="dynsection-22-content" class="dyncontent hidden">
+<div id="dynsection-32-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad0931c574cdfeef4a8bab784750ed93a_cgraph.svg" width="211" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-23-summary" class="dynsummary">
+<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-33-summary" class="dynsummary">
 </div>
-<div id="dynsection-23-content" class="dyncontent hidden">
+<div id="dynsection-33-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_ad0931c574cdfeef4a8bab784750ed93a_icgraph.svg" width="444" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4874e78c5cb3383a399ee4a66cf03aa8" name="a4874e78c5cb3383a399ee4a66cf03aa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4874e78c5cb3383a399ee4a66cf03aa8">&#9670;&#160;</a></span>product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::product </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Folds... &gt;</td>          <td class="paramname"><span class="paramname"><em>folds</em></span>&#160;) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A matrix product, of all its elementary products. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00179">179</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  182</span>                                                            {</div>
+<div class="line"><span class="lineno">  183</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
+<div class="line"><span class="lineno">  184</span> </div>
+<div class="line"><span class="lineno">  185</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;</a>&gt; result;</div>
+<div class="line"><span class="lineno">  186</span> </div>
+<div class="line"><span class="lineno">  187</span>  (<a class="code hl_function" href="#aa1e43045da4eca8246889671e17649fa">product_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
+<div class="line"><span class="lineno">  188</span>       result, lhs, rhs,</div>
+<div class="line"><span class="lineno">  189</span>       std::make_index_sequence&lt;<a class="code hl_variable" href="#a52354c9751451152f2df21def771fe2a">product_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{}),</div>
+<div class="line"><span class="lineno">  190</span>   ...);</div>
+<div class="line"><span class="lineno">  191</span> </div>
+<div class="line"><span class="lineno">  192</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  193</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a52354c9751451152f2df21def771fe2a"><div class="ttname"><a href="#a52354c9751451152f2df21def771fe2a">fcarouge::sparse_linear_algebra::internal::product_fold_term_count</a></div><div class="ttdeci">constexpr std::size_t product_fold_term_count</div><div class="ttdoc">The count of elementary products of a fold expression of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00096">product.tpp:96</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aa1e43045da4eca8246889671e17649fa"><div class="ttname"><a href="#aa1e43045da4eca8246889671e17649fa">fcarouge::sparse_linear_algebra::internal::product_fold</a></div><div class="ttdeci">constexpr void product_fold(sparse_matrix&lt; Type, sparse::pattern_product&lt; Lhs, Rhs &gt; &gt; &amp;result, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms)</div><div class="ttdoc">Accumulate a run of elementary products into their result elements.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00108">product.tpp:108</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00096">product_fold_term_count</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>.</p>
+<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-34-summary" class="dynsummary">
+</div>
+<div id="dynsection-34-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a4874e78c5cb3383a399ee4a66cf03aa8_cgraph.svg" width="476" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-35-summary" class="dynsummary">
+</div>
+<div id="dynsection-35-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a4874e78c5cb3383a399ee4a66cf03aa8_icgraph.svg" width="596" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa1e43045da4eca8246889671e17649fa" name="aa1e43045da4eca8246889671e17649fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1e43045da4eca8246889671e17649fa">&#9670;&#160;</a></span>product_fold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... Terms&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fcarouge::sparse_linear_algebra::internal::product_fold </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Terms... &gt;</td>          <td class="paramname"><span class="paramname"><em>terms</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulate a run of elementary products into their result elements. </p>
+<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory: the compilers keep the result elements in registers. The products accumulate into the zero-initialized result in the order of the table. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00108">108</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  111</span>                                                {</div>
+<div class="line"><span class="lineno">  112</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#aba40f2cfd04875adc022c8d799bae415">product_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  115</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span>  ((result.values[table[first + Terms].result] +=</div>
+<div class="line"><span class="lineno">  118</span>    lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">  119</span>    rhs.values[table[first + Terms].rhs]),</div>
+<div class="line"><span class="lineno">  120</span>   ...);</div>
+<div class="line"><span class="lineno">  121</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aba40f2cfd04875adc022c8d799bae415"><div class="ttname"><a href="#aba40f2cfd04875adc022c8d799bae415">fcarouge::sparse_linear_algebra::internal::product_terms</a></div><div class="ttdeci">constexpr auto product_terms</div><div class="ttdoc">The elementary products of a matrix product, grouped by result element, in the order of the stored el...</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00050">product.tpp:50</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00050">product_terms</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
+<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-36-summary" class="dynsummary">
+</div>
+<div id="dynsection-36-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa1e43045da4eca8246889671e17649fa_cgraph.svg" width="235" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-37-summary" class="dynsummary">
+</div>
+<div id="dynsection-37-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa1e43045da4eca8246889671e17649fa_icgraph.svg" width="100%" height="372"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1225,16 +1958,16 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00410">product_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00370">reached_columns()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00410">product_positions()</a>.</p>
-<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-24-summary" class="dynsummary">
+<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-38-summary" class="dynsummary">
 </div>
-<div id="dynsection-24-content" class="dyncontent hidden">
+<div id="dynsection-38-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa0cbb4510404c25455aeb381500f59cc_cgraph.svg" width="447" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-25-summary" class="dynsummary">
+<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-39-summary" class="dynsummary">
 </div>
-<div id="dynsection-25-content" class="dyncontent hidden">
+<div id="dynsection-39-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aa0cbb4510404c25455aeb381500f59cc_icgraph.svg" width="203" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1282,22 +2015,21 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <div class="line"><span class="lineno">  926</span> </div>
 <div class="line"><span class="lineno">  927</span>  <span class="keywordflow">return</span> list;</div>
 <div class="line"><span class="lineno">  928</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_acf4b5c478bb1b1121931c610348de9c6"><div class="ttname"><a href="#acf4b5c478bb1b1121931c610348de9c6">fcarouge::sparse_linear_algebra::internal::quotient_reach</a></div><div class="ttdeci">constexpr auto quotient_reach</div><div class="ttdoc">The rows of the quotient x of x * rhs = lhs storing each of its columns, the unknowns.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00874">utility.hpp:874</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00874">quotient_reach</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>.</p>
-<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-26-summary" class="dynsummary">
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>.</p>
+<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-40-summary" class="dynsummary">
 </div>
-<div id="dynsection-26-content" class="dyncontent hidden">
+<div id="dynsection-40-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a04bdb935278c02c96b7a2eb5403418c6_cgraph.svg" width="208" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-27-summary" class="dynsummary">
+<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-41-summary" class="dynsummary">
 </div>
-<div id="dynsection-27-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a04bdb935278c02c96b7a2eb5403418c6_icgraph.svg" width="208" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-41-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a04bdb935278c02c96b7a2eb5403418c6_icgraph.svg" width="430" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1358,17 +2090,99 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00370">reached_columns()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00410">product_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00370">reached_columns()</a>.</p>
-<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-28-summary" class="dynsummary">
+<div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-42-summary" class="dynsummary">
 </div>
-<div id="dynsection-28-content" class="dyncontent hidden">
+<div id="dynsection-42-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a76ec8ecdb7ea2f1fbf96030d4289ef4a_cgraph.svg" width="207" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-29-summary" class="dynsummary">
+<div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-43-summary" class="dynsummary">
 </div>
-<div id="dynsection-29-content" class="dyncontent hidden">
+<div id="dynsection-43-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a76ec8ecdb7ea2f1fbf96030d4289ef4a_icgraph.svg" width="447" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6a13db8ca763e55e71f3000e8b0a571e" name="a6a13db8ca763e55e71f3000e8b0a571e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a13db8ca763e55e71f3000e8b0a571e">&#9670;&#160;</a></span>row_product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, typename Type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::row_product </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A matrix product, of all its elementary products, accumulated a row of the result at a time. </p>
+<p>For each row of the left factor, each stored element scales the row of the right factor it selects into an accumulator of a row of the result, whose stored elements are then gathered, and the accumulator cleared. The products accumulate into each result element in the order of the stored elements of the left factor, the order of the expanded products: both compute the same values. The compile-time tables are the row bounds of the patterns, linear in their stored elements, rather than the elementary products. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00146">146</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  148</span>                                                            {</div>
+<div class="line"><span class="lineno">  149</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> result_pattern{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  150</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;lhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Lhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  151</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  152</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;result_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;result_pattern&gt;</a>};</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>  sparse_matrix&lt;Type, result_pattern&gt; result;</div>
+<div class="line"><span class="lineno">  155</span>  std::array&lt;Type, column_count&lt;Rhs&gt;&gt; accumulator{};</div>
+<div class="line"><span class="lineno">  156</span> </div>
+<div class="line"><span class="lineno">  157</span>  <span class="keywordflow">for</span> (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</div>
+<div class="line"><span class="lineno">  158</span>    <span class="keywordflow">for</span> (std::size_t i{lhs_bounds[row]}; i &lt; lhs_bounds[row + 1]; ++i) {</div>
+<div class="line"><span class="lineno">  159</span>      <span class="keyword">const</span> std::size_t inner{Lhs.positions[i].column};</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>      <span class="keywordflow">for</span> (std::size_t j{rhs_bounds[inner]}; j &lt; rhs_bounds[inner + 1]; ++j) {</div>
+<div class="line"><span class="lineno">  162</span>        accumulator[Rhs.positions[j].column] += <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.values[i] * <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[j];</div>
+<div class="line"><span class="lineno">  163</span>      }</div>
+<div class="line"><span class="lineno">  164</span>    }</div>
+<div class="line"><span class="lineno">  165</span> </div>
+<div class="line"><span class="lineno">  166</span>    <span class="keywordflow">for</span> (std::size_t k{result_bounds[row]}; k &lt; result_bounds[row + 1]; ++k) {</div>
+<div class="line"><span class="lineno">  167</span>      Type &amp;element{accumulator[result_pattern.positions[k].column]};</div>
+<div class="line"><span class="lineno">  168</span> </div>
+<div class="line"><span class="lineno">  169</span>      result.values[k] = element;</div>
+<div class="line"><span class="lineno">  170</span>      element = Type{};</div>
+<div class="line"><span class="lineno">  171</span>    }</div>
+<div class="line"><span class="lineno">  172</span>  }</div>
+<div class="line"><span class="lineno">  173</span> </div>
+<div class="line"><span class="lineno">  174</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  175</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9af356b554c67eca0ded2fcbc40c50e2"><div class="ttname"><a href="#a9af356b554c67eca0ded2fcbc40c50e2">fcarouge::sparse_linear_algebra::internal::row_bounds</a></div><div class="ttdeci">constexpr auto row_bounds</div><div class="ttdoc">For each row of a pattern, the index of its first stored element, then the count of stored elements: ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00200">utility.hpp:200</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a22a974884952de8722771dca7f79a808"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">fcarouge::sparse::pattern_product</a></div><div class="ttdeci">constexpr auto pattern_product</div><div class="ttdoc">The structural pattern of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="pattern__algebra_8hpp_source.xhtml#l00087">pattern_algebra.hpp:87</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="utility_8hpp_source.xhtml#l00200">row_bounds</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
+<div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-44-summary" class="dynsummary">
+</div>
+<div id="dynsection-44-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a6a13db8ca763e55e71f3000e8b0a571e_cgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-45-summary" class="dynsummary">
+</div>
+<div id="dynsection-45-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a6a13db8ca763e55e71f3000e8b0a571e_icgraph.svg" width="578" height="106"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1425,22 +2239,21 @@ template&lt;std::floating_point Type&gt; </div>
 <div class="line"><span class="lineno"> 1034</span> </div>
 <div class="line"><span class="lineno"> 1035</span>  <span class="keywordflow">return</span> estimate;</div>
 <div class="line"><span class="lineno"> 1036</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_xhtml_ae9ff9b80da2adc1c37c8cb190f72e388"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">fcarouge::test::anonymous_namespace{duplicate_fail.cpp}::value</a></div><div class="ttdeci">constexpr sparse::pattern value</div><div class="ttdef"><b>Definition</b> <a href="duplicate__fail_8cpp_source.xhtml#l00040">duplicate_fail.cpp:40</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01014">square_root()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01014">square_root()</a>.</p>
-<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-30-summary" class="dynsummary">
+<p class="reference">Referenced by <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00055">fcarouge::matrix_frob_norm()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01014">square_root()</a>.</p>
+<div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-46-summary" class="dynsummary">
 </div>
-<div id="dynsection-30-content" class="dyncontent hidden">
+<div id="dynsection-46-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1a233ab1fff31506d10bc21d0b9591cd_cgraph.svg" width="231" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-31-summary" class="dynsummary">
+<div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-47-summary" class="dynsummary">
 </div>
-<div id="dynsection-31-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1a233ab1fff31506d10bc21d0b9591cd_icgraph.svg" width="231" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-47-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1a233ab1fff31506d10bc21d0b9591cd_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1492,16 +2305,16 @@ template&lt;typename Type, std::size_t Count, typename Value&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00144">store_given()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00144">store_given()</a>.</p>
-<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-32-summary" class="dynsummary">
+<div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-48-summary" class="dynsummary">
 </div>
-<div id="dynsection-32-content" class="dyncontent hidden">
+<div id="dynsection-48-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1ef27b2f10a7918a5943a6b05047dbbe_cgraph.svg" width="231" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-33-summary" class="dynsummary">
+<div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-49-summary" class="dynsummary">
 </div>
-<div id="dynsection-33-content" class="dyncontent hidden">
+<div id="dynsection-49-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1ef27b2f10a7918a5943a6b05047dbbe_icgraph.svg" width="231" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1556,18 +2369,18 @@ template&lt;std::size_t Rows, std::size_t Columns, auto List&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00115">fcarouge::sparse::shape</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00254">to_pattern()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00254">to_pattern()</a>.</p>
-<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-34-summary" class="dynsummary">
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00254">to_pattern()</a>.</p>
+<div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-50-summary" class="dynsummary">
 </div>
-<div id="dynsection-34-content" class="dyncontent hidden">
+<div id="dynsection-50-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1097908a93a1910a5b93197def52dfe8_cgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-35-summary" class="dynsummary">
+<div id="dynsection-51" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-51-summary" class="dynsummary">
 </div>
-<div id="dynsection-35-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1097908a93a1910a5b93197def52dfe8_icgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-51-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a1097908a93a1910a5b93197def52dfe8_icgraph.svg" width="406" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1616,18 +2429,18 @@ template&lt;auto Pattern&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00308">transpose_places</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00330">transpose_positions()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00330">transpose_positions()</a>.</p>
-<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-36-summary" class="dynsummary">
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00330">transpose_positions()</a>.</p>
+<div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-52-summary" class="dynsummary">
 </div>
-<div id="dynsection-36-content" class="dyncontent hidden">
+<div id="dynsection-52-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a7851858e5ca3e63cf777631cdcf9f0c1_cgraph.svg" width="219" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-37-summary" class="dynsummary">
+<div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-53-summary" class="dynsummary">
 </div>
-<div id="dynsection-37-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a7851858e5ca3e63cf777631cdcf9f0c1_icgraph.svg" width="219" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-53-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a7851858e5ca3e63cf777631cdcf9f0c1_icgraph.svg" width="440" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1668,16 +2481,16 @@ template&lt;auto Pattern&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00558">vector_index()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00558">vector_index()</a>.</p>
-<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-38-summary" class="dynsummary">
+<div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-54-summary" class="dynsummary">
 </div>
-<div id="dynsection-38-content" class="dyncontent hidden">
+<div id="dynsection-54-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_add959a0d276cf42c6de4e7edbeba502b_cgraph.svg" width="239" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-39-summary" class="dynsummary">
+<div id="dynsection-55" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-55-summary" class="dynsummary">
 </div>
-<div id="dynsection-39-content" class="dyncontent hidden">
+<div id="dynsection-55-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_add959a0d276cf42c6de4e7edbeba502b_icgraph.svg" width="239" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1770,16 +2583,16 @@ template&lt;auto Transposed&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00752">close_component()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00739">enter_component()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00798">visit_component()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00798">visit_component()</a>.</p>
-<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-40-summary" class="dynsummary">
+<div id="dynsection-56" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-56-summary" class="dynsummary">
 </div>
-<div id="dynsection-40-content" class="dyncontent hidden">
+<div id="dynsection-56-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aaae3deadb671fb5d27d448c3ed1e29f4_cgraph.svg" width="410" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-41-summary" class="dynsummary">
+<div id="dynsection-57" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-57-summary" class="dynsummary">
 </div>
-<div id="dynsection-41-content" class="dyncontent hidden">
+<div id="dynsection-57-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aaae3deadb671fb5d27d448c3ed1e29f4_icgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1914,15 +2727,14 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> result;</div>
 <div class="line">}()}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a1097908a93a1910a5b93197def52dfe8"><div class="ttname"><a href="#a1097908a93a1910a5b93197def52dfe8">fcarouge::sparse_linear_algebra::internal::to_pattern</a></div><div class="ttdeci">consteval auto to_pattern() -&gt; sparse::pattern&lt; Rows, Columns, List.size &gt;</div><div class="ttdoc">The pattern of the positions of a list.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00254">utility.hpp:254</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a7851858e5ca3e63cf777631cdcf9f0c1"><div class="ttname"><a href="#a7851858e5ca3e63cf777631cdcf9f0c1">fcarouge::sparse_linear_algebra::internal::transpose_positions</a></div><div class="ttdeci">consteval auto transpose_positions()</div><div class="ttdoc">The positions of a transposed pattern, in ascending order.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00330">utility.hpp:330</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aa841c042225e0a9c3abcf9c8f3f18038"><div class="ttname"><a href="#aa841c042225e0a9c3abcf9c8f3f18038">fcarouge::sparse_linear_algebra::internal::maximum_matching</a></div><div class="ttdeci">consteval auto maximum_matching() -&gt; matching&lt; Pattern.columns &gt;</div><div class="ttdoc">A maximum matching of the rows and the columns of a pattern.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00670">utility.hpp:670</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aaae3deadb671fb5d27d448c3ed1e29f4"><div class="ttname"><a href="#aaae3deadb671fb5d27d448c3ed1e29f4">fcarouge::sparse_linear_algebra::internal::visit_component</a></div><div class="ttdeci">consteval void visit_component(std::size_t root, component_search&lt; Transposed.rows &gt; &amp;search, block_triangular&lt; Transposed.rows &gt; &amp;result)</div><div class="ttdoc">Visit an unknown and its dependencies, the columns of the transposed denominator its matched equation...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00798">utility.hpp:798</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div></div>
 </div><!-- fragment -->
 <p>The block triangular form of the division by a square matrix of the pattern, of full structural rank. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00847">847</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>.</p>
 
 </div>
 </div>
@@ -1994,6 +2806,305 @@ template&lt;auto Pattern&gt; </div>
 
 </div>
 </div>
+<a id="abaf16f4fbfb6ea5cec56b2838be74d3d" name="abaf16f4fbfb6ea5cec56b2838be74d3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaf16f4fbfb6ea5cec56b2838be74d3d">&#9670;&#160;</a></span>difference</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::difference</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    [](<span class="keyword">const</span> Type &amp;left, <span class="keyword">const</span> Type &amp;right) -&gt; Type { <span class="keywordflow">return</span> left - right; }}</div>
+</div><!-- fragment -->
+<p>The difference of the elements stored by both terms. </p>
+<dl class="section note"><dt>Note</dt><dd>The element operations are variable templates of the element type only, not lambdas of the operator: those would be instantiated for every pair of patterns, and never called for a pair without a common position, or without a position stored by the right term only. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00045">45</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00064">fcarouge::operator-()</a>.</p>
+
+</div>
+</div>
+<a id="abf8156b1b004025c1038bc0a14ad2ada" name="abf8156b1b004025c1038bc0a14ad2ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf8156b1b004025c1038bc0a14ad2ada">&#9670;&#160;</a></span>division_block_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::division_block_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#a12395ab66eb98e0632f05bc6213e2029">division_count&lt;Lhs, Rhs&gt;</a>.blocks}</div>
+</div><!-- fragment -->
+<p>The count of blocks of a division. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00282">282</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>.</p>
+
+</div>
+</div>
+<a id="af11c29881c31e6b81f8b572ea8ec66ec" name="af11c29881c31e6b81f8b572ea8ec66ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af11c29881c31e6b81f8b572ea8ec66ec">&#9670;&#160;</a></span>division_constant_blocks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::division_constant_blocks {16}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The largest count of blocks of a division solved block by block of their constant sizes and table ranges. </p>
+<p>A block of a constant size, width, and table ranges is solved without the pivoting of a block of a single unknown, and with the elimination of a small block unrolled, but is an instantiation of its own: a division of more blocks loops over them, rather than multiply its compile time. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00278">278</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>.</p>
+
+</div>
+</div>
+<a id="a4271b6541e9a63accb80c29e552ce4aa" name="a4271b6541e9a63accb80c29e552ce4aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4271b6541e9a63accb80c29e552ce4aa">&#9670;&#160;</a></span>division_constant_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::division_constant_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#abf8156b1b004025c1038bc0a14ad2ada">division_block_count&lt;Lhs, Rhs&gt;</a> &lt;= <a class="code hl_variable" href="#af11c29881c31e6b81f8b572ea8ec66ec">division_constant_blocks</a></div>
+<div class="line">        ? <a class="code hl_variable" href="#abf8156b1b004025c1038bc0a14ad2ada">division_block_count&lt;Lhs, Rhs&gt;</a></div>
+<div class="line">        : 0}</div>
+</div><!-- fragment -->
+<p>The count of blocks of a division of constant table ranges: all of them, or none beyond the bound. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00288">288</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+
+</div>
+</div>
+<a id="a12395ab66eb98e0632f05bc6213e2029" name="a12395ab66eb98e0632f05bc6213e2029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12395ab66eb98e0632f05bc6213e2029">&#9670;&#160;</a></span>division_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">division_counts fcarouge::sparse_linear_algebra::internal::division_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{[] <span class="keyword">consteval</span> {</div>
+<div class="line">  division_counts result{};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#a165b87cfdd2e0dc9e5823e0041463d71">plan_division&lt;Lhs, Rhs&gt;</a>(result);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> result;</div>
+<div class="line">}()}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a165b87cfdd2e0dc9e5823e0041463d71"><div class="ttname"><a href="#a165b87cfdd2e0dc9e5823e0041463d71">fcarouge::sparse_linear_algebra::internal::plan_division</a></div><div class="ttdeci">consteval void plan_division(Tables &amp;tables)</div><div class="ttdoc">Plan the division x * rhs = lhs, block by block of the block triangular form of the denominator,...</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00179">divide.tpp:179</a></div></div>
+</div><!-- fragment -->
+<p>The counts of the entries of the tables of a division. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00249">249</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>.</p>
+
+</div>
+</div>
+<a id="ac9ba3baec48f9c2cb5edb88971df130d" name="ac9ba3baec48f9c2cb5edb88971df130d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9ba3baec48f9c2cb5edb88971df130d">&#9670;&#160;</a></span>division_plan</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::division_plan</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{[] <span class="keyword">consteval</span> {</div>
+<div class="line">  <span class="keyword">constexpr</span> division_counts counts{<a class="code hl_variable" href="#a12395ab66eb98e0632f05bc6213e2029">division_count&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line">  division_tables&lt;counts.blocks, counts.denominator_loads,</div>
+<div class="line">                  counts.numerator_loads, counts.updates, counts.stores&gt;</div>
+<div class="line">      result{};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_function" href="#a165b87cfdd2e0dc9e5823e0041463d71">plan_division&lt;Lhs, Rhs&gt;</a>(result);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> result;</div>
+<div class="line">}()}</div>
+</div><!-- fragment -->
+<p>The tables of a division. </p>
+
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00259">259</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00405">divide()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>.</p>
+
+</div>
+</div>
+<a id="a14784f856c2099387bbb9291b23693ae" name="a14784f856c2099387bbb9291b23693ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14784f856c2099387bbb9291b23693ae">&#9670;&#160;</a></span>dot_fold_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::dot_fold_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#a20f54e6ee98c6595f77700367a099a37">fold_count&lt;dot_term_count&lt;Lhs, Rhs&gt;</a>&gt;}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a20f54e6ee98c6595f77700367a099a37"><div class="ttname"><a href="#a20f54e6ee98c6595f77700367a099a37">fcarouge::sparse_linear_algebra::internal::fold_count</a></div><div class="ttdeci">constexpr std::size_t fold_count</div><div class="ttdoc">The count of fold expressions expanding the given count of products.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00473">utility.hpp:473</a></div></div>
+</div><!-- fragment -->
+<p>The count of fold expressions expanding the elementary products of a dot product. </p>
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00053">53</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00114">fcarouge::dot()</a>.</p>
+
+</div>
+</div>
+<a id="abda46351e2236c70ba12ade8717632a3" name="abda46351e2236c70ba12ade8717632a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abda46351e2236c70ba12ade8717632a3">&#9670;&#160;</a></span>dot_fold_term_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::dot_fold_term_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#a31b4646ccc8d604dd9da4309a82c6c7f">fold_term_count&lt;dot_term_count&lt;Lhs, Rhs&gt;</a>, Fold&gt;}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a31b4646ccc8d604dd9da4309a82c6c7f"><div class="ttname"><a href="#a31b4646ccc8d604dd9da4309a82c6c7f">fcarouge::sparse_linear_algebra::internal::fold_term_count</a></div><div class="ttdeci">constexpr std::size_t fold_term_count</div><div class="ttdoc">The count of products of the given fold expression of the given count of products.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00478">utility.hpp:478</a></div></div>
+</div><!-- fragment -->
+<p>The count of elementary products of a fold expression of a dot product. </p>
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00059">59</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+
+</div>
+</div>
+<a id="a8d5e598eb7e5138d42a26ddd4be3d996" name="a8d5e598eb7e5138d42a26ddd4be3d996"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d5e598eb7e5138d42a26ddd4be3d996">&#9670;&#160;</a></span>dot_term_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::dot_term_count {<a class="el" href="#a88c2d25e777e6730b2b1b20c342c2584">dot_terms</a>&lt;Lhs, Rhs&gt;.size()}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The count of elementary products of a dot product. </p>
+<p>Named, for CppCheck, which misparses a member access in a template argument list. </p>
+
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00048">48</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+
+</div>
+</div>
 <a id="a88c2d25e777e6730b2b1b20c342c2584" name="a88c2d25e777e6730b2b1b20c342c2584"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a88c2d25e777e6730b2b1b20c342c2584">&#9670;&#160;</a></span>dot_terms</h2>
 
@@ -2019,6 +3130,8 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <p>The elementary products of the dot product of two vectors, of the same size and of any orientation. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00566">566</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>.</p>
 
 </div>
 </div>
@@ -2107,6 +3220,8 @@ template&lt;std::size_t Count&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00469">469</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
+
 </div>
 </div>
 <a id="a31b4646ccc8d604dd9da4309a82c6c7f" name="a31b4646ccc8d604dd9da4309a82c6c7f"></a>
@@ -2133,11 +3248,40 @@ template&lt;std::size_t Count, std::size_t Fold&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    Count - (Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>) &lt; <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a> ? Count - (Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>)</div>
 <div class="line">                                           : <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a916c5fe6220ce11555ba59cd64e3a1a2"><div class="ttname"><a href="#a916c5fe6220ce11555ba59cd64e3a1a2">fcarouge::sparse_linear_algebra::internal::fold_size</a></div><div class="ttdeci">constexpr std::size_t fold_size</div><div class="ttdoc">The most elementary products a fold expression expands.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00469">utility.hpp:469</a></div></div>
 </div><!-- fragment -->
 <p>The count of products of the given fold expression of the given count of products. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00478">478</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a138b455fcfbbbd8f2656304038c95732" name="a138b455fcfbbbd8f2656304038c95732"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a138b455fcfbbbd8f2656304038c95732">&#9670;&#160;</a></span>identity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::identity {[](const Type &amp;right) -&gt; Type { return right; }}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The element stored by the right term only, copied. </p>
+
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00063">fcarouge::operator+()</a>.</p>
 
 </div>
 </div>
@@ -2167,7 +3311,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00078">78</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#abb5f3ab6d854e70040b0d780c0e38e75">fcarouge::sparse_matrix&lt; float, structure &gt;::operator[]()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00088">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00075">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, and <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#abb5f3ab6d854e70040b0d780c0e38e75">fcarouge::sparse_matrix&lt; float, structure &gt;::operator[]()</a>.</p>
 
 </div>
 </div>
@@ -2314,6 +3458,102 @@ template&lt;char... Characters&gt; </div>
 
 </div>
 </div>
+<a id="a80a9c999679ea896e70af624be78df2d" name="a80a9c999679ea896e70af624be78df2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80a9c999679ea896e70af624be78df2d">&#9670;&#160;</a></span>negation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::negation</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    [](<span class="keyword">const</span> Type &amp;right) -&gt; Type { <span class="keywordflow">return</span> -right; }}</div>
+</div><!-- fragment -->
+<p>The element stored by the right term only, negated. </p>
+
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00064">fcarouge::operator-()</a>.</p>
+
+</div>
+</div>
+<a id="a35caa9462c0379023cc902ac29420336" name="a35caa9462c0379023cc902ac29420336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35caa9462c0379023cc902ac29420336">&#9670;&#160;</a></span>product_fold_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::product_fold_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#a20f54e6ee98c6595f77700367a099a37">fold_count&lt;sparse::product_term_count&lt;Lhs, Rhs&gt;</a>&gt;}</div>
+</div><!-- fragment -->
+<p>The count of fold expressions expanding the elementary products of a matrix product. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00090">90</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>.</p>
+
+</div>
+</div>
+<a id="a52354c9751451152f2df21def771fe2a" name="a52354c9751451152f2df21def771fe2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52354c9751451152f2df21def771fe2a">&#9670;&#160;</a></span>product_fold_term_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::product_fold_term_count</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="#a31b4646ccc8d604dd9da4309a82c6c7f">fold_term_count&lt;sparse::product_term_count&lt;Lhs, Rhs&gt;</a>, Fold&gt;}</div>
+</div><!-- fragment -->
+<p>The count of elementary products of a fold expression of a matrix product. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00096">96</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>.</p>
+
+</div>
+</div>
 <a id="af128f589c6ce61202cf6dede7f8a46d1" name="af128f589c6ce61202cf6dede7f8a46d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af128f589c6ce61202cf6dede7f8a46d1">&#9670;&#160;</a></span>product_position_count</h2>
 
@@ -2350,6 +3590,36 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <p>The count of positions reached by at least one term of a matrix product. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00397">397</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aba40f2cfd04875adc022c8d799bae415" name="aba40f2cfd04875adc022c8d799bae415"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba40f2cfd04875adc022c8d799bae415">&#9670;&#160;</a></span>product_terms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::product_terms</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The elementary products of a matrix product, grouped by result element, in the order of the stored elements of the left factor within each group. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
 
 </div>
 </div>
@@ -2426,7 +3696,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00874">874</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00915">quotient_positions()</a>.</p>
 
 </div>
 </div>
@@ -2465,6 +3735,8 @@ template&lt;auto Pattern&gt; </div>
 <p>For each row of a pattern, the index of its first stored element, then the count of stored elements: the stored elements of a row are contiguous, from its bound to the next. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00200">200</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00052">fcarouge::matrix_inf_norm()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
 
 </div>
 </div>
@@ -2639,6 +3911,41 @@ template&lt;auto Lhs, auto Rhs, auto To&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00529">529</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00062">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::sparse_matrix()</a>.</p>
+
+</div>
+</div>
+<a id="ab29c044c7041cca53f5b6dbf705a5e03" name="ab29c044c7041cca53f5b6dbf705a5e03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab29c044c7041cca53f5b6dbf705a5e03">&#9670;&#160;</a></span>sum</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::sum</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    [](<span class="keyword">const</span> Type &amp;left, <span class="keyword">const</span> Type &amp;right) -&gt; Type { <span class="keywordflow">return</span> left + right; }}</div>
+</div><!-- fragment -->
+<p>The sum of the elements stored by both terms. </p>
+<dl class="section note"><dt>Note</dt><dd>The element operations are variable templates of the element type only, not lambdas of the operator: those would be instantiated for every pair of patterns, and never called for a pair without a common position, or without a position stored by the right term only. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00045">45</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00063">fcarouge::operator+()</a>.</p>
+
 </div>
 </div>
 <a id="a61f4a5decbaefce9fa0a03326c7ea3a4" name="a61f4a5decbaefce9fa0a03326c7ea3a4"></a>
@@ -2674,11 +3981,49 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> result;</div>
 <div class="line">}()}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9af356b554c67eca0ded2fcbc40c50e2"><div class="ttname"><a href="#a9af356b554c67eca0ded2fcbc40c50e2">fcarouge::sparse_linear_algebra::internal::row_bounds</a></div><div class="ttdeci">constexpr auto row_bounds</div><div class="ttdoc">For each row of a pattern, the index of its first stored element, then the count of stored elements: ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00200">utility.hpp:200</a></div></div>
 </div><!-- fragment -->
 <p>The count of elementary products of a matrix product. </p>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00345">345</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
+
+</div>
+</div>
+<a id="adae05f22d4f85bfc67d67e6ccb02ec47" name="adae05f22d4f85bfc67d67e6ccb02ec47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adae05f22d4f85bfc67d67e6ccb02ec47">&#9670;&#160;</a></span>transpose_indexes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Pattern&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::transpose_indexes</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{[] {</div>
+<div class="line">  std::array&lt;std::size_t, Pattern.count&gt; result{};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.count; ++i) {</div>
+<div class="line">    result[<a class="code hl_variable" href="#a3c6f7026c090c9ab2451a1bbf9376526">transpose_places&lt;Pattern&gt;</a>[i]] = i;</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> result;</div>
+<div class="line">}()}</div>
+</div><!-- fragment -->
+<p>For each stored element of the transposed pattern, the index of its mirrored stored element. </p>
+
+<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00067">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -2762,7 +4107,36 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="combine_8hpp_source.xhtml#l00048">48</a> of file <a class="el" href="combine_8hpp_source.xhtml">combine.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00060">combine()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00060">combine()</a>, and <a class="el" href="equal__to_8tpp_source.xhtml#l00053">fcarouge::operator==()</a>.</p>
+
+</div>
+</div>
+<a id="a92764c97516df80a7a6acb2e8cdbe442" name="a92764c97516df80a7a6acb2e8cdbe442"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92764c97516df80a7a6acb2e8cdbe442">&#9670;&#160;</a></span>unrolled_term_limit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t fcarouge::sparse_linear_algebra::internal::unrolled_term_limit {4096}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The most elementary products a matrix product expands at compile time, beyond which it accumulates them in a loop. </p>
+<p>The expanded products keep the small products in registers, where a loop over the stored elements is several times slower. Each expanded product is an expression of its own, and the compilers' time and memory grow with them: beyond a few thousand, their cost bounds the size of the products a program can compile, while the loop's run time catches up with the expanded products'. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00132">132</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>

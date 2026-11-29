@@ -11,9 +11,11 @@ var searchData=
   ['size_5ffail_2ecpp_8',['size_fail.cpp',['../division_2size__fail_8cpp.xhtml',1,'(Global Namespace)'],['../dot_2size__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['sparse_5flinear_5falgebra_2ecpp_9',['sparse_linear_algebra.cpp',['../sparse__linear__algebra_8cpp.xhtml',1,'']]],
   ['sparse_5flinear_5falgebra_2ehpp_10',['sparse_linear_algebra.hpp',['../sparse__linear__algebra_8hpp.xhtml',1,'']]],
-  ['sparse_5flinear_5falgebra_5fforward_2ehpp_11',['sparse_linear_algebra_forward.hpp',['../sparse__linear__algebra__forward_8hpp.xhtml',1,'']]],
-  ['square_5ffail_2ecpp_12',['square_fail.cpp',['../square__fail_8cpp.xhtml',1,'']]],
-  ['square_5froot_2ecpp_13',['square_root.cpp',['../square__root_8cpp.xhtml',1,'']]],
-  ['structural_5fzero_5ffail_2ecpp_14',['structural_zero_fail.cpp',['../structural__zero__fail_8cpp.xhtml',1,'']]],
-  ['subtraction_2ecpp_15',['subtraction.cpp',['../subtraction_8cpp.xhtml',1,'']]]
+  ['sparse_5flinear_5falgebra_2etpp_11',['sparse_linear_algebra.tpp',['../sparse__linear__algebra_8tpp.xhtml',1,'']]],
+  ['sparse_5flinear_5falgebra_5fforward_2ehpp_12',['sparse_linear_algebra_forward.hpp',['../sparse__linear__algebra__forward_8hpp.xhtml',1,'']]],
+  ['square_5ffail_2ecpp_13',['square_fail.cpp',['../square__fail_8cpp.xhtml',1,'']]],
+  ['square_5froot_2ecpp_14',['square_root.cpp',['../square__root_8cpp.xhtml',1,'']]],
+  ['structural_5fzero_5ffail_2ecpp_15',['structural_zero_fail.cpp',['../structural__zero__fail_8cpp.xhtml',1,'']]],
+  ['subtract_2etpp_16',['subtract.tpp',['../subtract_8tpp.xhtml',1,'']]],
+  ['subtraction_2ecpp_17',['subtraction.cpp',['../subtraction_8cpp.xhtml',1,'']]]
 ];

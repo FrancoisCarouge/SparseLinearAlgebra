@@ -7,5 +7,6 @@ var searchData=
   ['position_2ecpp_4',['position.cpp',['../position_8cpp.xhtml',1,'']]],
   ['position_5fcount_5ffail_2ecpp_5',['position_count_fail.cpp',['../position__count__fail_8cpp.xhtml',1,'']]],
   ['position_5ftype_5ffail_2ecpp_6',['position_type_fail.cpp',['../position__type__fail_8cpp.xhtml',1,'']]],
-  ['product_2ecpp_7',['product.cpp',['../product_8cpp.xhtml',1,'']]]
+  ['product_2ecpp_7',['product.cpp',['../product_8cpp.xhtml',1,'']]],
+  ['product_2etpp_8',['product.tpp',['../product_8tpp.xhtml',1,'']]]
 ];

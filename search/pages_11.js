@@ -9,5 +9,6 @@ var searchData=
   ['responsibilities_6',['Our Responsibilities',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#our-responsibilities',1,'']]],
   ['results_7',['Results',['../dir_44cec6e3ea30e076b9313c4641539d9f.xhtml#results',1,'']]],
   ['roadmap_20vision_8',['Roadmap &amp;amp; Vision',['../index.xhtml#roadmap--vision',1,'']]],
-  ['run_9',['Development Build &amp;amp; Run',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#development-build--run',1,'']]]
+  ['run_9',['Development Build &amp;amp; Run',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#development-build--run',1,'']]],
+  ['run_20time_20call_20traces_10',['Run-Time Call Traces',['../call_trace.xhtml',1,'']]]
 ];
