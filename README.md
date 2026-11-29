@@ -51,6 +51,7 @@ See [INSTALL.md](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/mas
 ### Layers
 
 ![Where Sparse Linear Algebra sits in the technical stack: below the application and its optional typed or estimation libraries, building on the C++ language alone and storing arithmetic element types.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/layers.svg)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FFrancoisCarouge%2FSparseLinearAlgebra.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FFrancoisCarouge%2FSparseLinearAlgebra?ref=badge_shield)
 
 The library is the compile-time sparsity layer between the application and the C++ language, without dependency.
 
@@ -432,3 +433,6 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FFrancoisCarouge%2FSparseLinearAlgebra.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FFrancoisCarouge%2FSparseLinearAlgebra?ref=badge_large)
