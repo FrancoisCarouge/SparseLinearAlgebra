@@ -183,8 +183,7 @@ EXCLUDE_SYMLINKS       = NO
 EXCLUDE_PATTERNS       = */documentation/html/* \
                          */support/*
 EXCLUDE_SYMBOLS        = *::sparse_linear_algebra::internal::*
-EXAMPLE_PATH           = ../sample \
-                         ../test
+EXAMPLE_PATH           = ../sample
 EXAMPLE_PATTERNS       = *
 EXAMPLE_RECURSIVE      = NO
 IMAGE_PATH             = ../
