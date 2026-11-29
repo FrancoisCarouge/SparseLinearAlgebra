@@ -37,10 +37,16 @@ For more information, please refer to <https://unlicense.org> */
 //! @brief Francois Carouge's projects namespace.
 //!
 //! @details The definitions and implementations of the library intended for
-//! public usage: the sparse matrix, its operations, and the sparsity pattern
-//! concept. Lowers the name conflict probability in large projects. Use
+//! public usage. Lowers the name conflict probability in large projects. Use
 //! using-declarations or namespace-alias-definition per your project
 //! guidelines.
+
+//! @namespace fcarouge::benchmark
+//!
+//! @brief Benchmark implementation.
+//!
+//! @details Supporting benchmarking code and tools supporting verifications and
+//! evaluations of the library.
 
 //! @namespace fcarouge::sparse
 //!
@@ -64,23 +70,18 @@ For more information, please refer to <https://unlicense.org> */
 //! @details Solely intended for this library usage. Do not rely on these
 //! details in your projects.
 
+//! @namespace fcarouge::sample
+//!
+//! @brief Examples, tutorials, demonstrators of the library.
+//!
+//! @details Presentation of a variety of usages of the library complementary to
+//! the library documentation, definitions, and tests.
+
 //! @namespace fcarouge::test
 //!
 //! @brief Unit, integration, regression, and usage tests.
 //!
 //! @details Collection of tests for verification of the library.
-
-//! @namespace fcarouge::sample
-//!
-//! @brief Usage samples.
-//!
-//! @details Collection of samples demonstrating the library.
-
-//! @namespace fcarouge::benchmark
-//!
-//! @brief Performance benchmarks.
-//!
-//! @details Collection of benchmarks measuring the library.
 
 /*!
 @page footprint Embedded Footprint
