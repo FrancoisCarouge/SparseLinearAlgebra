@@ -2,7 +2,7 @@ var searchData=
 [
   ['carouge_20sparse_20linear_20algebra_0',['François Carouge / Sparse Linear Algebra',['../index.xhtml',1,'']]],
   ['cases_1',['Use Cases',['../index.xhtml#use-cases',1,'']]],
-  ['changed_2',['Changed',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed',1,'']]],
+  ['changed_2',['Changed',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed',1,'Changed'],['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1',1,'Changed']]],
   ['changelog_3',['Changelog',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml',1,'']]],
   ['checklist_4',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]],
   ['class_20pattern_5',['Class Pattern',['../index.xhtml#class-pattern',1,'']]],

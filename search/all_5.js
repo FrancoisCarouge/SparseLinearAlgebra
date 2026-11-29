@@ -3,7 +3,7 @@ var searchData=
   ['carouge_20sparse_20linear_20algebra_0',['François Carouge / Sparse Linear Algebra',['../index.xhtml',1,'']]],
   ['cases_1',['Use Cases',['../index.xhtml#use-cases',1,'']]],
   ['chained_2',['chained',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml#a74ce033eaced472f686749bbe7921095',1,'fcarouge::test::anonymous_namespace{differential.cpp}']]],
-  ['changed_3',['Changed',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed',1,'']]],
+  ['changed_3',['Changed',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed',1,'Changed'],['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1',1,'Changed']]],
   ['changelog_4',['Changelog',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml',1,'']]],
   ['changelog_2emd_5',['CHANGELOG.md',['../_c_h_a_n_g_e_l_o_g_8md.xhtml',1,'']]],
   ['checkerboard_6',['checkerboard',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#aacf3b88864f2bf187e6c7b098405a5b2',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],

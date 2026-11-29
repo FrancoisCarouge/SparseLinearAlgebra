@@ -27,9 +27,12 @@ var NAVTREE =
   [ "Sparse Linear Algebra", "index.xhtml", [
     [ "François Carouge / Sparse Linear Algebra", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml", [
+      [ "[Unreleased]", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
+        [ "Changed", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
+      ] ],
       [ "[0.2.0] - 2026-11-27", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-11-27", [
         [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
-        [ "Changed", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
+        [ "Changed", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ]
       ] ],
       [ "[0.1.0] - 2026-11-07", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2026-11-07", [
         [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ]
@@ -110,9 +113,9 @@ var NAVTREEINDEX =
 [
 "access_8cpp.xhtml",
 "index.xhtml#cmake",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02assign_8cpp_03.xhtml#aefada804dc666ab962c33f89527ed6cb",
-"pattern__algebra_8cpp_source.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#af2bd2641cfb0b5aec5a66eb51d678bba"
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#afc86d359c92e4aed11bb24af084e9a13",
+"pattern_8hpp_source.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

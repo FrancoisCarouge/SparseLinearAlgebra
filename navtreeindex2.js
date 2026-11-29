@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#afc86d359c92e4aed11bb24af084e9a13":[11,0,0,5,2,17],
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02assign_8cpp_03.xhtml":[11,0,0,5,3],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02assign_8cpp_03.xhtml#aefada804dc666ab962c33f89527ed6cb":[11,0,0,5,3,0],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02assign__fail_8cpp_03.xhtml":[11,0,0,5,4],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02assign__fail_8cpp_03.xhtml#a191dfe58b8d23a48996203d1f2d60b75":[11,0,0,5,4,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "pattern_2matrix__fail_8cpp_source.xhtml":[14,0,6,20,3],
 "pattern_2out__of__range__fail_8cpp.xhtml":[14,0,6,20,5],
 "pattern_2out__of__range__fail_8cpp_source.xhtml":[14,0,6,20,5],
-"pattern_8hpp.xhtml":[14,0,2,0,0,1],
-"pattern_8hpp_source.xhtml":[14,0,2,0,0,1],
-"pattern__algebra_8cpp.xhtml":[14,0,6,21,2]
+"pattern_8hpp.xhtml":[14,0,2,0,0,1]
 };
