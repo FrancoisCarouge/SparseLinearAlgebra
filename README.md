@@ -348,6 +348,8 @@ The [embedded footprint](https://francoiscarouge.github.io/SparseLinearAlgebra/f
 
 The library is used in projects:
 
+- [Typed Linear Algebra](https://github.com/FrancoisCarouge/TypedLinearAlgebra): A typed linear algebra library, using this library as a sparse backend.
+
 *Your project link here!*
 
 ### Resources
