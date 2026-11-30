@@ -7,6 +7,7 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.
+- A sum of elementary products, of a matrix or a dot product, starts at its first product rather than adding it to a zero: a negative zero product stays a negative zero, and each result element takes an addition fewer.
 
 ## [0.2.0] - 2026-11-27
 

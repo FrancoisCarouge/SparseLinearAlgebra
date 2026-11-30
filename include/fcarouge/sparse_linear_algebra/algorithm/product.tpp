@@ -84,6 +84,22 @@ inline constexpr auto product_terms{
       return result;
     }()};
 
+//! @brief Whether each elementary product of a matrix product, in the order of
+//! its table, is the first of its result element, which it starts rather than
+//! adds to.
+template <auto Lhs, auto Rhs>
+inline constexpr auto product_term_starts{
+    [] -> std::array<bool, sparse::product_term_count<Lhs, Rhs>> {
+      constexpr const auto &table{product_terms<Lhs, Rhs>};
+      std::array<bool, sparse::product_term_count<Lhs, Rhs>> result{};
+
+      for (std::size_t i{0}; i < sparse::product_term_count<Lhs, Rhs>; ++i) {
+        result[i] = i == 0 || table[i - 1].result != table[i].result;
+      }
+
+      return result;
+    }()};
+
 //! @brief The count of fold expressions expanding the elementary products of
 //! a matrix product.
 template <auto Lhs, auto Rhs>
@@ -100,8 +116,10 @@ inline constexpr std::size_t product_fold_term_count{
 //!
 //! @details Each elementary product is a separate expression of compile-time
 //! indexes, rather than a loop over a table of indexes loaded from memory: the
-//! compilers keep the result elements in registers. The products accumulate
-//! into the zero-initialized result in the order of the table.
+//! compilers keep the result elements in registers. The first product of a
+//! result element starts it, and the others accumulate into it, in the order
+//! of the table: no addition to a zero, which would turn a negative zero
+//! product into a positive zero.
 template <auto Lhs, auto Rhs, std::size_t Fold, typename Type,
           std::size_t... Terms>
 constexpr void
@@ -112,11 +130,15 @@ product_fold(sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> &result,
   static_cast<void>(terms);
 
   constexpr const auto &table{product_terms<Lhs, Rhs>};
+  constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
   constexpr std::size_t first{Fold * fold_size};
 
-  ((result.values[table[first + Terms].result] +=
-    lhs.values[table[first + Terms].lhs] *
-    rhs.values[table[first + Terms].rhs]),
+  ((starts[first + Terms] ? result.values[table[first + Terms].result] =
+                                lhs.values[table[first + Terms].lhs] *
+                                rhs.values[table[first + Terms].rhs]
+                          : result.values[table[first + Terms].result] +=
+                            lhs.values[table[first + Terms].lhs] *
+                            rhs.values[table[first + Terms].rhs]),
    ...);
 }
 
@@ -136,12 +158,12 @@ inline constexpr std::size_t unrolled_term_limit{4096};
 //!
 //! @details For each row of the left factor, each stored element scales the row
 //! of the right factor it selects into an accumulator of a row of the result,
-//! whose stored elements are then gathered, and the accumulator cleared. The
-//! products accumulate into each result element in the order of the stored
-//! elements of the left factor, the order of the expanded products: both
-//! compute the same values. The compile-time tables are the row bounds of the
-//! patterns, linear in their stored elements, rather than the elementary
-//! products.
+//! whose stored elements are then gathered. The first product of a result
+//! element starts its accumulator, the others accumulate into it, in the order
+//! of the stored elements of the left factor, the order of the expanded
+//! products: both compute the same values. The compile-time tables are the row
+//! bounds of the patterns, linear in their stored elements, rather than the
+//! elementary products.
 template <auto Lhs, auto Rhs, typename Type>
 [[nodiscard]] constexpr auto row_product(const sparse_matrix<Type, Lhs> &lhs,
                                          const sparse_matrix<Type, Rhs> &rhs)
@@ -153,21 +175,29 @@ template <auto Lhs, auto Rhs, typename Type>
 
   sparse_matrix<Type, result_pattern> result;
   std::array<Type, column_count<Rhs>> accumulator{};
+  std::array<bool, column_count<Rhs>> started{};
 
   for (std::size_t row{0}; row < Lhs.rows; ++row) {
     for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
       const std::size_t inner{Lhs.positions[i].column};
 
       for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
-        accumulator[Rhs.positions[j].column] += lhs.values[i] * rhs.values[j];
+        const std::size_t column{Rhs.positions[j].column};
+
+        if (started[column]) {
+          accumulator[column] += lhs.values[i] * rhs.values[j];
+        } else {
+          accumulator[column] = lhs.values[i] * rhs.values[j];
+          started[column] = true;
+        }
       }
     }
 
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
-      Type &element{accumulator[result_pattern.positions[k].column]};
+      const std::size_t column{result_pattern.positions[k].column};
 
-      result.values[k] = element;
-      element = Type{};
+      result.values[k] = accumulator[column];
+      started[column] = false;
     }
   }
 
