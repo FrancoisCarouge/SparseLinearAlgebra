@@ -33,14 +33,16 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_HPP
 
 //! @file
-//! @brief The sparsity patterns: the positions of the stored elements of a
-//! matrix, their construction, and the named patterns.
+//! @brief The sparsity patterns: the positions of a matrix, how each reads its
+//! value, a stored element or a structural constant, their construction, and
+//! the named patterns.
 
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <array>
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <limits>
 #include <type_traits>
 
@@ -50,6 +52,28 @@ namespace sparse_linear_algebra::internal {
 //! ends the constant evaluation, and is the name the compiler's diagnostic
 //! reports.
 void position_out_of_range_or_duplicate();
+
+//! @brief Called by a pattern listing a structural constant of zero, which is a
+//! position not listed: never defined, its call ends the constant evaluation.
+void structural_zero_listed_as_constant();
+
+//! @brief Called by a pattern listing a mirror of a position that does not
+//! read a stored element of its own: never defined, its call ends the constant
+//! evaluation.
+void mirror_of_a_position_not_stored();
+
+//! @brief The tag of the construction of a pattern from positions already in
+//! strictly ascending row-major order, each a stored element of its own: the
+//! pattern algebra's results, without the verification and the numbering of
+//! listed entries, which a large pattern could not afford within the
+//! compilers' constant evaluation limits.
+struct sorted_positions_t {
+  //! @brief Construct the tag.
+  explicit sorted_positions_t() = default;
+};
+
+//! @brief The tag of the construction of a pattern from sorted positions.
+inline constexpr sorted_positions_t sorted_positions{};
 
 //! @brief The predicate of every position.
 inline constexpr auto every{[](std::size_t row, std::size_t column) -> bool {
@@ -117,7 +141,7 @@ inline constexpr shape_t<Rows, Columns> shape{};
 //! @brief The index of a position a pattern does not store.
 inline constexpr std::size_t absent{std::numeric_limits<std::size_t>::max()};
 
-//! @brief The row and column of a stored element.
+//! @brief The row and column of a listed position.
 struct position {
   //! @brief The row of the element.
   std::size_t row{0};
@@ -144,18 +168,138 @@ struct position {
   }
 };
 
-//! @brief The positions of the stored elements of a matrix.
+//! @brief How a listed position reads its value: a structural constant, or a
+//! stored element, as is, negated, conjugated, or both.
+//!
+//! @details A position not listed is the structural constant zero, a
+//! structural zero. Several positions may read the same stored element: the
+//! first of them in row-major order reads it as is, and the stored elements are
+//! numbered in the row-major order of their first position.
+struct element {
+  //! @brief Whether the position is a structural constant rather than a stored
+  //! element.
+  bool constant{false};
+
+  //! @brief The value of a structural constant.
+  std::int64_t value{0};
+
+  //! @brief The index of the stored element the position reads.
+  std::size_t slot{0};
+
+  //! @brief Whether the position reads the negated stored element.
+  bool negated{false};
+
+  //! @brief Whether the position reads the conjugated stored element.
+  //!
+  //! @details The conjugate of an element type with a `conj` function found by
+  //! argument-dependent lookup, the element itself otherwise.
+  bool conjugated{false};
+
+  //! @brief Whether two elements read the same value.
+  [[nodiscard]] friend constexpr auto operator==(const element &lhs,
+                                                 const element &rhs)
+      -> bool = default;
+};
+
+//! @brief A structural constant, the type of the value of the `_c` literal: an
+//! integer known at compile time.
+//!
+//! @tparam Value The value of the constant.
+template <std::int64_t Value> struct structural_constant {
+  //! @brief The value of the constant.
+  static constexpr std::int64_t value{Value};
+
+  //! @brief The negated constant: `-1_c`.
+  [[nodiscard]] constexpr auto operator-() const noexcept
+      -> structural_constant<-Value> {
+    return {};
+  }
+};
+
+//! @brief The mirror of a listed position: the position reads the stored
+//! element of another, as is, negated, or conjugated.
+struct mirror {
+  //! @brief The position whose stored element is read.
+  position of;
+
+  //! @brief Whether the stored element is read negated.
+  bool negated{false};
+
+  //! @brief Whether the stored element is read conjugated.
+  bool conjugated{false};
+
+  //! @brief The negated mirror.
+  [[nodiscard]] friend constexpr auto operator-(mirror value) -> mirror {
+    value.negated = not value.negated;
+
+    return value;
+  }
+
+  //! @brief The conjugated mirror.
+  [[nodiscard]] friend constexpr auto conj(mirror value) -> mirror {
+    value.conjugated = not value.conjugated;
+
+    return value;
+  }
+};
+
+//! @brief The mirror of the given position: `mirror_of(0, 1)`,
+//! `-mirror_of(0, 1)`, `conj(mirror_of(0, 1))`.
+[[nodiscard]] constexpr auto mirror_of(std::size_t row, std::size_t column)
+    -> mirror {
+  return {.of = {row, column}};
+}
+
+//! @brief A listed position of the construction of a pattern: a stored element
+//! of its own, a structural constant, or the mirror of another position.
+struct entry {
+  //! @brief The value of a structural constant.
+  std::int64_t value{0};
+
+  //! @brief The position.
+  position place;
+
+  //! @brief The mirrored position, and how it is read.
+  mirror target;
+
+  //! @brief Whether the position is a structural constant.
+  bool constant{false};
+
+  //! @brief Whether the position mirrors another.
+  bool mirrored{false};
+
+  //! @brief The origin position, of a stored element of its own.
+  constexpr entry() = default;
+
+  //! @brief The given row and column, of a stored element of its own.
+  constexpr entry(std::size_t row, std::size_t column) : place{row, column} {}
+
+  //! @brief The given row and column, of a structural constant: `1_c`.
+  template <std::int64_t Value>
+  constexpr entry(std::size_t row, std::size_t column,
+                  structural_constant<Value> constant_value)
+      : value{constant_value.value}, place{row, column}, constant{true} {}
+
+  //! @brief The given row and column, of the mirror of another position.
+  constexpr entry(std::size_t row, std::size_t column, mirror of)
+      : place{row, column}, target{of}, mirrored{true} {}
+};
+
+//! @brief The positions of a matrix and how each reads its value.
 //!
 //! @details A structural type, usable as a template argument, of strictly
-//! ascending row-major positions: two equal patterns are one and the same type
-//! of matrix, and a stored element's index is its rank among the positions.
-//! Its constructors establish that order, from listed positions or from a
+//! ascending row-major listed positions, each reading a stored element, as is,
+//! negated, or conjugated, or a structural constant: two equal patterns are
+//! one and the same type of matrix. Every position not listed is a structural
+//! zero. Its constructors establish that order, from listed entries or from a
 //! predicate, and the class template arguments are deduced from them:
 //! `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}`.
 //!
 //! @tparam Rows The count of rows of the matrix.
 //! @tparam Columns The count of columns of the matrix.
-//! @tparam Count The count of stored elements of the matrix.
+//! @tparam Count The count of listed positions of the matrix: the positions of
+//! its stored elements, their mirrors, and its structural constants other than
+//! zero.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
 struct pattern {
   //! @brief The count of rows of the matrix.
@@ -164,60 +308,207 @@ struct pattern {
   //! @brief The count of columns of the matrix.
   std::size_t columns{Columns};
 
-  //! @brief The count of stored elements of the matrix.
-  std::size_t count{Count};
+  //! @brief The count of stored elements of the matrix: its values in memory.
+  std::size_t stored{Count};
 
-  //! @brief The stored positions, in row-major order.
+  //! @brief The count of structural constants of the matrix, structural zeros
+  //! included: its positions reading no stored element.
+  std::size_t constants{(Rows * Columns) - Count};
+
+  //! @brief The listed positions, in row-major order.
   //!
-  //! @details One unused position when none is stored: not every standard
+  //! @details One unused position when none is listed: not every standard
   //! library's empty array is a structural type.
   std::array<position, (Count > 0 ? Count : 1)> positions{};
 
-  //! @brief The pattern without any stored position.
+  //! @brief How each listed position reads its value, in the order of the
+  //! positions.
+  std::array<element, (Count > 0 ? Count : 1)> elements{};
+
+  //! @brief The pattern without any listed position.
   //!
   //! @param dimensions The shape of the matrix.
   consteval explicit pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions)
     requires(Count == 0)
   {}
 
-  //! @brief The pattern of the given positions, in any order.
+  //! @brief The pattern of the given entries, in any order.
   //!
-  //! @details A position out of the matrix, or a duplicate position, does not
-  //! compile.
+  //! @details A position out of the matrix, a duplicate position, a listed
+  //! constant of zero, or a mirror of a position that is not a stored element
+  //! of its own, does not compile. A position of a stored element of its own,
+  //! `{0, 2}`, a structural constant, `{0, 0, 1_c}`, or the mirror of another
+  //! position, `{1, 0, mirror_of(0, 1)}`, `{1, 0, -mirror_of(0, 1)}`,
+  //! `{1, 0, conj(mirror_of(0, 1))}`.
   //!
   //! @param dimensions The shape of the matrix.
-  //! @param stored The stored positions, in any order.
+  //! @param listed The listed entries, in any order.
   //!
-  //! @tparam Size The count of the given positions, a template parameter of
-  //! its own: an array of no position is not a type.
+  //! @tparam Size The count of the given entries, a template parameter of its
+  //! own: an array of no entry is not a type.
   //!
-  //! @complexity Quadratic in the count of stored elements, linear when they
-  //! are given in row-major order.
+  //! @complexity Quadratic in the count of listed positions, linear when they
+  //! are given in row-major order, and logarithmic per mirror.
   template <std::size_t Size>
     requires(Size == Count)
   consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
-                    const position (&stored)[Size]) {
+                    const entry (&listed)[Size]) {
+    std::array<entry, Count> sorted{};
+
     for (std::size_t i{0}; i < Count; ++i) {
-      const position value{stored[i]};
+      const entry value{listed[i]};
       std::size_t j{i};
 
-      if (value.row >= Rows || value.column >= Columns) {
+      if (value.place.row >= Rows || value.place.column >= Columns ||
+          (value.constant && value.value == 0)) {
+        if (value.constant && value.value == 0) {
+          sparse_linear_algebra::internal::structural_zero_listed_as_constant();
+        }
+
         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();
       }
 
-      for (; j > 0 && value < positions[j - 1]; --j) {
-        positions[j] = positions[j - 1];
+      for (; j > 0 && value.place < sorted[j - 1].place; --j) {
+        sorted[j] = sorted[j - 1];
       }
 
-      if (j > 0 && value == positions[j - 1]) {
+      if (j > 0 && value.place == sorted[j - 1].place) {
         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();
       }
 
-      positions[j] = value;
+      sorted[j] = value;
+    }
+
+    for (std::size_t i{0}; i < Count; ++i) {
+      positions[i] = {sorted[i].place.row, sorted[i].place.column};
+    }
+
+    // The stored element of each position reading one: its own listed index,
+    // or the index of the position it mirrors.
+    std::array<std::size_t, Count> owner{};
+
+    for (std::size_t i{0}; i < Count; ++i) {
+      owner[i] = i;
+
+      if (sorted[i].mirrored) {
+        const std::size_t target{lower_bound(sorted[i].target.of)};
+
+        if (target >= Count || positions[target] != sorted[i].target.of ||
+            sorted[target].constant || sorted[target].mirrored) {
+          sparse_linear_algebra::internal::mirror_of_a_position_not_stored();
+        }
+
+        owner[i] = target;
+      }
+    }
+
+    // Number the stored elements in the row-major order of their first
+    // position, which reads its element as is: the other positions read it
+    // relative to the first.
+    std::array<std::size_t, Count> number{};
+    std::array<bool, Count> numbered{};
+    std::array<bool, Count> flip_negated{};
+    std::array<bool, Count> flip_conjugated{};
+    std::size_t next{0};
+    std::size_t reading{0};
+
+    for (std::size_t i{0}; i < Count; ++i) {
+      if (sorted[i].constant) {
+        elements[i] = {.constant = true, .value = sorted[i].value};
+      } else {
+        const std::size_t root{owner[i]};
+        const bool negated{sorted[i].mirrored && sorted[i].target.negated};
+        const bool conjugated{sorted[i].mirrored &&
+                              sorted[i].target.conjugated};
+
+        if (not numbered[root]) {
+          numbered[root] = true;
+          number[root] = next;
+          flip_negated[root] = negated;
+          flip_conjugated[root] = conjugated;
+          ++next;
+        }
+
+        elements[i] = {.slot = number[root],
+                       .negated = negated != flip_negated[root],
+                       .conjugated = conjugated != flip_conjugated[root]};
+        ++reading;
+      }
+    }
+
+    stored = next;
+    constants = (Rows * Columns) - reading;
+  }
+
+  //! @brief The pattern of positions already in strictly ascending row-major
+  //! order, each a stored element of its own.
+  //!
+  //! @details The construction of the pattern algebra's results: not verified.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param tag The tag of the construction from sorted positions.
+  //! @param sorted The positions, in strictly ascending row-major order.
+  //!
+  //! @complexity Linear in the count of positions.
+  consteval pattern(
+      [[maybe_unused]] shape_t<Rows, Columns> dimensions,
+      [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,
+      const std::array<position, Count> &sorted)
+    requires(Count > 0)
+  {
+    for (std::size_t i{0}; i < Count; ++i) {
+      positions[i] = {sorted[i].row, sorted[i].column};
+      elements[i] = {.slot = i};
     }
   }
 
-  //! @brief The pattern of the positions satisfying a predicate.
+  //! @brief The pattern of positions already in strictly ascending row-major
+  //! order, each reading its value as its element says, the stored elements
+  //! already numbered in the row-major order of their first positions, each
+  //! read as is there.
+  //!
+  //! @details The construction of the named structured patterns and of the
+  //! structures of results: not verified.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param tag The tag of the construction from sorted positions.
+  //! @param sorted The positions, in strictly ascending row-major order.
+  //! @param read How each position reads its value.
+  //!
+  //! @complexity Linear in the count of positions.
+  consteval pattern(
+      [[maybe_unused]] shape_t<Rows, Columns> dimensions,
+      [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,
+      const std::array<position, Count> &sorted,
+      const std::array<element, Count> &read)
+    requires(Count > 0)
+  {
+    std::size_t slots{0};
+    std::size_t reading{0};
+
+    // Each position and element is a new value, of its fields: GCC keeps the
+    // qualification of a copied constant object in a template argument, and
+    // two patterns equal but for it would be two types.
+    for (std::size_t i{0}; i < Count; ++i) {
+      positions[i] = {sorted[i].row, sorted[i].column};
+      elements[i] = {.constant = read[i].constant,
+                     .value = read[i].value,
+                     .slot = read[i].slot,
+                     .negated = read[i].negated,
+                     .conjugated = read[i].conjugated};
+
+      if (not read[i].constant) {
+        slots = read[i].slot + 1 > slots ? read[i].slot + 1 : slots;
+        ++reading;
+      }
+    }
+
+    stored = slots;
+    constants = (Rows * Columns) - reading;
+  }
+
+  //! @brief The pattern of the positions satisfying a predicate, each of a
+  //! stored element of its own.
   //!
   //! @param dimensions The shape of the matrix.
   //! @param predicate A stateless predicate of a row and a column.
@@ -235,15 +526,16 @@ struct pattern {
       for (std::size_t column{0}; column < Columns; ++column) {
         if (predicate(row, column)) {
           positions[index] = {row, column};
+          elements[index] = {.slot = index};
           ++index;
         }
       }
     }
   }
 
-  //! @brief The index of the first stored position not before the given one.
+  //! @brief The index of the first listed position not before the given one.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
+  //! @complexity Logarithmic in the count of listed positions.
   [[nodiscard]] constexpr auto lower_bound(position value) const
       -> std::size_t {
     std::size_t first{0};
@@ -263,30 +555,45 @@ struct pattern {
     return first;
   }
 
-  //! @brief The index of the stored element at the given row and column, or
-  //! `absent` for a structural zero.
+  //! @brief How the given row and column reads its value: a structural zero
+  //! when it is not listed.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
-  [[nodiscard]] constexpr auto index_of(std::size_t row,
-                                        std::size_t column) const
-      -> std::size_t {
+  //! @complexity Logarithmic in the count of listed positions.
+  [[nodiscard]] constexpr auto element_at(std::size_t row,
+                                          std::size_t column) const -> element {
     const position value{row, column};
     const std::size_t index{lower_bound(value)};
 
-    return index < Count && positions[index] == value ? index : absent;
+    if (index < Count && positions[index] == value) {
+      return elements[index];
+    }
+
+    return {.constant = true};
   }
 
-  //! @brief Whether the given row and column is a stored element.
+  //! @brief The index of the stored element the given row and column reads, or
+  //! `absent` for a structural constant.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
+  //! @complexity Logarithmic in the count of listed positions.
+  [[nodiscard]] constexpr auto index_of(std::size_t row,
+                                        std::size_t column) const
+      -> std::size_t {
+    const element value{element_at(row, column)};
+
+    return value.constant ? absent : value.slot;
+  }
+
+  //! @brief Whether the given row and column reads a stored element.
+  //!
+  //! @complexity Logarithmic in the count of listed positions.
   [[nodiscard]] constexpr auto stores(std::size_t row, std::size_t column) const
       -> bool {
     return index_of(row, column) != absent;
   }
 };
 
-//! @brief Whether two patterns, of any sizes, store the same positions of the
-//! same shape.
+//! @brief Whether two patterns, of any sizes, list the same positions of the
+//! same shape, reading their values the same way.
 template <std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,
           std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount>
 [[nodiscard]] constexpr auto
@@ -296,17 +603,17 @@ operator==(const pattern<LhsRows, LhsColumns, LhsCount> &lhs,
                 LhsCount != RhsCount) {
     return false;
   } else {
-    return lhs.positions == rhs.positions;
+    return lhs.positions == rhs.positions && lhs.elements == rhs.elements;
   }
 }
 
-//! @brief Deduce the pattern without any stored position.
+//! @brief Deduce the pattern without any listed position.
 template <std::size_t Rows, std::size_t Columns>
 pattern(shape_t<Rows, Columns>) -> pattern<Rows, Columns, 0>;
 
-//! @brief Deduce the pattern of the given positions.
+//! @brief Deduce the pattern of the given entries.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
-pattern(shape_t<Rows, Columns>, const position (&)[Count])
+pattern(shape_t<Rows, Columns>, const entry (&)[Count])
     -> pattern<Rows, Columns, Count>;
 
 //! @brief Deduce the pattern of the positions satisfying a predicate.
@@ -348,6 +655,293 @@ inline constexpr auto lower_triangular{banded<Size, Size, Size, 0>};
 //! @brief The main diagonal and above of a square matrix.
 template <std::size_t Size>
 inline constexpr auto upper_triangular{banded<Size, Size, 0, Size>};
+
+//! @}
+} // namespace sparse
+
+namespace sparse_linear_algebra::internal {
+//! @brief The count of listed positions of a pattern, its class template
+//! argument.
+template <typename Pattern> struct listed_count {};
+
+template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+struct listed_count<sparse::pattern<Rows, Columns, Count>> {
+  static constexpr std::size_t value{Count};
+};
+
+//! @brief The count of listed positions of a pattern.
+template <auto Pattern>
+inline constexpr std::size_t position_count{
+    listed_count<std::remove_cvref_t<decltype(Pattern)>>::value};
+
+//! @brief Whether each listed position of a pattern is a stored element of its
+//! own, read as is: a pattern of positions only, whose stored elements are its
+//! listed positions in row-major order.
+template <auto Pattern>
+inline constexpr bool is_plain{[] -> bool {
+  if (Pattern.stored != position_count<Pattern>) {
+    return false;
+  }
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    const sparse::element &value{Pattern.elements[i]};
+
+    if (value.constant || value.negated || value.conjugated) {
+      return false;
+    }
+  }
+
+  return true;
+}()};
+
+//! @brief Whether every position of a pattern reads a stored element as is:
+//! every position has an element to refer to.
+template <auto Pattern>
+inline constexpr bool is_referenceable{[] -> bool {
+  if (Pattern.constants != 0) {
+    return false;
+  }
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    if (Pattern.elements[i].negated || Pattern.elements[i].conjugated) {
+      return false;
+    }
+  }
+
+  return true;
+}()};
+
+//! @brief Whether a position of a pattern reads a stored element as is: a
+//! position with an element to refer to.
+template <auto Pattern, std::size_t Row, std::size_t Column>
+inline constexpr bool reads_as_is{[] -> bool {
+  const sparse::element value{Pattern.element_at(Row, Column)};
+
+  return not value.constant && not value.negated && not value.conjugated;
+}()};
+
+//! @brief For each listed position of a pattern, the index of its transposed
+//! position among the transposed positions in row-major order: of a
+//! structurally symmetric pattern, the index of its transposed position.
+//!
+//! @details A counting sort of the positions by column, linear rather than a
+//! lookup per position, within Clang's default constant evaluation step limit
+//! on large patterns.
+template <auto Pattern>
+inline constexpr auto transposed_indexes{[] {
+  std::array<std::size_t, Pattern.columns + 1> next{};
+  std::array<std::size_t,
+             (position_count<Pattern> > 0 ? position_count<Pattern> : 1)>
+      result{};
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    ++next[Pattern.positions[i].column + 1];
+  }
+
+  for (std::size_t column{0}; column < Pattern.columns; ++column) {
+    next[column + 1] += next[column];
+  }
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    result[i] = next[Pattern.positions[i].column];
+    ++next[Pattern.positions[i].column];
+  }
+
+  return result;
+}()};
+
+//! @brief Whether a pattern lists the transposed position of each of its
+//! positions, a square pattern.
+template <auto Pattern>
+inline constexpr bool lists_transposed{[] -> bool {
+  if (Pattern.rows != Pattern.columns) {
+    return false;
+  }
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    const sparse::position place{Pattern.positions[i]};
+
+    if (Pattern.positions[transposed_indexes<Pattern>[i]] !=
+        sparse::position{place.column, place.row}) {
+      return false;
+    }
+  }
+
+  return true;
+}()};
+
+//! @brief The count of positions of a structurally symmetric pattern, without
+//! its main diagonal when it is a structural zero.
+template <auto Pattern, bool ZeroDiagonal>
+inline constexpr std::size_t mirrored_count{[] -> std::size_t {
+  std::size_t result{0};
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    const sparse::position place{Pattern.positions[i]};
+
+    result += (ZeroDiagonal && place.row == place.column) ? 0 : 1;
+  }
+
+  return result;
+}()};
+
+//! @brief The pattern of the positions of a structurally symmetric pattern,
+//! each below the main diagonal reading the stored element of its transposed
+//! position, negated, conjugated, or both, as given.
+template <auto Pattern, bool Negated, bool Conjugated, bool ZeroDiagonal>
+[[nodiscard]] consteval auto mirrored_pattern() {
+  constexpr std::size_t count{mirrored_count<Pattern, ZeroDiagonal>};
+
+  if constexpr (count == 0) {
+    return sparse::pattern{sparse::shape<Pattern.rows, Pattern.columns>};
+  } else {
+    std::array<sparse::position, count> positions{};
+    std::array<sparse::element, count> elements{};
+    std::array<std::size_t, position_count<Pattern>> slots{};
+    std::size_t index{0};
+    std::size_t next{0};
+
+    for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+      const sparse::position place{Pattern.positions[i]};
+
+      if (place.row > place.column) {
+        // The transposed position is in an earlier row: already numbered.
+        positions[index] = place;
+        elements[index] = {.slot = slots[transposed_indexes<Pattern>[i]],
+                           .negated = Negated,
+                           .conjugated = Conjugated};
+        ++index;
+      } else if (place.row < place.column || not ZeroDiagonal) {
+        slots[i] = next;
+        positions[index] = place;
+        elements[index] = {.slot = next};
+        ++next;
+        ++index;
+      }
+    }
+
+    return sparse::pattern<Pattern.rows, Pattern.columns, count>{
+        sparse::shape<Pattern.rows, Pattern.columns>, sorted_positions,
+        positions, elements};
+  }
+}
+
+//! @brief The pattern of the positions of a pattern, each reading the stored
+//! element of the first position of its diagonal, in row-major order.
+template <auto Pattern> [[nodiscard]] consteval auto toeplitz_pattern() {
+  constexpr std::size_t count{position_count<Pattern>};
+
+  if constexpr (count == 0) {
+    return sparse::pattern{sparse::shape<Pattern.rows, Pattern.columns>};
+  } else {
+    std::array<sparse::position, count> positions{};
+    std::array<sparse::element, count> elements{};
+    std::array<std::size_t, Pattern.rows + Pattern.columns> first{};
+    std::array<bool, Pattern.rows + Pattern.columns> seen{};
+    std::size_t next{0};
+
+    for (std::size_t i{0}; i < count; ++i) {
+      const sparse::position place{Pattern.positions[i]};
+      const std::size_t diagonal{place.column + Pattern.rows - place.row};
+
+      if (not seen[diagonal]) {
+        seen[diagonal] = true;
+        first[diagonal] = next;
+        ++next;
+      }
+
+      positions[i] = place;
+      elements[i] = {.slot = first[diagonal]};
+    }
+
+    return sparse::pattern<Pattern.rows, Pattern.columns, count>{
+        sparse::shape<Pattern.rows, Pattern.columns>, sorted_positions,
+        positions, elements};
+  }
+}
+
+//! @brief The pattern of a structural constant of one on the main diagonal.
+template <std::size_t Size> [[nodiscard]] consteval auto identity_pattern() {
+  if constexpr (Size == 0) {
+    return sparse::pattern{sparse::shape<0, 0>};
+  } else {
+    std::array<sparse::position, Size> positions{};
+    std::array<sparse::element, Size> elements{};
+
+    for (std::size_t i{0}; i < Size; ++i) {
+      positions[i] = {i, i};
+      elements[i] = {.constant = true, .value = 1};
+    }
+
+    return sparse::pattern<Size, Size, Size>{
+        sparse::shape<Size, Size>, sorted_positions, positions, elements};
+  }
+}
+} // namespace sparse_linear_algebra::internal
+
+namespace sparse {
+//! @name Patterns
+//! @{
+
+//! @brief The symmetric matrix of the positions of a structurally symmetric
+//! pattern: each position below the main diagonal reads the stored element of
+//! its transposed position.
+template <sparsity_pattern auto Pattern>
+  requires sparse_linear_algebra::internal::lists_transposed<Pattern>
+inline constexpr auto symmetric{
+    sparse_linear_algebra::internal::mirrored_pattern<Pattern, false, false,
+                                                      false>()};
+
+//! @brief The skew-symmetric matrix of the positions of a structurally
+//! symmetric pattern: each position below the main diagonal reads the negated
+//! stored element of its transposed position, and the main diagonal is a
+//! structural zero.
+template <sparsity_pattern auto Pattern>
+  requires sparse_linear_algebra::internal::lists_transposed<Pattern>
+inline constexpr auto skew_symmetric{
+    sparse_linear_algebra::internal::mirrored_pattern<Pattern, true, false,
+                                                      true>()};
+
+//! @brief The Hermitian matrix of the positions of a structurally symmetric
+//! pattern: each position below the main diagonal reads the conjugated stored
+//! element of its transposed position.
+//!
+//! @note The main diagonal is stored as any element: its values are not
+//! constrained to be real.
+template <sparsity_pattern auto Pattern>
+  requires sparse_linear_algebra::internal::lists_transposed<Pattern>
+inline constexpr auto hermitian{
+    sparse_linear_algebra::internal::mirrored_pattern<Pattern, false, true,
+                                                      false>()};
+
+//! @brief The skew-Hermitian matrix of the positions of a structurally
+//! symmetric pattern: each position below the main diagonal reads the negated
+//! conjugated stored element of its transposed position.
+//!
+//! @note The main diagonal is stored as any element: its values are not
+//! constrained to be imaginary.
+template <sparsity_pattern auto Pattern>
+  requires sparse_linear_algebra::internal::lists_transposed<Pattern>
+inline constexpr auto skew_hermitian{
+    sparse_linear_algebra::internal::mirrored_pattern<Pattern, true, true,
+                                                      false>()};
+
+//! @brief The Toeplitz matrix of the positions of a pattern: the positions of a
+//! diagonal read the stored element of its first position.
+template <sparsity_pattern auto Pattern>
+inline constexpr auto toeplitz{
+    sparse_linear_algebra::internal::toeplitz_pattern<Pattern>()};
+
+//! @brief The scalar matrix: one stored element on the main diagonal of a
+//! square matrix.
+template <std::size_t Size>
+inline constexpr auto scalar{toeplitz<diagonal<Size>>};
+
+//! @brief The identity matrix: the structural constant one on the main
+//! diagonal of a square matrix, and no stored element.
+template <std::size_t Size>
+inline constexpr auto identity{
+    sparse_linear_algebra::internal::identity_pattern<Size>()};
 
 //! @}
 } // namespace sparse

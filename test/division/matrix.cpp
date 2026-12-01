@@ -32,9 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
 #include <cstddef>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -65,8 +63,7 @@ using literals::operator""_o;
   const sparse_matrix<double, sparse::diagonal<3>> diagonal{2., 4., 0.5};
   const auto columns{band / diagonal};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(columns)>, tridiagonal_matrix>);
+  static_assert(decltype(columns)::structure == tridiagonal_matrix::structure);
   assert((columns.at<0, 0>() == 0.5));
   assert((columns.at<0, 1>() == 0.5));
   assert((columns.at<1, 2>() == 10.));
@@ -91,9 +88,7 @@ using literals::operator""_o;
                                                                  {1., 4.}};
   const auto inverse{identity / lower};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(inverse)>,
-                   sparse_matrix<double, sparse::lower_triangular<2>>>);
+  static_assert(decltype(inverse)::structure == sparse::lower_triangular<2>);
   assert((inverse.at<0, 0>() == 0.5));
   assert((inverse.at<1, 0>() == -0.125));
   assert((inverse.at<1, 1>() == 0.25));
@@ -134,8 +129,7 @@ using literals::operator""_o;
   const tridiagonal_matrix stencil{1., 1., 1., 2., 1., 1., 2.};
   const auto filled{ones / stencil};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(filled)>,
-                             sparse_matrix<double, sparse::dense<3, 3>>>);
+  static_assert(decltype(filled)::structure == sparse::dense<3, 3>);
   assert((filled.at<0, 0>() == 3.));
   assert((filled.at<0, 2>() == 1.));
   assert((filled.at<1, 1>() == 2.));

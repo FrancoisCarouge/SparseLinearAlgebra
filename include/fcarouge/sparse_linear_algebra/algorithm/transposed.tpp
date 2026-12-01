@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -45,9 +46,12 @@ namespace sparse_linear_algebra::internal {
 //! mirrored stored element.
 template <auto Pattern>
 inline constexpr auto transpose_indexes{[] {
-  std::array<std::size_t, Pattern.count> result{};
+  std::array<std::size_t,
+             sparse_linear_algebra::internal::position_count<Pattern>>
+      result{};
 
-  for (std::size_t i{0}; i < Pattern.count; ++i) {
+  for (std::size_t i{0};
+       i < sparse_linear_algebra::internal::position_count<Pattern>; ++i) {
     result[transpose_places<Pattern>[i]] = i;
   }
 
@@ -66,28 +70,46 @@ template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
-  sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
+  if constexpr (sparse_linear_algebra::internal::is_plain<Pattern>) {
+    sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
 
-  // Without a structural zero, the storage is row-major: the transposition is
-  // the arithmetic of the indexes, in the order of the stored elements of the
-  // result, rather than a walk through a table of indexes.
-  if constexpr (Pattern.count == Pattern.rows * Pattern.columns) {
-    for (std::size_t column{0}; column < Pattern.columns; ++column) {
-      for (std::size_t row{0}; row < Pattern.rows; ++row) {
-        result.values[(column * Pattern.rows) + row] =
-            value.values[(row * Pattern.columns) + column];
+    // Without a structural zero, the storage is row-major: the transposition is
+    // the arithmetic of the indexes, in the order of the stored elements of the
+    // result, rather than a walk through a table of indexes.
+    if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
+      for (std::size_t column{0}; column < Pattern.columns; ++column) {
+        for (std::size_t row{0}; row < Pattern.rows; ++row) {
+          result.values[(column * Pattern.rows) + row] =
+              value.values[(row * Pattern.columns) + column];
+        }
+      }
+    } else {
+      constexpr const auto &indexes{
+          sparse_linear_algebra::internal::transpose_indexes<Pattern>};
+
+      for (std::size_t i{0};
+           i < sparse_linear_algebra::internal::position_count<Pattern>; ++i) {
+        result.values[i] = value.values[indexes[i]];
       }
     }
+
+    return result;
   } else {
-    constexpr const auto &indexes{
-        sparse_linear_algebra::internal::transpose_indexes<Pattern>};
-
-    for (std::size_t i{0}; i < Pattern.count; ++i) {
-      result.values[i] = value.values[indexes[i]];
-    }
+    return sparse_linear_algebra::internal::evaluate_unary<
+        sparse::pattern_transpose<Pattern>, true,
+        sparse_linear_algebra::internal::unary::copy>(value, {});
   }
-
-  return result;
+}
+//! @brief Transposition of an expression, evaluated first.
+//!
+//! @complexity That of the evaluation, then linear in the count of stored
+//! elements.
+template <typename Value>
+  requires sparse_linear_algebra::internal::is_expression<Value>
+[[nodiscard]] constexpr auto transposed(const Value &value)
+    -> sparse_matrix<sparse_linear_algebra::internal::element_t<Value>,
+                     sparse::pattern_transpose<Value::structure>> {
+  return transposed(value.eval());
 }
 } // namespace fcarouge
 

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_EQUAL_TO_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -53,39 +54,59 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool {
-  // The same patterns store the same positions at the same indexes.
-  if constexpr (Lhs == Rhs) {
-    for (std::size_t i{0}; i < Lhs.count; ++i) {
-      if (not(lhs.values[i] == rhs.values[i])) {
-        return false;
+  if constexpr (sparse_linear_algebra::internal::is_plain<Lhs> and
+                sparse_linear_algebra::internal::is_plain<Rhs>) {
+    // The same patterns store the same positions at the same indexes.
+    if constexpr (Lhs == Rhs) {
+      for (std::size_t i{0};
+           i < sparse_linear_algebra::internal::position_count<Lhs>; ++i) {
+        if (not(lhs.values[i] == rhs.values[i])) {
+          return false;
+        }
+      }
+    } else {
+      constexpr const auto &table{
+          sparse_linear_algebra::internal::union_terms<Lhs, Rhs>};
+
+      for (const sparse_linear_algebra::internal::term &element : table.both) {
+        if (not(lhs.values[element.lhs] == rhs.values[element.rhs])) {
+          return false;
+        }
+      }
+
+      for (const sparse_linear_algebra::internal::term &element :
+           table.lhs_only) {
+        if (not(lhs.values[element.lhs] == Type{})) {
+          return false;
+        }
+      }
+
+      for (const sparse_linear_algebra::internal::term &element :
+           table.rhs_only) {
+        if (not(Type{} == rhs.values[element.rhs])) {
+          return false;
+        }
       }
     }
+
+    return true;
   } else {
-    constexpr const auto &table{
-        sparse_linear_algebra::internal::union_terms<Lhs, Rhs>};
-
-    for (const sparse_linear_algebra::internal::term &element : table.both) {
-      if (not(lhs.values[element.lhs] == rhs.values[element.rhs])) {
-        return false;
-      }
-    }
-
-    for (const sparse_linear_algebra::internal::term &element :
-         table.lhs_only) {
-      if (not(lhs.values[element.lhs] == Type{})) {
-        return false;
-      }
-    }
-
-    for (const sparse_linear_algebra::internal::term &element :
-         table.rhs_only) {
-      if (not(Type{} == rhs.values[element.rhs])) {
-        return false;
-      }
-    }
+    return sparse_linear_algebra::internal::expand(lhs) ==
+           sparse_linear_algebra::internal::expand(rhs);
   }
-
-  return true;
+}
+//! @brief Equality of matrices of the same shape, an expression among them
+//! evaluated first.
+//!
+//! @complexity That of the evaluations, then linear in the count of stored
+//! elements.
+template <typename Lhs, typename Rhs>
+  requires(sparse_linear_algebra::internal::same_shape<Lhs, Rhs> and
+           sparse_linear_algebra::internal::any_expression<Lhs, Rhs>)
+[[nodiscard]] constexpr auto operator==(const Lhs &lhs, const Rhs &rhs)
+    -> bool {
+  return sparse_linear_algebra::internal::materialize(lhs) ==
+         sparse_linear_algebra::internal::materialize(rhs);
 }
 } // namespace fcarouge
 

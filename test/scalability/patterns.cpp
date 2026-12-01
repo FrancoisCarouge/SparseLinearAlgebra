@@ -31,7 +31,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
-#include <concepts>
 #include <cstddef>
 
 namespace fcarouge::test {
@@ -41,13 +40,13 @@ namespace {
 inline constexpr std::size_t size{100};
 inline constexpr auto wide{sparse::tridiagonal<size>};
 
-static_assert(wide.count == 298);
+static_assert(wide.stored == 298);
 static_assert(sparse::pattern_transpose<wide> == wide);
 static_assert(sparse::pattern_union<wide, sparse::diagonal<size>> == wide);
 static_assert(sparse::pattern_intersection<wide, sparse::diagonal<size>> ==
               sparse::diagonal<size>);
 static_assert(sparse::product_term_count<wide, wide> == 890);
-static_assert(sparse::pattern_product<wide, wide>.count == 494);
+static_assert(sparse::pattern_product<wide, wide>.stored == 494);
 
 //! @test Verifies the transposition and the product of patterns are linear in
 //! their stored elements, not in the elementary products, at the scale of a
@@ -74,7 +73,7 @@ inline constexpr auto square{[] -> auto {
     element = 2.;
   }
 
-  return value * value;
+  return (value * value).eval();
 }()};
 
 static_assert(decltype(square)::structure == sparse::banded<size, size, 2, 2>);
@@ -94,8 +93,8 @@ inline constexpr auto identity{[] -> auto {
   return value;
 }()};
 
-static_assert(std::same_as<decltype(identity * square),
-                           sparse_matrix<double, decltype(square)::structure>>);
+static_assert(decltype(identity * square)::structure ==
+              decltype(square)::structure);
 static_assert(identity * square == square);
 static_assert(square * identity == square);
 

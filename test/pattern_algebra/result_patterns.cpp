@@ -52,75 +52,65 @@ inline constexpr pattern rectangular_transposed{shape<3, 2>, {{0, 1}, {2, 0}}};
 inline constexpr pattern first_element{shape<3, 1>, {{0, 0}}};
 
 //! @test Verifies the sum and the difference store the union of their terms.
-static_assert(
-    std::same_as<decltype(matrix<diagonal<3>>{} + matrix<tridiagonal<3>>{}),
-                 matrix<tridiagonal<3>>>);
-static_assert(
-    std::same_as<decltype(matrix<tridiagonal<3>>{} - matrix<diagonal<3>>{}),
-                 matrix<tridiagonal<3>>>);
-static_assert(std::same_as<decltype(matrix<lower_triangular<3>>{} +
-                                    matrix<upper_triangular<3>>{}),
-                           matrix<dense<3, 3>>>);
-static_assert(
-    std::same_as<decltype(matrix<zero<3, 3>>{} + matrix<diagonal<3>>{}),
-                 matrix<diagonal<3>>>);
+static_assert(decltype(matrix<diagonal<3>>{} +
+                       matrix<tridiagonal<3>>{})::structure == tridiagonal<3>);
+static_assert(decltype(matrix<tridiagonal<3>>{} -
+                       matrix<diagonal<3>>{})::structure == tridiagonal<3>);
+static_assert(decltype(matrix<lower_triangular<3>>{} +
+                       matrix<upper_triangular<3>>{})::structure ==
+              dense<3, 3>);
+static_assert(decltype(matrix<zero<3, 3>>{} +
+                       matrix<diagonal<3>>{})::structure == diagonal<3>);
 
 //! @test Verifies the product stores the structural product of its factors.
-static_assert(
-    std::same_as<decltype(matrix<diagonal<3>>{} * matrix<diagonal<3>>{}),
-                 matrix<diagonal<3>>>);
-static_assert(
-    std::same_as<decltype(matrix<diagonal<3>>{} * matrix<tridiagonal<3>>{}),
-                 matrix<tridiagonal<3>>>);
-static_assert(
-    std::same_as<decltype(matrix<tridiagonal<4>>{} * matrix<tridiagonal<4>>{}),
-                 matrix<banded<4, 4, 2, 2>>>);
-static_assert(std::same_as<decltype(matrix<lower_triangular<3>>{} *
-                                    matrix<lower_triangular<3>>{}),
-                           matrix<lower_triangular<3>>>);
-static_assert(
-    std::same_as<decltype(matrix<zero<3, 3>>{} * matrix<dense<3, 3>>{}),
-                 matrix<zero<3, 3>>>);
+static_assert(decltype(matrix<diagonal<3>>{} *
+                       matrix<diagonal<3>>{})::structure == diagonal<3>);
+static_assert(decltype(matrix<diagonal<3>>{} *
+                       matrix<tridiagonal<3>>{})::structure == tridiagonal<3>);
+static_assert(decltype(matrix<tridiagonal<4>>{} *
+                       matrix<tridiagonal<4>>{})::structure ==
+              banded<4, 4, 2, 2>);
+static_assert(decltype(matrix<lower_triangular<3>>{} *
+                       matrix<lower_triangular<3>>{})::structure ==
+              lower_triangular<3>);
+static_assert(decltype(matrix<zero<3, 3>>{} *
+                       matrix<dense<3, 3>>{})::structure == zero<3, 3>);
 
 //! @test Verifies the transposition transposes the pattern, and the shape.
-static_assert(std::same_as<decltype(transposed(matrix<lower_triangular<3>>{})),
-                           matrix<upper_triangular<3>>>);
-static_assert(std::same_as<decltype(transposed(matrix<rectangular>{})),
-                           matrix<rectangular_transposed>>);
+static_assert(decltype(transposed(matrix<lower_triangular<3>>{}))::structure ==
+              upper_triangular<3>);
+static_assert(decltype(transposed(matrix<rectangular>{}))::structure ==
+              rectangular_transposed);
 
 //! @test Verifies the negation and the scaling keep the pattern.
-static_assert(
-    std::same_as<decltype(-matrix<tridiagonal<3>>{}), matrix<tridiagonal<3>>>);
-static_assert(std::same_as<decltype(matrix<tridiagonal<3>>{} * 2.),
-                           matrix<tridiagonal<3>>>);
-static_assert(std::same_as<decltype(2. * matrix<tridiagonal<3>>{}),
-                           matrix<tridiagonal<3>>>);
-static_assert(std::same_as<decltype(matrix<tridiagonal<3>>{} / 2.),
-                           matrix<tridiagonal<3>>>);
+static_assert(decltype(-matrix<tridiagonal<3>>{})::structure == tridiagonal<3>);
+static_assert(decltype(matrix<tridiagonal<3>>{} * 2.)::structure ==
+              tridiagonal<3>);
+static_assert(decltype(2. * matrix<tridiagonal<3>>{})::structure ==
+              tridiagonal<3>);
+static_assert(decltype(matrix<tridiagonal<3>>{} / 2.)::structure ==
+              tridiagonal<3>);
 
 //! @test Verifies the division by a matrix stores the structural quotient.
-static_assert(
-    std::same_as<decltype(matrix<tridiagonal<3>>{} / matrix<diagonal<3>>{}),
-                 matrix<tridiagonal<3>>>);
-static_assert(std::same_as<decltype(matrix<diagonal<3>>{} /
-                                    matrix<lower_triangular<3>>{}),
-                           matrix<lower_triangular<3>>>);
-static_assert(
-    std::same_as<decltype(matrix<diagonal<3>>{} / matrix<tridiagonal<3>>{}),
-                 matrix<dense<3, 3>>>);
+static_assert(decltype(matrix<tridiagonal<3>>{} /
+                       matrix<diagonal<3>>{})::structure == tridiagonal<3>);
+static_assert(decltype(matrix<diagonal<3>>{} /
+                       matrix<lower_triangular<3>>{})::structure ==
+              lower_triangular<3>);
+static_assert(decltype(matrix<diagonal<3>>{} /
+                       matrix<tridiagonal<3>>{})::structure == dense<3, 3>);
 
 //! @test Verifies a matrix-vector product is sparse when the factors are.
-static_assert(
-    std::same_as<decltype(matrix<diagonal<3>>{} * matrix<first_element>{}),
-                 matrix<first_element>>);
+static_assert(decltype(matrix<diagonal<3>>{} *
+                       matrix<first_element>{})::structure == first_element);
 inline constexpr pattern first_rows{shape<3, 1>, {{0, 0}, {1, 0}}};
-static_assert(
-    std::same_as<decltype(matrix<tridiagonal<3>>{} * matrix<first_element>{}),
-                 matrix<first_rows>>);
+static_assert(decltype(matrix<tridiagonal<3>>{} *
+                       matrix<first_element>{})::structure == first_rows);
 
 //! @test Verifies the element type is kept whatever the pattern.
-static_assert(std::same_as<decltype(sparse_matrix<float, diagonal<3>>{} *
-                                    sparse_matrix<float, dense<3, 3>>{}),
+static_assert(std::same_as<decltype((sparse_matrix<float, diagonal<3>>{} *
+                                     sparse_matrix<float, dense<3, 3>>{})
+                                        .eval()),
                            sparse_matrix<float, dense<3, 3>>>);
 } // namespace
 } // namespace fcarouge::test

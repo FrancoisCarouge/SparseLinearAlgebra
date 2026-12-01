@@ -32,23 +32,58 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MINUS_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MINUS_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
+#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
-namespace fcarouge {
-//! @brief Negation, of the same pattern.
-//!
-//! @complexity Linear in the count of stored elements.
-template <typename Type, sparsity_pattern auto Pattern>
-[[nodiscard]] constexpr auto
-operator-(const sparse_matrix<Type, Pattern> &value)
-    -> sparse_matrix<Type, Pattern> {
-  sparse_matrix<Type, Pattern> result{value};
+namespace fcarouge::sparse_linear_algebra::internal {
+//! @brief The operation of a negation.
+struct negation {
+  //! @brief The structure of the result.
+  template <auto Pattern>
+  static constexpr auto structure{sparse::pattern_negation<Pattern>};
 
-  for (Type &element : result.values) {
-    element = -element;
+  //! @brief The element of a position.
+  template <typename Type>
+  [[nodiscard]] static constexpr auto apply(const Type &element) -> Type {
+    return -element;
   }
 
-  return result;
+  //! @brief Evaluate the operation of a matrix.
+  template <typename Type, auto Pattern>
+  [[nodiscard]] static constexpr auto
+  operator()(const sparse_matrix<Type, Pattern> &value)
+      -> sparse_matrix<Type, sparse::pattern_negation<Pattern>> {
+    if constexpr (is_plain<Pattern>) {
+      sparse_matrix<Type, Pattern> result{value};
+
+      for (Type &element : result.values) {
+        element = -element;
+      }
+
+      return result;
+    } else {
+      return evaluate_unary<sparse::pattern_negation<Pattern>, false,
+                            unary::negation>(value, {});
+    }
+  }
+};
+} // namespace fcarouge::sparse_linear_algebra::internal
+
+namespace fcarouge {
+//! @brief Negation, of the same pattern, its structural constants negated.
+//!
+//! @complexity Linear in the count of stored elements.
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Value>
+  requires sparse_linear_algebra::internal::operand<Value>
+[[nodiscard]] constexpr auto operator-(const Value &value)
+    -> sparse_expression<sparse_linear_algebra::internal::negation, Value> {
+  return sparse_expression<sparse_linear_algebra::internal::negation, Value>{
+      {}, value};
 }
 } // namespace fcarouge
 

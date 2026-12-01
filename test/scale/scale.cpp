@@ -32,8 +32,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -58,8 +56,7 @@ namespace {
   const auto right{value * 2.};
   const auto left{2. * value};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(right)>, tridiagonal_matrix>);
+  static_assert(decltype(right)::structure == tridiagonal_matrix::structure);
   assert((right.at<0, 0>() == 2.));
   assert((right.at<2, 2>() == 14.));
   assert((right.at<0, 2>() == 0.));
@@ -68,8 +65,7 @@ namespace {
   // A factor of zero keeps the pattern.
   const auto none{value * 0.};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(none)>, tridiagonal_matrix>);
+  static_assert(decltype(none)::structure == tridiagonal_matrix::structure);
   assert((none == zero_value));
 
   // A vector.

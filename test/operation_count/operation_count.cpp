@@ -137,6 +137,28 @@ struct total {
 
     return result;
   }
+
+  //! @brief The counts of an expression, of the matrix it evaluates to.
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto multiplications(const Expression &value)
+      -> std::size_t {
+    return multiplications(value.eval());
+  }
+
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto additions(const Expression &value)
+      -> std::size_t {
+    return additions(value.eval());
+  }
+
+  template <typename Expression>
+    requires requires(const Expression &value) { value.eval(); }
+  [[nodiscard]] static consteval auto divisions(const Expression &value)
+      -> std::size_t {
+    return divisions(value.eval());
+  }
 };
 
 //! @brief The operands of the divisions.
@@ -187,13 +209,21 @@ static_assert(total::multiplications(storage<diagonal<32>>{} *
 static_assert(total::multiplications(storage<dense<8, 8>>{} *
                                      storage<dense<8, 8>>{}) == 512);
 
+//! @test Verifies a product adds each elementary product but the first of each
+//! result element, which starts it: no addition to a zero.
+static_assert(total::additions(storage<dense<3, 3>>{} *
+                               storage<dense<3, 3>>{}) == 18);
+static_assert(total::additions(storage<diagonal<3>>{} *
+                               storage<dense<3, 3>>{}) == 0);
+
 //! @test Verifies a product of more elementary products than a product expands
-//! computes exactly the same operations: a multiplication and an addition per
-//! elementary product.
+//! computes exactly the same operations: a multiplication per elementary
+//! product, and an addition per elementary product but the first of each
+//! result element.
 static_assert(total::multiplications(storage<dense<17, 17>>{} *
                                      storage<dense<17, 17>>{}) == 4913);
 static_assert(total::additions(storage<dense<17, 17>>{} *
-                               storage<dense<17, 17>>{}) == 4913);
+                               storage<dense<17, 17>>{}) == 4624);
 
 //! @test Verifies a sum only adds the elements stored by both terms: an element
 //! stored by one term is copied.
@@ -212,6 +242,19 @@ static_assert(total::additions(storage<dense<3, 3>>{} +
 static_assert(total::additions(storage<first_row>{} + storage<last_row>{}) ==
               0);
 
+//! @test Verifies a fused tree of element-wise operations computes exactly the
+//! operations it combines, one at a time: an element stored by one operand only
+//! is copied, or negated, never added to a zero.
+static_assert(sparse_linear_algebra::internal::is_fused<
+              decltype(storage<dense<3, 3>>{} + storage<dense<3, 3>>{} +
+                       storage<tridiagonal<3>>{})>);
+static_assert(total::additions(storage<dense<3, 3>>{} + storage<dense<3, 3>>{} +
+                               storage<tridiagonal<3>>{}) == 16);
+static_assert(total::additions(storage<diagonal<3>>{} -
+                               storage<tridiagonal<3>>{} +
+                               storage<diagonal<3>>{} * counted{.value = 2.}) ==
+              6);
+
 //! @test Verifies the dot product only multiplies the elements stored by both
 //! vectors.
 inline constexpr sparse::pattern sparse_column_pattern{
@@ -222,6 +265,9 @@ inline constexpr sparse::pattern sparse_row_pattern{sparse::shape<1, 4>,
 static_assert(dot(storage<sparse_column_pattern>{},
                   storage<sparse_row_pattern>{})
                   .multiplications == 2);
+static_assert(dot(storage<sparse_column_pattern>{},
+                  storage<sparse_row_pattern>{})
+                  .additions == 1);
 
 //! @test Verifies a division by a denominator of blocks of a single unknown, a
 //! diagonal or a permuted diagonal, only divides each stored element of the
@@ -249,10 +295,12 @@ inline constexpr sparse::pattern first_of_row{sparse::shape<1, 3>, {{0, 0}}};
 
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::lower_triangular<3>>())
+                  .eval()
                   .values[0]
                   .divisions == 1);
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::upper_triangular<3>>())
+                  .eval()
                   .values[1]
                   .multiplications == 1);
 } // namespace

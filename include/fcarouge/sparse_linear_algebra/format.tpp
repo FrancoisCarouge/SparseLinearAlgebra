@@ -40,6 +40,8 @@ For more information, please refer to <https://unlicense.org> */
 
 #if __STDC_HOSTED__
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
@@ -106,6 +108,29 @@ struct std::formatter<fcarouge::sparse_matrix<Type, Pattern>, Char> {
     }
 
     return format_context.out();
+  }
+};
+
+//! @brief Specialization of the standard formatter for an expression: the
+//! format of the matrix it evaluates to.
+template <typename Operation, typename... Operands, typename Char>
+struct std::formatter<fcarouge::sparse_expression<Operation, Operands...>, Char>
+    : std::formatter<
+          fcarouge::sparse_matrix<
+              fcarouge::sparse_linear_algebra::internal::element_t<
+                  fcarouge::sparse_expression<Operation, Operands...>>,
+              fcarouge::sparse_expression<Operation, Operands...>::structure>,
+          Char> {
+  template <typename FormatContext>
+  constexpr auto
+  format(const fcarouge::sparse_expression<Operation, Operands...> &value,
+         FormatContext &format_context) const -> FormatContext::iterator {
+    return std::formatter<
+        fcarouge::sparse_matrix<
+            fcarouge::sparse_linear_algebra::internal::element_t<
+                fcarouge::sparse_expression<Operation, Operands...>>,
+            fcarouge::sparse_expression<Operation, Operands...>::structure>,
+        Char>::format(value.eval(), format_context);
   }
 };
 

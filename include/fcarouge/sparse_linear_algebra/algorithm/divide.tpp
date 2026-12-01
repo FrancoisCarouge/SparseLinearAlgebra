@@ -32,6 +32,8 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -429,6 +431,62 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 
   return result;
 }
+
+//! @brief The operation of a division by a matrix.
+struct quotient {
+  //! @brief The structure of the result.
+  template <auto Lhs, auto Rhs>
+  static constexpr auto structure{sparse::pattern_quotient<Lhs, Rhs>};
+
+  //! @brief Evaluate the operation of two matrices.
+  template <typename Type, auto Lhs, auto Rhs>
+  [[nodiscard]] static constexpr auto
+  operator()(const sparse_matrix<Type, Lhs> &lhs,
+             const sparse_matrix<Type, Rhs> &rhs)
+      -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
+    if constexpr (is_plain<Lhs> and is_plain<Rhs>) {
+      return divide(
+          lhs, rhs,
+          std::make_index_sequence<division_constant_count<Lhs, Rhs>>{});
+    } else {
+      return quotient{}(expand(lhs), expand(rhs));
+    }
+  }
+};
+
+//! @brief The operation of a scaling by the inverse of a divisor.
+template <typename Type> struct scalar_division {
+  //! @brief The divisor.
+  Type divisor;
+
+  //! @brief The structure of the result.
+  template <auto Pattern>
+  static constexpr auto structure{sparse::pattern_scaled<Pattern>};
+
+  //! @brief The element of a position.
+  [[nodiscard]] constexpr auto apply(const Type &element) const -> Type {
+    return element / divisor;
+  }
+
+  //! @brief Evaluate the operation of a matrix.
+  template <auto Pattern>
+  [[nodiscard]] constexpr auto
+  operator()(const sparse_matrix<Type, Pattern> &lhs) const
+      -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
+    if constexpr (is_plain<Pattern>) {
+      sparse_matrix<Type, Pattern> result{lhs};
+
+      for (Type &element : result.values) {
+        element = element / divisor;
+      }
+
+      return result;
+    } else {
+      return evaluate_unary<sparse::pattern_scaled<Pattern>, false,
+                            unary::division>(lhs, divisor);
+    }
+  }
+};
 } // namespace sparse_linear_algebra::internal
 
 //! @brief Matrix division, the quotient `x` of `x * rhs = lhs`, by a square
@@ -455,35 +513,39 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! the result, and in the count of terms coupling the blocks, plus, for each
 //! irreducible block, cubic in its count of unknowns and linear in the count
 //! of rows of the quotient it reaches.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
-           sparse::structural_rank<Rhs> == Rhs.rows)
-[[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
-                                       const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
-  return sparse_linear_algebra::internal::divide(
-      lhs, rhs,
-      std::make_index_sequence<sparse_linear_algebra::internal::
-                                   division_constant_count<Lhs, Rhs>>{});
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Rhs>
+  requires sparse_linear_algebra::internal::divisible<Lhs, Rhs>
+[[nodiscard]] constexpr auto operator/(const Lhs &lhs, const Rhs &rhs)
+    -> sparse_expression<sparse_linear_algebra::internal::quotient, Lhs, Rhs> {
+  return sparse_expression<sparse_linear_algebra::internal::quotient, Lhs, Rhs>{
+      {}, lhs, rhs};
 }
 
-//! @brief Scaling by the inverse of a scalar divisor, of the same pattern.
+//! @brief Scaling by the inverse of a scalar divisor, of the same pattern, or
+//! of the structure of `pattern_scaled`.
 //!
 //! @note A zero divisor leaves every structural zero an exact zero: see the
 //! note on non-finite values.
 //!
 //! @complexity Linear in the count of stored elements.
-template <typename Type, sparsity_pattern auto Pattern>
-[[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
-                                       const std::type_identity_t<Type> &rhs)
-    -> sparse_matrix<Type, Pattern> {
-  sparse_matrix<Type, Pattern> result{lhs};
-
-  for (Type &element : result.values) {
-    element = element / rhs;
-  }
-
-  return result;
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs>
+  requires sparse_linear_algebra::internal::operand<Lhs>
+[[nodiscard]] constexpr auto operator/(
+    const Lhs &lhs,
+    const std::type_identity_t<sparse_linear_algebra::internal::element_t<Lhs>>
+        &rhs)
+    -> sparse_expression<sparse_linear_algebra::internal::scalar_division<
+                             sparse_linear_algebra::internal::element_t<Lhs>>,
+                         Lhs> {
+  return sparse_expression<sparse_linear_algebra::internal::scalar_division<
+                               sparse_linear_algebra::internal::element_t<Lhs>>,
+                           Lhs>{{rhs}, lhs};
 }
 } // namespace fcarouge
 
