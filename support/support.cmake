@@ -49,45 +49,35 @@ if(DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION
   set(IPO_SUPPORTED OFF)
 endif()
 
-# Add a given run-time test.
+# Add a given benchmark.
 #
-# The test passes when its file compiles, links, and runs to completion: its
-# verifications are assertions. The test is named after the backend, the
-# directory it is declared in, and its file name:
-# `sparse_linear_algebra_[<backend>_]<directory>_<name>_pass`.
+# The benchmark's `${SIZE}` placeholder is replaced by its size, and it is a
+# run-time test named `sparse_linear_algebra_<directory>_<name>_<size>_bench`.
 #
-# * NAME The name of the test file without extension.
-# * BACKENDS Optional list of backends to use against the test.
-function(pass NAME)
-  cmake_parse_arguments(PARSE_ARGV 1 TEST "" "" "BACKENDS")
-
+# * NAME The name of the benchmark file without extension.
+# * SIZE The size factor under measurement.
+function(bench NAME SIZE)
   get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
 
-  if(NOT TEST_BACKENDS)
-    set(TEST_BACKENDS "none")
+  set(BENCH_TARGET "sparse_linear_algebra_${CALLER}_${NAME}_${SIZE}_bench")
+
+  configure_file("${NAME}.cpp" "${NAME}_${SIZE}.cpp")
+  add_executable(${BENCH_TARGET}_driver "${NAME}_${SIZE}.cpp")
+  target_link_libraries(
+    ${BENCH_TARGET}_driver
+    PRIVATE
+      slinalg sparse_linear_algebra_realtime sparse_linear_algebra_options
+      nanobench::nanobench)
+  if(IPO_SUPPORTED)
+    set_target_properties(
+      ${BENCH_TARGET}_driver
+      PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
   endif()
-
-  foreach(BACKEND IN LISTS TEST_BACKENDS)
-    if(BACKEND STREQUAL "none")
-      set(TEST_TARGET "sparse_linear_algebra_${CALLER}_${NAME}")
-      set(TEST_BACKEND "")
-    else()
-      set(TEST_TARGET "sparse_linear_algebra_${BACKEND}_${CALLER}_${NAME}")
-      set(TEST_BACKEND "sparse_linear_algebra_${BACKEND}")
-    endif()
-
-    add_executable(${TEST_TARGET}_pass_driver "${NAME}.cpp")
-    target_link_libraries(
-      ${TEST_TARGET}_pass_driver
-      PRIVATE
-        slinalg sparse_linear_algebra_main sparse_linear_algebra_options
-        ${TEST_BACKEND})
-    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
-    add_test(
-      NAME ${TEST_TARGET}_pass
-      COMMAND ${TEST_COMMAND} $<TARGET_FILE:${TEST_TARGET}_pass_driver>)
-  endforeach()
-endfunction(pass)
+  separate_arguments(BENCH_COMMAND UNIX_COMMAND $ENV{COMMAND})
+  add_test(
+    NAME ${BENCH_TARGET}
+    COMMAND ${BENCH_COMMAND} $<TARGET_FILE:${BENCH_TARGET}_driver>)
+endfunction(bench)
 
 # Add a given compile-time-only test.
 #
@@ -190,6 +180,46 @@ function(fail NAME)
   endforeach()
 endfunction(fail)
 
+# Add a given run-time test.
+#
+# The test passes when its file compiles, links, and runs to completion: its
+# verifications are assertions. The test is named after the backend, the
+# directory it is declared in, and its file name:
+# `sparse_linear_algebra_[<backend>_]<directory>_<name>_pass`.
+#
+# * NAME The name of the test file without extension.
+# * BACKENDS Optional list of backends to use against the test.
+function(pass NAME)
+  cmake_parse_arguments(PARSE_ARGV 1 TEST "" "" "BACKENDS")
+
+  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+
+  if(NOT TEST_BACKENDS)
+    set(TEST_BACKENDS "none")
+  endif()
+
+  foreach(BACKEND IN LISTS TEST_BACKENDS)
+    if(BACKEND STREQUAL "none")
+      set(TEST_TARGET "sparse_linear_algebra_${CALLER}_${NAME}")
+      set(TEST_BACKEND "")
+    else()
+      set(TEST_TARGET "sparse_linear_algebra_${BACKEND}_${CALLER}_${NAME}")
+      set(TEST_BACKEND "sparse_linear_algebra_${BACKEND}")
+    endif()
+
+    add_executable(${TEST_TARGET}_pass_driver "${NAME}.cpp")
+    target_link_libraries(
+      ${TEST_TARGET}_pass_driver
+      PRIVATE
+        slinalg sparse_linear_algebra_main sparse_linear_algebra_options
+        ${TEST_BACKEND})
+    separate_arguments(TEST_COMMAND UNIX_COMMAND $ENV{COMMAND})
+    add_test(
+      NAME ${TEST_TARGET}_pass
+      COMMAND ${TEST_COMMAND} $<TARGET_FILE:${TEST_TARGET}_pass_driver>)
+  endforeach()
+endfunction(pass)
+
 # Add a given sample.
 #
 # The sample is a run-time test named `sparse_linear_algebra_sample_<name>`.
@@ -207,33 +237,3 @@ function(sample NAME)
       ${SAMPLE_COMMAND}
       $<TARGET_FILE:sparse_linear_algebra_sample_${NAME}_driver>)
 endfunction(sample)
-
-# Add a given benchmark.
-#
-# The benchmark's `${SIZE}` placeholder is replaced by its size, and it is a
-# run-time test named `sparse_linear_algebra_<directory>_<name>_<size>_bench`.
-#
-# * NAME The name of the benchmark file without extension.
-# * SIZE The size factor under measurement.
-function(bench NAME SIZE)
-  get_filename_component(CALLER "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
-
-  set(BENCH_TARGET "sparse_linear_algebra_${CALLER}_${NAME}_${SIZE}_bench")
-
-  configure_file("${NAME}.cpp" "${NAME}_${SIZE}.cpp")
-  add_executable(${BENCH_TARGET}_driver "${NAME}_${SIZE}.cpp")
-  target_link_libraries(
-    ${BENCH_TARGET}_driver
-    PRIVATE
-      slinalg sparse_linear_algebra_realtime sparse_linear_algebra_options
-      nanobench::nanobench)
-  if(IPO_SUPPORTED)
-    set_target_properties(
-      ${BENCH_TARGET}_driver
-      PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
-  endif()
-  separate_arguments(BENCH_COMMAND UNIX_COMMAND $ENV{COMMAND})
-  add_test(
-    NAME ${BENCH_TARGET}
-    COMMAND ${BENCH_COMMAND} $<TARGET_FILE:${BENCH_TARGET}_driver>)
-endfunction(bench)
