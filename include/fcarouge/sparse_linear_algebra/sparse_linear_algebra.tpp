@@ -77,7 +77,8 @@ sparse_matrix<Type, Pattern>::operator[](std::size_t row,
   if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
     return values[(row * Pattern.columns) + column];
   } else {
-    const std::size_t index{Pattern.index_of(row, column)};
+    const std::size_t index{
+        sparse_linear_algebra::internal::index_of<Pattern>(row, column)};
 
     return index == sparse::absent ? Type{} : values[index];
   }

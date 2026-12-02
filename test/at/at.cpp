@@ -84,6 +84,10 @@ namespace {
   assert(trace == 6.);
   assert(others == 0.);
 
+  // A run-time position outside a matrix of structural zeros reads as one.
+  assert((value[3, 0] == 0.));
+  assert((value[0, 3] == 0.));
+
   // A stored element is a reference, a structural zero or a run-time position
   // a value, of a modifiable matrix or not.
   const diagonal_matrix constant{value};
