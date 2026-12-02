@@ -33,44 +33,10 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-//! @test Verifies the library compiles for a freestanding implementation,
-//! where the compiler supports one.
+//! @test Verifies the freestanding tests compile for a freestanding
+//! implementation, where the compiler supports one.
 #ifndef _MSC_VER
 static_assert(__STDC_HOSTED__ == 0);
 #endif
-
-using literals::operator""_o;
-
-using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
-
-inline constexpr band_matrix band{1., 2., 3., 4., 5., 6., 7.};
-
-//! @test Verifies the operations without a hosted implementation, the
-//! square root's included.
-static_assert((band + band).at<0, 1>() == 4.);
-static_assert((band - (band * 2.)).at<0, 1>() == -2.);
-static_assert((-band).at<0, 1>() == -2.);
-static_assert((band * band).at<1, 1>() == 52.);
-static_assert((2. * band).at<2, 2>() == 14.);
-static_assert((band / 2.).at<0, 1>() == 1.);
-static_assert((band / sparse_matrix<double, sparse::diagonal<3>>{2., 4., 0.5})
-                  .at<1, 2>() == 10.);
-static_assert((sparse_matrix<double, sparse::diagonal<3>>{1., 1., 1.} /
-               band_matrix{1., 1., 1., 2., 1., 1., 2.})
-                  .at<0, 0>() == 3.);
-static_assert(transposed(band).at<1, 0>() == 2.);
-static_assert(band == band_matrix{1., 2., 3., 4., 5., 6., 7.});
-static_assert(matrix_one_norm(band) == 12.);
-static_assert(matrix_inf_norm(band) == 13.);
-inline constexpr sparse::pattern anti_diagonal_pattern{sparse::shape<2, 2>,
-                                                       {{0, 1}, {1, 0}}};
-
-static_assert(matrix_frob_norm(sparse_matrix<double, anti_diagonal_pattern>{
-                  3., 4.}) == 5.);
-static_assert(dot(sparse_matrix<double, sparse::dense<2, 1>>{3., 4.},
-                  sparse_matrix<double, sparse::dense<1, 2>>{3., 4.}) == 25.);
-static_assert(band_matrix{{1., 2., 0_o},           //
-                          {3., 4., 5.},            //
-                          {0_o, 6., 7.}} == band); //
 } // namespace
 } // namespace fcarouge::test
