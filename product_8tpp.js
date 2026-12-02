@@ -9,6 +9,7 @@ var product_8tpp =
     [ "fcarouge::sparse_linear_algebra::internal::row_product", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6a13db8ca763e55e71f3000e8b0a571e", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_fold_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a35caa9462c0379023cc902ac29420336", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_fold_term_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a52354c9751451152f2df21def771fe2a", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::product_term_starts", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a61e00cabad14da141099cabb3f3af509", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_terms", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415", null ],
     [ "fcarouge::sparse_linear_algebra::internal::unrolled_term_limit", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a92764c97516df80a7a6acb2e8cdbe442", null ]
 ];

@@ -13,6 +13,7 @@ var searchData=
   ['product_5ffold_5fterm_5fcount_10',['product_fold_term_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a52354c9751451152f2df21def771fe2a',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['product_5fposition_5fcount_11',['product_position_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#af128f589c6ce61202cf6dede7f8a46d1',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['product_5fterm_5fcount_12',['product_term_count',['../namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e',1,'fcarouge::sparse']]],
-  ['product_5fterms_13',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['projection_14',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['product_5fterm_5fstarts_13',['product_term_starts',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a61e00cabad14da141099cabb3f3af509',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['product_5fterms_14',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['projection_15',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]]
 ];

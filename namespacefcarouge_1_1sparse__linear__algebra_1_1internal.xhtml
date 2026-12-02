@@ -183,7 +183,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a2be98ff5a73861a2f01940999cb12398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a run of elementary products of a dot product to a partial sum.  <br /></td></tr>
 <tr class="memitem:a98744a66b47c2bb28445161a9fcc4371" id="r_a98744a66b47c2bb28445161a9fcc4371"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </td></tr>
 <tr class="memitem:a98744a66b47c2bb28445161a9fcc4371 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a98744a66b47c2bb28445161a9fcc4371">dot_product</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; Type</td></tr>
-<tr class="memdesc:a98744a66b47c2bb28445161a9fcc4371"><td class="mdescLeft">&#160;</td><td class="mdescRight">A dot product, the sum of all its elementary products from zero.  <br /></td></tr>
+<tr class="memdesc:a98744a66b47c2bb28445161a9fcc4371"><td class="mdescLeft">&#160;</td><td class="mdescRight">A dot product, the sum of all its elementary products from the first, or a positive zero without any.  <br /></td></tr>
 <tr class="memitem:aa1e43045da4eca8246889671e17649fa" id="r_aa1e43045da4eca8246889671e17649fa"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... Terms&gt; </td></tr>
 <tr class="memitem:aa1e43045da4eca8246889671e17649fa template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#aa1e43045da4eca8246889671e17649fa">product_fold</a> (<a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt; &amp;result, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms)</td></tr>
 <tr class="memdesc:aa1e43045da4eca8246889671e17649fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulate a run of elementary products into their result elements.  <br /></td></tr>
@@ -290,6 +290,9 @@ Variables</h2></td></tr>
 <tr class="memitem:aba40f2cfd04875adc022c8d799bae415" id="r_aba40f2cfd04875adc022c8d799bae415"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
 <tr class="memitem:aba40f2cfd04875adc022c8d799bae415 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aba40f2cfd04875adc022c8d799bae415">product_terms</a></td></tr>
 <tr class="memdesc:aba40f2cfd04875adc022c8d799bae415"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elementary products of a matrix product, grouped by result element, in the order of the stored elements of the left factor within each group.  <br /></td></tr>
+<tr class="memitem:a61e00cabad14da141099cabb3f3af509" id="r_a61e00cabad14da141099cabb3f3af509"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
+<tr class="memitem:a61e00cabad14da141099cabb3f3af509 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a61e00cabad14da141099cabb3f3af509">product_term_starts</a></td></tr>
+<tr class="memdesc:a61e00cabad14da141099cabb3f3af509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether each elementary product of a matrix product, in the order of its table, is the first of its result element, which it starts rather than adds to.  <br /></td></tr>
 <tr class="memitem:a35caa9462c0379023cc902ac29420336" id="r_a35caa9462c0379023cc902ac29420336"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs&gt; </td></tr>
 <tr class="memitem:a35caa9462c0379023cc902ac29420336 template"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a35caa9462c0379023cc902ac29420336">product_fold_count</a></td></tr>
 <tr class="memdesc:a35caa9462c0379023cc902ac29420336"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of fold expressions expanding the elementary products of a matrix product.  <br /></td></tr>
@@ -1301,26 +1304,35 @@ template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... 
 </div><div class="memdoc">
 
 <p>Add a run of elementary products of a dot product to a partial sum. </p>
-<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory. The products add to the partial sum in the order of the stored elements. </p>
+<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory. The products add to the partial sum in the order of the stored elements; the first run starts the sum with its first product, and ignores the partial sum. </p>
 
-<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00069">69</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   73</span>            {</div>
-<div class="line"><span class="lineno">   74</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#a88c2d25e777e6730b2b1b20c342c2584">dot_terms&lt;Lhs, Rhs&gt;</a>};</div>
-<div class="line"><span class="lineno">   77</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#ab29c044c7041cca53f5b6dbf705a5e03">sum</a> + ... +</div>
-<div class="line"><span class="lineno">   80</span>          (lhs.values[table[first + Terms].lhs] *</div>
-<div class="line"><span class="lineno">   81</span>           rhs.values[table[first + Terms].rhs]));</div>
-<div class="line"><span class="lineno">   82</span>}</div>
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00071">71</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   75</span>            {</div>
+<div class="line"><span class="lineno">   76</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#a88c2d25e777e6730b2b1b20c342c2584">dot_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">   79</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
+<div class="line"><span class="lineno">   80</span> </div>
+<div class="line"><span class="lineno">   81</span>  <span class="comment">// The first product starts the sum: no addition to a zero, which would turn</span></div>
+<div class="line"><span class="lineno">   82</span>  <span class="comment">// a negative zero product into a positive zero.</span></div>
+<div class="line"><span class="lineno">   83</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (Fold == 0) {</div>
+<div class="line"><span class="lineno">   84</span>    <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#ab29c044c7041cca53f5b6dbf705a5e03">sum</a>);</div>
+<div class="line"><span class="lineno">   85</span> </div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">return</span> (... + (lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">   87</span>                   rhs.values[table[first + Terms].rhs]));</div>
+<div class="line"><span class="lineno">   88</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordflow">return</span> (<a class="code hl_variable" href="#ab29c044c7041cca53f5b6dbf705a5e03">sum</a> + ... +</div>
+<div class="line"><span class="lineno">   90</span>            (lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">   91</span>             rhs.values[table[first + Terms].rhs]));</div>
+<div class="line"><span class="lineno">   92</span>  }</div>
+<div class="line"><span class="lineno">   93</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a88c2d25e777e6730b2b1b20c342c2584"><div class="ttname"><a href="#a88c2d25e777e6730b2b1b20c342c2584">fcarouge::sparse_linear_algebra::internal::dot_terms</a></div><div class="ttdeci">constexpr auto dot_terms</div><div class="ttdoc">The elementary products of the dot product of two vectors, of the same size and of any orientation.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00566">utility.hpp:566</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a916c5fe6220ce11555ba59cd64e3a1a2"><div class="ttname"><a href="#a916c5fe6220ce11555ba59cd64e3a1a2">fcarouge::sparse_linear_algebra::internal::fold_size</a></div><div class="ttdeci">constexpr std::size_t fold_size</div><div class="ttdoc">The most elementary products a fold expression expands.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00469">utility.hpp:469</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ab29c044c7041cca53f5b6dbf705a5e03"><div class="ttname"><a href="#ab29c044c7041cca53f5b6dbf705a5e03">fcarouge::sparse_linear_algebra::internal::sum</a></div><div class="ttdeci">constexpr auto sum</div><div class="ttdoc">The sum of the elements stored by both terms.</div><div class="ttdef"><b>Definition</b> <a href="add_8tpp_source.xhtml#l00045">add.tpp:45</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00566">dot_terms</a>, <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">sum</a>.</p>
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00566">dot_terms</a>, <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">sum</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -1370,27 +1382,27 @@ template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>A dot product, the sum of all its elementary products from zero. </p>
+<p>A dot product, the sum of all its elementary products from the first, or a positive zero without any. </p>
 
-<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00086">86</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   89</span>            {</div>
-<div class="line"><span class="lineno">   90</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
-<div class="line"><span class="lineno">   91</span> </div>
-<div class="line"><span class="lineno">   92</span>  Type result{};</div>
-<div class="line"><span class="lineno">   93</span> </div>
-<div class="line"><span class="lineno">   94</span>  ((result = <a class="code hl_function" href="#a2be98ff5a73861a2f01940999cb12398">dot_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
-<div class="line"><span class="lineno">   95</span>        result, lhs, rhs,</div>
-<div class="line"><span class="lineno">   96</span>        std::make_index_sequence&lt;<a class="code hl_variable" href="#abda46351e2236c70ba12ade8717632a3">dot_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{})),</div>
-<div class="line"><span class="lineno">   97</span>   ...);</div>
-<div class="line"><span class="lineno">   98</span> </div>
-<div class="line"><span class="lineno">   99</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  100</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a2be98ff5a73861a2f01940999cb12398"><div class="ttname"><a href="#a2be98ff5a73861a2f01940999cb12398">fcarouge::sparse_linear_algebra::internal::dot_fold</a></div><div class="ttdeci">constexpr auto dot_fold(const Type &amp;sum, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms) -&gt; Type</div><div class="ttdoc">Add a run of elementary products of a dot product to a partial sum.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00069">dot.tpp:69</a></div></div>
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00098">98</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  101</span>            {</div>
+<div class="line"><span class="lineno">  102</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
+<div class="line"><span class="lineno">  103</span> </div>
+<div class="line"><span class="lineno">  104</span>  Type result{};</div>
+<div class="line"><span class="lineno">  105</span> </div>
+<div class="line"><span class="lineno">  106</span>  ((result = <a class="code hl_function" href="#a2be98ff5a73861a2f01940999cb12398">dot_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
+<div class="line"><span class="lineno">  107</span>        result, lhs, rhs,</div>
+<div class="line"><span class="lineno">  108</span>        std::make_index_sequence&lt;<a class="code hl_variable" href="#abda46351e2236c70ba12ade8717632a3">dot_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{})),</div>
+<div class="line"><span class="lineno">  109</span>   ...);</div>
+<div class="line"><span class="lineno">  110</span> </div>
+<div class="line"><span class="lineno">  111</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  112</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a2be98ff5a73861a2f01940999cb12398"><div class="ttname"><a href="#a2be98ff5a73861a2f01940999cb12398">fcarouge::sparse_linear_algebra::internal::dot_fold</a></div><div class="ttdeci">constexpr auto dot_fold(const Type &amp;sum, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms) -&gt; Type</div><div class="ttdoc">Add a run of elementary products of a dot product to a partial sum.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00071">dot.tpp:71</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_abda46351e2236c70ba12ade8717632a3"><div class="ttname"><a href="#abda46351e2236c70ba12ade8717632a3">fcarouge::sparse_linear_algebra::internal::dot_fold_term_count</a></div><div class="ttdeci">constexpr std::size_t dot_fold_term_count</div><div class="ttdoc">The count of elementary products of a fold expression of a dot product.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00059">dot.tpp:59</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00059">dot_fold_term_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00059">dot_fold_term_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00114">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00134">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -1803,25 +1815,25 @@ template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
 
 <p>A matrix product, of all its elementary products. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00179">179</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  182</span>                                                            {</div>
-<div class="line"><span class="lineno">  183</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
-<div class="line"><span class="lineno">  184</span> </div>
-<div class="line"><span class="lineno">  185</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;</a>&gt; result;</div>
-<div class="line"><span class="lineno">  186</span> </div>
-<div class="line"><span class="lineno">  187</span>  (<a class="code hl_function" href="#aa1e43045da4eca8246889671e17649fa">product_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
-<div class="line"><span class="lineno">  188</span>       result, lhs, rhs,</div>
-<div class="line"><span class="lineno">  189</span>       std::make_index_sequence&lt;<a class="code hl_variable" href="#a52354c9751451152f2df21def771fe2a">product_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{}),</div>
-<div class="line"><span class="lineno">  190</span>   ...);</div>
-<div class="line"><span class="lineno">  191</span> </div>
-<div class="line"><span class="lineno">  192</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  193</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a52354c9751451152f2df21def771fe2a"><div class="ttname"><a href="#a52354c9751451152f2df21def771fe2a">fcarouge::sparse_linear_algebra::internal::product_fold_term_count</a></div><div class="ttdeci">constexpr std::size_t product_fold_term_count</div><div class="ttdoc">The count of elementary products of a fold expression of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00096">product.tpp:96</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aa1e43045da4eca8246889671e17649fa"><div class="ttname"><a href="#aa1e43045da4eca8246889671e17649fa">fcarouge::sparse_linear_algebra::internal::product_fold</a></div><div class="ttdeci">constexpr void product_fold(sparse_matrix&lt; Type, sparse::pattern_product&lt; Lhs, Rhs &gt; &gt; &amp;result, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms)</div><div class="ttdoc">Accumulate a run of elementary products into their result elements.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00108">product.tpp:108</a></div></div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00209">209</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  212</span>                                                            {</div>
+<div class="line"><span class="lineno">  213</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(folds);</div>
+<div class="line"><span class="lineno">  214</span> </div>
+<div class="line"><span class="lineno">  215</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;</a>&gt; result;</div>
+<div class="line"><span class="lineno">  216</span> </div>
+<div class="line"><span class="lineno">  217</span>  (<a class="code hl_function" href="#aa1e43045da4eca8246889671e17649fa">product_fold&lt;Lhs, Rhs, Folds&gt;</a>(</div>
+<div class="line"><span class="lineno">  218</span>       result, lhs, rhs,</div>
+<div class="line"><span class="lineno">  219</span>       std::make_index_sequence&lt;<a class="code hl_variable" href="#a52354c9751451152f2df21def771fe2a">product_fold_term_count&lt;Lhs, Rhs, Folds&gt;</a>&gt;{}),</div>
+<div class="line"><span class="lineno">  220</span>   ...);</div>
+<div class="line"><span class="lineno">  221</span> </div>
+<div class="line"><span class="lineno">  222</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  223</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a52354c9751451152f2df21def771fe2a"><div class="ttname"><a href="#a52354c9751451152f2df21def771fe2a">fcarouge::sparse_linear_algebra::internal::product_fold_term_count</a></div><div class="ttdeci">constexpr std::size_t product_fold_term_count</div><div class="ttdoc">The count of elementary products of a fold expression of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00112">product.tpp:112</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aa1e43045da4eca8246889671e17649fa"><div class="ttname"><a href="#aa1e43045da4eca8246889671e17649fa">fcarouge::sparse_linear_algebra::internal::product_fold</a></div><div class="ttdeci">constexpr void product_fold(sparse_matrix&lt; Type, sparse::pattern_product&lt; Lhs, Rhs &gt; &gt; &amp;result, const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Terms... &gt; terms)</div><div class="ttdoc">Accumulate a run of elementary products into their result elements.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00126">product.tpp:126</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00096">product_fold_term_count</a>.</p>
+<p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00209">product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00112">product_fold_term_count</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00237">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00209">product()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
@@ -1877,25 +1889,30 @@ template&lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type, std::size_t... 
 </div><div class="memdoc">
 
 <p>Accumulate a run of elementary products into their result elements. </p>
-<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory: the compilers keep the result elements in registers. The products accumulate into the zero-initialized result in the order of the table. </p>
+<p>Each elementary product is a separate expression of compile-time indexes, rather than a loop over a table of indexes loaded from memory: the compilers keep the result elements in registers. The first product of a result element starts it, and the others accumulate into it, in the order of the table: no addition to a zero, which would turn a negative zero product into a positive zero. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00108">108</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  111</span>                                                {</div>
-<div class="line"><span class="lineno">  112</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
-<div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#aba40f2cfd04875adc022c8d799bae415">product_terms&lt;Lhs, Rhs&gt;</a>};</div>
-<div class="line"><span class="lineno">  115</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
-<div class="line"><span class="lineno">  116</span> </div>
-<div class="line"><span class="lineno">  117</span>  ((result.values[table[first + Terms].result] +=</div>
-<div class="line"><span class="lineno">  118</span>    lhs.values[table[first + Terms].lhs] *</div>
-<div class="line"><span class="lineno">  119</span>    rhs.values[table[first + Terms].rhs]),</div>
-<div class="line"><span class="lineno">  120</span>   ...);</div>
-<div class="line"><span class="lineno">  121</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00126">126</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>                                                {</div>
+<div class="line"><span class="lineno">  130</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(terms);</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#aba40f2cfd04875adc022c8d799bae415">product_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  133</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;starts{<a class="code hl_variable" href="#a61e00cabad14da141099cabb3f3af509">product_term_starts&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  134</span>  <span class="keyword">constexpr</span> std::size_t first{Fold * <a class="code hl_variable" href="#a916c5fe6220ce11555ba59cd64e3a1a2">fold_size</a>};</div>
+<div class="line"><span class="lineno">  135</span> </div>
+<div class="line"><span class="lineno">  136</span>  ((starts[first + Terms] ? result.values[table[first + Terms].result] =</div>
+<div class="line"><span class="lineno">  137</span>                                lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">  138</span>                                rhs.values[table[first + Terms].rhs]</div>
+<div class="line"><span class="lineno">  139</span>                          : result.values[table[first + Terms].result] +=</div>
+<div class="line"><span class="lineno">  140</span>                            lhs.values[table[first + Terms].lhs] *</div>
+<div class="line"><span class="lineno">  141</span>                            rhs.values[table[first + Terms].rhs]),</div>
+<div class="line"><span class="lineno">  142</span>   ...);</div>
+<div class="line"><span class="lineno">  143</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a61e00cabad14da141099cabb3f3af509"><div class="ttname"><a href="#a61e00cabad14da141099cabb3f3af509">fcarouge::sparse_linear_algebra::internal::product_term_starts</a></div><div class="ttdeci">constexpr auto product_term_starts</div><div class="ttdoc">Whether each elementary product of a matrix product, in the order of its table, is the first of its r...</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00091">product.tpp:91</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aba40f2cfd04875adc022c8d799bae415"><div class="ttname"><a href="#aba40f2cfd04875adc022c8d799bae415">fcarouge::sparse_linear_algebra::internal::product_terms</a></div><div class="ttdeci">constexpr auto product_terms</div><div class="ttdoc">The elementary products of a matrix product, grouped by result element, in the order of the stored el...</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00050">product.tpp:50</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00050">product_terms</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00469">fold_size</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>, <a class="el" href="product_8tpp_source.xhtml#l00091">product_term_starts</a>, and <a class="el" href="product_8tpp_source.xhtml#l00050">product_terms</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00209">product()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
@@ -2135,43 +2152,51 @@ template&lt;auto Lhs, auto Rhs, typename Type&gt; </div>
 </div><div class="memdoc">
 
 <p>A matrix product, of all its elementary products, accumulated a row of the result at a time. </p>
-<p>For each row of the left factor, each stored element scales the row of the right factor it selects into an accumulator of a row of the result, whose stored elements are then gathered, and the accumulator cleared. The products accumulate into each result element in the order of the stored elements of the left factor, the order of the expanded products: both compute the same values. The compile-time tables are the row bounds of the patterns, linear in their stored elements, rather than the elementary products. </p>
+<p>For each row of the left factor, each stored element scales the row of the right factor it selects into an accumulator of a row of the result, whose stored elements are then gathered. The first product of a result element starts its accumulator, the others accumulate into it, in the order of the stored elements of the left factor, the order of the expanded products: both compute the same values. The compile-time tables are the row bounds of the patterns, linear in their stored elements, rather than the elementary products. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00146">146</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  148</span>                                                            {</div>
-<div class="line"><span class="lineno">  149</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> result_pattern{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product&lt;Lhs, Rhs&gt;</a>};</div>
-<div class="line"><span class="lineno">  150</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;lhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Lhs&gt;</a>};</div>
-<div class="line"><span class="lineno">  151</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Rhs&gt;</a>};</div>
-<div class="line"><span class="lineno">  152</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;result_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;result_pattern&gt;</a>};</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>  sparse_matrix&lt;Type, result_pattern&gt; result;</div>
-<div class="line"><span class="lineno">  155</span>  std::array&lt;Type, column_count&lt;Rhs&gt;&gt; accumulator{};</div>
-<div class="line"><span class="lineno">  156</span> </div>
-<div class="line"><span class="lineno">  157</span>  <span class="keywordflow">for</span> (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</div>
-<div class="line"><span class="lineno">  158</span>    <span class="keywordflow">for</span> (std::size_t i{lhs_bounds[row]}; i &lt; lhs_bounds[row + 1]; ++i) {</div>
-<div class="line"><span class="lineno">  159</span>      <span class="keyword">const</span> std::size_t inner{Lhs.positions[i].column};</div>
-<div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>      <span class="keywordflow">for</span> (std::size_t j{rhs_bounds[inner]}; j &lt; rhs_bounds[inner + 1]; ++j) {</div>
-<div class="line"><span class="lineno">  162</span>        accumulator[Rhs.positions[j].column] += <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.values[i] * <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[j];</div>
-<div class="line"><span class="lineno">  163</span>      }</div>
-<div class="line"><span class="lineno">  164</span>    }</div>
-<div class="line"><span class="lineno">  165</span> </div>
-<div class="line"><span class="lineno">  166</span>    <span class="keywordflow">for</span> (std::size_t k{result_bounds[row]}; k &lt; result_bounds[row + 1]; ++k) {</div>
-<div class="line"><span class="lineno">  167</span>      Type &amp;element{accumulator[result_pattern.positions[k].column]};</div>
-<div class="line"><span class="lineno">  168</span> </div>
-<div class="line"><span class="lineno">  169</span>      result.values[k] = element;</div>
-<div class="line"><span class="lineno">  170</span>      element = Type{};</div>
-<div class="line"><span class="lineno">  171</span>    }</div>
-<div class="line"><span class="lineno">  172</span>  }</div>
-<div class="line"><span class="lineno">  173</span> </div>
-<div class="line"><span class="lineno">  174</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  175</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00168">168</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>                                                            {</div>
+<div class="line"><span class="lineno">  171</span>  <span class="keyword">constexpr</span> <span class="keyword">auto</span> result_pattern{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  172</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;lhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Lhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  173</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">  174</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;result_bounds{<a class="code hl_variable" href="#a9af356b554c67eca0ded2fcbc40c50e2">row_bounds&lt;result_pattern&gt;</a>};</div>
+<div class="line"><span class="lineno">  175</span> </div>
+<div class="line"><span class="lineno">  176</span>  sparse_matrix&lt;Type, result_pattern&gt; result;</div>
+<div class="line"><span class="lineno">  177</span>  std::array&lt;Type, column_count&lt;Rhs&gt;&gt; accumulator{};</div>
+<div class="line"><span class="lineno">  178</span>  std::array&lt;bool, column_count&lt;Rhs&gt;&gt; started{};</div>
+<div class="line"><span class="lineno">  179</span> </div>
+<div class="line"><span class="lineno">  180</span>  <span class="keywordflow">for</span> (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</div>
+<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">for</span> (std::size_t i{lhs_bounds[row]}; i &lt; lhs_bounds[row + 1]; ++i) {</div>
+<div class="line"><span class="lineno">  182</span>      <span class="keyword">const</span> std::size_t inner{Lhs.positions[i].column};</div>
+<div class="line"><span class="lineno">  183</span> </div>
+<div class="line"><span class="lineno">  184</span>      <span class="keywordflow">for</span> (std::size_t j{rhs_bounds[inner]}; j &lt; rhs_bounds[inner + 1]; ++j) {</div>
+<div class="line"><span class="lineno">  185</span>        <span class="keyword">const</span> std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{Rhs.positions[j].column};</div>
+<div class="line"><span class="lineno">  186</span> </div>
+<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">if</span> (started[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]) {</div>
+<div class="line"><span class="lineno">  188</span>          accumulator[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] += <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.values[i] * <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[j];</div>
+<div class="line"><span class="lineno">  189</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  190</span>          accumulator[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] = <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.values[i] * <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.values[j];</div>
+<div class="line"><span class="lineno">  191</span>          started[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  192</span>        }</div>
+<div class="line"><span class="lineno">  193</span>      }</div>
+<div class="line"><span class="lineno">  194</span>    }</div>
+<div class="line"><span class="lineno">  195</span> </div>
+<div class="line"><span class="lineno">  196</span>    <span class="keywordflow">for</span> (std::size_t k{result_bounds[row]}; k &lt; result_bounds[row + 1]; ++k) {</div>
+<div class="line"><span class="lineno">  197</span>      <span class="keyword">const</span> std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{result_pattern.positions[k].column};</div>
+<div class="line"><span class="lineno">  198</span> </div>
+<div class="line"><span class="lineno">  199</span>      result.values[k] = accumulator[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>];</div>
+<div class="line"><span class="lineno">  200</span>      started[<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>] = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  201</span>    }</div>
+<div class="line"><span class="lineno">  202</span>  }</div>
+<div class="line"><span class="lineno">  203</span> </div>
+<div class="line"><span class="lineno">  204</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  205</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9af356b554c67eca0ded2fcbc40c50e2"><div class="ttname"><a href="#a9af356b554c67eca0ded2fcbc40c50e2">fcarouge::sparse_linear_algebra::internal::row_bounds</a></div><div class="ttdeci">constexpr auto row_bounds</div><div class="ttdoc">For each row of a pattern, the index of its first stored element, then the count of stored elements: ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00200">utility.hpp:200</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a22a974884952de8722771dca7f79a808"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">fcarouge::sparse::pattern_product</a></div><div class="ttdeci">constexpr auto pattern_product</div><div class="ttdoc">The structural pattern of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="pattern__algebra_8hpp_source.xhtml#l00087">pattern_algebra.hpp:87</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="utility_8hpp_source.xhtml#l00200">row_bounds</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
+<p class="reference">References <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00087">fcarouge::sparse::pattern_product</a>, <a class="el" href="utility_8hpp_source.xhtml#l00200">row_bounds</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00237">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
@@ -3039,7 +3064,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00053">53</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00114">fcarouge::dot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00134">fcarouge::dot()</a>.</p>
 
 </div>
 </div>
@@ -3072,7 +3097,7 @@ template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00059">59</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00086">dot_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 
 </div>
 </div>
@@ -3131,7 +3156,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00566">566</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>.</p>
 
 </div>
 </div>
@@ -3220,7 +3245,7 @@ template&lt;std::size_t Count&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00469">469</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>.</p>
 
 </div>
 </div>
@@ -3516,9 +3541,9 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 </div><!-- fragment -->
 <p>The count of fold expressions expanding the elementary products of a matrix product. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00090">90</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00106">106</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00237">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>
@@ -3548,9 +3573,9 @@ template&lt;auto Lhs, auto Rhs, std::size_t Fold&gt; </div>
 </div><!-- fragment -->
 <p>The count of elementary products of a fold expression of a matrix product. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00096">96</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00112">112</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00179">product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00209">product()</a>.</p>
 
 </div>
 </div>
@@ -3593,6 +3618,47 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 </div>
 </div>
+<a id="a61e00cabad14da141099cabb3f3af509" name="a61e00cabad14da141099cabb3f3af509"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61e00cabad14da141099cabb3f3af509">&#9670;&#160;</a></span>product_term_starts</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Lhs, auto Rhs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::product_term_starts</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    [] -&gt; std::array&lt;bool, sparse::product_term_count&lt;Lhs, Rhs&gt;&gt; {</div>
+<div class="line">      <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{<a class="code hl_variable" href="#aba40f2cfd04875adc022c8d799bae415">product_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line">      std::array&lt;bool, sparse::product_term_count&lt;Lhs, Rhs&gt;&gt; result{};</div>
+<div class="line"> </div>
+<div class="line">      <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; sparse::product_term_count&lt;Lhs, Rhs&gt;; ++i) {</div>
+<div class="line">        result[i] = i == 0 || table[i - 1].result != table[i].result;</div>
+<div class="line">      }</div>
+<div class="line"> </div>
+<div class="line">      <span class="keywordflow">return</span> result;</div>
+<div class="line">    }()}</div>
+</div><!-- fragment -->
+<p>Whether each elementary product of a matrix product, in the order of its table, is the first of its result element, which it starts rather than adds to. </p>
+
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00091">91</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>.</p>
+
+</div>
+</div>
 <a id="aba40f2cfd04875adc022c8d799bae415" name="aba40f2cfd04875adc022c8d799bae415"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aba40f2cfd04875adc022c8d799bae415">&#9670;&#160;</a></span>product_terms</h2>
 
@@ -3619,7 +3685,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00108">product_fold()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>.</p>
 
 </div>
 </div>
@@ -3736,7 +3802,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00200">200</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00052">fcarouge::matrix_inf_norm()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00146">row_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00052">fcarouge::matrix_inf_norm()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
 
 </div>
 </div>
@@ -3944,7 +4010,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00045">45</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00069">dot_fold()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00063">fcarouge::operator+()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00063">fcarouge::operator+()</a>.</p>
 
 </div>
 </div>
@@ -4134,9 +4200,9 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <p>The most elementary products a matrix product expands at compile time, beyond which it accumulates them in a loop. </p>
 <p>The expanded products keep the small products in registers, where a loop over the stored elements is several times slower. Each expanded product is an expression of its own, and the compilers' time and memory grow with them: beyond a few thousand, their cost bounds the size of the products a program can compile, while the loop's run time catches up with the expanded products'. </p>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00132">132</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00154">154</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00207">fcarouge::operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00237">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>

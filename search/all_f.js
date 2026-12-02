@@ -39,9 +39,10 @@ var searchData=
   ['product_5fposition_5fcount_36',['product_position_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#af128f589c6ce61202cf6dede7f8a46d1',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['product_5fpositions_37',['product_positions',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa0cbb4510404c25455aeb381500f59cc',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['product_5fterm_5fcount_38',['product_term_count',['../namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e',1,'fcarouge::sparse']]],
-  ['product_5fterms_39',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['projection_40',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['projects_41',['Projects',['../index.xhtml#projects',1,'']]],
-  ['public_20api_42',['Public API',['../index.xhtml#public-api',1,'']]],
-  ['pull_20request_20merge_20checklist_43',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]]
+  ['product_5fterm_5fstarts_39',['product_term_starts',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a61e00cabad14da141099cabb3f3af509',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['product_5fterms_40',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['projection_41',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['projects_42',['Projects',['../index.xhtml#projects',1,'']]],
+  ['public_20api_43',['Public API',['../index.xhtml#public-api',1,'']]],
+  ['pull_20request_20merge_20checklist_44',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]]
 ];

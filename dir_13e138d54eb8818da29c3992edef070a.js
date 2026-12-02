@@ -25,6 +25,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "realtime", "dir_6551254a9123a96f73e2a3621bf6a249.xhtml", "dir_6551254a9123a96f73e2a3621bf6a249" ],
     [ "scalability", "dir_96a4d4b38bff376d7b59a7e6df724bbf.xhtml", "dir_96a4d4b38bff376d7b59a7e6df724bbf" ],
     [ "scale", "dir_c79a22093641195bc122213b64dc8191.xhtml", "dir_c79a22093641195bc122213b64dc8191" ],
+    [ "signed_zero", "dir_60cfd04fceeab4ee16bcb63d5aad25a7.xhtml", "dir_60cfd04fceeab4ee16bcb63d5aad25a7" ],
     [ "singleton", "dir_c64b12997833ffd6e4bac3c52dca7506.xhtml", "dir_c64b12997833ffd6e4bac3c52dca7506" ],
     [ "square_root", "dir_0346ca29b66e17e55fd1a5a0ce22d724.xhtml", "dir_0346ca29b66e17e55fd1a5a0ce22d724" ],
     [ "storage", "dir_8725bce45677786186d9828f11232b57.xhtml", "dir_8725bce45677786186d9828f11232b57" ],
