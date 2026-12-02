@@ -8,6 +8,7 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 
 - Requires CMake 4.5, up from 4.3.
 - A sum of elementary products, of a matrix or a dot product, starts at its first product rather than adding it to a zero: a negative zero product stays a negative zero, and each result element takes an addition fewer.
+- The one norm of a pattern with structural zeros, and a run-time read of an element, take less flash: their run-time code reads only the columns and the row bounds of the pattern, never the pattern itself. A run-time read searches the row of the element only.
 
 ## [0.2.0] - 2026-11-27
 

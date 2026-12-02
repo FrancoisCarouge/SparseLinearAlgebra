@@ -162,8 +162,8 @@ inline constexpr std::size_t unrolled_term_limit{4096};
 //! element starts its accumulator, the others accumulate into it, in the order
 //! of the stored elements of the left factor, the order of the expanded
 //! products: both compute the same values. The compile-time tables are the row
-//! bounds of the patterns, linear in their stored elements, rather than the
-//! elementary products.
+//! bounds and the columns of the patterns, linear in their stored elements,
+//! rather than the elementary products.
 template <auto Lhs, auto Rhs, typename Type>
 [[nodiscard]] constexpr auto row_product(const sparse_matrix<Type, Lhs> &lhs,
                                          const sparse_matrix<Type, Rhs> &rhs)
@@ -172,6 +172,9 @@ template <auto Lhs, auto Rhs, typename Type>
   constexpr const auto &lhs_bounds{row_bounds<Lhs>};
   constexpr const auto &rhs_bounds{row_bounds<Rhs>};
   constexpr const auto &result_bounds{row_bounds<result_pattern>};
+  constexpr const auto &lhs_columns{columns_table<Lhs>};
+  constexpr const auto &rhs_columns{columns_table<Rhs>};
+  constexpr const auto &result_columns{columns_table<result_pattern>};
 
   sparse_matrix<Type, result_pattern> result;
   std::array<Type, column_count<Rhs>> accumulator{};
@@ -179,10 +182,10 @@ template <auto Lhs, auto Rhs, typename Type>
 
   for (std::size_t row{0}; row < Lhs.rows; ++row) {
     for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
-      const std::size_t inner{Lhs.positions[i].column};
+      const std::size_t inner{lhs_columns[i]};
 
       for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
-        const std::size_t column{Rhs.positions[j].column};
+        const std::size_t column{rhs_columns[j]};
 
         if (started[column]) {
           accumulator[column] += lhs.values[i] * rhs.values[j];
@@ -194,7 +197,7 @@ template <auto Lhs, auto Rhs, typename Type>
     }
 
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
-      const std::size_t column{result_pattern.positions[k].column};
+      const std::size_t column{result_columns[k]};
 
       result.values[k] = accumulator[column];
       started[column] = false;

@@ -208,6 +208,70 @@ inline constexpr auto row_bounds{
       return result;
     }()};
 
+//! @brief The count of stored positions of a pattern.
+//!
+//! @details Named, for CppCheck, which misparses a member access in a template
+//! argument list.
+template <auto Pattern>
+inline constexpr std::size_t position_count{Pattern.count};
+
+//! @brief The column of each stored element of a pattern, a table of its own.
+//!
+//! @details A run-time read of a member of a pattern, a template parameter
+//! object, places the whole object in the program's data: its shape, its count,
+//! and every position, rows and columns. The run-time code reads the tables it
+//! needs instead, the columns here and the row bounds, never the pattern.
+template <auto Pattern>
+inline constexpr auto columns_table{[] {
+  std::array<std::size_t, position_count<Pattern>> result{};
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    result[i] = Pattern.positions[i].column;
+  }
+
+  return result;
+}()};
+
+//! @brief The index of the stored element at a run-time position, or `absent`
+//! for a structural zero or a position outside the matrix: a binary search of
+//! the columns of its row, of the tables, not of the pattern.
+//!
+//! @complexity Logarithmic in the count of stored elements of the row.
+template <auto Pattern>
+[[nodiscard]] constexpr auto index_of(std::size_t row, std::size_t column)
+    -> std::size_t {
+  if constexpr (position_count<Pattern> == 0) {
+    static_cast<void>(row);
+    static_cast<void>(column);
+
+    return sparse::absent;
+  } else {
+    constexpr const auto &bounds{row_bounds<Pattern>};
+    constexpr const auto &columns{columns_table<Pattern>};
+
+    if (row >= Pattern.rows) {
+      return sparse::absent;
+    }
+
+    const std::size_t end{bounds[row + 1]};
+    std::size_t first{bounds[row]};
+    std::size_t size{end - first};
+
+    while (size > 0) {
+      const std::size_t half{size / 2};
+
+      if (columns[first + half] < column) {
+        first += half + 1;
+        size -= half + 1;
+      } else {
+        size = half;
+      }
+    }
+
+    return first < end and columns[first] == column ? first : sparse::absent;
+  }
+}
+
 //! @brief The storage of a matrix, and its construction from every row.
 //!
 //! @details A base of the matrix: the parameters of the construction from every
