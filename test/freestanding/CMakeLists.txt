@@ -29,4 +29,17 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+build("addition" BACKENDS "freestanding")
+build("constructor" BACKENDS "freestanding")
+build("division" BACKENDS "freestanding")
+build("dot" BACKENDS "freestanding")
+build("equal_to" BACKENDS "freestanding")
 build("freestanding" BACKENDS "freestanding")
+build("matrix_frob_norm" BACKENDS "freestanding")
+build("matrix_inf_norm" BACKENDS "freestanding")
+build("matrix_one_norm" BACKENDS "freestanding")
+build("minus" BACKENDS "freestanding")
+build("multiplication" BACKENDS "freestanding")
+build("scale" BACKENDS "freestanding")
+build("subtraction" BACKENDS "freestanding")
+build("transposed" BACKENDS "freestanding")
