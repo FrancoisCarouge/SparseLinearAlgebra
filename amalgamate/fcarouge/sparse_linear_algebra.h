@@ -595,6 +595,70 @@ inline constexpr auto row_bounds{
       return result;
     }()};
 
+//! @brief The count of stored positions of a pattern.
+//!
+//! @details Named, for CppCheck, which misparses a member access in a template
+//! argument list.
+template <auto Pattern>
+inline constexpr std::size_t position_count{Pattern.count};
+
+//! @brief The column of each stored element of a pattern, a table of its own.
+//!
+//! @details A run-time read of a member of a pattern, a template parameter
+//! object, places the whole object in the program's data: its shape, its count,
+//! and every position, rows and columns. The run-time code reads the tables it
+//! needs instead, the columns here and the row bounds, never the pattern.
+template <auto Pattern>
+inline constexpr auto columns_table{[] {
+  std::array<std::size_t, position_count<Pattern>> result{};
+
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+    result[i] = Pattern.positions[i].column;
+  }
+
+  return result;
+}()};
+
+//! @brief The index of the stored element at a run-time position, or `absent`
+//! for a structural zero or a position outside the matrix: a binary search of
+//! the columns of its row, of the tables, not of the pattern.
+//!
+//! @complexity Logarithmic in the count of stored elements of the row.
+template <auto Pattern>
+[[nodiscard]] constexpr auto index_of(std::size_t row, std::size_t column)
+    -> std::size_t {
+  if constexpr (position_count<Pattern> == 0) {
+    static_cast<void>(row);
+    static_cast<void>(column);
+
+    return sparse::absent;
+  } else {
+    constexpr const auto &bounds{row_bounds<Pattern>};
+    constexpr const auto &columns{columns_table<Pattern>};
+
+    if (row >= Pattern.rows) {
+      return sparse::absent;
+    }
+
+    const std::size_t end{bounds[row + 1]};
+    std::size_t first{bounds[row]};
+    std::size_t size{end - first};
+
+    while (size > 0) {
+      const std::size_t half{size / 2};
+
+      if (columns[first + half] < column) {
+        first += half + 1;
+        size -= half + 1;
+      } else {
+        size = half;
+      }
+    }
+
+    return first < end and columns[first] == column ? first : sparse::absent;
+  }
+}
+
 //! @brief The storage of a matrix, and its construction from every row.
 //!
 //! @details A base of the matrix: the parameters of the construction from every
@@ -1653,8 +1717,8 @@ public:
   //! @param row The row of the element.
   //! @param column The column of the element.
   //!
-  //! @complexity Logarithmic in the count of stored elements. Constant
-  //! without a structural zero.
+  //! @complexity Logarithmic in the count of stored elements of the row.
+  //! Constant without a structural zero.
   [[nodiscard]] constexpr auto operator[](std::size_t row,
                                           std::size_t column) const -> Type;
 
@@ -2617,8 +2681,11 @@ matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
       }
     }
   } else {
+    constexpr const auto &columns{
+        sparse_linear_algebra::internal::columns_table<Pattern>};
+
     for (std::size_t i{0}; i < Pattern.count; ++i) {
-      sums[Pattern.positions[i].column] +=
+      sums[columns[i]] +=
           sparse_linear_algebra::internal::absolute(value.values[i]);
     }
   }
@@ -2791,8 +2858,8 @@ inline constexpr std::size_t unrolled_term_limit{4096};
 //! element starts its accumulator, the others accumulate into it, in the order
 //! of the stored elements of the left factor, the order of the expanded
 //! products: both compute the same values. The compile-time tables are the row
-//! bounds of the patterns, linear in their stored elements, rather than the
-//! elementary products.
+//! bounds and the columns of the patterns, linear in their stored elements,
+//! rather than the elementary products.
 template <auto Lhs, auto Rhs, typename Type>
 [[nodiscard]] constexpr auto row_product(const sparse_matrix<Type, Lhs> &lhs,
                                          const sparse_matrix<Type, Rhs> &rhs)
@@ -2801,6 +2868,9 @@ template <auto Lhs, auto Rhs, typename Type>
   constexpr const auto &lhs_bounds{row_bounds<Lhs>};
   constexpr const auto &rhs_bounds{row_bounds<Rhs>};
   constexpr const auto &result_bounds{row_bounds<result_pattern>};
+  constexpr const auto &lhs_columns{columns_table<Lhs>};
+  constexpr const auto &rhs_columns{columns_table<Rhs>};
+  constexpr const auto &result_columns{columns_table<result_pattern>};
 
   sparse_matrix<Type, result_pattern> result;
   std::array<Type, column_count<Rhs>> accumulator{};
@@ -2808,10 +2878,10 @@ template <auto Lhs, auto Rhs, typename Type>
 
   for (std::size_t row{0}; row < Lhs.rows; ++row) {
     for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
-      const std::size_t inner{Lhs.positions[i].column};
+      const std::size_t inner{lhs_columns[i]};
 
       for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
-        const std::size_t column{Rhs.positions[j].column};
+        const std::size_t column{rhs_columns[j]};
 
         if (started[column]) {
           accumulator[column] += lhs.values[i] * rhs.values[j];
@@ -2823,7 +2893,7 @@ template <auto Lhs, auto Rhs, typename Type>
     }
 
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
-      const std::size_t column{result_pattern.positions[k].column};
+      const std::size_t column{result_columns[k]};
 
       result.values[k] = accumulator[column];
       started[column] = false;
@@ -3175,7 +3245,8 @@ sparse_matrix<Type, Pattern>::operator[](std::size_t row,
   if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
     return values[(row * Pattern.columns) + column];
   } else {
-    const std::size_t index{Pattern.index_of(row, column)};
+    const std::size_t index{
+        sparse_linear_algebra::internal::index_of<Pattern>(row, column)};
 
     return index == sparse::absent ? Type{} : values[index];
   }
