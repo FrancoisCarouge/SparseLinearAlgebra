@@ -7,6 +7,5 @@ var searchData=
   ['negated_4',['negated',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a427caa882f559c65fb474ca85059f0f1',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}']]],
   ['negation_5',['negation',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a80a9c999679ea896e70af624be78df2d',1,'fcarouge::sparse_linear_algebra::internal::negation'],['../configuration_8cpp.xhtml#a8c0b14671bb13634fe5f9d134482eaaa',1,'negation(const matrix &amp;value) -&gt; const matrix *:&#160;configuration.cpp']]],
   ['non_5ffinite_2ecpp_6',['non_finite.cpp',['../non__finite_8cpp.xhtml',1,'']]],
-  ['not_5fa_5fnumber_5froot_7',['not_a_number_root',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02square__root_8cpp_03.xhtml#a9bb5e0a740ee88ebdc63e0be5186753e',1,'fcarouge::test::anonymous_namespace{square_root.cpp}']]],
-  ['notes_8',['Notes',['../index.xhtml#notes',1,'']]]
+  ['not_5fa_5fnumber_5froot_7',['not_a_number_root',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02square__root_8cpp_03.xhtml#a9bb5e0a740ee88ebdc63e0be5186753e',1,'fcarouge::test::anonymous_namespace{square_root.cpp}']]]
 ];

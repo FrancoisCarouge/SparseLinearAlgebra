@@ -55,6 +55,7 @@ var menudata={children:[
 {text:"c",url:"namespacemembers_func.xhtml#index_c"},
 {text:"d",url:"namespacemembers_func.xhtml#index_d"},
 {text:"e",url:"namespacemembers_func.xhtml#index_e"},
+{text:"i",url:"namespacemembers_func.xhtml#index_i"},
 {text:"m",url:"namespacemembers_func.xhtml#index_m"},
 {text:"o",url:"namespacemembers_func.xhtml#index_o"},
 {text:"p",url:"namespacemembers_func.xhtml#index_p"},
