@@ -2,7 +2,7 @@ var searchData=
 [
   ['scalar_2ecpp_0',['scalar.cpp',['../scalar_8cpp.xhtml',1,'']]],
   ['scalar_5ftype_5ffail_2ecpp_1',['scalar_type_fail.cpp',['../scalar__type__fail_8cpp.xhtml',1,'']]],
-  ['scale_2ecpp_2',['scale.cpp',['../scale_8cpp.xhtml',1,'']]],
+  ['scale_2ecpp_2',['scale.cpp',['../freestanding_2scale_8cpp.xhtml',1,'(Global Namespace)'],['../scale_2scale_8cpp.xhtml',1,'(Global Namespace)']]],
   ['security_2emd_3',['SECURITY.md',['../_s_e_c_u_r_i_t_y_8md.xhtml',1,'']]],
   ['shape_5ffail_2ecpp_4',['shape_fail.cpp',['../addition_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../equal__to_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2shape__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['signed_5fzero_2ecpp_5',['signed_zero.cpp',['../signed__zero_8cpp.xhtml',1,'']]],
@@ -18,5 +18,5 @@ var searchData=
   ['square_5froot_2ecpp_15',['square_root.cpp',['../square__root_8cpp.xhtml',1,'']]],
   ['structural_5fzero_5ffail_2ecpp_16',['structural_zero_fail.cpp',['../structural__zero__fail_8cpp.xhtml',1,'']]],
   ['subtract_2etpp_17',['subtract.tpp',['../subtract_8tpp.xhtml',1,'']]],
-  ['subtraction_2ecpp_18',['subtraction.cpp',['../subtraction_8cpp.xhtml',1,'']]]
+  ['subtraction_2ecpp_18',['subtraction.cpp',['../freestanding_2subtraction_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2subtraction_8cpp.xhtml',1,'(Global Namespace)']]]
 ];

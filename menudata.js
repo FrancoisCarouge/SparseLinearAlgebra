@@ -83,7 +83,17 @@ var menudata={children:[
 {text:"v",url:"namespacemembers_vars_v.xhtml#index_v"},
 {text:"w",url:"namespacemembers_vars_w.xhtml#index_w"},
 {text:"z",url:"namespacemembers_vars_z.xhtml#index_z"}]},
-{text:"Typedefs",url:"namespacemembers_type.xhtml"}]}]},
+{text:"Typedefs",url:"namespacemembers_type.xhtml",children:[
+{text:"b",url:"namespacemembers_type.xhtml#index_b"},
+{text:"c",url:"namespacemembers_type.xhtml#index_c"},
+{text:"d",url:"namespacemembers_type.xhtml#index_d"},
+{text:"e",url:"namespacemembers_type.xhtml#index_e"},
+{text:"m",url:"namespacemembers_type.xhtml#index_m"},
+{text:"p",url:"namespacemembers_type.xhtml#index_p"},
+{text:"q",url:"namespacemembers_type.xhtml#index_q"},
+{text:"r",url:"namespacemembers_type.xhtml#index_r"},
+{text:"s",url:"namespacemembers_type.xhtml#index_s"},
+{text:"t",url:"namespacemembers_type.xhtml#index_t"}]}]}]},
 {text:"Concepts",url:"concepts.xhtml"},
 {text:"Classes",url:"annotated.xhtml",children:[
 {text:"Class List",url:"annotated.xhtml"},

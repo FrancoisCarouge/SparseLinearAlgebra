@@ -10,7 +10,7 @@ var searchData=
   ['enforcement_7',['Enforcement',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#enforcement',1,'']]],
   ['enter_5fcomponent_8',['enter_component',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6568827e87d652e67f2c7e999927bb2d',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['equal_5fto_9',['equal_to',['../configuration_8cpp.xhtml#a0bb23bb6a37b38d397c0f1710a350a28',1,'configuration.cpp']]],
-  ['equal_5fto_2ecpp_10',['equal_to.cpp',['../equal__to_8cpp.xhtml',1,'']]],
+  ['equal_5fto_2ecpp_10',['equal_to.cpp',['../equal__to_2equal__to_8cpp.xhtml',1,'(Global Namespace)'],['../freestanding_2equal__to_8cpp.xhtml',1,'(Global Namespace)']]],
   ['equal_5fto_2etpp_11',['equal_to.tpp',['../equal__to_8tpp.xhtml',1,'']]],
   ['every_12',['every',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5aa93548197b24d28510de50033fbf86',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['exponent_13',['exponent',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02square__root_8cpp_03.xhtml#a473c45984fc30195a87dfbff700c63ae',1,'fcarouge::test::anonymous_namespace{square_root.cpp}']]]

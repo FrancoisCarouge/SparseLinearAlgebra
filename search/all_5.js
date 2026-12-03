@@ -39,7 +39,7 @@ var searchData=
   ['constant_5freadable_5fat_36',['constant_readable_at',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1constant__readable__at.xhtml',1,'fcarouge::test::anonymous_namespace{access.cpp}']]],
   ['constant_5fvelocity_2ecpp_37',['constant_velocity.cpp',['../constant__velocity_8cpp.xhtml',1,'']]],
   ['construction_2ecpp_38',['construction.cpp',['../construction_8cpp.xhtml',1,'']]],
-  ['constructor_2ecpp_39',['constructor.cpp',['../constructor_8cpp.xhtml',1,'']]],
+  ['constructor_2ecpp_39',['constructor.cpp',['../constructor_2constructor_8cpp.xhtml',1,'(Global Namespace)'],['../freestanding_2constructor_8cpp.xhtml',1,'(Global Namespace)']]],
   ['consulting_40',['Commercial Support &amp;amp; Consulting',['../index.xhtml#commercial-support--consulting',1,'']]],
   ['contributing_20to_20sparselinearalgebra_41',['Contributing to SparseLinearAlgebra',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml',1,'']]],
   ['contributing_2emd_42',['CONTRIBUTING.md',['../_c_o_n_t_r_i_b_u_t_i_n_g_8md.xhtml',1,'']]],

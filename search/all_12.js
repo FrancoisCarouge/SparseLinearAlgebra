@@ -6,7 +6,7 @@ var searchData=
   ['scalar_5fdivision_3',['scalar_division',['../configuration_8cpp.xhtml#a2156a9465edee17ac79928c00ce24c17',1,'configuration.cpp']]],
   ['scalar_5ftype_5ffail_2ecpp_4',['scalar_type_fail.cpp',['../scalar__type__fail_8cpp.xhtml',1,'']]],
   ['scale_5',['scale',['../configuration_8cpp.xhtml#a2513d1cbee320444567bfacf7266eab1',1,'configuration.cpp']]],
-  ['scale_2ecpp_6',['scale.cpp',['../scale_8cpp.xhtml',1,'']]],
+  ['scale_2ecpp_6',['scale.cpp',['../freestanding_2scale_8cpp.xhtml',1,'(Global Namespace)'],['../scale_2scale_8cpp.xhtml',1,'(Global Namespace)']]],
   ['scaled_7',['scaled',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a67ed2f01627622a09ffbceb2cb5dc854',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}']]],
   ['scope_8',['Scope',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#scope',1,'']]],
   ['second_5frow_9',['second_row',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5ec7eebfa3dfd55c6c50739c14d71845',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
@@ -73,7 +73,7 @@ var searchData=
   ['structure_70',['structure',['../classfcarouge_1_1sparse__matrix.xhtml#acf6f8835abf3fab8e1e175e4367b7c29',1,'fcarouge::sparse_matrix::structure'],['../namespacefcarouge_1_1benchmark.xhtml#ac86df8b775ffab8f205befd3cf38e03e',1,'fcarouge::benchmark::structure']]],
   ['subtract_2etpp_71',['subtract.tpp',['../subtract_8tpp.xhtml',1,'']]],
   ['subtraction_72',['subtraction',['../configuration_8cpp.xhtml#a73e81d01177b8c543af44984cbf69a65',1,'configuration.cpp']]],
-  ['subtraction_2ecpp_73',['subtraction.cpp',['../subtraction_8cpp.xhtml',1,'']]],
+  ['subtraction_2ecpp_73',['subtraction.cpp',['../freestanding_2subtraction_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2subtraction_8cpp.xhtml',1,'(Global Namespace)']]],
   ['sum_74',['sum',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab29c044c7041cca53f5b6dbf705a5e03',1,'fcarouge::sparse_linear_algebra::internal::sum'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a00aaee662629cd65f44a55c9478795ae',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}::sum'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02element__wise_8cpp_03.xhtml#aed5e1fa1f5861c648921722204451fbd',1,'fcarouge::test::anonymous_namespace{element_wise.cpp}::sum']]],
   ['support_20consulting_75',['Commercial Support &amp;amp; Consulting',['../index.xhtml#commercial-support--consulting',1,'']]],
   ['supported_20versions_76',['Supported Versions',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_s_e_c_u_r_i_t_y.xhtml#supported-versions',1,'']]]

@@ -117,11 +117,57 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:add22476d807d4132261a388641a2fe2c" id="r_add22476d807d4132261a388641a2fe2c"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#add22476d807d4132261a388641a2fe2c">band_matrix</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a4878f89526272a6edbf9099732f4a690">sparse::tridiagonal</a>&lt;3&gt;&gt;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:ab9f036e6f013ec7a15db23c57017521e" id="r_ab9f036e6f013ec7a15db23c57017521e"><td class="memItemLeft">constexpr <a class="el" href="#add22476d807d4132261a388641a2fe2c">band_matrix</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab9f036e6f013ec7a15db23c57017521e">band</a> {1., 2., 3., 4., 5., 6., 7.}</td></tr>
 <tr class="memitem:ad849cc4c1efc5284632e64d84f87bde2" id="r_ad849cc4c1efc5284632e64d84f87bde2"><td class="memItemLeft">const auto&#160;</td><td class="memItemRight"><a class="el" href="#ad849cc4c1efc5284632e64d84f87bde2">test</a></td></tr>
 </table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="add22476d807d4132261a388641a2fe2c" name="add22476d807d4132261a388641a2fe2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add22476d807d4132261a388641a2fe2c">&#9670;&#160;</a></span>band_matrix</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{matrix_one_norm.cpp}::band_matrix = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a4878f89526272a6edbf9099732f4a690">sparse::tridiagonal</a>&lt;3&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="freestanding_2matrix__one__norm_8cpp_source.xhtml#l00036">36</a> of file <a class="el" href="freestanding_2matrix__one__norm_8cpp_source.xhtml">matrix_one_norm.cpp</a>.</p>
+
+</div>
+</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ab9f036e6f013ec7a15db23c57017521e" name="ab9f036e6f013ec7a15db23c57017521e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9f036e6f013ec7a15db23c57017521e">&#9670;&#160;</a></span>band</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#add22476d807d4132261a388641a2fe2c">band_matrix</a> fcarouge::test::anonymous_namespace{matrix_one_norm.cpp}::band {1., 2., 3., 4., 5., 6., 7.}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="freestanding_2matrix__one__norm_8cpp_source.xhtml#l00038">38</a> of file <a class="el" href="freestanding_2matrix__one__norm_8cpp_source.xhtml">matrix_one_norm.cpp</a>.</p>
+
+</div>
+</div>
 <a id="ad849cc4c1efc5284632e64d84f87bde2" name="ad849cc4c1efc5284632e64d84f87bde2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad849cc4c1efc5284632e64d84f87bde2">&#9670;&#160;</a></span>test</h2>
 
@@ -133,9 +179,9 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000057">Test</a></b></dt><dd>Verifies the one norm, the largest absolute column sum. The operands discriminate a wrong implementation: negative elements for an absolute value, a non-square matrix for a row and column mix-up, a row vector for a vector norm special case, a position shared between rows and columns. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000069">Test</a></b></dt><dd>Verifies the one norm, the largest absolute column sum. The operands discriminate a wrong implementation: negative elements for an absolute value, a non-square matrix for a row and column mix-up, a row vector for a vector norm special case, a position shared between rows and columns. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__one__norm_8cpp_source.xhtml#l00042">42</a> of file <a class="el" href="matrix__one__norm_8cpp_source.xhtml">matrix_one_norm.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix__one__norm_2matrix__one__norm_8cpp_source.xhtml#l00042">42</a> of file <a class="el" href="matrix__one__norm_2matrix__one__norm_8cpp_source.xhtml">matrix_one_norm.cpp</a>.</p>
 
 </div>
 </div>
