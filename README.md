@@ -309,13 +309,13 @@ The library serves fixed-size computations whose structure is known at compile t
 
 In theory there is no difference between theory and practice, while in practice there is. The following engineering tradeoffs have been selected for this library implementation:
 
-- The sparsity pattern is structural and fixed at compile time: its indexes, the result patterns, and the terms of each operation cost no run-time storage nor lookup, at the cost of compile time, and of elements cancelling out at run time staying stored.
+- The sparsity pattern is structural and fixed at compile time: its indexes, the result patterns, and the terms of each operation are computed at compile time, into no storage per matrix but constant tables the run-time code walks, at the cost of compile time, and of elements cancelling out at run time staying stored.
 - A structural zero is never computed: unlike a dense computation, a non-finite operand does not propagate through it, and `0 * infinity` is not a not-a-number value.
 - A sum of elementary products, of a matrix or a dot product, starts at its first product rather than at a zero: a negative zero product stays a negative zero, and no addition is spent on the zero. `std::linalg::dot`, as the reference BLAS, adds its products to `T{}` instead, and a sum of negative zero products is a positive zero there. A sum of no product is a positive zero, as the IEEE 754 reduction operations of no term (§9.4).
 - An element stored by one term only of a sum is copied, and of the right term only of a difference negated: a zero element keeps its sign, or flips it, where a dense computation adds it to, or subtracts it from, a positive zero.
 - A matrix converts implicitly only to a pattern storing all of its positions, never to a narrower one, which could lose an element. Matrices of different element types do not mix: a conversion is the user's decision.
 - A matrix division eliminates each irreducible diagonal block of its denominator densely, with partial pivoting, a structural zero taking part as a zero: a diagonal or a triangular denominator computes no structural zero.
-- The library is freestanding: no hosted-only standard header, no exception, no run-time type information, and no memory allocation. At compile time and on a freestanding implementation, the Frobenius norm uses its own square root, not guaranteed identical to the last digit to `std::sqrt`.
+- The library is freestanding, as its freestanding and bare-metal Cortex-M4 builds verify: no hosted-only standard header on a freestanding implementation, no exception, no run-time type information, and no memory allocation. At compile time and on a freestanding implementation, the Frobenius norm uses its own square root, not guaranteed identical to the last digit to `std::sqrt`.
 - The compile-time cost suits up to about ten thousand stored elements: the pattern operations and a dense product are verified at 100 x 100. A division by an irreducible denominator fills a dense quotient, verified up to a 48 x 48 tridiagonal denominator.
 
 ### Roadmap & Vision
