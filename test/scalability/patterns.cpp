@@ -59,6 +59,14 @@ static_assert(sparse::product_term_count<full, full> == size * size * size);
 static_assert(sparse::pattern_product<full, full> == full);
 static_assert(sparse::pattern_product<wide, full> == full);
 
+//! @test Verifies the inclusion and the structural symmetry of patterns are
+//! linear in their stored elements at the scale of a dense pattern.
+static_assert(sparse::is_subset_of<wide, full>);
+static_assert(not sparse::is_subset_of<full, wide>);
+static_assert(sparse::is_structurally_symmetric<full>);
+static_assert(
+    not sparse::is_structurally_symmetric<sparse::lower_triangular<size>>);
+
 //! @test Verifies a matrix of that scale only stores its elements.
 using matrix_type = sparse_matrix<double, wide>;
 

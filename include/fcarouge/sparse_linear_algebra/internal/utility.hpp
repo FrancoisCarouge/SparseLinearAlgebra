@@ -312,21 +312,23 @@ template <std::size_t Capacity> struct position_list {
 
 //! @brief The pattern of the positions of a list.
 //!
-//! @details The list is in row-major order: the construction of the pattern
-//! verifies it in linear time.
+//! @details The list is in strictly ascending row-major order, by
+//! construction: the pattern is constructed from sorted positions, not
+//! verified again.
 template <std::size_t Rows, std::size_t Columns, auto List>
 [[nodiscard]] consteval auto to_pattern()
     -> sparse::pattern<Rows, Columns, List.size> {
   if constexpr (List.size == 0) {
     return sparse::pattern{sparse::shape<Rows, Columns>};
   } else {
-    sparse::position items[List.size]{};
+    std::array<sparse::position, List.size> items{};
 
     for (std::size_t i{0}; i < List.size; ++i) {
       items[i] = List.items[i];
     }
 
-    return sparse::pattern{sparse::shape<Rows, Columns>, items};
+    return sparse::pattern<Rows, Columns, List.size>{
+        sparse::shape<Rows, Columns>, sorted_positions, items};
   }
 }
 
@@ -403,6 +405,52 @@ template <auto Pattern> [[nodiscard]] consteval auto transpose_positions() {
 
   return list;
 }
+
+//! @brief Whether a pattern stores every position of another, of the same
+//! shape.
+//!
+//! @details A merge of the positions, linear rather than a lookup each, and
+//! without constructing their intersection.
+template <auto Outer, auto Inner>
+inline constexpr bool lists_positions{[] -> bool {
+  std::size_t j{0};
+
+  for (std::size_t i{0}; i < Inner.count; ++i) {
+    while ((j < Outer.count) && (Outer.positions[j] < Inner.positions[i])) {
+      ++j;
+    }
+
+    if ((j == Outer.count) || (Outer.positions[j] != Inner.positions[i])) {
+      return false;
+    }
+  }
+
+  return true;
+}()};
+
+//! @brief Whether a pattern is square and stores the transposed position of
+//! each of its positions.
+//!
+//! @details Each position is compared to the one at the index of its
+//! transposed position: the pattern equals its transposition. Linear, without
+//! constructing the transposed pattern.
+template <auto Pattern>
+inline constexpr bool lists_transposed{[] -> bool {
+  if (Pattern.rows != Pattern.columns) {
+    return false;
+  }
+
+  for (std::size_t i{0}; i < Pattern.count; ++i) {
+    const sparse::position place{Pattern.positions[i]};
+
+    if (Pattern.positions[transpose_places<Pattern>[i]] !=
+        sparse::position{place.column, place.row}) {
+      return false;
+    }
+  }
+
+  return true;
+}()};
 
 //! @brief The count of elementary products of a matrix product.
 template <auto Lhs, auto Rhs>

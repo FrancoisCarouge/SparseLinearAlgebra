@@ -51,6 +51,18 @@ namespace sparse_linear_algebra::internal {
 //! reports.
 void position_out_of_range_or_duplicate();
 
+//! @brief The tag of the construction of a pattern from positions already in
+//! strictly ascending row-major order: the pattern algebra's results, without
+//! the verification of listed positions, which a large pattern could not
+//! afford within the compilers' constant evaluation limits.
+struct sorted_positions_t {
+  //! @brief Construct the tag.
+  explicit sorted_positions_t() = default;
+};
+
+//! @brief The tag of the construction of a pattern from sorted positions.
+inline constexpr sorted_positions_t sorted_positions{};
+
 //! @brief The predicate of every position.
 inline constexpr auto every{[](std::size_t row, std::size_t column) -> bool {
   static_cast<void>(row);
@@ -214,6 +226,30 @@ struct pattern {
       }
 
       positions[j] = value;
+    }
+  }
+
+  //! @brief The pattern of positions already in strictly ascending row-major
+  //! order.
+  //!
+  //! @details The construction of the pattern algebra's results: not verified.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param tag The tag of the construction from sorted positions.
+  //! @param sorted The positions, in strictly ascending row-major order.
+  //!
+  //! @complexity Linear in the count of stored elements.
+  consteval pattern(
+      [[maybe_unused]] shape_t<Rows, Columns> dimensions,
+      [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,
+      const std::array<position, Count> &sorted)
+    requires(Count > 0)
+  {
+    // Each position is a new value, of its fields: GCC keeps the
+    // qualification of a copied constant object in a template argument, and
+    // two patterns equal but for it would be two types.
+    for (std::size_t i{0}; i < Count; ++i) {
+      positions[i] = {sorted[i].row, sorted[i].column};
     }
   }
 
