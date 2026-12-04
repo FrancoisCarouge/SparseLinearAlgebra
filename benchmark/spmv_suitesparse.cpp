@@ -109,10 +109,12 @@ template <std::size_t Size> void bench() {
 
 //! @benchmark The sparse matrix-vector product of SuiteSparse CHOLMOD, of one
 //! order.
-auto main() -> int try {
-  fcarouge::benchmark::bench<${SIZE}>();
+auto main() -> int {
+  try {
+    fcarouge::benchmark::bench<${SIZE}>();
+  } catch (...) {
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
-} catch (...) {
-  return EXIT_FAILURE;
 }

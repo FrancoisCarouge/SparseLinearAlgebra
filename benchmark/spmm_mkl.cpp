@@ -123,10 +123,12 @@ template <std::size_t Size> void bench() {
 } // namespace fcarouge::benchmark
 
 //! @benchmark The sparse matrix-dense matrix product of oneMKL, of one order.
-auto main() -> int try {
-  fcarouge::benchmark::bench<${SIZE}>();
+auto main() -> int {
+  try {
+    fcarouge::benchmark::bench<${SIZE}>();
+  } catch (...) {
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
-} catch (...) {
-  return EXIT_FAILURE;
 }
