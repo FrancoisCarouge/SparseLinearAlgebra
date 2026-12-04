@@ -6,6 +6,7 @@ var namespacemembers_dup =
     [ "d", "namespacemembers_d.xhtml", null ],
     [ "e", "namespacemembers_e.xhtml", null ],
     [ "f", "namespacemembers_f.xhtml", null ],
+    [ "g", "namespacemembers_g.xhtml", null ],
     [ "i", "namespacemembers_i.xhtml", null ],
     [ "l", "namespacemembers_l.xhtml", null ],
     [ "m", "namespacemembers_m.xhtml", null ],

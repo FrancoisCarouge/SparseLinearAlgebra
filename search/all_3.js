@@ -24,11 +24,12 @@ var searchData=
   ['arrow_5ffirst_21',['arrow_first',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5d541c7e3c2e568a58c37d81e8a24153',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
   ['arrow_5flast_22',['arrow_last',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a1ed68f3dee1ee088e682bd63c4edfe4c',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
   ['ascending_23',['ascending',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#ae5f33360d5aa5c9b2a5265cfd8eb3011',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],
-  ['assign_2ecpp_24',['assign.cpp',['../assign_8cpp.xhtml',1,'']]],
-  ['assign_5ffail_2ecpp_25',['assign_fail.cpp',['../assign__fail_8cpp.xhtml',1,'']]],
-  ['assignable_5fat_26',['assignable_at',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml',1,'fcarouge::test::anonymous_namespace{access.cpp}']]],
-  ['at_27',['at',['../classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e',1,'fcarouge::sparse_matrix::at() -&gt; Type &amp;'],['../classfcarouge_1_1sparse__matrix.xhtml#af1aaf26be336df4fa5365d9be9d7da46',1,'fcarouge::sparse_matrix::at() const -&gt; Type']]],
-  ['at_2ecpp_28',['at.cpp',['../at_8cpp.xhtml',1,'']]],
-  ['attribution_29',['Attribution',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution',1,'']]],
-  ['augment_30',['augment',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5394438da5772db9bf12772eda56aaba',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['assign_24',['assign',['../namespacefcarouge_1_1benchmark.xhtml#ae965ddc2842f0c4a848b99edcbccebc8',1,'fcarouge::benchmark']]],
+  ['assign_2ecpp_25',['assign.cpp',['../assign_8cpp.xhtml',1,'']]],
+  ['assign_5ffail_2ecpp_26',['assign_fail.cpp',['../assign__fail_8cpp.xhtml',1,'']]],
+  ['assignable_5fat_27',['assignable_at',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml',1,'fcarouge::test::anonymous_namespace{access.cpp}']]],
+  ['at_28',['at',['../classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e',1,'fcarouge::sparse_matrix::at() -&gt; Type &amp;'],['../classfcarouge_1_1sparse__matrix.xhtml#af1aaf26be336df4fa5365d9be9d7da46',1,'fcarouge::sparse_matrix::at() const -&gt; Type']]],
+  ['at_2ecpp_29',['at.cpp',['../at_8cpp.xhtml',1,'']]],
+  ['attribution_30',['Attribution',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution',1,'']]],
+  ['augment_31',['augment',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5394438da5772db9bf12772eda56aaba',1,'fcarouge::sparse_linear_algebra::internal']]]
 ];

@@ -1,6 +1,14 @@
 var annotated_dup =
 [
     [ "fcarouge", "namespacefcarouge.xhtml", [
+      [ "benchmark", "namespacefcarouge_1_1benchmark.xhtml", [
+        [ "anonymous_namespace{plot.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml", [
+          [ "operation", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation" ]
+        ] ],
+        [ "csr_matrix", "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml", "structfcarouge_1_1benchmark_1_1csr__matrix" ],
+        [ "operands", "structfcarouge_1_1benchmark_1_1operands.xhtml", "structfcarouge_1_1benchmark_1_1operands" ],
+        [ "random_element", "classfcarouge_1_1benchmark_1_1random__element.xhtml", "classfcarouge_1_1benchmark_1_1random__element" ]
+      ] ],
       [ "sparse", "namespacefcarouge_1_1sparse.xhtml", [
         [ "shape_t", "structfcarouge_1_1sparse_1_1shape__t.xhtml", "structfcarouge_1_1sparse_1_1shape__t" ],
         [ "position", "structfcarouge_1_1sparse_1_1position.xhtml", "structfcarouge_1_1sparse_1_1position" ],

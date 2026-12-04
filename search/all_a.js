@@ -1,25 +1,6 @@
 var searchData=
 [
-  ['ideas_0',['Questions &amp;amp; Ideas',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#questions--ideas',1,'']]],
-  ['identity_1',['identity',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a138b455fcfbbbd8f2656304038c95732',1,'fcarouge::sparse_linear_algebra::internal::identity'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a8f11361f903512116a43caf3b2d3e4cd',1,'fcarouge::test::anonymous_namespace{patterns.cpp}::identity']]],
-  ['include_2',['Include',['../index.xhtml#include',1,'']]],
-  ['index_5fof_3',['index_of',['../structfcarouge_1_1sparse_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::sparse::pattern::index_of()'],['../structfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::test::anonymous_namespace{access.cpp}::pattern::index_of()'],['../structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern::index_of()'],['../structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::test::anonymous_namespace{construction.cpp}::pattern::index_of()'],['../structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::pattern::index_of()'],['../structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089',1,'fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::index_of()'],['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa73f0042022ff0cd4995d91889e3d035',1,'fcarouge::sparse_linear_algebra::internal::index_of()']]],
-  ['individuals_4',['Individuals',['../index.xhtml#individuals',1,'']]],
-  ['install_2emd_5',['INSTALL.md',['../_i_n_s_t_a_l_l_8md.xhtml',1,'']]],
-  ['installation_6',['Installation',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml',1,'']]],
-  ['installation_20packages_7',['Installation Packages',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#installation-packages',1,'']]],
-  ['installation_20usage_8',['Installation &amp;amp; Usage',['../index.xhtml#installation--usage',1,'']]],
-  ['institutions_9',['Corporations &amp;amp; Institutions',['../index.xhtml#corporations--institutions',1,'']]],
-  ['integer_5ffail_2ecpp_10',['integer_fail.cpp',['../integer__fail_8cpp.xhtml',1,'']]],
-  ['irreducible_11',['irreducible',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a3947ba299ed5a4d6a780eb54fc1ef073',1,'fcarouge::test::anonymous_namespace{patterns.cpp}']]],
-  ['is_5farrow_12',['is_arrow',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml#a2c587ad787115f4f8126e558d90fdd35',1,'fcarouge::test::anonymous_namespace{differential.cpp}']]],
-  ['is_5fdense_13',['is_dense',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5feven_14',['is_even',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a0a00e32e5d2be21e870201b34bbf69c7',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],
-  ['is_5fgiven_5fat_15',['is_given_at',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3c867de958aff6b24ced8b9fe3bf0899',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fgiven_5fat_3c_20value_2c_20type_2c_20pattern_2c_20position_2c_20false_20_3e_16',['is_given_at&lt; Value, Type, Pattern, Position, false &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a840d62cf8ac8aa39d3bf80e3ac6e9f89',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_17',['is_matrix',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_3c_20sparse_5fmatrix_3c_20type_2c_20pattern_20_3e_20_3e_18',['is_matrix&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acbfe222a437ae79d90dd8cede09c8195',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fstructurally_5fsymmetric_19',['is_structurally_symmetric',['../namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564',1,'fcarouge::sparse']]],
-  ['is_5fsubset_5fof_20',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]],
-  ['is_5fzero_5fliteral_21',['is_zero_literal',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['handle_0',['handle',['../structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#ae120556a9afffb0b96ed32244ca13535',1,'fcarouge::benchmark::csr_matrix']]],
+  ['heat_5fdiffusion_2ecpp_1',['heat_diffusion.cpp',['../heat__diffusion_8cpp.xhtml',1,'']]],
+  ['hooks_2',['Pre-commit Hooks',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pre-commit-hooks',1,'']]]
 ];

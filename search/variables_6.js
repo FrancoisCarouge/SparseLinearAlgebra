@@ -1,15 +1,6 @@
 var searchData=
 [
-  ['identity_0',['identity',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a138b455fcfbbbd8f2656304038c95732',1,'fcarouge::sparse_linear_algebra::internal::identity'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a8f11361f903512116a43caf3b2d3e4cd',1,'fcarouge::test::anonymous_namespace{patterns.cpp}::identity']]],
-  ['irreducible_1',['irreducible',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a3947ba299ed5a4d6a780eb54fc1ef073',1,'fcarouge::test::anonymous_namespace{patterns.cpp}']]],
-  ['is_5farrow_2',['is_arrow',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml#a2c587ad787115f4f8126e558d90fdd35',1,'fcarouge::test::anonymous_namespace{differential.cpp}']]],
-  ['is_5fdense_3',['is_dense',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5feven_4',['is_even',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a0a00e32e5d2be21e870201b34bbf69c7',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],
-  ['is_5fgiven_5fat_5',['is_given_at',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3c867de958aff6b24ced8b9fe3bf0899',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fgiven_5fat_3c_20value_2c_20type_2c_20pattern_2c_20position_2c_20false_20_3e_6',['is_given_at&lt; Value, Type, Pattern, Position, false &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a840d62cf8ac8aa39d3bf80e3ac6e9f89',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_7',['is_matrix',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_3c_20sparse_5fmatrix_3c_20type_2c_20pattern_20_3e_20_3e_8',['is_matrix&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acbfe222a437ae79d90dd8cede09c8195',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fstructurally_5fsymmetric_9',['is_structurally_symmetric',['../namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564',1,'fcarouge::sparse']]],
-  ['is_5fsubset_5fof_10',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]],
-  ['is_5fzero_5fliteral_11',['is_zero_literal',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['general_0',['general',['../namespacefcarouge_1_1benchmark.xhtml#ad7229ba9b6509681ed3ec7392a4c105d',1,'fcarouge::benchmark']]],
+  ['generator_1',['generator',['../classfcarouge_1_1benchmark_1_1random__element.xhtml#aabe2998d784fd2249fedb351331f365a',1,'fcarouge::benchmark::random_element']]],
+  ['green_2',['green',['../namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#ad05949a83c328d7907b36e57309c8e37',1,'fcarouge::benchmark::anonymous_namespace{plot.cpp}']]]
 ];

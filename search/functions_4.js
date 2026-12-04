@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['enter_5fcomponent_0',['enter_component',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6568827e87d652e67f2c7e999927bb2d',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['equal_5fto_1',['equal_to',['../configuration_8cpp.xhtml#a0bb23bb6a37b38d397c0f1710a350a28',1,'configuration.cpp']]]
+  ['elements_0',['elements',['../namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c',1,'fcarouge::benchmark::elements(const Matrix &amp;matrix) -&gt; std::vector&lt; double &gt;'],['../namespacefcarouge_1_1benchmark.xhtml#adf8e28b7bb35c57246d7c015011b6e49',1,'fcarouge::benchmark::elements(sparse_matrix_t matrix) -&gt; std::vector&lt; double &gt;'],['../namespacefcarouge_1_1benchmark.xhtml#aab5bec84463fc77b6054108299d77e53',1,'fcarouge::benchmark::elements(const sparse_matrix&lt; double, Pattern &gt; &amp;matrix) -&gt; std::vector&lt; double &gt;'],['../namespacefcarouge_1_1benchmark.xhtml#a84e4bcbdc8a055295f0599592df88b25',1,'fcarouge::benchmark::elements(const cholmod_dense &amp;matrix) -&gt; std::vector&lt; double &gt;'],['../namespacefcarouge_1_1benchmark.xhtml#aeee22646d0a2d59dc777a24efed053ca',1,'fcarouge::benchmark::elements(cholmod_sparse &amp;matrix, cholmod_common &amp;common) -&gt; std::vector&lt; double &gt;']]],
+  ['enter_5fcomponent_1',['enter_component',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6568827e87d652e67f2c7e999927bb2d',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['equal_5fto_2',['equal_to',['../configuration_8cpp.xhtml#a0bb23bb6a37b38d397c0f1710a350a28',1,'configuration.cpp']]]
 ];

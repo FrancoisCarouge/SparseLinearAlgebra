@@ -1,8 +1,11 @@
 var hierarchy =
 [
     [ "fcarouge::test::counted", "structfcarouge_1_1test_1_1counted.xhtml", null ],
+    [ "fcarouge::benchmark::csr_matrix", "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{differential.cpp}::differential", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", null ],
+    [ "fcarouge::benchmark::operands", "structfcarouge_1_1benchmark_1_1operands.xhtml", null ],
+    [ "fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml", null ],
     [ "fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1sparse_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{access.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", null ],
@@ -12,6 +15,7 @@ var hierarchy =
     [ "fcarouge::sparse::position", "structfcarouge_1_1sparse_1_1position.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{differential.cpp}::differential::quotients_by&lt; Denominators &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml", null ],
+    [ "fcarouge::benchmark::random_element", "classfcarouge_1_1benchmark_1_1random__element.xhtml", null ],
     [ "fcarouge::sparse::shape_t&lt; Rows, Columns &gt;", "structfcarouge_1_1sparse_1_1shape__t.xhtml", null ],
     [ "fcarouge::sparse_linear_algebra::internal::storage&lt; Type, Pattern, Rows &gt;", null, [
       [ "fcarouge::sparse_matrix< float, structure >", "classfcarouge_1_1sparse__matrix.xhtml", null ],

@@ -1,9 +1,4 @@
 var searchData=
 [
-  ['large_5fproduct_0',['large_product',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#ab83cb23827b23120ca226da441094723',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}']]],
-  ['last_5fcolumn_1',['last_column',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a93ad773f10862fcff3946ad90e9cd658',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
-  ['last_5fof_5frow_2',['last_of_row',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3c274a964da15bc4db0e4e00846c1200',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
-  ['last_5frow_3',['last_row',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml#ab45e84faa6be16fc8dc04461aef0c370',1,'fcarouge::test::anonymous_namespace{operation_count.cpp}']]],
-  ['lhs_4',['lhs',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}::lhs'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02element__wise_8cpp_03.xhtml#a55205b7cf05cb86e266c3577cd7b0d2c',1,'fcarouge::test::anonymous_namespace{element_wise.cpp}::lhs']]],
-  ['lower_5ftriangular_5',['lower_triangular',['../namespacefcarouge_1_1sparse.xhtml#a52bd13199f4466aafb2ef29c752d0fcc',1,'fcarouge::sparse::lower_triangular'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a52bd13199f4466aafb2ef29c752d0fcc',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::lower_triangular'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#a52bd13199f4466aafb2ef29c752d0fcc',1,'fcarouge::test::anonymous_namespace{result_patterns.cpp}::lower_triangular']]]
+  ['handle_0',['handle',['../structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#ae120556a9afffb0b96ed32244ca13535',1,'fcarouge::benchmark::csr_matrix']]]
 ];

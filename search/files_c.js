@@ -1,8 +1,13 @@
 var searchData=
 [
-  ['readme_2emd_0',['README.md',['../benchmark_2_r_e_a_d_m_e_8md.xhtml',1,'(Global Namespace)'],['../_r_e_a_d_m_e_8md.xhtml',1,'(Global Namespace)']]],
-  ['representation_5ffail_2ecpp_1',['representation_fail.cpp',['../representation__fail_8cpp.xhtml',1,'']]],
-  ['result_5fpatterns_2ecpp_2',['result_patterns.cpp',['../result__patterns_8cpp.xhtml',1,'']]],
-  ['run_5ftime_2ecpp_3',['run_time.cpp',['../run__time_8cpp.xhtml',1,'']]],
-  ['run_5ftime_5findex_5ffail_2ecpp_4',['run_time_index_fail.cpp',['../run__time__index__fail_8cpp.xhtml',1,'']]]
+  ['pattern_2ehpp_0',['pattern.hpp',['../pattern_8hpp.xhtml',1,'']]],
+  ['pattern_5falgebra_2ecpp_1',['pattern_algebra.cpp',['../pattern__algebra_8cpp.xhtml',1,'']]],
+  ['pattern_5falgebra_2ehpp_2',['pattern_algebra.hpp',['../pattern__algebra_8hpp.xhtml',1,'']]],
+  ['patterns_2ecpp_3',['patterns.cpp',['../patterns_8cpp.xhtml',1,'']]],
+  ['plot_2ecpp_4',['plot.cpp',['../plot_8cpp.xhtml',1,'']]],
+  ['position_2ecpp_5',['position.cpp',['../position_8cpp.xhtml',1,'']]],
+  ['position_5fcount_5ffail_2ecpp_6',['position_count_fail.cpp',['../position__count__fail_8cpp.xhtml',1,'']]],
+  ['position_5ftype_5ffail_2ecpp_7',['position_type_fail.cpp',['../position__type__fail_8cpp.xhtml',1,'']]],
+  ['product_2ecpp_8',['product.cpp',['../product_8cpp.xhtml',1,'']]],
+  ['product_2etpp_9',['product.tpp',['../product_8tpp.xhtml',1,'']]]
 ];

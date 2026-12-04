@@ -1,0 +1,64 @@
+<map id="fcarouge::benchmark::tridiagonal" name="fcarouge::benchmark::tridiagonal">
+<area shape="rect" id="Node000001" title="The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,..." alt="" coords="488,1154,647,1199"/>
+<area shape="poly" id="edge37_Node000001_Node000001" title=" " alt="" coords="600,1139,589,1135,568,1133,548,1135,536,1140,531,1146,532,1155,527,1153,526,1144,533,1135,547,1130,568,1128,591,1130,606,1139"/>
+<area shape="rect" id="Node000002" href="$namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742" title="The operands of a tridiagonal matrix of the given order and a dense right&#45;hand side of the given coun..." alt="" coords="277,520,436,564"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="551,1140,364,567,367,563,557,1139"/>
+<area shape="rect" id="Node000011" href="$namespacefcarouge_1_1benchmark.xhtml#a22108d218f74cf1370fac6e5b6d9ff26" title="The tridiagonal operand as an Eigen sparse matrix, in its default compressed sparse column layout." alt="" coords="277,926,436,971"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="533,1143,378,974,380,969,538,1142"/>
+<area shape="rect" id="Node000015" href="$namespacefcarouge_1_1benchmark.xhtml#a4d52eb2676302d192ffd4ab25799f460" title="The tridiagonal operand as a CHOLMOD sparse matrix, in its compressed sparse column layout,..." alt="" coords="36,1298,195,1343"/>
+<area shape="poly" id="edge35_Node000001_Node000015" title=" " alt="" coords="480,1206,226,1289,190,1300,187,1295,225,1283,482,1202"/>
+<area shape="rect" id="Node000016" href="$namespacefcarouge_1_1benchmark.xhtml#ab3ee5ecccf6253a5e978ddd8b0a67b0b" title="Assigns the tridiagonal operand to the given matrix, its handle created." alt="" coords="36,1368,195,1412"/>
+<area shape="poly" id="edge36_Node000001_Node000016" title=" " alt="" coords="532,1208,490,1245,441,1276,379,1307,315,1334,197,1372,195,1367,313,1329,377,1302,439,1272,487,1240,528,1211"/>
+<area shape="rect" id="Node000017" href="$namespacefcarouge_1_1benchmark.xhtml#aa1bd70edc2a20c8a5f3d246ecd3af0ef" title="The operands of two tridiagonal matrices of the given order." alt="" coords="274,1154,440,1199"/>
+<area shape="poly" id="edge38_Node000001_Node000017" title=" " alt="" coords="470,1178,441,1179,440,1174,475,1176"/>
+<area shape="poly" id="edge18_Node000002_Node000002" title=" " alt="" coords="390,506,378,501,357,498,337,500,325,505,320,511,322,519,316,519,315,510,322,501,336,495,357,493,380,496,395,503"/>
+<area shape="rect" id="Node000003" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmm__eigen_8cpp_03.xhtml#ac7b60dd5aeb1bf220f4b46889d291b55" title="Sparse matrix&#45;dense matrix product of a tridiagonal matrix and a dense square matrix of the given ord..." alt="" coords="16,283,215,345"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="336,506,291,433,260,393,224,359,210,348,208,343,227,355,264,390,296,430,341,506"/>
+<area shape="rect" id="Node000004" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmm__mkl_8cpp_03.xhtml#aaff4805fde487291e1a22aadab5b63bd" title="Sparse matrix&#45;dense matrix product of a tridiagonal matrix and a dense square matrix of the given ord..." alt="" coords="21,392,210,454"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="305,512,224,468,202,457,199,452,227,464,309,510"/>
+<area shape="rect" id="Node000005" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmm__sparse__linear__algebra_8cpp_03.xhtml#abafca149fd8cc0ed4f8a10b486a6723b" title="Sparse matrix&#45;dense matrix product of a tridiagonal matrix and a dense square matrix of the given ord..." alt="" coords="5,29,226,108"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="351,504,343,427,323,325,306,271,285,218,257,167,224,121,215,111,214,106,228,118,262,164,289,215,311,269,328,324,348,426,357,504"/>
+<area shape="rect" id="Node000006" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmm__suitesparse_8cpp_03.xhtml#a72fa61154a39a364168b5480e00367e3" title="Sparse matrix&#45;dense matrix product of a tridiagonal matrix and a dense square matrix of the given ord..." alt="" coords="20,503,211,581"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="260,544,213,544,210,540,264,540"/>
+<area shape="rect" id="Node000007" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__eigen_8cpp_03.xhtml#a1d81dd50aad9a6c31089ee3709f0261d" title="Sparse matrix&#45;vector product of a tridiagonal matrix and a dense vector of the given order,..." alt="" coords="18,630,213,692"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="294,574,182,631,178,628,297,569"/>
+<area shape="rect" id="Node000008" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__mkl_8cpp_03.xhtml#a4680c6c50b37c541e6ce7ad3f25041da" title="Sparse matrix&#45;vector product of a tridiagonal matrix and a dense vector of the given order,..." alt="" coords="22,739,209,801"/>
+<area shape="poly" id="edge12_Node000002_Node000008" title=" " alt="" coords="331,580,288,641,227,705,179,740,174,737,224,701,284,637,334,575"/>
+<area shape="rect" id="Node000009" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__sparse__linear__algebra_8cpp_03.xhtml#a3fd45f46d2e099a2f89dbc730dcbcf4b" title="Sparse matrix&#45;vector product of a tridiagonal matrix and a dense vector of the given order,..." alt="" coords="8,156,223,235"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="345,504,330,449,306,382,271,312,249,279,224,249,213,238,211,233,228,245,253,276,275,309,311,380,335,448,350,504"/>
+<area shape="rect" id="Node000010" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__suitesparse_8cpp_03.xhtml#ad75fd18fd1cb5a7ad38a6444513ae6e1" title="Sparse matrix&#45;vector product of a tridiagonal matrix and a dense vector of the given order,..." alt="" coords="22,849,209,928"/>
+<area shape="poly" id="edge16_Node000002_Node000010" title=" " alt="" coords="345,577,329,630,304,691,270,755,228,814,187,850,183,848,224,811,265,752,299,689,324,628,343,582"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="153,270,139,264,115,262,95,264,81,269,74,275,73,283,68,283,69,273,78,264,94,258,116,257,141,259,158,268"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="153,380,139,374,115,371,95,373,81,378,74,384,73,393,68,392,69,382,78,373,94,368,116,366,141,369,158,377"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="152,17,139,11,115,8,96,10,83,15,75,21,73,30,68,29,71,18,80,10,95,5,116,3,140,6,157,14"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="152,490,139,484,115,481,96,483,83,488,75,495,73,503,68,502,71,492,80,483,95,478,116,476,140,479,157,488"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="153,617,139,611,115,608,95,610,81,615,74,622,73,630,68,629,69,619,78,611,94,605,116,603,141,606,158,614"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="153,726,139,720,115,718,95,720,81,725,74,731,73,739,68,739,69,729,78,720,94,714,116,713,141,715,158,724"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="152,144,139,137,115,135,96,136,83,141,75,148,73,156,68,155,71,145,80,137,95,131,116,129,140,132,157,141"/>
+<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="152,837,139,831,115,828,96,830,83,835,75,841,73,850,68,849,71,838,80,830,95,825,116,823,140,826,157,835"/>
+<area shape="poly" id="edge26_Node000011_Node000003" title=" " alt="" coords="345,911,271,577,264,512,263,459,261,434,255,410,243,385,224,358,215,348,213,343,228,355,248,383,260,409,266,434,269,458,269,512,276,576,350,911"/>
+<area shape="poly" id="edge27_Node000011_Node000004" title=" " alt="" coords="345,911,287,662,252,536,236,492,224,468,211,455,209,450,228,464,241,489,257,534,292,660,350,911"/>
+<area shape="poly" id="edge28_Node000011_Node000006" title=" " alt="" coords="348,910,337,845,314,762,297,718,277,674,253,633,224,596,212,584,211,579,228,592,257,630,282,672,302,716,319,760,342,844,354,911"/>
+<area shape="poly" id="edge29_Node000011_Node000007" title=" " alt="" coords="342,911,326,866,301,810,267,754,224,705,211,694,210,689,227,701,271,751,305,808,331,864,348,911"/>
+<area shape="poly" id="edge30_Node000011_Node000008" title=" " alt="" coords="327,914,282,864,254,838,224,815,207,804,205,799,227,810,258,834,286,861,332,913"/>
+<area shape="poly" id="edge31_Node000011_Node000010" title=" " alt="" coords="260,927,211,914,209,910,264,924"/>
+<area shape="poly" id="edge32_Node000011_Node000011" title=" " alt="" coords="390,912,378,907,357,905,337,907,325,912,320,918,322,926,316,925,315,916,322,907,336,902,357,900,380,902,395,910"/>
+<area shape="rect" id="Node000012" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spgemm__eigen_8cpp_03.xhtml#a95f1961f5da88a31cf83e48073ec1a31" title="Sparse matrix&#45;sparse matrix product of two tridiagonal matrices of the given order,..." alt="" coords="8,976,223,1038"/>
+<area shape="poly" id="edge20_Node000011_Node000012" title=" " alt="" coords="260,973,225,983,222,979,264,970"/>
+<area shape="rect" id="Node000013" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spgemm__mkl_8cpp_03.xhtml#a5840eee75ad335963c4b9d19f1ad4b37" title="Sparse matrix&#45;sparse matrix product of two tridiagonal matrices of the given order,..." alt="" coords="13,1086,218,1148"/>
+<area shape="poly" id="edge22_Node000011_Node000013" title=" " alt="" coords="315,983,227,1052,173,1087,169,1083,224,1048,318,979"/>
+<area shape="rect" id="Node000014" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spgemm__suitesparse_8cpp_03.xhtml#abeed305ed97656367aae47607f7b9967" title="Sparse matrix&#45;sparse matrix product of two tridiagonal matrices of the given order,..." alt="" coords="12,1196,219,1275"/>
+<area shape="poly" id="edge24_Node000011_Node000014" title=" " alt="" coords="340,983,295,1070,264,1117,228,1161,185,1197,181,1194,224,1157,260,1114,291,1067,338,987"/>
+<area shape="poly" id="edge33_Node000011_Node000015" title=" " alt="" coords="337,983,307,1048,276,1119,265,1167,262,1209,255,1247,244,1267,227,1288,197,1308,194,1304,224,1284,240,1264,250,1246,257,1208,259,1167,271,1117,302,1045,334,987"/>
+<area shape="poly" id="edge34_Node000011_Node000016" title=" " alt="" coords="336,982,306,1047,276,1119,267,1155,264,1187,266,1245,266,1272,261,1300,249,1328,228,1357,213,1370,197,1378,194,1374,210,1365,224,1354,245,1325,256,1298,261,1272,261,1245,259,1187,262,1154,271,1117,301,1045,334,987"/>
+<area shape="poly" id="edge21_Node000012_Node000012" title=" " alt="" coords="153,963,139,958,115,955,95,957,81,962,74,968,73,977,68,976,69,966,78,957,94,952,116,950,141,953,158,961"/>
+<area shape="poly" id="edge23_Node000013_Node000013" title=" " alt="" coords="153,1073,139,1067,115,1064,95,1066,81,1071,74,1078,73,1086,68,1085,69,1075,78,1067,94,1061,116,1059,141,1062,158,1070"/>
+<area shape="poly" id="edge25_Node000014_Node000014" title=" " alt="" coords="152,1183,139,1177,115,1175,96,1176,83,1181,75,1188,73,1196,68,1195,71,1185,80,1177,95,1171,116,1169,140,1172,157,1181"/>
+<area shape="poly" id="edge39_Node000017_Node000012" title=" " alt="" coords="324,1143,280,1097,224,1052,206,1041,205,1036,227,1048,284,1093,330,1142"/>
+<area shape="poly" id="edge40_Node000017_Node000013" title=" " alt="" coords="256,1153,219,1145,217,1140,261,1151"/>
+<area shape="poly" id="edge43_Node000017_Node000014" title=" " alt="" coords="256,1202,221,1212,218,1208,260,1199"/>
+<area shape="poly" id="edge44_Node000017_Node000017" title=" " alt="" coords="390,1140,378,1135,357,1133,337,1135,325,1140,320,1146,322,1154,316,1153,315,1144,322,1135,336,1130,357,1128,380,1130,395,1139"/>
+<area shape="rect" id="Node000018" href="$namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spgemm__sparse__linear__algebra_8cpp_03.xhtml#a3e21fe975adecbce4cd7c9a86c25bea8" title="Sparse matrix&#45;sparse matrix product of two tridiagonal matrices of the given order,..." alt="" coords="22,1460,209,1539"/>
+<area shape="poly" id="edge41_Node000017_Node000018" title=" " alt="" coords="345,1211,301,1315,268,1373,228,1426,188,1462,184,1457,224,1423,263,1370,296,1313,341,1215"/>
+<area shape="poly" id="edge42_Node000018_Node000018" title=" " alt="" coords="152,1447,139,1441,115,1439,96,1440,83,1445,75,1452,73,1461,68,1459,71,1449,80,1441,95,1435,116,1433,140,1436,157,1446"/>
+</map>
