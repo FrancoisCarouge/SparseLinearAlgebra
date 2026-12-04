@@ -74,10 +74,12 @@ template <std::size_t Size> void bench() {
 } // namespace fcarouge::benchmark
 
 //! @benchmark The sparse matrix-sparse matrix product of Eigen, of one order.
-auto main() -> int try {
-  fcarouge::benchmark::bench<${SIZE}>();
+auto main() -> int {
+  try {
+    fcarouge::benchmark::bench<${SIZE}>();
+  } catch (...) {
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
-} catch (...) {
-  return EXIT_FAILURE;
 }
