@@ -30,15 +30,14 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_eigen.hpp"
 #include "fcarouge/realtime.hpp"
 
-#include <Eigen/Core>
 #include <Eigen/SparseCore>
 #include <nanobench.h>
 
 #include <cstddef>
 #include <cstdlib>
-#include <vector>
 
 namespace fcarouge::benchmark {
 namespace {
@@ -49,21 +48,15 @@ const not_realtime opt_out;
 //! @brief Sparse matrix-sparse matrix product of two tridiagonal matrices of
 //! the given order, of random elements.
 template <std::size_t Size> void bench() {
-  const auto order{static_cast<Eigen::Index>(Size)};
-  random_element random;
-  std::vector<Eigen::Triplet<double>> lhs_triplets;
-  std::vector<Eigen::Triplet<double>> rhs_triplets;
-  for (const auto &[column, row] : tridiagonal(Size)) {
-    lhs_triplets.emplace_back(row, column, random());
-    rhs_triplets.emplace_back(row, column, random());
-  }
-  Eigen::SparseMatrix<double> lhs{order, order};
-  lhs.setFromTriplets(lhs_triplets.begin(), lhs_triplets.end());
-  Eigen::SparseMatrix<double> rhs{order, order};
-  rhs.setFromTriplets(rhs_triplets.begin(), rhs_triplets.end());
+  const operands data{tridiagonal_operands(Size)};
+  Eigen::SparseMatrix<double> lhs{sparse(data, left)};
+  Eigen::SparseMatrix<double> rhs{sparse(data, right)};
+  verify(data, elements(Eigen::SparseMatrix<double>{lhs * rhs}));
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr).title("Eigen").run([&lhs, &rhs]() -> void {
+    ankerl::nanobench::doNotOptimizeAway(lhs);
+    ankerl::nanobench::doNotOptimizeAway(rhs);
     const Eigen::SparseMatrix<double> product{lhs * rhs};
     ankerl::nanobench::doNotOptimizeAway(product);
   });

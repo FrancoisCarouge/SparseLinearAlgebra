@@ -153,7 +153,7 @@ set(LINK_suitesparse
     "$<IF:$<TARGET_EXISTS:SuiteSparse::CHOLMOD_static>,SuiteSparse::CHOLMOD_static,SuiteSparse::CHOLMOD>"
 )
 
-# Every order up to 16, every multiple of 10, and every power of two, up to 128.
+# Every order up to 32, every multiple of 10, and every power of two, up to 256.
 set(ORDERS
     1
     2
@@ -171,8 +171,21 @@ set(ORDERS
     14
     15
     16
+    17
+    18
+    19
     20
+    21
+    22
+    23
+    24
+    25
+    26
+    27
+    28
+    29
     30
+    31
     32
     40
     50
@@ -184,16 +197,34 @@ set(ORDERS
     100
     110
     120
-    128)
+    128
+    130
+    140
+    150
+    160
+    170
+    180
+    190
+    200
+    210
+    220
+    230
+    240
+    250
+    256)
+
+# The largest order of each product of the library: the product terms of a
+# larger order exceed Clang's default constant evaluation limits.
+set(LIMIT_spgemm 250)
+set(LIMIT_spmm 110)
+set(LIMIT_spmv 256)
 
 set(BENCHMARKS "")
 foreach(OPERATION IN ITEMS "spgemm" "spmm" "spmv")
   foreach(LIBRARY IN LISTS LIBRARIES)
     foreach(ORDER IN LISTS ORDERS)
-      # The product terms of a tridiagonal pattern and a dense pattern of order
-      # 120 exceed Clang's default constant evaluation limits.
-      if(OPERATION STREQUAL "spmm"
-         AND LIBRARY STREQUAL "sparse_linear_algebra" AND ORDER GREATER 110)
+      if(LIBRARY STREQUAL "sparse_linear_algebra"
+         AND ORDER GREATER LIMIT_${OPERATION})
         continue()
       endif()
       set(NAME "${OPERATION}_${LIBRARY}")

@@ -52,7 +52,8 @@ endif()
 # Add a given benchmark.
 #
 # The benchmark's `${SIZE}` placeholder is replaced by its size, and it is a
-# run-time test named `sparse_linear_algebra_<directory>_<name>_<size>_bench`.
+# run-time test named `sparse_linear_algebra_<directory>_<name>_<size>_bench`,
+# run serially so that no other test disturbs its measurement.
 #
 # * NAME The name of the benchmark file without extension.
 # * SIZE The size factor under measurement.
@@ -77,6 +78,7 @@ function(bench NAME SIZE)
   add_test(
     NAME ${BENCH_TARGET}
     COMMAND ${BENCH_COMMAND} $<TARGET_FILE:${BENCH_TARGET}_driver>)
+  set_tests_properties(${BENCH_TARGET} PROPERTIES RUN_SERIAL TRUE)
 endfunction(bench)
 
 # Add a given compile-time-only test.
