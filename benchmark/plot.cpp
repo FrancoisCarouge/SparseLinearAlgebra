@@ -89,14 +89,8 @@ constexpr float library_width{4.F};
 constexpr float other_width{1.5F};
 //! @}
 
-//! @brief The marker sizes of the library and of the other libraries.
-//! @{
-constexpr float library_marker{7.F};
-constexpr float other_marker{4.F};
-//! @}
-
 //! @brief The matrix orders of the axis ticks.
-const std::vector<double> ticks{1., 2., 4., 8., 16., 32., 64., 128., 256.};
+const std::vector<double> ticks{1., 50., 100., 150., 200., 250., 300.};
 
 //! @brief A library's median elapsed times, by matrix order.
 using series = std::vector<std::pair<double, double>>;
@@ -172,19 +166,16 @@ void plot(const operation &measured) {
       orders.push_back(order);
       times.push_back(time);
     }
-    const auto line{axes->plot(orders, times, "o-")};
+    const auto line{axes->plot(orders, times, "-")};
     if (title == library) {
       line->display_name(std::format("{{/:Bold {}}}", title));
       line->color(matplot::to_array(green));
       line->line_width(library_width);
-      line->marker_size(library_marker);
     } else {
       line->display_name(title);
       line->color(matplot::to_array(pastels.at(pastel++ % pastels.size())));
       line->line_width(other_width);
-      line->marker_size(other_marker);
     }
-    line->marker_face(true);
   }
 
   axes->title(std::string{measured.title});
@@ -192,7 +183,6 @@ void plot(const operation &measured) {
   axes->ylabel("Median Elapsed Time (ns)");
   matplot::legend(axes)->location(matplot::legend::general_alignment::topleft);
   axes->grid(true);
-  axes->x_axis().scale(matplot::axis_type::axis_scale::log);
   axes->y_axis().scale(matplot::axis_type::axis_scale::log);
   axes->xlim({ticks.front(), ticks.back()});
   axes->xticks(ticks);
