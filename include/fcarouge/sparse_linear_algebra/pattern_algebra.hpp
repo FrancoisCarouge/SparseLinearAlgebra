@@ -124,7 +124,7 @@ inline constexpr bool is_subset_of{[] -> bool {
   if constexpr (Inner.rows != Outer.rows or Inner.columns != Outer.columns) {
     return false;
   } else {
-    return pattern_intersection<Inner, Outer>.count == Inner.count;
+    return sparse_linear_algebra::internal::lists_positions<Outer, Inner>;
   }
 }()};
 
@@ -137,7 +137,7 @@ inline constexpr bool is_subset_of{[] -> bool {
 //! not structurally symmetric.
 template <sparsity_pattern auto Pattern>
 inline constexpr bool is_structurally_symmetric{
-    is_subset_of<pattern_transpose<Pattern>, Pattern>};
+    sparse_linear_algebra::internal::lists_transposed<Pattern>};
 
 //! @brief The structural pattern of the Cholesky factor `L` of a symmetric
 //! positive definite matrix `A = L * transposed(L)`, from the pattern of `A`.
