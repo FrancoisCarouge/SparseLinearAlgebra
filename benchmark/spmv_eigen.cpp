@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_eigen.hpp"
 #include "fcarouge/realtime.hpp"
 
 #include <Eigen/Core>
@@ -38,7 +39,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cstddef>
 #include <cstdlib>
-#include <vector>
 
 namespace fcarouge::benchmark {
 namespace {
@@ -50,21 +50,18 @@ const not_realtime opt_out;
 //! vector of the given order, of random elements.
 template <std::size_t Size> void bench() {
   const auto order{static_cast<Eigen::Index>(Size)};
-  random_element random;
-  std::vector<Eigen::Triplet<double>> triplets;
-  for (const auto &[column, row] : tridiagonal(Size)) {
-    triplets.emplace_back(row, column, random());
-  }
-  Eigen::SparseMatrix<double> lhs{order, order};
-  lhs.setFromTriplets(triplets.begin(), triplets.end());
-  Eigen::VectorXd rhs{order};
-  for (auto &value : rhs) {
-    value = random();
-  }
-  Eigen::VectorXd product{order};
+  const operands data{dense_operands(Size, 1)};
+  Eigen::SparseMatrix<double> lhs{sparse(data, left)};
+  Eigen::VectorXd rhs{
+      Eigen::Map<const Eigen::VectorXd>{data.rhs.data(), order}};
+  Eigen::VectorXd product{Eigen::VectorXd::Zero(order)};
+  product.noalias() = lhs * rhs;
+  verify(data, elements(product));
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr).title("Eigen").run([&lhs, &rhs, &product]() -> void {
+    ankerl::nanobench::doNotOptimizeAway(lhs);
+    ankerl::nanobench::doNotOptimizeAway(rhs);
     product.noalias() = lhs * rhs;
     ankerl::nanobench::doNotOptimizeAway(product);
   });

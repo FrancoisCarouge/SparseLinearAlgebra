@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_eigen.hpp"
 #include "fcarouge/realtime.hpp"
 
 #include <Eigen/Core>
@@ -38,7 +39,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cstddef>
 #include <cstdlib>
-#include <vector>
 
 namespace fcarouge::benchmark {
 namespace {
@@ -47,24 +47,21 @@ namespace {
 const not_realtime opt_out;
 
 //! @brief Sparse matrix-dense matrix product of a tridiagonal matrix and a
-//! dense matrix of the given order, of random elements.
+//! dense square matrix of the given order, of random elements.
 template <std::size_t Size> void bench() {
   const auto order{static_cast<Eigen::Index>(Size)};
-  random_element random;
-  std::vector<Eigen::Triplet<double>> triplets;
-  for (const auto &[column, row] : tridiagonal(Size)) {
-    triplets.emplace_back(row, column, random());
-  }
-  Eigen::SparseMatrix<double> lhs{order, order};
-  lhs.setFromTriplets(triplets.begin(), triplets.end());
-  Eigen::MatrixXd rhs{order, order};
-  for (auto &value : rhs.reshaped()) {
-    value = random();
-  }
-  Eigen::MatrixXd product{order, order};
+  const operands data{dense_operands(Size, Size)};
+  Eigen::SparseMatrix<double> lhs{sparse(data, left)};
+  Eigen::MatrixXd rhs{
+      Eigen::Map<const Eigen::MatrixXd>{data.rhs.data(), order, order}};
+  Eigen::MatrixXd product{Eigen::MatrixXd::Zero(order, order)};
+  product.noalias() = lhs * rhs;
+  verify(data, elements(product));
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr).title("Eigen").run([&lhs, &rhs, &product]() -> void {
+    ankerl::nanobench::doNotOptimizeAway(lhs);
+    ankerl::nanobench::doNotOptimizeAway(rhs);
     product.noalias() = lhs * rhs;
     ankerl::nanobench::doNotOptimizeAway(product);
   });

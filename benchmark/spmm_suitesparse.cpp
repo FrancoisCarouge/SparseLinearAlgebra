@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_suitesparse.hpp"
 #include "fcarouge/realtime.hpp"
 
 #include <cholmod.h>
@@ -38,7 +39,6 @@ For more information, please refer to <https://unlicense.org> */
 #include <cassert>
 #include <cstddef>
 #include <cstdlib>
-#include <span>
 
 namespace fcarouge::benchmark {
 namespace {
@@ -46,54 +46,32 @@ namespace {
 //! entry point: it opts out of the real-time verification for its lifetime.
 const not_realtime opt_out;
 
-//! @brief The real double precision elements of CHOLMOD.
-constexpr int real{CHOLMOD_REAL + CHOLMOD_DOUBLE};
-
-//! @brief A square tridiagonal matrix of the given order, of random elements,
-//! in the compressed sparse column layout of CHOLMOD.
-auto make_tridiagonal(std::size_t size, random_element &random,
-                      cholmod_common &common) -> cholmod_sparse * {
-  const auto positions{tridiagonal(size)};
-  cholmod_sparse *matrix{cholmod_allocate_sparse(size, size, positions.size(),
-                                                 1, 1, 0, real, &common)};
-  assert(matrix != nullptr);
-  const std::span columns{static_cast<int *>(matrix->p), size + 1};
-  const std::span rows{static_cast<int *>(matrix->i), positions.size()};
-  const std::span values{static_cast<double *>(matrix->x), positions.size()};
-  columns[0] = 0;
-  for (std::size_t index{0}; index < positions.size(); ++index) {
-    const auto &[column, row]{positions[index]};
-    columns[column + 1] = static_cast<int>(index + 1);
-    rows[index] = static_cast<int>(row);
-    values[index] = random();
-  }
-  return matrix;
-}
-
 //! @brief Sparse matrix-dense matrix product of a tridiagonal matrix and a
-//! dense matrix of the given order, of random elements.
+//! dense square matrix of the given order, of random elements.
 template <std::size_t Size> void bench() {
+  const operands data{dense_operands(Size, Size)};
   cholmod_common common{};
   cholmod_start(&common);
-  random_element random;
-  cholmod_sparse *lhs{make_tridiagonal(Size, random, common)};
-  cholmod_dense *rhs{cholmod_allocate_dense(Size, Size, Size, real, &common)};
-  assert(rhs != nullptr);
-  for (auto &value : std::span{static_cast<double *>(rhs->x), Size * Size}) {
-    value = random();
-  }
+  cholmod_sparse *lhs{sparse(data, left, common)};
+  cholmod_dense *rhs{dense(data, common)};
   cholmod_dense *product{cholmod_zeros(Size, Size, real, &common)};
   assert(product != nullptr);
   double alpha[2]{1., 0.};
   double beta[2]{0., 0.};
+  [[maybe_unused]] const int status{
+      cholmod_sdmult(lhs, 0, alpha, beta, rhs, product, &common)};
+  assert(status != 0);
+  verify(data, elements(*product));
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr)
       .title("SuiteSparse")
-      .run([lhs, &alpha, &beta, rhs, product, &common]() -> void {
-        const int status{
+      .run([&lhs, &alpha, &beta, &rhs, &product, &common]() -> void {
+        ankerl::nanobench::doNotOptimizeAway(lhs);
+        ankerl::nanobench::doNotOptimizeAway(rhs);
+        const int result{
             cholmod_sdmult(lhs, 0, alpha, beta, rhs, product, &common)};
-        ankerl::nanobench::doNotOptimizeAway(status);
+        ankerl::nanobench::doNotOptimizeAway(result);
         ankerl::nanobench::doNotOptimizeAway(product->x);
       });
 

@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_sparse_linear_algebra.hpp"
 #include "fcarouge/realtime.hpp"
 #include "fcarouge/sparse_linear_algebra.hpp"
 
@@ -47,21 +48,19 @@ const not_realtime opt_out;
 //! @brief Sparse matrix-vector product of a tridiagonal matrix and a dense
 //! vector of the given order, of random elements.
 template <std::size_t Size> void bench() {
+  const operands data{dense_operands(Size, 1)};
   sparse_matrix<double, sparse::tridiagonal<Size>> lhs;
   sparse_matrix<double, sparse::dense<Size, 1>> rhs;
-  random_element random;
-
-  for (auto &value : lhs.values) {
-    value = random();
-  }
-  for (auto &value : rhs.values) {
-    value = random();
-  }
+  assign(lhs, data, left);
+  assign(rhs, data, right);
+  verify(data, elements(lhs * rhs));
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr)
       .title("SparseLinearAlgebra")
       .run([&lhs, &rhs]() -> void {
+        ankerl::nanobench::doNotOptimizeAway(lhs);
+        ankerl::nanobench::doNotOptimizeAway(rhs);
         const auto product{lhs * rhs};
         ankerl::nanobench::doNotOptimizeAway(product);
       });

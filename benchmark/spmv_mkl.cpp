@@ -30,10 +30,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 #include "benchmark.hpp"
+#include "benchmark_mkl.hpp"
 #include "fcarouge/realtime.hpp"
 
 #include <mkl_spblas.h>
-#include <mkl_types.h>
 #include <nanobench.h>
 
 #include <cassert>
@@ -47,54 +47,13 @@ namespace {
 //! entry point: it opts out of the real-time verification for its lifetime.
 const not_realtime opt_out;
 
-//! @brief The general matrix description of oneMKL.
-constexpr matrix_descr general{.type = SPARSE_MATRIX_TYPE_GENERAL,
-                               .mode = SPARSE_FILL_MODE_FULL,
-                               .diag = SPARSE_DIAG_NON_UNIT};
-
-//! @brief The count of calls a matrix is optimized for.
-constexpr MKL_INT expected_calls{1'000'000};
-
-//! @brief A square tridiagonal matrix in the compressed sparse row layout of
-//! oneMKL, its handle referring to its arrays.
-struct csr_matrix {
-  std::vector<MKL_INT> rows;
-  std::vector<MKL_INT> columns;
-  std::vector<double> values;
-  sparse_matrix_t handle{nullptr};
-};
-
-//! @brief Fills the given matrix with a square tridiagonal matrix of the given
-//! order, of random elements.
-void make_tridiagonal(std::size_t size, random_element &random,
-                      csr_matrix &matrix) {
-  const auto positions{tridiagonal(size)};
-  matrix.rows.assign(size + 1, 0);
-  for (const auto &[row, column] : positions) {
-    ++matrix.rows[row + 1];
-    matrix.columns.push_back(static_cast<MKL_INT>(column));
-    matrix.values.push_back(random());
-  }
-  for (std::size_t row{0}; row < size; ++row) {
-    matrix.rows[row + 1] += matrix.rows[row];
-  }
-  const auto order{static_cast<MKL_INT>(size)};
-  [[maybe_unused]] const sparse_status_t status{mkl_sparse_d_create_csr(
-      &matrix.handle, SPARSE_INDEX_BASE_ZERO, order, order, matrix.rows.data(),
-      matrix.rows.data() + 1, matrix.columns.data(), matrix.values.data())};
-  assert(status == SPARSE_STATUS_SUCCESS);
-}
-
 //! @brief Sparse matrix-vector product of a tridiagonal matrix and a dense
 //! vector of the given order, of random elements.
 template <std::size_t Size> void bench() {
-  random_element random;
+  const operands data{dense_operands(Size, 1)};
   csr_matrix lhs;
-  make_tridiagonal(Size, random, lhs);
-  std::vector<double> rhs(Size);
-  for (auto &value : rhs) {
-    value = random();
-  }
+  sparse(data, left, lhs);
+  std::vector<double> rhs{data.rhs};
   std::vector<double> product(Size);
   [[maybe_unused]] const sparse_status_t hint{mkl_sparse_set_mv_hint(
       lhs.handle, SPARSE_OPERATION_NON_TRANSPOSE, general, expected_calls)};
@@ -102,13 +61,20 @@ template <std::size_t Size> void bench() {
   [[maybe_unused]] const sparse_status_t optimization{
       mkl_sparse_optimize(lhs.handle)};
   assert(optimization == SPARSE_STATUS_SUCCESS);
+  [[maybe_unused]] const sparse_status_t status{
+      mkl_sparse_d_mv(SPARSE_OPERATION_NON_TRANSPOSE, 1., lhs.handle, general,
+                      rhs.data(), 0., product.data())};
+  assert(status == SPARSE_STATUS_SUCCESS);
+  verify(data, product);
 
   ankerl::nanobench::Bench runner;
   runner.output(nullptr).title("oneMKL").run([&lhs, &rhs, &product]() -> void {
-    const sparse_status_t status{
+    ankerl::nanobench::doNotOptimizeAway(lhs.handle);
+    ankerl::nanobench::doNotOptimizeAway(rhs);
+    const sparse_status_t result{
         mkl_sparse_d_mv(SPARSE_OPERATION_NON_TRANSPOSE, 1., lhs.handle, general,
                         rhs.data(), 0., product.data())};
-    ankerl::nanobench::doNotOptimizeAway(status);
+    ankerl::nanobench::doNotOptimizeAway(result);
     ankerl::nanobench::doNotOptimizeAway(product);
   });
 

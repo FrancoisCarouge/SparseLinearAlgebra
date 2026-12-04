@@ -37,11 +37,15 @@ For more information, please refer to <https://unlicense.org> */
 #include <matplot/core/figure_registry.h>
 #include <matplot/core/legend.h>
 #include <matplot/freestanding/axes_functions.h>
+#include <matplot/util/colors.h>
 
 #include <algorithm>
 #include <array>
+#include <cctype>
+#include <cstddef>
 #include <format>
 #include <fstream>
+#include <iterator>
 #include <map>
 #include <ranges>
 #include <string>
@@ -70,8 +74,32 @@ constexpr std::array operations{
     operation{.name = "spgemm",
               .title = "Sparse Matrix-Sparse Matrix Product (SpGEMM)"}};
 
+//! @brief The title of the library's results.
+constexpr std::string_view library{"SparseLinearAlgebra"};
+
+//! @brief The green of the library's diagrams.
+constexpr std::string_view green{"#1a7f37"};
+
+//! @brief The pastel tones of the other libraries, in their legend order.
+constexpr std::array pastels{"#9ecae1", "#fdae6b", "#bcbddc", "#fa9fb5"};
+
+//! @brief The line widths of the library and of the other libraries.
+//! @{
+constexpr float library_width{4.F};
+constexpr float other_width{1.5F};
+//! @}
+
+//! @brief The marker sizes of the library and of the other libraries.
+//! @{
+constexpr float library_marker{7.F};
+constexpr float other_marker{4.F};
+//! @}
+
 //! @brief The matrix orders of the axis ticks.
-const std::vector<double> ticks{1., 2., 4., 8., 16., 32., 64., 128.};
+const std::vector<double> ticks{1., 2., 4., 8., 16., 32., 64., 128., 256.};
+
+//! @brief A library's median elapsed times, by matrix order.
+using series = std::vector<std::pair<double, double>>;
 
 //! @brief The given text without its leading and trailing spaces.
 auto trim(std::string_view text) -> std::string_view {
@@ -82,11 +110,23 @@ auto trim(std::string_view text) -> std::string_view {
   return text.substr(first, text.find_last_not_of(' ') - first + 1);
 }
 
+//! @brief The given text in lower case.
+auto lower(std::string_view text) -> std::string {
+  std::string lowered;
+  std::ranges::transform(
+      text, std::back_inserter(lowered), [](char character) -> char {
+        return static_cast<char>(
+            std::tolower(static_cast<unsigned char>(character)));
+      });
+  return lowered;
+}
+
 //! @brief The median elapsed times of each library, by matrix order, read from
-//! the results of the given operation.
+//! the results of the given operation, in legend order: the library first,
+//! then the other libraries in case-insensitive alphabetical order.
 auto read(std::string_view name)
-    -> std::map<std::string, std::vector<std::pair<double, double>>> {
-  std::map<std::string, std::vector<std::pair<double, double>>> series;
+    -> std::vector<std::pair<std::string, series>> {
+  std::map<std::string, series> libraries;
   std::ifstream results{std::format("{}.txt", name)};
   std::string line;
   while (std::getline(results, line)) {
@@ -101,12 +141,19 @@ auto read(std::string_view name)
       continue;
     }
     const auto order{std::stod(fields[1].substr(0, fields[1].find('x')))};
-    series[fields[0]].emplace_back(order, std::stod(fields[2]));
+    libraries[fields[0]].emplace_back(order, std::stod(fields[2]));
   }
-  for (auto &[library, points] : series) {
+
+  std::vector<std::pair<std::string, series>> ordered{std::from_range,
+                                                      std::move(libraries)};
+  for (auto &[title, points] : ordered) {
     std::ranges::sort(points);
   }
-  return series;
+  std::ranges::sort(ordered, [](const auto &lhs, const auto &rhs) -> bool {
+    return std::pair{lhs.first != library, lower(lhs.first)} <
+           std::pair{rhs.first != library, lower(rhs.first)};
+  });
+  return ordered;
 }
 
 //! @brief Plots the median elapsed time of each library by matrix order of the
@@ -117,7 +164,8 @@ void plot(const operation &measured) {
   const auto axes{figure->current_axes()};
   axes->hold(true);
 
-  for (const auto &[library, points] : read(measured.name)) {
+  std::size_t pastel{0};
+  for (const auto &[title, points] : read(measured.name)) {
     std::vector<double> orders;
     std::vector<double> times;
     for (const auto &[order, time] : points) {
@@ -125,9 +173,18 @@ void plot(const operation &measured) {
       times.push_back(time);
     }
     const auto line{axes->plot(orders, times, "o-")};
-    line->display_name(library);
-    line->line_width(2.);
-    line->marker_size(6.);
+    if (title == library) {
+      line->display_name(std::format("{{/:Bold {}}}", title));
+      line->color(matplot::to_array(green));
+      line->line_width(library_width);
+      line->marker_size(library_marker);
+    } else {
+      line->display_name(title);
+      line->color(matplot::to_array(pastels.at(pastel++ % pastels.size())));
+      line->line_width(other_width);
+      line->marker_size(other_marker);
+    }
+    line->marker_face(true);
   }
 
   axes->title(std::string{measured.title});

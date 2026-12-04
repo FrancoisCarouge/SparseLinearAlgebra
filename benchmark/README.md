@@ -24,12 +24,12 @@ git clone --depth 1 "https://github.com/FrancoisCarouge/SparseLinearAlgebra" "sp
 rm -rf "build"
 CXX=clang++-21 cmake -S "sparse" -B "build" -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKING=ON
 cmake --build "build" --parallel --target $(ninja -C "build" -t targets all | grep -o '^sparse_linear_algebra_benchmark_[a-z_0-9]*_bench_driver' | sort -u)
-ctest --test-dir "build" --tests-regex "bench" --parallel 1
+taskset --cpu-list 2 ctest --test-dir "build" --tests-regex "bench" --parallel 1
 ```
 
-The results are appended to `build/benchmark/results.txt`.
+The benchmarks run serially, pinned by `taskset` to one processor: on a hybrid processor, the scheduler otherwise moves them between its performance and efficiency cores, and the same benchmark measures up to twice as long from one run to the next. The results are appended to `build/benchmark/results.txt`.
 
-The sparse library comparison appends its results to `build/benchmark/spmv.txt`, `spmm.txt`, and `spgemm.txt`, and plots them into `spmv.png`, `spmm.png`, and `spgemm.png` with [Matplot++](https://github.com/alandefreitas/matplotplusplus), which requires [gnuplot](http://www.gnuplot.info). It fetches [Eigen](https://gitlab.com/libeigen/eigen), [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse), and, on Linux x86-64, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) from Intel's Python package distribution: about 250 MB to download, and about 100 MB per oneMKL benchmark driver, statically linked.
+The sparse library comparison appends its results to `build/benchmark/spmv.txt`, `spmm.txt`, and `spgemm.txt`, with a last column of the median count of instructions where the hardware performance counters are available, as Kalman's benchmarks report, and plots them into `spmv.png`, `spmm.png`, and `spgemm.png` with [Matplot++](https://github.com/alandefreitas/matplotplusplus), which requires [gnuplot](http://www.gnuplot.info). It fetches [Eigen](https://gitlab.com/libeigen/eigen), [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse), and, on Linux x86-64, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) from Intel's Python package distribution: about 250 MB to download, and about 100 MB per oneMKL benchmark driver, statically linked.
 
 # Results
 
@@ -56,9 +56,19 @@ Clang 21.1.8, libc++, x86-64.
 
 ## Sparse Library Comparison
 
-The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of [Eigen](https://gitlab.com/libeigen/eigen) `SparseMatrix`, [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) CHOLMOD (`cholmod_sdmult` and `cholmod_ssmult`), [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) sparse BLAS (`mkl_sparse_d_mv`, `mkl_sparse_d_mm`, and `mkl_sparse_spmm`, sequential, optimized with hints before the measurement), and the library, of every order up to 16, every multiple of 10, and every power of two, up to 128. The left-hand side is a square tridiagonal matrix of the order, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix of the order respectively, of random double precision floating point elements. Each library uses its default layout: compressed sparse column for Eigen and CHOLMOD, compressed sparse row for oneMKL. The library's SpMM stops at order 110: the product terms of order 120 exceed Clang's default constant evaluation limits. The library is fastest throughout, except for SpMM from order 40, where its time steps up by an order of magnitude between orders 32 and 40.
+The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of [Eigen](https://gitlab.com/libeigen/eigen) `SparseMatrix`, [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) CHOLMOD (`cholmod_sdmult` and `cholmod_ssmult`), [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) sparse BLAS (`mkl_sparse_d_mv`, `mkl_sparse_d_mm`, and `mkl_sparse_spmm`, sequential, optimized with hints before the measurement), and the library, of every order up to 32, every multiple of 10, and every power of two, up to 256. The left-hand side is a square tridiagonal matrix of the order, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix of the order respectively, of the same random double precision floating point elements for every library. The library's products stop where their product terms exceed Clang's default constant evaluation limits: SpMM at order 110, SpGEMM at order 250.
 
-Clang 21.1.8, libc++, Intel Core Ultra 9 275HX, x86-64, Linux (WSL2). Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5), oneMKL 2026.2.2.
+The comparison holds the libraries to the same terms:
+
+- Each benchmark verifies its product against the product of the operands by definition before measuring it.
+- Each iteration passes the operands through nanobench's `doNotOptimizeAway`, so that no library's product is computed once, out of the measured loop.
+- Each library uses its default layout: compressed sparse column for Eigen and CHOLMOD, compressed sparse row for oneMKL, and the library's compile-time pattern. Each returns its own result: in place for the sparse matrix-dense products of Eigen, CHOLMOD, and oneMKL, a new sparse matrix for their SpGEMM, and a new matrix by value for the library.
+- The library's SpGEMM knows the pattern of its result at compile time, where Eigen, CHOLMOD, and oneMKL compute it, then allocate and fill their result at every product: the cost of a run-time sparsity pattern, measured as such.
+- The benchmarks are built with the project's options, its assertions and hardening included, as Kalman's are. They apply to the header-only Eigen and the library, not to the prebuilt CHOLMOD and oneMKL libraries.
+
+The library is the fastest SpMV up to order 60, within about 10% of oneMKL up to order 140, then up to 1.5 times slower than oneMKL at order 256. It is the fastest SpMM up to order 14, on par with oneMKL and SuiteSparse up to order 31, then slower: about 3 times slower than oneMKL at order 64. It is the fastest SpGEMM at every order it compiles, by 20 to 140 times.
+
+Clang 21.1.8, libc++, Intel Core Ultra 9 275HX, x86-64, Linux (WSL2), pinned to one processor. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5), oneMKL 2026.2.2. WSL2 exposes no hardware performance counter: the instruction counts are not measured.
 
 <img src="spmv.png">
 
