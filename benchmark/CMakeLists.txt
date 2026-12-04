@@ -58,3 +58,172 @@ endif()
 # A 32 by 32 dense pattern's product terms exceed the compilers' default
 # constant evaluation limits.
 bench("product" "16")
+
+if(NOT BUILD_BENCHMARKING)
+  return()
+endif()
+
+# The comparison of the sparse matrix-vector (SpMV), sparse matrix-dense matrix
+# (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of Eigen, oneMKL,
+# SuiteSparse, and the library.
+FetchContent_Declare(
+  eigen
+  GIT_REPOSITORY "https://gitlab.com/libeigen/eigen.git"
+  GIT_SHALLOW TRUE
+  SYSTEM
+  FIND_PACKAGE_ARGS NAMES Eigen3)
+
+FetchContent_Declare(
+  matplotplusplus
+  GIT_REPOSITORY "https://github.com/alandefreitas/matplotplusplus.git"
+  GIT_SHALLOW TRUE
+  SYSTEM
+  FIND_PACKAGE_ARGS NAMES matplot)
+
+# The CHOLMOD MatrixOps module alone, whose products need neither BLAS nor
+# LAPACK. SuiteSparse names a BLAS vendor even when it requires none.
+set(BLA_VENDOR "Generic")
+set(BUILD_SHARED_LIBS OFF)
+set(BUILD_STATIC_LIBS ON)
+set(CHOLMOD_CAMD OFF)
+set(CHOLMOD_CHOLESKY OFF)
+set(CHOLMOD_MODIFY OFF)
+set(CHOLMOD_PARTITION OFF)
+set(CHOLMOD_SUPERNODAL OFF)
+set(SUITESPARSE_ENABLE_PROJECTS "cholmod")
+set(SUITESPARSE_REQUIRE_BLAS OFF)
+set(SUITESPARSE_USE_CUDA OFF)
+set(SUITESPARSE_USE_FORTRAN OFF)
+set(SUITESPARSE_USE_OPENMP OFF)
+FetchContent_Declare(
+  suitesparse
+  GIT_REPOSITORY "https://github.com/DrTimothyAldenDavis/SuiteSparse.git"
+  GIT_TAG "stable"
+  GIT_SHALLOW TRUE
+  EXCLUDE_FROM_ALL
+  SYSTEM
+  FIND_PACKAGE_ARGS NAMES CHOLMOD)
+
+FetchContent_MakeAvailable(eigen matplotplusplus suitesparse)
+
+# oneMKL has no source repository: its sequential static libraries are fetched
+# from Intel's Python package distributions, for Linux on x86-64 only.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux"
+   AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")
+  FetchContent_Declare(
+    mkl_include
+    URL
+      "https://files.pythonhosted.org/packages/a8/db/46192a1428f8430502970f59f650a08e3b0d0732afea1f005a32cd81ac0d/mkl_include-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl"
+    URL_HASH
+      "SHA256=17cc4f5c337b1f2590b6a99b29750418095b2489104a1861fa180bf1aa4d8ac0"
+    DOWNLOAD_NAME "mkl_include.zip")
+  FetchContent_Declare(
+    mkl_static
+    URL
+      "https://files.pythonhosted.org/packages/c2/41/5b3058462f9e531933426e42fde96a3cb321d1d92912abe0598416007086/mkl_static-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl"
+    URL_HASH
+      "SHA256=e2cdb72c2f92e8ac59294af4dcd414d4ebe9efbf350fd63fd246e8caf2ad24df"
+    DOWNLOAD_NAME "mkl_static.zip")
+  FetchContent_MakeAvailable(mkl_include mkl_static)
+  find_package(Threads REQUIRED)
+
+  set(MKL_LIBRARIES "${mkl_static_SOURCE_DIR}/mkl_static-2026.2.2.data/data/lib"
+  )
+  add_library(sparse_linear_algebra_mkl INTERFACE)
+  target_include_directories(
+    sparse_linear_algebra_mkl
+    SYSTEM
+    INTERFACE "${mkl_include_SOURCE_DIR}/mkl_include-2026.2.2.data/data/include"
+  )
+  target_link_libraries(
+    sparse_linear_algebra_mkl
+    INTERFACE
+      "$<LINK_GROUP:RESCAN,${MKL_LIBRARIES}/libmkl_intel_lp64.a,${MKL_LIBRARIES}/libmkl_sequential.a,${MKL_LIBRARIES}/libmkl_core.a>"
+      Threads::Threads m ${CMAKE_DL_LIBS})
+  set(LIBRARIES "eigen" "mkl" "sparse_linear_algebra" "suitesparse")
+else()
+  set(LIBRARIES "eigen" "sparse_linear_algebra" "suitesparse")
+endif()
+
+# The libraries linked by the benchmarks of each library.
+set(LINK_eigen Eigen3::Eigen)
+set(LINK_mkl sparse_linear_algebra_mkl)
+set(LINK_sparse_linear_algebra "")
+set(LINK_suitesparse
+    "$<IF:$<TARGET_EXISTS:SuiteSparse::CHOLMOD_static>,SuiteSparse::CHOLMOD_static,SuiteSparse::CHOLMOD>"
+)
+
+# Every order up to 16, every multiple of 10, and every power of two, up to 128.
+set(ORDERS
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+    8
+    9
+    10
+    11
+    12
+    13
+    14
+    15
+    16
+    20
+    30
+    32
+    40
+    50
+    60
+    64
+    70
+    80
+    90
+    100
+    110
+    120
+    128)
+
+set(BENCHMARKS "")
+foreach(OPERATION IN ITEMS "spgemm" "spmm" "spmv")
+  foreach(LIBRARY IN LISTS LIBRARIES)
+    foreach(ORDER IN LISTS ORDERS)
+      # The product terms of a tridiagonal pattern and a dense pattern of order
+      # 120 exceed Clang's default constant evaluation limits.
+      if(OPERATION STREQUAL "spmm"
+         AND LIBRARY STREQUAL "sparse_linear_algebra" AND ORDER GREATER 110)
+        continue()
+      endif()
+      set(NAME "${OPERATION}_${LIBRARY}")
+      bench("${NAME}" "${ORDER}")
+      set(BENCH_TARGET "sparse_linear_algebra_benchmark_${NAME}_${ORDER}_bench")
+      target_include_directories(
+        ${BENCH_TARGET}_driver
+        PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+      target_link_libraries(${BENCH_TARGET}_driver PRIVATE ${LINK_${LIBRARY}})
+      if(LIBRARY STREQUAL "eigen")
+        # Eigen's internal assertions are left out of its measurement, as the
+        # other libraries' are.
+        target_compile_definitions(
+          ${BENCH_TARGET}_driver
+          PRIVATE "EIGEN_NO_DEBUG")
+      endif()
+      list(APPEND BENCHMARKS "${BENCH_TARGET}")
+    endforeach()
+  endforeach()
+endforeach()
+
+# The plot links Matplot++ with the default standard library of the compiler,
+# not the project's options.
+add_executable(sparse_linear_algebra_benchmark_plot_bench_driver "plot.cpp")
+target_link_libraries(
+  sparse_linear_algebra_benchmark_plot_bench_driver
+  PRIVATE Matplot++::matplot sparse_linear_algebra_realtime)
+add_test(
+  NAME sparse_linear_algebra_benchmark_plot_bench
+  COMMAND $<TARGET_FILE:sparse_linear_algebra_benchmark_plot_bench_driver>)
+set_tests_properties(
+  sparse_linear_algebra_benchmark_plot_bench
+  PROPERTIES DEPENDS "${BENCHMARKS}")
