@@ -37,6 +37,8 @@ var utility_8hpp =
     [ "fcarouge::sparse_linear_algebra::internal::is_matrix", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6", null ],
     [ "fcarouge::sparse_linear_algebra::internal::is_matrix< sparse_matrix< Type, Pattern > >", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acbfe222a437ae79d90dd8cede09c8195", null ],
     [ "fcarouge::sparse_linear_algebra::internal::is_zero_literal", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::lists_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a521630e725d35245ff160d8d36003b7d", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::lists_transposed", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a4c4276600095a3a9b1b0e4f3a3287175", null ],
     [ "fcarouge::sparse_linear_algebra::internal::position_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#abb4ac9e7ce7eda4e86cfdc3a32bb27d2", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_position_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#af128f589c6ce61202cf6dede7f8a46d1", null ],
     [ "fcarouge::sparse_linear_algebra::internal::projection", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5", null ],

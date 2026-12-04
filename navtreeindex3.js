@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5d541c7e3c2e568a58c37d81e8a24153":[12,0,0,5,38,3],
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5ec7eebfa3dfd55c6c50739c14d71845":[12,0,0,5,38,20],
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a7b030e91595b210922e17e90427748b8":[12,0,0,5,38,18],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a81ad5c112c72faf36da3c2606af281d8":[12,0,0,5,38,10],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a8ef7b1a02afaebadb7487d6bec9cd76c":[12,0,0,5,38,5],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a93ad773f10862fcff3946ad90e9cd658":[12,0,0,5,38,11],
@@ -246,8 +249,5 @@ var NAVTREEINDEX3 =
 "structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#adda54045830797d28b4fc97c17ad9b11":[14,0,0,0,0,0,1],
 "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml":[12,0,0,0,14],
 "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml":[14,0,0,0,1],
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a4dd8717230d40ac0baff0e4e60b1c1dd":[12,0,0,0,14,2],
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a4dd8717230d40ac0baff0e4e60b1c1dd":[14,0,0,0,1,2],
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a8039de52c45b45a2ff5c55af1b126eba":[12,0,0,0,14,0],
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a8039de52c45b45a2ff5c55af1b126eba":[14,0,0,0,1,0]
+"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a4dd8717230d40ac0baff0e4e60b1c1dd":[12,0,0,0,14,2]
 };

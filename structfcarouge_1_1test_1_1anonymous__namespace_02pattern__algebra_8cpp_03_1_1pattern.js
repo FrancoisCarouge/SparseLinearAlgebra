@@ -2,6 +2,7 @@ var structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_
 [
     [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#af2bd2641cfb0b5aec5a66eb51d678bba", null ],
     [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#a02df9af55250628b2891467d815d4de5", null ],
+    [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#afec95af691889a715c5e863eb6e5e814", null ],
     [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#a01b329817c11e05b0acba06a2b3a101b", null ],
     [ "index_of", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089", null ],
     [ "lower_bound", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#a44187daf05a333b2893cd4732b3c2757", null ],
