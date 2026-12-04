@@ -115,12 +115,13 @@ auto lower(std::string_view text) -> std::string {
   return lowered;
 }
 
-//! @brief The median elapsed times of each library, by matrix order, read from
-//! the results of the given operation, in legend order: the library first,
-//! then the other libraries in case-insensitive alphabetical order.
+//! @brief The fastest median elapsed time of each library, by matrix order,
+//! read from the results of the given operation, of every run, in legend order:
+//! the library first, then the other libraries in case-insensitive alphabetical
+//! order.
 auto read(std::string_view name)
     -> std::vector<std::pair<std::string, series>> {
-  std::map<std::string, series> libraries;
+  std::map<std::string, std::map<double, double>> libraries;
   std::ifstream results{std::format("{}.txt", name)};
   std::string line;
   while (std::getline(results, line)) {
@@ -135,13 +136,15 @@ auto read(std::string_view name)
       continue;
     }
     const auto order{std::stod(fields[1].substr(0, fields[1].find('x')))};
-    libraries[fields[0]].emplace_back(order, std::stod(fields[2]));
+    const auto time{std::stod(fields[2])};
+    auto &fastest{libraries[fields[0]].try_emplace(order, time).first->second};
+    fastest = std::min(fastest, time);
   }
 
-  std::vector<std::pair<std::string, series>> ordered{std::from_range,
-                                                      std::move(libraries)};
-  for (auto &[title, points] : ordered) {
-    std::ranges::sort(points);
+  std::vector<std::pair<std::string, series>> ordered;
+  ordered.reserve(libraries.size());
+  for (const auto &[title, times] : libraries) {
+    ordered.emplace_back(title, series{std::from_range, times});
   }
   std::ranges::sort(ordered, [](const auto &lhs, const auto &rhs) -> bool {
     return std::pair{lhs.first != library, lower(lhs.first)} <

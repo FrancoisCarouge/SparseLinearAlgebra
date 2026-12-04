@@ -160,10 +160,12 @@ set(LIMIT_spmm 184)
 set(LIMIT_spmv 300)
 
 set(BENCHMARKS "")
+# The libraries are measured in turn at each order, so that they share the
+# conditions of the processor.
 foreach(OPERATION IN ITEMS "spgemm" "spmm" "spmv")
-  foreach(LIBRARY IN LISTS LIBRARIES)
-    # Every order from 1 to 300.
-    foreach(ORDER RANGE 1 300)
+  # Every order from 1 to 300.
+  foreach(ORDER RANGE 1 300)
+    foreach(LIBRARY IN LISTS LIBRARIES)
       if(LIBRARY STREQUAL "sparse_linear_algebra"
          AND ORDER GREATER LIMIT_${OPERATION})
         continue()
