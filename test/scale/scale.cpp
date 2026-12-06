@@ -33,10 +33,36 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cassert>
 #include <concepts>
+#include <cstdint>
 #include <type_traits>
 
 namespace fcarouge::test {
 namespace {
+template <typename Matrix, typename Scalar>
+concept scales_on_the_right =
+    requires(Matrix matrix, Scalar factor) { matrix * factor; };
+
+template <typename Matrix, typename Scalar>
+concept scales_on_the_left =
+    requires(Matrix matrix, Scalar factor) { factor * matrix; };
+
+//! @test Verifies a factor converts to the element type only without a loss,
+//! on either side.
+static_assert(
+    scales_on_the_right<sparse_matrix<double, sparse::diagonal<2>>, float>);
+static_assert(
+    scales_on_the_left<sparse_matrix<double, sparse::diagonal<2>>, int>);
+static_assert(
+    not scales_on_the_right<sparse_matrix<float, sparse::diagonal<2>>, double>);
+static_assert(
+    not scales_on_the_left<sparse_matrix<float, sparse::diagonal<2>>, double>);
+static_assert(
+    not scales_on_the_right<sparse_matrix<float, sparse::diagonal<2>>, int>);
+static_assert(not scales_on_the_left<
+              sparse_matrix<std::int32_t, sparse::diagonal<2>>, double>);
+static_assert(not scales_on_the_right<
+              sparse_matrix<std::int32_t, sparse::diagonal<2>>, unsigned>);
+
 //! @test Verifies the scaling of a matrix by a scalar, on either side, of the
 //! same pattern.
 [[maybe_unused]] const auto test{[] -> int {
@@ -64,6 +90,13 @@ namespace {
   assert((right.at<2, 2>() == 14.));
   assert((right.at<0, 2>() == 0.));
   assert((right == left));
+
+  // A factor the element type holds exactly converts to it.
+  const auto right_integer{value * 2};
+  const auto left_float{2.F * value};
+
+  assert((right_integer == right));
+  assert((left_float == left));
 
   // A factor of zero keeps the pattern.
   const auto none{value * 0.};

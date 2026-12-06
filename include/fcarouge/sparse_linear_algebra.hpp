@@ -99,35 +99,46 @@ public:
   //! @brief Construct from every row, in order, each a braced list of the value
   //! of every column: the matrix as it reads.
   //!
-  //! @details Each stored element is exactly of the element type, and each
-  //! structural zero is the `0_o` literal: a value at a structural zero, even
-  //! a zero, does not compile, nor does `0_o` at a stored element.
+  //! @details Each stored element converts to the element type without a
+  //! loss, and each structural zero is the `0_o` literal: a value at a
+  //! structural zero, even a zero, does not compile, nor does `0_o` at a stored
+  //! element, nor does a value the element type would not hold exactly.
   //!
   //! @complexity Linear in the count of positions.
   using sparse_linear_algebra::internal::storage<Type, Pattern>::storage;
 
   //! @brief Construct from every stored element, in row-major order.
   //!
-  //! @details Each element is exactly of the element type, and there is at
-  //! least one: a structural zero takes no value.
+  //! @details Each element converts to the element type without a loss, and
+  //! there is at least one: a structural zero takes no value.
   //!
   //! @param stored The stored elements, in row-major order.
-  template <std::same_as<Type>... Values>
-    requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0)
+  template <std::convertible_to<Type>... Values>
+    requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
+             (sparse_linear_algebra::internal::is_lossless<Values, Type> and
+              ...))
   constexpr explicit sparse_matrix(const Values &...stored);
 
   //! @brief Convert from a matrix whose stored positions are all stored by
-  //! this pattern, which cannot lose an element.
+  //! this pattern, and whose elements the element type holds exactly, which
+  //! cannot lose an element nor a value.
   //!
   //! @details The positions this pattern stores and the other does not are
-  //! zero.
+  //! zero. Between arithmetic types, the element type holds every value of the
+  //! other: for example, `float` converts to `double`, `int` to `double`, but
+  //! `double` does not convert to `float`, nor `int` to `float`. A class
+  //! element type converts implicitly and without a narrowing conversion.
+  //!
+  //! @tparam OtherType The element type of the other matrix.
+  //! @tparam Other The pattern of the other matrix.
   //!
   //! @param other The matrix of a narrower, or the same, pattern.
-  template <auto Other>
+  template <typename OtherType, auto Other>
     requires(sparsity_pattern<decltype(Other)> and
-             sparse::is_subset_of<Other, Pattern>)
+             sparse::is_subset_of<Other, Pattern> and
+             sparse_linear_algebra::internal::is_lossless<OtherType, Type>)
   constexpr explicit(false)
-      sparse_matrix(const sparse_matrix<Type, Other> &other);
+      sparse_matrix(const sparse_matrix<OtherType, Other> &other);
 
   //! @brief Read the element at the given position, by value.
   //!
@@ -311,13 +322,15 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
-                                       const std::type_identity_t<Type> &rhs)
+                                       const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sparsity_pattern auto Pattern>
-[[nodiscard]] constexpr auto operator*(const std::type_identity_t<Type> &lhs,
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+[[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
     -> sparse_matrix<Type, Pattern>;
 
@@ -328,9 +341,10 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
-                                       const std::type_identity_t<Type> &rhs)
+                                       const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
 template <typename Type, sparsity_pattern auto Pattern>

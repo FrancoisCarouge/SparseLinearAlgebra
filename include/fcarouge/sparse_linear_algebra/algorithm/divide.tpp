@@ -469,18 +469,24 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 
 //! @brief Scaling by the inverse of a scalar divisor, of the same pattern.
 //!
+//! @details The divisor converts to the element type without a loss: a
+//! scalar the element type would not hold exactly does not compile, for
+//! example a `double` divisor of a `float` matrix.
+//!
 //! @note A zero divisor leaves every structural zero an exact zero: see the
 //! note on non-finite values.
 //!
 //! @complexity Linear in the count of stored elements.
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
-                                       const std::type_identity_t<Type> &rhs)
+                                       const Scalar &rhs)
     -> sparse_matrix<Type, Pattern> {
+  const Type divisor{static_cast<Type>(rhs)};
   sparse_matrix<Type, Pattern> result{lhs};
 
   for (Type &element : result.values) {
-    element = element / rhs;
+    element = element / divisor;
   }
 
   return result;

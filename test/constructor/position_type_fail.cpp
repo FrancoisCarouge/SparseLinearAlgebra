@@ -35,20 +35,21 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-//! @test Verifies a stored element of another type does not compile: a
-//! conversion must be decided by the end-user.
+//! @test Verifies a stored element of a type the element type does not hold
+//! exactly does not compile: a lossy conversion must be decided by the
+//! end-user.
 [[maybe_unused]] const auto test{[] -> int {
-  using diagonal_matrix = sparse_matrix<double, sparse::diagonal<2>>;
+  using diagonal_matrix = sparse_matrix<float, sparse::diagonal<2>>;
 
   using literals::operator""_o;
 
   // Intended:
-  // const diagonal_matrix value{{1., 0_o}, //
-  //                             {0_o, 2.}};
-  const diagonal_matrix value{{1.F, 0_o}, //
-                              {0_o, 2.}}; //
+  // const diagonal_matrix value{{1.F, 0_o}, //
+  //                             {0_o, 2.F}};
+  const diagonal_matrix value{{1., 0_o},   //
+                              {0_o, 2.F}}; //
 
-  assert((value.at<1, 1>() == 2.));
+  assert((value.at<1, 1>() == 2.F));
 
   return 0;
 }()};

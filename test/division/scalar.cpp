@@ -33,10 +33,22 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <cassert>
 #include <concepts>
+#include <cstdint>
 #include <type_traits>
 
 namespace fcarouge::test {
 namespace {
+template <typename Matrix, typename Scalar>
+concept divides_by =
+    requires(Matrix matrix, Scalar divisor) { matrix / divisor; };
+
+//! @test Verifies a divisor converts to the element type only without a loss.
+static_assert(divides_by<sparse_matrix<double, sparse::diagonal<2>>, float>);
+static_assert(
+    not divides_by<sparse_matrix<float, sparse::diagonal<2>>, double>);
+static_assert(
+    not divides_by<sparse_matrix<std::int32_t, sparse::diagonal<2>>, double>);
+
 //! @test Verifies the division of a matrix by a scalar, of the same pattern.
 [[maybe_unused]] const auto test{[] -> int {
   // Not a constant expression: every operation below is `constexpr`, and this
@@ -57,6 +69,13 @@ namespace {
   assert((divided.at<1, 2>() == 2.5));
   assert((divided.at<2, 0>() == 0.));
   assert((divided * 2. == value));
+
+  // A divisor the element type holds exactly converts to it.
+  const auto by_integer{value / 2};
+  const auto by_float{value / 2.F};
+
+  assert((by_integer == divided));
+  assert((by_float == divided));
 
   // An integer division truncates each stored element.
   const sparse_matrix<int, sparse::diagonal<2>> integers{3, -5};

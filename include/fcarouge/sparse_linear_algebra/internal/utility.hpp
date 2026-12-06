@@ -72,6 +72,55 @@ struct element<sparse_matrix<Type, Pattern>> {
 //! @brief The element type of a sparse matrix.
 template <typename Matrix> using element_t = element<Matrix>::type;
 
+//! @brief Whether every value of an arithmetic type is exactly a value of
+//! another arithmetic type.
+//!
+//! @details A floating-point type holds every value of a floating-point type of
+//! no more digits and no wider exponent range, and of an integer type of no
+//! more digits. An integer type holds every value of an integer type of no more
+//! digits, unless only the source is signed, and of no floating-point type.
+template <typename From, typename To>
+consteval auto is_exact_arithmetic() -> bool {
+  using from = std::numeric_limits<From>;
+  using to = std::numeric_limits<To>;
+
+  if constexpr (std::floating_point<To>) {
+    if constexpr (std::floating_point<From>) {
+      return from::radix == to::radix and from::digits <= to::digits and
+             from::max_exponent <= to::max_exponent and
+             from::min_exponent >= to::min_exponent;
+    } else {
+      return to::radix == 2 and from::digits <= to::digits;
+    }
+  } else if constexpr (std::floating_point<From>) {
+    return false;
+  } else {
+    return (to::is_signed or not from::is_signed) and
+           from::digits <= to::digits;
+  }
+}
+
+//! @brief Whether a value converts implicitly to a type without a loss.
+//!
+//! @details Between arithmetic types, when the type holds every value of the
+//! value's type exactly. Otherwise, when the value converts implicitly and
+//! without a narrowing conversion, the argument of a converting constructor
+//! included: a class type states which of its conversions are lossless by
+//! which of them are implicit.
+//!
+//! Partially specialized variable templates rather than immediately invoked
+//! templated lambdas, for the constraints' evaluation by MSVC.
+template <typename From, typename To,
+          bool Arithmetic =
+              std::is_arithmetic_v<From> and std::is_arithmetic_v<To>>
+inline constexpr bool is_lossless{
+    std::is_convertible_v<const From &, To> and
+    requires(const From &value) { std::type_identity_t<To[]>{{value}}; }};
+
+template <typename From, typename To>
+inline constexpr bool is_lossless<From, To, true>{
+    is_exact_arithmetic<From, To>()};
+
 //! @brief Whether a pattern stores every position: a pattern without a
 //! structural zero.
 template <auto Pattern>
@@ -92,14 +141,14 @@ inline constexpr bool is_zero_literal{
 
 //! @brief Whether a value may be given at a linear position of a pattern: a
 //! structural zero only takes the `_o` literal, a stored element only takes a
-//! value of exactly the element type.
+//! value converting to the element type without a loss.
 //!
 //! @details Partially specialized variable templates rather than immediately
 //! invoked templated lambdas, for the constraints' evaluation by MSVC.
 template <typename Value, typename Type, auto Pattern, std::size_t Position,
           bool Stored = Pattern.stores(Position / Pattern.columns,
                                        Position % Pattern.columns)>
-inline constexpr bool is_given_at{std::same_as<Value, Type>};
+inline constexpr bool is_given_at{is_lossless<Value, Type>};
 
 template <typename Value, typename Type, auto Pattern, std::size_t Position>
 inline constexpr bool is_given_at<Value, Type, Pattern, Position, false>{
@@ -145,7 +194,7 @@ template <typename Type, std::size_t Count, typename Value>
 constexpr void store_given(std::array<Type, Count> &stored, std::size_t &index,
                            const Value &value) {
   if constexpr (not std::same_as<Value, structural_zero>) {
-    stored[index] = value;
+    stored[index] = static_cast<Type>(value);
     ++index;
   }
 }
@@ -162,8 +211,8 @@ constexpr void append_row(std::array<Type, Count> &stored, std::size_t &index,
 }
 
 //! @brief The stored elements of a row of a matrix, given at every column: a
-//! value of exactly the element type at a stored element, the `0_o` literal at
-//! a structural zero.
+//! value converting to the element type without a loss at a stored element, the
+//! `0_o` literal at a structural zero.
 //!
 //! @details Implicitly constructed from a braced row of a matrix declaration.
 template <typename Type, auto Pattern, std::size_t Row> struct row {

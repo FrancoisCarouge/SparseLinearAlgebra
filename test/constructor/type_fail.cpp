@@ -35,14 +35,15 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-//! @test Verifies a construction from stored elements of another type does not
-//! compile: a conversion must be decided by the end-user.
+//! @test Verifies a construction from stored elements of a type the element
+//! type does not hold exactly does not compile: a lossy conversion must be
+//! decided by the end-user.
 [[maybe_unused]] const auto test{[] -> int {
   // Intended:
-  // const sparse_matrix<double, sparse::diagonal<2>> value{1., 2.};
-  const sparse_matrix<double, sparse::diagonal<2>> value{1.F, 2.F};
+  // const sparse_matrix<float, sparse::diagonal<2>> value{1.F, 2.F};
+  const sparse_matrix<float, sparse::diagonal<2>> value{1., 2.};
 
-  assert((value.at<0, 0>() == 1.));
+  assert((value.at<0, 0>() == 1.F));
 
   return 0;
 }()};
