@@ -51,10 +51,10 @@ inline constexpr auto product_terms{
     [] -> std::array<term, sparse::product_term_count<Lhs, Rhs>> {
       constexpr auto result_pattern{sparse::pattern_product<Lhs, Rhs>};
       std::array<term, sparse::product_term_count<Lhs, Rhs>> listed{};
-      std::array<std::size_t, result_pattern.count + 1> next{};
+      std::array<std::size_t, result_pattern.stored + 1> next{};
       std::size_t index{0};
 
-      for (std::size_t i{0}; i < Lhs.count; ++i) {
+      for (std::size_t i{0}; i < Lhs.stored; ++i) {
         const auto [row, inner]{Lhs.positions[i]};
         const std::size_t inner_end{row_bounds<Rhs>[inner + 1]};
 
@@ -70,7 +70,7 @@ inline constexpr auto product_terms{
 
       // A stable counting sort by result element: the first position of each
       // group, then the terms in their listed order.
-      for (std::size_t i{0}; i < result_pattern.count; ++i) {
+      for (std::size_t i{0}; i < result_pattern.stored; ++i) {
         next[i + 1] += next[i];
       }
 
