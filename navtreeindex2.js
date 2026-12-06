@@ -1,5 +1,10 @@
 var NAVTREEINDEX2 =
 {
+"namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea":[12,0,0,3,12],
+"namespacefcarouge_1_1sparse.xhtml#ab8975278c1d8ae0036b49bea78bbe8b5":[12,0,0,3,19],
+"namespacefcarouge_1_1sparse.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212":[12,0,0,3,8],
+"namespacefcarouge_1_1sparse.xhtml#ae153220d9e02570204d76dad34a8b116":[12,0,0,3,15],
+"namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e":[12,0,0,3,20],
 "namespacefcarouge_1_1sparse.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260":[12,0,0,3,10],
 "namespacefcarouge_1_1sparse.xhtml#af0dc3f3d377bbe290434409ffc9d93e9":[12,0,0,3,14],
 "namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564":[12,0,0,3,11],
@@ -244,10 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a1de7628cd60f9cbae47157d68cae07ee":[12,0,0,5,38,16],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a1ed68f3dee1ee088e682bd63c4edfe4c":[12,0,0,5,38,4],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a22a974884952de8722771dca7f79a808":[12,0,0,5,38,15],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a23939332daf477f275f1aaa8c469508a":[12,0,0,5,38,8],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3715e2ca0db50b08c5067c3feefd2a40":[12,0,0,5,38,23],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3a6d2383cda39fc03bfb70e36b98228a":[12,0,0,5,38,9],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3c274a964da15bc4db0e4e00846c1200":[12,0,0,5,38,12],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a4878f89526272a6edbf9099732f4a690":[12,0,0,5,38,22],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a52bd13199f4466aafb2ef29c752d0fcc":[12,0,0,5,38,13]
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a23939332daf477f275f1aaa8c469508a":[12,0,0,5,38,8]
 };

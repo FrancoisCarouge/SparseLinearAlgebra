@@ -66,7 +66,7 @@ var NAVTREE =
         [ "Benchmarks", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#benchmarks-1", null ],
         [ "Installation Packages", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#installation-packages", [
           [ "Linux", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#linux", null ],
-          [ "Windows", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#windows", null ]
+          [ "Windows", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#windows-1", null ]
         ] ]
       ] ]
     ] ],
@@ -114,10 +114,10 @@ var NAVTREEINDEX =
 [
 "access_8cpp.xhtml",
 "hierarchy.xhtml",
-"namespacefcarouge_1_1sparse.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5d541c7e3c2e568a58c37d81e8a24153",
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a4dd8717230d40ac0baff0e4e60b1c1dd",
-"structfcarouge_1_1test_1_1counted.xhtml#a0480f2518438580e19c405f2312f7f01"
+"namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3715e2ca0db50b08c5067c3feefd2a40",
+"structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

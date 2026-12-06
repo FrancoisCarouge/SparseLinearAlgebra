@@ -55,6 +55,9 @@ var namespacefcarouge_1_1benchmark =
       [ "bench", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__suitesparse_8cpp_03.xhtml#ad75fd18fd1cb5a7ad38a6444513ae6e1", null ],
       [ "opt_out", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spmv__suitesparse_8cpp_03.xhtml#a26318b1398989617c5e9586bedc557fc", null ]
     ] ],
+    [ "anonymous_namespace{standard_library.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml", [
+      [ "standard_library", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5", null ]
+    ] ],
     [ "csr_matrix", "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml", "structfcarouge_1_1benchmark_1_1csr__matrix" ],
     [ "operands", "structfcarouge_1_1benchmark_1_1operands.xhtml", "structfcarouge_1_1benchmark_1_1operands" ],
     [ "random_element", "classfcarouge_1_1benchmark_1_1random__element.xhtml", "classfcarouge_1_1benchmark_1_1random__element" ],

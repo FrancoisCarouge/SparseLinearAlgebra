@@ -165,7 +165,16 @@ var menudata={children:[
 {text:"r",url:"globals.xhtml#index_r"},
 {text:"s",url:"globals.xhtml#index_s"},
 {text:"t",url:"globals.xhtml#index_t"}]},
-{text:"Functions",url:"globals_func.xhtml"},
+{text:"Functions",url:"globals_func.xhtml",children:[
+{text:"a",url:"globals_func.xhtml#index_a"},
+{text:"d",url:"globals_func.xhtml#index_d"},
+{text:"e",url:"globals_func.xhtml#index_e"},
+{text:"f",url:"globals_func.xhtml#index_f"},
+{text:"m",url:"globals_func.xhtml#index_m"},
+{text:"n",url:"globals_func.xhtml#index_n"},
+{text:"p",url:"globals_func.xhtml#index_p"},
+{text:"s",url:"globals_func.xhtml#index_s"},
+{text:"t",url:"globals_func.xhtml#index_t"}]},
 {text:"Typedefs",url:"globals_type.xhtml"},
 {text:"Macros",url:"globals_defs.xhtml"}]}]},
 {text:"Examples",url:"examples.xhtml"}]}

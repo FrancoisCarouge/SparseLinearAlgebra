@@ -19,5 +19,6 @@ var dir_44cec6e3ea30e076b9313c4641539d9f =
     [ "spmv_eigen.cpp", "spmv__eigen_8cpp.xhtml", "spmv__eigen_8cpp" ],
     [ "spmv_mkl.cpp", "spmv__mkl_8cpp.xhtml", "spmv__mkl_8cpp" ],
     [ "spmv_sparse_linear_algebra.cpp", "spmv__sparse__linear__algebra_8cpp.xhtml", "spmv__sparse__linear__algebra_8cpp" ],
-    [ "spmv_suitesparse.cpp", "spmv__suitesparse_8cpp.xhtml", "spmv__suitesparse_8cpp" ]
+    [ "spmv_suitesparse.cpp", "spmv__suitesparse_8cpp.xhtml", "spmv__suitesparse_8cpp" ],
+    [ "standard_library.cpp", "standard__library_8cpp.xhtml", "standard__library_8cpp" ]
 ];

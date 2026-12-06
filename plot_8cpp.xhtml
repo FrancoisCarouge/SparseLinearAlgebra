@@ -127,6 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plot_8cpp.xhtm
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cctype&gt;</code><br />
+<code>#include &lt;chrono&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;format&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
@@ -166,14 +167,16 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ad7bbd294cee950382913ef8d035878d2" id="r_ad7bbd294cee950382913ef8d035878d2"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#ad7bbd294cee950382913ef8d035878d2">fcarouge::benchmark::anonymous_namespace{plot.cpp}::stamp</a> () -&gt; std::string</td></tr>
+<tr class="memdesc:ad7bbd294cee950382913ef8d035878d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stamp of the plots: their generation time, the commit of the code configured, the compiler and its version, configured by CMake, the standard library implementation, read from the <span class="tt">standard_library.txt</span> file, and the system of the benchmarks, configured by CMake.  <br /></td></tr>
 <tr class="memitem:aa0f507aeec3fe73ae7631cd64ee46b98" id="r_aa0f507aeec3fe73ae7631cd64ee46b98"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#aa0f507aeec3fe73ae7631cd64ee46b98">fcarouge::benchmark::anonymous_namespace{plot.cpp}::trim</a> (std::string_view text) -&gt; std::string_view</td></tr>
 <tr class="memdesc:aa0f507aeec3fe73ae7631cd64ee46b98"><td class="mdescLeft">&#160;</td><td class="mdescRight">The given text without its leading and trailing spaces.  <br /></td></tr>
 <tr class="memitem:aa3d5e9a57dd0304f89c48c18553e1eaa" id="r_aa3d5e9a57dd0304f89c48c18553e1eaa"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#aa3d5e9a57dd0304f89c48c18553e1eaa">fcarouge::benchmark::anonymous_namespace{plot.cpp}::lower</a> (std::string_view text) -&gt; std::string</td></tr>
 <tr class="memdesc:aa3d5e9a57dd0304f89c48c18553e1eaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The given text in lower case.  <br /></td></tr>
 <tr class="memitem:a556ce45b74b8e03dfa7b7d2076ff813a" id="r_a556ce45b74b8e03dfa7b7d2076ff813a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a556ce45b74b8e03dfa7b7d2076ff813a">fcarouge::benchmark::anonymous_namespace{plot.cpp}::read</a> (std::string_view name) -&gt; std::vector&lt; std::pair&lt; std::string, <a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a1d8265b316d684e700ea54a663395e01">series</a> &gt; &gt;</td></tr>
 <tr class="memdesc:a556ce45b74b8e03dfa7b7d2076ff813a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fastest median elapsed time of each library, by matrix order, read from the results of the given operation, of every run, in legend order: the library first, then the other libraries in case-insensitive alphabetical order.  <br /></td></tr>
-<tr class="memitem:ab8fc564539c2236ebda2bb1085217596" id="r_ab8fc564539c2236ebda2bb1085217596"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#ab8fc564539c2236ebda2bb1085217596">fcarouge::benchmark::anonymous_namespace{plot.cpp}::plot</a> (const <a class="el" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml">operation</a> &amp;measured)</td></tr>
-<tr class="memdesc:ab8fc564539c2236ebda2bb1085217596"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plots the median elapsed time of each library by matrix order of the given operation, into the <span class="tt">&lt;<a class="el" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml" title="A measured operation: its results file and its plot are named after it.">operation</a>&gt;.png</span> file.  <br /></td></tr>
+<tr class="memitem:a1ab5e5c006bb9cc4bc8a899a9745bcc1" id="r_a1ab5e5c006bb9cc4bc8a899a9745bcc1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a1ab5e5c006bb9cc4bc8a899a9745bcc1">fcarouge::benchmark::anonymous_namespace{plot.cpp}::plot</a> (const <a class="el" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml">operation</a> &amp;measured, std::string_view generation)</td></tr>
+<tr class="memdesc:a1ab5e5c006bb9cc4bc8a899a9745bcc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plots the median elapsed time of each library by matrix order of the given operation, into the <span class="tt">&lt;<a class="el" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml" title="A measured operation: its results file and its plot are named after it.">operation</a>&gt;.png</span> file, under its generation stamp.  <br /></td></tr>
 <tr class="memitem:a8216c1645620cdb2f629cde3ac02ffef" id="r_a8216c1645620cdb2f629cde3ac02ffef"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8216c1645620cdb2f629cde3ac02ffef">main</a> () -&gt; int</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -190,6 +193,10 @@ Variables</h2></td></tr>
 <tr class="memdesc:a8c3eb6f03f4b1bd7138c0f5612a0a791"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pastel tones of the other libraries, in their legend order.  <br /></td></tr>
 <tr class="memitem:a982ebca8b62ddb2c06d40e42c2054850" id="r_a982ebca8b62ddb2c06d40e42c2054850"><td class="memItemLeft">const std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a982ebca8b62ddb2c06d40e42c2054850">fcarouge::benchmark::anonymous_namespace{plot.cpp}::ticks</a> {1., 50., 100., 150., 200., 250., 300.}</td></tr>
 <tr class="memdesc:a982ebca8b62ddb2c06d40e42c2054850"><td class="mdescLeft">&#160;</td><td class="mdescRight">The matrix orders of the axis ticks.  <br /></td></tr>
+<tr class="memitem:a21bc2243f47f720a9c3c669b2e77469d" id="r_a21bc2243f47f720a9c3c669b2e77469d"><td class="memItemLeft">constexpr std::array&lt; double, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a21bc2243f47f720a9c3c669b2e77469d">fcarouge::benchmark::anonymous_namespace{plot.cpp}::time_range</a> {0.1, 1'000'000.}</td></tr>
+<tr class="memdesc:a21bc2243f47f720a9c3c669b2e77469d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fixed range of the elapsed time axis of every plot, in nanoseconds, so that the plots of different platforms compare side by side.  <br /></td></tr>
+<tr class="memitem:a79759df34571602e18fa9441dcbed750" id="r_a79759df34571602e18fa9441dcbed750"><td class="memItemLeft">constexpr std::array&lt; float, 4 &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a79759df34571602e18fa9441dcbed750">fcarouge::benchmark::anonymous_namespace{plot.cpp}::position</a> {.13F, .11F, .775F, .78F}</td></tr>
+<tr class="memdesc:a79759df34571602e18fa9441dcbed750"><td class="mdescLeft">&#160;</td><td class="mdescRight">The position of the axes in the figure, left, bottom, width, and height, lowered from Matplot++'s default for the three lines of the title and its stamp.  <br /></td></tr>
 <tr id="var-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader"></div></td></tr>
 <tr class="memitem:ab02668f59121819a91f4ea97b7f93e05" id="r_ab02668f59121819a91f4ea97b7f93e05"><td class="memItemLeft">constexpr float&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#ab02668f59121819a91f4ea97b7f93e05">fcarouge::benchmark::anonymous_namespace{plot.cpp}::library_width</a> {4.F}</td></tr>
 <tr class="memdesc:ab02668f59121819a91f4ea97b7f93e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">The line widths of the library and of the other libraries.  <br /></td></tr>
@@ -216,16 +223,18 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section user"><dt>Benchmark</dt><dd>The plots of the sparse library comparison, from the results of its benchmarks. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00199">199</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  199</span>                   {</div>
-<div class="line"><span class="lineno">  200</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;measured : fcarouge::benchmark::operations) {</div>
-<div class="line"><span class="lineno">  201</span>    fcarouge::benchmark::plot(measured);</div>
-<div class="line"><span class="lineno">  202</span>  }</div>
-<div class="line"><span class="lineno">  203</span> </div>
-<div class="line"><span class="lineno">  204</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  205</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00249">249</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  249</span>                   {</div>
+<div class="line"><span class="lineno">  250</span>  <span class="keyword">const</span> <span class="keyword">auto</span> generation{fcarouge::benchmark::stamp()};</div>
+<div class="line"><span class="lineno">  251</span> </div>
+<div class="line"><span class="lineno">  252</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;measured : fcarouge::benchmark::operations) {</div>
+<div class="line"><span class="lineno">  253</span>    fcarouge::benchmark::plot(measured, generation);</div>
+<div class="line"><span class="lineno">  254</span>  }</div>
+<div class="line"><span class="lineno">  255</span> </div>
+<div class="line"><span class="lineno">  256</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  257</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00199">main()</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00249">main()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="product_8cpp_source.xhtml#l00093">main()</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>

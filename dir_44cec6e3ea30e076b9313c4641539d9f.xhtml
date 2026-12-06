@@ -154,6 +154,8 @@ Files</h2></td></tr>
 <tr class="memitem:spmv_5Fmkl_2Ecpp" id="r_spmv_5Fmkl_2Ecpp"><td class="memItemLeft"><a href="spmv__mkl_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="spmv__mkl_8cpp.xhtml">spmv_mkl.cpp</a></td></tr>
 <tr class="memitem:spmv_5Fsparse_5Flinear_5Falgebra_2Ecpp" id="r_spmv_5Fsparse_5Flinear_5Falgebra_2Ecpp"><td class="memItemLeft"><a href="spmv__sparse__linear__algebra_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="spmv__sparse__linear__algebra_8cpp.xhtml">spmv_sparse_linear_algebra.cpp</a></td></tr>
 <tr class="memitem:spmv_5Fsuitesparse_2Ecpp" id="r_spmv_5Fsuitesparse_2Ecpp"><td class="memItemLeft"><a href="spmv__suitesparse_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="spmv__suitesparse_8cpp.xhtml">spmv_suitesparse.cpp</a></td></tr>
+<tr class="memitem:standard_5Flibrary_2Ecpp" id="r_standard_5Flibrary_2Ecpp"><td class="memItemLeft"><a href="standard__library_8cpp_source.xhtml"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="standard__library_8cpp.xhtml">standard_library.cpp</a></td></tr>
+<tr class="memdesc:standard__library_8cpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">The standard library implementation of the benchmarks, for the stamp of their plots. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="benchmarks"></a>
@@ -169,66 +171,60 @@ Embedded Footprint</h1>
 </div><!-- fragment --><p>The tests write the measurements to <span class="tt">build/footprint/index.html</span>, and fail on any size change, larger or smaller, from its <span class="tt">footprint()</span> line in <a href="https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/benchmark/footprint/CMakeLists.txt">footprint/CMakeLists.txt</a>. The criteria hold for the toolchain of the continuous integration runner, <span class="tt">gcc-arm-none-eabi</span> 14.2 on Ubuntu 26.04. To accept a change, update the line, with its reason in the commit message.</p>
 <h1 class="doxsection"><a class="anchor" id="speed"></a>
 Speed</h1>
-<p>Build and run the benchmarks on Linux platform, building the benchmark drivers only:</p>
+<p>Build and run the benchmarks on Linux, building the benchmark drivers only:</p>
 <div class="fragment"><div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/SparseLinearAlgebra&quot; &quot;sparse&quot;</div>
 <div class="line">rm -rf &quot;build&quot;</div>
 <div class="line">CXX=clang++-21 cmake -S &quot;sparse&quot; -B &quot;build&quot; -G &quot;Ninja&quot; -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKING=ON</div>
 <div class="line">cmake --build &quot;build&quot; --parallel --target $(ninja -C &quot;build&quot; -t targets all | grep -o &#39;^sparse_linear_algebra_benchmark_[a-z_0-9]*_bench_driver&#39; | sort -u)</div>
 <div class="line">for run in $(seq 10); do taskset --cpu-list 2 ctest --test-dir &quot;build&quot; --tests-regex &quot;bench&quot; --parallel 1; done</div>
-</div><!-- fragment --><p>The benchmarks run serially, pinned by <span class="tt">taskset</span> to one processor, and the libraries of the comparison in turn at each order, so that they share the conditions of the processor: on a hybrid processor, and under a virtual machine, the scheduler moves the benchmarks between performance and efficiency cores, and the same benchmark measures up to twice as long from one run to the next. The ten runs append to the results, <span class="tt">build/benchmark/results.txt</span>, and the comparison's plots keep the fastest of each benchmark's runs.</p>
-<p>The sparse library comparison appends its results to <span class="tt">build/benchmark/spmv.txt</span>, <span class="tt">spmm.txt</span>, and <span class="tt">spgemm.txt</span>, with a last column of the median count of instructions where the hardware performance counters are available, as Kalman's benchmarks report, and plots them into <span class="tt">spmv.png</span>, <span class="tt">spmm.png</span>, and <span class="tt">spgemm.png</span> with <a href="https://github.com/alandefreitas/matplotplusplus">Matplot++</a>, which requires <a href="http://www.gnuplot.info">gnuplot</a>. It fetches <a href="https://gitlab.com/libeigen/eigen">Eigen</a>, <a href="https://github.com/DrTimothyAldenDavis/SuiteSparse">SuiteSparse</a>, and, on Linux x86-64, <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html">oneMKL</a> from Intel's Python package distribution: about 250 MB to download. Its 3,484 benchmark drivers take about 90 GB, about 100 MB per oneMKL driver, statically linked.</p>
+</div><!-- fragment --><p>The benchmarks run serially, pinned to one processor, the libraries in turn at each order, so that they share the processor's conditions: on a hybrid processor or a virtual machine, a single run varies up to twice. The ten runs append to <span class="tt">build/benchmark/results.txt</span>, and the plots keep the fastest run of each benchmark.</p>
+<p>The sparse library comparison writes <span class="tt">build/benchmark/spmv.txt</span>, <span class="tt">spmm.txt</span>, and <span class="tt">spgemm.txt</span>, with the median instruction count where hardware performance counters are available, and plots them into <span class="tt">spmv.png</span>, <span class="tt">spmm.png</span>, and <span class="tt">spgemm.png</span> with <a href="https://github.com/alandefreitas/matplotplusplus">Matplot++</a>, which requires <a href="http://www.gnuplot.info">gnuplot</a>. Each plot is stamped with its time, commit (<span class="tt">-dirty</span> with uncommitted changes; configure again after a commit), compiler, standard library, and system, and shares the elapsed time axis of every plot, from 0.1 ns to 1 ms. The comparison fetches <a href="https://gitlab.com/libeigen/eigen">Eigen</a>, <a href="https://github.com/DrTimothyAldenDavis/SuiteSparse">SuiteSparse</a>, and, on Linux x86-64, <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html">oneMKL</a>: about 250 MB to download, and about 90 GB for its 3,484 statically linked drivers.</p>
+<h2 class="doxsection"><a class="anchor" id="windows"></a>
+Windows</h2>
+<p>Build natively with MSVC from a Developer PowerShell for Visual Studio 2026, with <a href="https://cmake.org/download">CMake</a> 4.5 or later and <a href="http://www.gnuplot.info">gnuplot</a> first on the <span class="tt">PATH</span>. The drivers build in batches to fit the Windows command line, and the library's drivers last, with fewer jobs: one takes up to 9 GB of memory to compile.</p>
+<div class="fragment"><div class="line">&amp; &quot;${env:ProgramFiles}\Microsoft Visual Studio\18\Community\Common7\Tools\Launch-VsDevShell.ps1&quot; -Arch amd64 -HostArch amd64 -SkipAutomaticLocation</div>
+<div class="line">git clone --depth 1 &quot;https://github.com/FrancoisCarouge/SparseLinearAlgebra&quot; &quot;sparse&quot;</div>
+<div class="line">Remove-Item -Recurse -Force &quot;build&quot; -ErrorAction SilentlyContinue</div>
+<div class="line">cmake -S &quot;sparse&quot; -B &quot;build&quot; -G &quot;Ninja&quot; -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKING=ON</div>
+<div class="line">$drivers = ninja -C &quot;build&quot; -t targets all | Select-String -Pattern &#39;^(sparse_linear_algebra_benchmark_[a-z_0-9]*_bench_driver):&#39; | ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique</div>
+<div class="line">$library = $drivers | Where-Object { $_ -match &#39;_sparse_linear_algebra_\d+_bench_driver$&#39; }</div>
+<div class="line">$others = $drivers | Where-Object { $_ -notmatch &#39;_sparse_linear_algebra_\d+_bench_driver$&#39; }</div>
+<div class="line">for ($first = 0; $first -lt $others.Count; $first += 300) { cmake --build &quot;build&quot; --parallel --target $others[$first..([Math]::Min($first + 299, $others.Count - 1))] }</div>
+<div class="line">for ($first = 0; $first -lt $library.Count; $first += 300) { cmake --build &quot;build&quot; --parallel 5 --target $library[$first..([Math]::Min($first + 299, $library.Count - 1))] }</div>
+</div><!-- fragment --><p>The 2,584 drivers, without oneMKL, take a build tree of about 20 GB. Each links with an 8 MiB stack, as Linux reserves by default.</p>
+<p>Before running, use the <em>Best performance</em> power mode on AC power, close other applications, pause cloud synchronization, Windows Update, and antivirus scans, and leave the computer untouched. Pin the benchmarks to one performance core other than the first logical processor: Windows has no <span class="tt">taskset</span>, so pin the PowerShell session, whose affinity CTest and the benchmarks inherit. List the efficiency class of each logical processor, the highest being the performance cores:</p>
+<div class="fragment"><div class="line">Add-Type -TypeDefinition &#39;using System; using System.Runtime.InteropServices; public static class CpuSets { [DllImport(&quot;kernel32.dll&quot;)] static extern bool GetSystemCpuSetInformation(IntPtr information, uint length, out uint returned, IntPtr process, uint flags); public static string[] Query() { uint length; GetSystemCpuSetInformation(IntPtr.Zero, 0, out length, IntPtr.Zero, 0); IntPtr buffer = Marshal.AllocHGlobal((int)length); GetSystemCpuSetInformation(buffer, length, out length, IntPtr.Zero, 0); var rows = new System.Collections.Generic.List&lt;string&gt;(); for (int offset = 0; offset &lt; length; offset += Marshal.ReadInt32(buffer, offset)) { rows.Add(Marshal.ReadByte(buffer, offset + 14) + &quot;,&quot; + Marshal.ReadByte(buffer, offset + 18)); } Marshal.FreeHGlobal(buffer); return rows.ToArray(); } }&#39;</div>
+<div class="line">[CpuSets]::Query() | ConvertFrom-Csv -Header &quot;LogicalProcessor&quot;, &quot;EfficiencyClass&quot; | Format-Table</div>
+</div><!-- fragment --><p>Run the benchmarks ten times, here pinned to logical processor 10, then restore the affinity:</p>
+<div class="fragment"><div class="line">$session = Get-Process -Id $PID</div>
+<div class="line">$affinity = $session.ProcessorAffinity</div>
+<div class="line">$session.ProcessorAffinity = 1 -shl 10</div>
+<div class="line">foreach ($run in 1..10) { ctest --test-dir &quot;build&quot; --tests-regex &quot;bench&quot; --parallel 1 }</div>
+<div class="line">$session.ProcessorAffinity = $affinity</div>
+</div><!-- fragment --><p>nanobench reads no hardware performance counter on Windows: the instruction counts are not measured.</p>
 <h1 class="doxsection"><a class="anchor" id="results"></a>
 Results</h1>
 <p>Disclaimer: naive benchmark results for illustration purposes only.</p>
-<p>The square matrix-matrix product of a dense, a tridiagonal, and a diagonal pattern, of random double precision floating point elements. The cost follows the count of elementary products of each pattern, not the shape: cubic for the dense pattern, linear for the tridiagonal and the diagonal patterns.</p>
-<p>Clang 21.1.8, libc++, x86-64.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Title  </th><th class="markdownTableHeadNone">Size  </th><th class="markdownTableHeadNone">Median Elapsed Time (ns)  </th><th class="markdownTableHeadNone">Median Absolute Percentage Error (%)  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">dense  </td><td class="markdownTableBodyNone">2x2  </td><td class="markdownTableBodyNone">0.88  </td><td class="markdownTableBodyNone">7.96  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">tridiagonal  </td><td class="markdownTableBodyNone">2x2  </td><td class="markdownTableBodyNone">0.84  </td><td class="markdownTableBodyNone">4.63  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">diagonal  </td><td class="markdownTableBodyNone">2x2  </td><td class="markdownTableBodyNone">0.20  </td><td class="markdownTableBodyNone">1.38  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">dense  </td><td class="markdownTableBodyNone">4x4  </td><td class="markdownTableBodyNone">39.00  </td><td class="markdownTableBodyNone">5.70  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">tridiagonal  </td><td class="markdownTableBodyNone">4x4  </td><td class="markdownTableBodyNone">16.17  </td><td class="markdownTableBodyNone">2.17  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">diagonal  </td><td class="markdownTableBodyNone">4x4  </td><td class="markdownTableBodyNone">0.34  </td><td class="markdownTableBodyNone">6.18  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">dense  </td><td class="markdownTableBodyNone">8x8  </td><td class="markdownTableBodyNone">237.69  </td><td class="markdownTableBodyNone">2.74  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">tridiagonal  </td><td class="markdownTableBodyNone">8x8  </td><td class="markdownTableBodyNone">39.56  </td><td class="markdownTableBodyNone">2.91  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">diagonal  </td><td class="markdownTableBodyNone">8x8  </td><td class="markdownTableBodyNone">0.60  </td><td class="markdownTableBodyNone">2.66  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">dense  </td><td class="markdownTableBodyNone">16x16  </td><td class="markdownTableBodyNone">2061.06  </td><td class="markdownTableBodyNone">4.22  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">tridiagonal  </td><td class="markdownTableBodyNone">16x16  </td><td class="markdownTableBodyNone">72.84  </td><td class="markdownTableBodyNone">2.66  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">diagonal  </td><td class="markdownTableBodyNone">16x16  </td><td class="markdownTableBodyNone">1.21  </td><td class="markdownTableBodyNone">2.44  </td></tr>
-</table>
-<h2 class="doxsection"><a class="anchor" id="sparse-library-comparison"></a>
-Sparse Library Comparison</h2>
-<p>The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of <a href="https://gitlab.com/libeigen/eigen">Eigen</a> <span class="tt">SparseMatrix</span>, <a href="https://github.com/DrTimothyAldenDavis/SuiteSparse">SuiteSparse</a> CHOLMOD (<span class="tt">cholmod_sdmult</span> and <span class="tt">cholmod_ssmult</span>), <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html">oneMKL</a> sparse BLAS (<span class="tt">mkl_sparse_d_mv</span>, <span class="tt">mkl_sparse_d_mm</span>, and <span class="tt">mkl_sparse_spmm</span>, sequential, optimized with hints before the measurement), and the library, of every order from 1 to 300. The left-hand side is a square tridiagonal matrix of the order, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix of the order respectively, of the same random double precision floating point elements for every library. The library's SpMM stops at order 184, where its product terms exceed Clang's default constant evaluation limits; its SpMV and SpGEMM compile at every order.</p>
+<p>The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of <a href="https://gitlab.com/libeigen/eigen">Eigen</a> <span class="tt">SparseMatrix</span>, <a href="https://github.com/DrTimothyAldenDavis/SuiteSparse">SuiteSparse</a> CHOLMOD, <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html">oneMKL</a> sparse BLAS (sequential, optimized with hints), and the library, at every order from 1 to 300. The left-hand side is a square tridiagonal matrix, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix respectively, of the same random double precision elements for every library. The library's SpMM stops at order 184, at Clang's default constant evaluation limits.</p>
 <p>The comparison holds the libraries to the same terms:</p>
 <ul>
-<li>Each benchmark verifies its product against the product of the operands by definition before measuring it.</li>
-<li>Each iteration passes the operands through nanobench's <span class="tt">doNotOptimizeAway</span>, so that no library's product is computed once, out of the measured loop.</li>
-<li>Each library uses its default layout: compressed sparse column for Eigen and CHOLMOD, compressed sparse row for oneMKL, and the library's compile-time pattern. Each returns its own result: in place for the sparse matrix-dense products of Eigen, CHOLMOD, and oneMKL, a new sparse matrix for their SpGEMM, and a new matrix by value for the library.</li>
-<li>The library's SpGEMM knows the pattern of its result at compile time, where Eigen, CHOLMOD, and oneMKL compute it, then allocate and fill their result at every product: the cost of a run-time sparsity pattern, measured as such.</li>
-<li>The benchmarks are built with the project's options, its assertions and hardening included, as Kalman's are. They apply to the header-only Eigen and the library, not to the prebuilt CHOLMOD and oneMKL libraries.</li>
+<li>Each benchmark verifies its product before measuring it, and passes the operands through <span class="tt">doNotOptimizeAway</span> at each iteration.</li>
+<li>Each library uses its default layout and returns its own result. The library's SpGEMM knows its result's pattern at compile time, where the others compute it and allocate their result at every product: the cost of a run-time sparsity pattern, measured as such.</li>
+<li>The benchmarks build with the project's options, assertions and hardening included, which apply to the header-only Eigen and the library, not to the prebuilt CHOLMOD and oneMKL.</li>
 </ul>
-<p>The library is the fastest SpMV up to order 54, 7 times faster than the next library up to order 10 and 3 times at order 25. It is on par with oneMKL from order 55 to order 113, each within a few percent of the other, then slower than oneMKL: 1.3 times at order 200, 1.6 times at order 300. It stays 2.5 to 8 times faster than Eigen and CHOLMOD at every order.</p>
-<p>The library is the fastest SpMM up to order 31, 2 times faster than the next library at order 10 and 1.5 times at order 25. oneMKL is the fastest from order 32: from order 50 to order 184, the library is 2.5 to 3.5 times slower than oneMKL, and 1.25 times slower than Eigen at the median order.</p>
-<p>The library is the fastest SpGEMM at every order, 8 to 26 times faster than the next library, CHOLMOD or oneMKL, from order 10 to order 300.</p>
-<p>Over two sets of five runs, each library's time relative to the library's agreed within 5% to 9% at the median order, and the fastest library of an order changed only between the library and oneMKL, where their SpMV are on par.</p>
-<p>Clang 21.1.8, libc++, Intel Core Ultra 9 275HX, x86-64, Linux (WSL2), pinned to one processor, the fastest of ten runs. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5), oneMKL 2026.2.2. WSL2 exposes no hardware performance counter: the instruction counts are not measured.</p>
-<p><img src="spmv.png" alt="" class="inline"/></p>
-<p><img src="spmm.png" alt="" class="inline"/></p>
-<p><img src="spgemm.png" alt="" class="inline"/> </p>
+<p>On Linux, the library is the fastest SpMV up to order 54, on par with oneMKL to order 113, then up to 1.6 times slower than oneMKL. It is the fastest SpMM up to order 31, then 2.6 to 3.2 times slower than oneMKL. It is the fastest SpGEMM at every order, 9.5 to 26 times faster than the next library.</p>
+<p>On Windows, built with MSVC at <span class="tt">/Ob3</span>, the library is the fastest SpMV up to order 84, on par with SuiteSparse to order 153, then up to 1.5 times slower. It is the fastest SpMM up to order 9; from order 50, a slowdown of MSVC alone makes it 10 to 12 times slower than SuiteSparse. It is the fastest SpGEMM at every order, 2 to 21 times faster than SuiteSparse.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Linux (WSL2), Clang, libc++  </th><th class="markdownTableHeadNone">Windows, MSVC, Microsoft STL  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><img src="spmv_wsl2.png" alt="" class="inline"/>  </td><td class="markdownTableBodyNone"><img src="spmv_windows.png" alt="" class="inline"/>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><img src="spmm_wsl2.png" alt="" class="inline"/>  </td><td class="markdownTableBodyNone"><img src="spmm_windows.png" alt="" class="inline"/>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><img src="spgemm_wsl2.png" alt="" class="inline"/>  </td><td class="markdownTableBodyNone"><img src="spgemm_windows.png" alt="" class="inline"/>  </td></tr>
+</table>
+<p>Intel Core Ultra 9 275HX, x86-64, pinned to one performance core, the fastest of ten runs. Linux: Clang 21.1.8, libc++ 20.1, WSL2, oneMKL 2026.2.2. Windows: MSVC 19.52 <span class="tt">/Ob3</span>, Microsoft STL, Windows 11 Pro. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5). </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
