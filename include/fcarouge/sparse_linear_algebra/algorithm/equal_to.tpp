@@ -55,7 +55,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
     -> bool {
   // The same patterns store the same positions at the same indexes.
   if constexpr (Lhs == Rhs) {
-    for (std::size_t i{0}; i < Lhs.count; ++i) {
+    for (std::size_t i{0}; i < Lhs.stored; ++i) {
       if (not(lhs.values[i] == rhs.values[i])) {
         return false;
       }

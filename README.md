@@ -168,7 +168,8 @@ inline constexpr shape_t<Rows, Columns> shape;
 | --- | --- |
 | `rows` | The count of rows. |
 | `columns` | The count of columns. |
-| `count` | The count of stored elements. |
+| `stored` | The count of stored elements: the values in memory. |
+| `constants` | The count of structural constants: the positions reading no stored element, the structural zeros. |
 | `positions` | The `std::array` of the stored positions, in row-major order. A `position` has a `row` and a `column`. |
 
 #### Member Functions

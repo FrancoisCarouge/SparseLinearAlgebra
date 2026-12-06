@@ -113,7 +113,7 @@ public:
   //!
   //! @param stored The stored elements, in row-major order.
   template <std::same_as<Type>... Values>
-    requires(sizeof...(Values) == Pattern.count and Pattern.count > 0)
+    requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0)
   constexpr explicit sparse_matrix(const Values &...stored);
 
   //! @brief Convert from a matrix whose stored positions are all stored by

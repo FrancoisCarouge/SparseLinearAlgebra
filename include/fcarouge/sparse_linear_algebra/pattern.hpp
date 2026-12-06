@@ -176,8 +176,12 @@ struct pattern {
   //! @brief The count of columns of the matrix.
   std::size_t columns{Columns};
 
-  //! @brief The count of stored elements of the matrix.
-  std::size_t count{Count};
+  //! @brief The count of stored elements of the matrix: its values in memory.
+  std::size_t stored{Count};
+
+  //! @brief The count of structural constants of the matrix: its positions
+  //! reading no stored element, its structural zeros.
+  std::size_t constants{(Rows * Columns) - Count};
 
   //! @brief The stored positions, in row-major order.
   //!
@@ -198,7 +202,7 @@ struct pattern {
   //! compile.
   //!
   //! @param dimensions The shape of the matrix.
-  //! @param stored The stored positions, in any order.
+  //! @param listed The stored positions, in any order.
   //!
   //! @tparam Size The count of the given positions, a template parameter of
   //! its own: an array of no position is not a type.
@@ -208,9 +212,9 @@ struct pattern {
   template <std::size_t Size>
     requires(Size == Count)
   consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
-                    const position (&stored)[Size]) {
+                    const position (&listed)[Size]) {
     for (std::size_t i{0}; i < Count; ++i) {
-      const position value{stored[i]};
+      const position value{listed[i]};
       std::size_t j{i};
 
       if (value.row >= Rows || value.column >= Columns) {

@@ -51,10 +51,12 @@ static_assert(unordered.positions[1] == position{0, 1});
 static_assert(unordered.positions[2] == position{1, 2});
 static_assert(unordered.positions[3] == position{2, 3});
 
-//! @test Verifies the pattern's shape and count.
+//! @test Verifies the pattern's shape and counts: its stored elements and its
+//! structural zeros.
 static_assert(unordered.rows == 3);
 static_assert(unordered.columns == 4);
-static_assert(unordered.count == 4);
+static_assert(unordered.stored == 4);
+static_assert(unordered.constants == 8);
 
 //! @test Verifies a position's index is its row-major rank, and a structural
 //! zero has none.
@@ -84,7 +86,8 @@ static_assert(std::same_as<sparse_matrix<double, ascending>,
 //! @test Verifies an empty pattern stores nothing.
 inline constexpr pattern empty{shape<2, 3>};
 
-static_assert(empty.count == 0);
+static_assert(empty.stored == 0);
+static_assert(empty.constants == 6);
 static_assert(not empty.stores(0, 0));
 static_assert(empty.index_of(0, 0) == sparse::absent);
 
@@ -94,7 +97,8 @@ inline constexpr auto is_even{[](std::size_t row, std::size_t column) -> bool {
 }};
 inline constexpr pattern checkerboard{shape<3, 3>, is_even};
 
-static_assert(checkerboard.count == 5);
+static_assert(checkerboard.stored == 5);
+static_assert(checkerboard.constants == 4);
 static_assert(checkerboard.stores(1, 1));
 static_assert(not checkerboard.stores(0, 1));
 

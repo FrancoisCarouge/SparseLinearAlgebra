@@ -49,9 +49,9 @@ namespace fcarouge {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::same_as<Type>... Values>
-  requires(sizeof...(Values) == Pattern.count and Pattern.count > 0)
+  requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(const Values &...stored) {
-  values = std::array<Type, Pattern.count>{stored...};
+  values = std::array<Type, Pattern.stored>{stored...};
 }
 
 template <typename Type, auto Pattern>

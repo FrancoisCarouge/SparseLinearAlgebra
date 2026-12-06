@@ -75,7 +75,8 @@ template <typename Matrix> using element_t = element<Matrix>::type;
 //! @brief Whether a pattern stores every position: a pattern without a
 //! structural zero.
 template <auto Pattern>
-inline constexpr bool is_dense{Pattern.count == Pattern.rows * Pattern.columns};
+inline constexpr bool is_dense{Pattern.stored ==
+                               Pattern.rows * Pattern.columns};
 
 //! @brief The type of the value of a structural zero in a construction from
 //! every row, the result of the `_o` literal.
@@ -125,7 +126,7 @@ inline constexpr bool are_given_in_row{
 //! @brief The count of stored elements of a row of a pattern.
 template <auto Pattern, std::size_t Row>
 inline constexpr std::size_t stored_in_row{[] consteval -> std::size_t {
-  constexpr std::size_t stored{Pattern.count};
+  constexpr std::size_t stored{Pattern.stored};
   std::size_t count{0};
 
   for (std::size_t i{0}; i < stored; ++i) {
@@ -213,14 +214,15 @@ inline constexpr auto row_bounds{
 //! @details Named, for CppCheck, which misparses a member access in a template
 //! argument list.
 template <auto Pattern>
-inline constexpr std::size_t position_count{Pattern.count};
+inline constexpr std::size_t position_count{Pattern.stored};
 
 //! @brief The column of each stored element of a pattern, a table of its own.
 //!
 //! @details A run-time read of a member of a pattern, a template parameter
-//! object, places the whole object in the program's data: its shape, its count,
-//! and every position, rows and columns. The run-time code reads the tables it
-//! needs instead, the columns here and the row bounds, never the pattern.
+//! object, places the whole object in the program's data: its shape, its
+//! counts, and every position, rows and columns. The run-time code reads the
+//! tables it needs instead, the columns here and the row bounds, never the
+//! pattern.
 template <auto Pattern>
 inline constexpr auto columns_table{[] {
   std::array<std::size_t, position_count<Pattern>> result{};
@@ -283,7 +285,7 @@ struct storage;
 template <typename Type, auto Pattern, std::size_t... Rows>
 struct storage<Type, Pattern, std::index_sequence<Rows...>> {
   //! @brief The stored elements, zero-initialized, in row-major order.
-  std::array<Type, Pattern.count> values{};
+  std::array<Type, Pattern.stored> values{};
 
   //! @brief Construct a zero matrix.
   constexpr storage() = default;
@@ -336,18 +338,18 @@ template <std::size_t Rows, std::size_t Columns, auto List>
 //! common, in ascending order.
 template <auto Lhs, auto Rhs, bool KeepAll>
 [[nodiscard]] consteval auto merge_positions() {
-  position_list<Lhs.count + Rhs.count> list;
+  position_list<Lhs.stored + Rhs.stored> list;
   std::size_t i{0};
   std::size_t j{0};
 
-  while (i < Lhs.count || j < Rhs.count) {
-    if (j == Rhs.count ||
-        (i < Lhs.count && Lhs.positions[i] < Rhs.positions[j])) {
+  while (i < Lhs.stored || j < Rhs.stored) {
+    if (j == Rhs.stored ||
+        (i < Lhs.stored && Lhs.positions[i] < Rhs.positions[j])) {
       if constexpr (KeepAll) {
         list.push(Lhs.positions[i]);
       }
       ++i;
-    } else if (i == Lhs.count || Rhs.positions[j] < Lhs.positions[i]) {
+    } else if (i == Lhs.stored || Rhs.positions[j] < Lhs.positions[i]) {
       if constexpr (KeepAll) {
         list.push(Rhs.positions[j]);
       }
@@ -374,7 +376,7 @@ template <auto Pattern>
 inline constexpr auto transpose_places{[] {
   std::array<std::size_t, column_count<Pattern> + 1> next{};
 
-  for (std::size_t i{0}; i < Pattern.count; ++i) {
+  for (std::size_t i{0}; i < Pattern.stored; ++i) {
     ++next[Pattern.positions[i].column + 1];
   }
 
@@ -382,9 +384,9 @@ inline constexpr auto transpose_places{[] {
     next[column + 1] += next[column];
   }
 
-  std::array<std::size_t, Pattern.count> result{};
+  std::array<std::size_t, Pattern.stored> result{};
 
-  for (std::size_t i{0}; i < Pattern.count; ++i) {
+  for (std::size_t i{0}; i < Pattern.stored; ++i) {
     result[i] = next[Pattern.positions[i].column];
     ++next[Pattern.positions[i].column];
   }
@@ -394,14 +396,14 @@ inline constexpr auto transpose_places{[] {
 
 //! @brief The positions of a transposed pattern, in ascending order.
 template <auto Pattern> [[nodiscard]] consteval auto transpose_positions() {
-  position_list<Pattern.count> list;
+  position_list<Pattern.stored> list;
 
-  for (std::size_t i{0}; i < Pattern.count; ++i) {
+  for (std::size_t i{0}; i < Pattern.stored; ++i) {
     list.items[transpose_places<Pattern>[i]] = {Pattern.positions[i].column,
                                                 Pattern.positions[i].row};
   }
 
-  list.size = Pattern.count;
+  list.size = Pattern.stored;
 
   return list;
 }
@@ -415,12 +417,12 @@ template <auto Outer, auto Inner>
 inline constexpr bool lists_positions{[] -> bool {
   std::size_t j{0};
 
-  for (std::size_t i{0}; i < Inner.count; ++i) {
-    while ((j < Outer.count) && (Outer.positions[j] < Inner.positions[i])) {
+  for (std::size_t i{0}; i < Inner.stored; ++i) {
+    while ((j < Outer.stored) && (Outer.positions[j] < Inner.positions[i])) {
       ++j;
     }
 
-    if ((j == Outer.count) || (Outer.positions[j] != Inner.positions[i])) {
+    if ((j == Outer.stored) || (Outer.positions[j] != Inner.positions[i])) {
       return false;
     }
   }
@@ -440,7 +442,7 @@ inline constexpr bool lists_transposed{[] -> bool {
     return false;
   }
 
-  for (std::size_t i{0}; i < Pattern.count; ++i) {
+  for (std::size_t i{0}; i < Pattern.stored; ++i) {
     const sparse::position place{Pattern.positions[i]};
 
     if (Pattern.positions[transpose_places<Pattern>[i]] !=
@@ -458,7 +460,7 @@ inline constexpr std::size_t term_count{[] -> std::size_t {
   constexpr const auto &bounds{row_bounds<Rhs>};
   std::size_t result{0};
 
-  for (std::size_t i{0}; i < Lhs.count; ++i) {
+  for (std::size_t i{0}; i < Lhs.stored; ++i) {
     const std::size_t row{Lhs.positions[i].column};
 
     result += bounds[row + 1] - bounds[row];
@@ -484,7 +486,7 @@ template <auto Lhs, auto Rhs> [[nodiscard]] consteval auto reached_columns() {
 
   std::array<row_set, row_count<Rhs>> selected{};
 
-  for (std::size_t i{0}; i < Rhs.count; ++i) {
+  for (std::size_t i{0}; i < Rhs.stored; ++i) {
     const auto [row, column]{Rhs.positions[i]};
 
     selected[row][column / 64] |= std::uint64_t{1} << (column % 64);
@@ -492,7 +494,7 @@ template <auto Lhs, auto Rhs> [[nodiscard]] consteval auto reached_columns() {
 
   std::array<row_set, row_count<Lhs>> result{};
 
-  for (std::size_t i{0}; i < Lhs.count; ++i) {
+  for (std::size_t i{0}; i < Lhs.stored; ++i) {
     const auto [row, inner]{Lhs.positions[i]};
 
     for (std::size_t word{0}; word < word_count<Rhs>; ++word) {
@@ -543,16 +545,17 @@ template <auto Lhs, auto Rhs> [[nodiscard]] consteval auto product_positions() {
 //! default constant evaluation step limit on large patterns.
 template <auto From, auto To>
 inline constexpr auto projection{[] {
-  std::array<std::size_t, To.count> result{};
+  std::array<std::size_t, To.stored> result{};
   std::size_t index{0};
 
-  for (std::size_t i{0}; i < To.count; ++i) {
-    while ((index < From.count) and (From.positions[index] < To.positions[i])) {
+  for (std::size_t i{0}; i < To.stored; ++i) {
+    while ((index < From.stored) and
+           (From.positions[index] < To.positions[i])) {
       ++index;
     }
 
     result[i] =
-        (index < From.count) and (From.positions[index] == To.positions[i])
+        (index < From.stored) and (From.positions[index] == To.positions[i])
             ? index
             : sparse::absent;
   }
@@ -607,7 +610,7 @@ inline constexpr stored_counts stored_count{[] -> stored_counts {
   constexpr const auto &rhs_indexes{projection<Rhs, To>};
   stored_counts result{};
 
-  for (std::size_t i{0}; i < To.count; ++i) {
+  for (std::size_t i{0}; i < To.stored; ++i) {
     const bool in_lhs{lhs_indexes[i] != sparse::absent};
     const bool in_rhs{rhs_indexes[i] != sparse::absent};
 
@@ -644,7 +647,7 @@ inline constexpr auto stored_terms{[] {
   stored_table<stored_count<Lhs, Rhs, To>> result{};
   stored_counts index{};
 
-  for (std::size_t i{0}; i < To.count; ++i) {
+  for (std::size_t i{0}; i < To.stored; ++i) {
     const term element{
         .result = i, .lhs = lhs_indexes[i], .rhs = rhs_indexes[i]};
     const bool in_lhs{element.lhs != sparse::absent};
@@ -679,7 +682,7 @@ inline constexpr auto dot_terms{[] {
   constexpr std::size_t count{[] -> std::size_t {
     std::size_t result{0};
 
-    for (std::size_t i{0}, j{0}; (i < Lhs.count) && (j < Rhs.count);) {
+    for (std::size_t i{0}, j{0}; (i < Lhs.stored) && (j < Rhs.stored);) {
       if (vector_index<Lhs>(i) < vector_index<Rhs>(j)) {
         ++i;
       } else if (vector_index<Rhs>(j) < vector_index<Lhs>(i)) {
@@ -696,7 +699,7 @@ inline constexpr auto dot_terms{[] {
   std::array<term, count> result{};
   std::size_t index{0};
 
-  for (std::size_t i{0}, j{0}; (i < Lhs.count) && (j < Rhs.count);) {
+  for (std::size_t i{0}, j{0}; (i < Lhs.stored) && (j < Rhs.stored);) {
     if (vector_index<Lhs>(i) < vector_index<Rhs>(j)) {
       ++i;
     } else if (vector_index<Rhs>(j) < vector_index<Lhs>(i)) {
