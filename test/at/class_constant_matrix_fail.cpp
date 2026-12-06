@@ -44,13 +44,14 @@ namespace {
   using complex = std::complex<double>;
   using zero = std::integral_constant<std::size_t, 0>;
 
-  const sparse_matrix<complex, sparse::dense<2, 2>> value;
+  sparse_matrix<complex, sparse::dense<2, 2>> value;
+  const auto &constant{value};
 
   // Intended:
-  // assert((value[zero{}, zero{}] == complex{}));
-  value[zero{}, zero{}] = complex{1., 2.};
+  // value[zero{}, zero{}] = complex{1., 2.};
+  constant[zero{}, zero{}] = complex{1., 2.};
 
-  assert((value[zero{}, zero{}] == complex{1., 2.}));
+  assert((constant[zero{}, zero{}] == complex{1., 2.}));
 
   return 0;
 }()};
