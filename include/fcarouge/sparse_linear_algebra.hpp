@@ -140,9 +140,14 @@ public:
   constexpr explicit(false)
       sparse_matrix(const sparse_matrix<OtherType, Other> &other);
 
-  //! @brief Read the element at the given position, by value.
+  //! @brief Read the element at the given position, by constant value.
   //!
-  //! @details A structural zero reads as a zero of the element type.
+  //! @details A structural zero reads as a zero of the element type. Selected
+  //! for a modifiable matrix with a structural zero too, whose run-time
+  //! position may have nothing to refer to: the read is a constant value, not
+  //! a reference, so that a write to it, by assignment or by a modifying
+  //! member function of an element of a class type, a write that would be
+  //! lost, does not compile.
   //!
   //! @param row The row of the element.
   //! @param column The column of the element.
@@ -150,7 +155,8 @@ public:
   //! @complexity Logarithmic in the count of stored elements of the row.
   //! Constant without a structural zero.
   [[nodiscard]] constexpr auto operator[](std::size_t row,
-                                          std::size_t column) const -> Type;
+                                          std::size_t column) const
+      -> std::add_const_t<Type>;
 
   //! @brief The element at the given position, of a pattern without a
   //! structural zero: every position is addressable, as in any dense storage.
@@ -182,14 +188,16 @@ public:
   operator[](std::integral_constant<std::size_t, Row> row,
              std::integral_constant<std::size_t, Column> column) -> Type &;
 
-  //! @brief Read the element at the given compile-time position, by value.
+  //! @brief Read the element at the given compile-time position, by constant
+  //! value.
   //!
   //! @details A structural zero reads as a zero of the element type. The
   //! position's type is the standard type of the compile-time index of a
   //! linear algebra library, for a generic read by position. Selected for a
-  //! structural zero of a modifiable matrix too: the read is a value, not a
-  //! reference, so that an assignment to the element of an arithmetic type, a
-  //! write that would be lost, does not compile.
+  //! structural zero of a modifiable matrix too: the read is a constant value,
+  //! not a reference, so that a write to it, by assignment or by a modifying
+  //! member function of an element of a class type, a write that would be
+  //! lost, does not compile.
   //!
   //! @tparam Row The row of the element.
   //! @tparam Column The column of the element.
@@ -202,7 +210,8 @@ public:
     requires(Row < Pattern.rows and Column < Pattern.columns)
   [[nodiscard]] constexpr auto
   operator[](std::integral_constant<std::size_t, Row> row,
-             std::integral_constant<std::size_t, Column> column) const -> Type;
+             std::integral_constant<std::size_t, Column> column) const
+      -> std::add_const_t<Type>;
 
   //! @brief The stored element at the given compile-time position.
   //!
@@ -217,12 +226,14 @@ public:
     requires(Pattern.stores(Row, Column))
   [[nodiscard]] constexpr auto at() -> Type &;
 
-  //! @brief Read the element at the given compile-time position, by value.
+  //! @brief Read the element at the given compile-time position, by constant
+  //! value.
   //!
   //! @details A structural zero reads as a zero of the element type. Selected
-  //! for a structural zero of a modifiable matrix too: the read is a value, not
-  //! a reference, so that an assignment to the element of an arithmetic type, a
-  //! write that would be lost, does not compile.
+  //! for a structural zero of a modifiable matrix too: the read is a constant
+  //! value, not a reference, so that a write to it, by assignment or by a
+  //! modifying member function of an element of a class type, a write that
+  //! would be lost, does not compile.
   //!
   //! @tparam Row The row of the element.
   //! @tparam Column The column of the element.
@@ -230,7 +241,7 @@ public:
   //! @complexity Constant.
   template <std::size_t Row, std::size_t Column>
     requires(Row < Pattern.rows and Column < Pattern.columns)
-  [[nodiscard]] constexpr auto at() const -> Type;
+  [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
 
   //! @}
 };

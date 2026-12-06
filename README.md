@@ -125,11 +125,11 @@ class sparse_matrix;
 | `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal). |
 | `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type `Type` holds every value of exactly. |
 | `at<Row, Column>()` | Access the stored element at the compile-time position, by reference. Only for a stored element. |
-| `at<Row, Column>() const` | Read the element at the compile-time position, by value. A structural zero reads as `Type{}`. |
-| `operator[row, column] const` | Read the element at the run-time position, by value. A structural zero reads as `Type{}`. |
+| `at<Row, Column>() const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. |
+| `operator[row, column] const` | Read the element at the run-time position, by constant value. A structural zero reads as `Type{}`. |
 | `operator[row, column]` | Access the element at the run-time position, by reference. Only without a structural zero. |
 | `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>]` | Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position. |
-| `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by value. A structural zero reads as `Type{}`. The generic read of a linear algebra library by compile-time position. |
+| `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. The generic read of a linear algebra library by compile-time position. |
 
 ### Class Pattern
 
@@ -240,11 +240,11 @@ const sparse_matrix<double, lower_triangular<2>> value{{1., 0_o}, //
 
 ### Element Access
 
-A structural zero has nothing to refer to. A read is by value, and a write that would be lost does not compile, whatever the value. A pattern without a structural zero is an ordinary dense storage.
+A structural zero has nothing to refer to. A read is by constant value, and a write that would be lost does not compile, whatever the value and the element type: neither an assignment nor a modifying member function of an element of a class type reaches a read. A pattern without a structural zero is an ordinary dense storage.
 
 | Access | Stored Element | Structural Zero |
 | --- | --- | --- |
-| Read: `at<i, j>()`, `operator[i, j]` | Yes. | Yes, by value. A zero of the element type. |
+| Read: `at<i, j>()`, `operator[i, j]` | Yes. | Yes, by constant value. A zero of the element type. |
 | Write: `at<i, j>() = value` | Yes. | Does not compile. |
 | Write: `operator[i, j] = value` | Without a structural zero only: its position is only known at run time. | Does not compile. |
 | Construction from the stored elements | Yes, in row-major order. | Takes no value. |
@@ -335,7 +335,7 @@ Toward version 1.0:
 
 **The pattern is in the type**, not in the object. A run-time sparse format stores its indexes beside its values and pays an indirection for each element. A compile-time pattern stores nothing but its values: the indexes, the result patterns, and the exact list of elementary products of each operation are constants of the program, computed once, by the compiler. The run-time code reads none of the pattern itself, only the tables it needs: a run-time read of a pattern, a template parameter object, would place all of it in the program, every position included.
 
-**A structural zero has nothing to refer to.** A reference to a structural zero would either write to nowhere, silently losing a value, or need a run-time check. Element writes are therefore compile-time positions only, and a run-time position is read by value. A pattern without structural zeros is an ordinary dense storage, with every element addressable.
+**A structural zero has nothing to refer to.** A reference to a structural zero would either write to nowhere, silently losing a value, or need a run-time check. Element writes are therefore compile-time positions only, and a run-time position is read by constant value: a read by value alone would still take the assignment of an element of a class type, to a temporary, and lose it. A pattern without structural zeros is an ordinary dense storage, with every element addressable.
 
 **A structural zero is not a stored zero.** It is a property of the type: the product of a structural zero and an infinity is never computed. A stored zero is a value, which may become non-zero, and multiplies as any other value.
 

@@ -31,6 +31,11 @@ For more information, please refer to <https://unlicense.org> ]]
 
 build("access")
 fail("assign_fail")
+fail("class_assign_fail")
+fail("class_constant_index_fail")
+fail("class_constant_matrix_fail")
+fail("class_modifier_fail")
+fail("class_run_time_index_fail")
 fail("constant_index_fail")
 fail("out_of_range_fail")
 fail("run_time_index_fail")
