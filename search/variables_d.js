@@ -18,5 +18,6 @@ var searchData=
   ['product_5fterm_5fcount_15',['product_term_count',['../namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e',1,'fcarouge::sparse']]],
   ['product_5fterm_5fstarts_16',['product_term_starts',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a61e00cabad14da141099cabb3f3af509',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['product_5fterms_17',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['projection_18',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['projection_18',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['promoted_19',['promoted',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml#af137d25b4eaba4c66ead8fba35f4098b',1,'fcarouge::test::anonymous_namespace{convertible.cpp}']]]
 ];

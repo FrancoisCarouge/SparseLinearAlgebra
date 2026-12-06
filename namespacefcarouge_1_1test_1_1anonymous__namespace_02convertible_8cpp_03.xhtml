@@ -127,6 +127,8 @@ Concepts</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a21fc662594c3c87e08336d005c2cc835" id="r_a21fc662594c3c87e08336d005c2cc835"><td class="memItemLeft">constexpr <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; float, <a class="el" href="#ae4a0cbe5582ab666b4aee74fbae8c260">diagonal</a>&lt; 2 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a21fc662594c3c87e08336d005c2cc835">single</a> {1.5F, 2.F}</td></tr>
+<tr class="memitem:af137d25b4eaba4c66ead8fba35f4098b" id="r_af137d25b4eaba4c66ead8fba35f4098b"><td class="memItemLeft">constexpr <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; double, dense&lt; 2, 2 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af137d25b4eaba4c66ead8fba35f4098b">promoted</a> {<a class="el" href="#a21fc662594c3c87e08336d005c2cc835">single</a>}</td></tr>
 <tr class="memitem:ae4a0cbe5582ab666b4aee74fbae8c260" id="r_ae4a0cbe5582ab666b4aee74fbae8c260"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; </td></tr>
 <tr class="memitem:ae4a0cbe5582ab666b4aee74fbae8c260 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae4a0cbe5582ab666b4aee74fbae8c260">diagonal</a></td></tr>
 <tr class="memdesc:ae4a0cbe5582ab666b4aee74fbae8c260"><td class="mdescLeft">&#160;</td><td class="mdescRight">The main diagonal of a square matrix.  <br /></td></tr>
@@ -160,6 +162,56 @@ template&lt;std::size_t Size&gt; </div>
 <p>The main diagonal of a square matrix. </p>
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00378">378</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af137d25b4eaba4c66ead8fba35f4098b" name="af137d25b4eaba4c66ead8fba35f4098b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af137d25b4eaba4c66ead8fba35f4098b">&#9670;&#160;</a></span>promoted</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, dense&lt;2, 2&gt; &gt; fcarouge::test::anonymous_namespace{convertible.cpp}::promoted {<a class="el" href="#a21fc662594c3c87e08336d005c2cc835">single</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="convertible_8cpp_source.xhtml#l00153">153</a> of file <a class="el" href="convertible_8cpp_source.xhtml">convertible.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a21fc662594c3c87e08336d005c2cc835" name="a21fc662594c3c87e08336d005c2cc835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21fc662594c3c87e08336d005c2cc835">&#9670;&#160;</a></span>single</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;float, <a class="el" href="#ae4a0cbe5582ab666b4aee74fbae8c260">diagonal</a>&lt;2&gt; &gt; fcarouge::test::anonymous_namespace{convertible.cpp}::single {1.5F, 2.F}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000038">Test</a></b></dt><dd>Verifies the arithmetic types' rule at its boundaries: signedness, <span class="tt">bool</span>, and a wider floating-point type. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000039">Test</a></b></dt><dd>Verifies a conversion of the element type is a constant expression, of exact values, zero at the positions the other pattern does not store. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="convertible_8cpp_source.xhtml#l00152">152</a> of file <a class="el" href="convertible_8cpp_source.xhtml">convertible.cpp</a>.</p>
 
 </div>
 </div>

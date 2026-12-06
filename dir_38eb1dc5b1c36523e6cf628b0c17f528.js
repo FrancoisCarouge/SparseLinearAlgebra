@@ -3,6 +3,7 @@ var dir_38eb1dc5b1c36523e6cf628b0c17f528 =
     [ "constructor.cpp", "constructor_2constructor_8cpp.xhtml", "constructor_2constructor_8cpp" ],
     [ "convertible.cpp", "convertible_8cpp.xhtml", "convertible_8cpp" ],
     [ "count_fail.cpp", "count__fail_8cpp.xhtml", "count__fail_8cpp" ],
+    [ "element_narrowing_fail.cpp", "element__narrowing__fail_8cpp.xhtml", "element__narrowing__fail_8cpp" ],
     [ "narrowing_fail.cpp", "constructor_2narrowing__fail_8cpp.xhtml", null ],
     [ "position.cpp", "position_8cpp.xhtml", "position_8cpp" ],
     [ "position_count_fail.cpp", "position__count__fail_8cpp.xhtml", "position__count__fail_8cpp" ],

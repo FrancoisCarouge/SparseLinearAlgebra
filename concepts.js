@@ -17,6 +17,13 @@ var concepts =
         ] ],
         [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", [
           [ "factorable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1factorable.xhtml", null ]
+        ] ],
+        [ "anonymous_namespace{scalar.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scalar_8cpp_03.xhtml", [
+          [ "divides_by", "conceptfcarouge_1_1test_1_1anonymous__namespace_02scalar_8cpp_03_1_1divides__by.xhtml", null ]
+        ] ],
+        [ "anonymous_namespace{scale.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scale_8cpp_03.xhtml", [
+          [ "scales_on_the_right", "conceptfcarouge_1_1test_1_1anonymous__namespace_02scale_8cpp_03_1_1scales__on__the__right.xhtml", null ],
+          [ "scales_on_the_left", "conceptfcarouge_1_1test_1_1anonymous__namespace_02scale_8cpp_03_1_1scales__on__the__left.xhtml", null ]
         ] ]
       ] ],
       [ "sparsity_pattern", "conceptfcarouge_1_1sparsity__pattern.xhtml", null ]

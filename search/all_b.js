@@ -15,11 +15,14 @@ var searchData=
   ['is_5farrow_12',['is_arrow',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml#a2c587ad787115f4f8126e558d90fdd35',1,'fcarouge::test::anonymous_namespace{differential.cpp}']]],
   ['is_5fdense_13',['is_dense',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['is_5feven_14',['is_even',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a0a00e32e5d2be21e870201b34bbf69c7',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],
-  ['is_5fgiven_5fat_15',['is_given_at',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3c867de958aff6b24ced8b9fe3bf0899',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fgiven_5fat_3c_20value_2c_20type_2c_20pattern_2c_20position_2c_20false_20_3e_16',['is_given_at&lt; Value, Type, Pattern, Position, false &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a840d62cf8ac8aa39d3bf80e3ac6e9f89',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_17',['is_matrix',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fmatrix_3c_20sparse_5fmatrix_3c_20type_2c_20pattern_20_3e_20_3e_18',['is_matrix&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acbfe222a437ae79d90dd8cede09c8195',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['is_5fstructurally_5fsymmetric_19',['is_structurally_symmetric',['../namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564',1,'fcarouge::sparse']]],
-  ['is_5fsubset_5fof_20',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]],
-  ['is_5fzero_5fliteral_21',['is_zero_literal',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['is_5fexact_5farithmetic_15',['is_exact_arithmetic',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ae582881e85ceb1be8ce282b7aca6041b',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5fgiven_5fat_16',['is_given_at',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3c867de958aff6b24ced8b9fe3bf0899',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5fgiven_5fat_3c_20value_2c_20type_2c_20pattern_2c_20position_2c_20false_20_3e_17',['is_given_at&lt; Value, Type, Pattern, Position, false &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a840d62cf8ac8aa39d3bf80e3ac6e9f89',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5flossless_18',['is_lossless',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aae8a01f425a8dbe4f480a182274fb6ca',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5flossless_3c_20from_2c_20to_2c_20true_20_3e_19',['is_lossless&lt; From, To, true &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a8044bdf9936334a185bbb90c1c255fe2',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5fmatrix_20',['is_matrix',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5fmatrix_3c_20sparse_5fmatrix_3c_20type_2c_20pattern_20_3e_20_3e_21',['is_matrix&lt; sparse_matrix&lt; Type, Pattern &gt; &gt;',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acbfe222a437ae79d90dd8cede09c8195',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['is_5fstructurally_5fsymmetric_22',['is_structurally_symmetric',['../namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564',1,'fcarouge::sparse']]],
+  ['is_5fsubset_5fof_23',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]],
+  ['is_5fzero_5fliteral_24',['is_zero_literal',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6',1,'fcarouge::sparse_linear_algebra::internal']]]
 ];

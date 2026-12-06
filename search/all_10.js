@@ -47,6 +47,7 @@ var searchData=
   ['product_5fterms_44',['product_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['projection_45',['projection',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['projects_46',['Projects',['../index.xhtml#projects',1,'']]],
-  ['public_20api_47',['Public API',['../index.xhtml#public-api',1,'']]],
-  ['pull_20request_20merge_20checklist_48',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]]
+  ['promoted_47',['promoted',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml#af137d25b4eaba4c66ead8fba35f4098b',1,'fcarouge::test::anonymous_namespace{convertible.cpp}']]],
+  ['public_20api_48',['Public API',['../index.xhtml#public-api',1,'']]],
+  ['pull_20request_20merge_20checklist_49',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]]
 ];

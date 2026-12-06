@@ -113,11 +113,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "access_8cpp.xhtml",
-"hierarchy.xhtml",
-"namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a3715e2ca0db50b08c5067c3feefd2a40",
-"structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e"
+"functions_vars.xhtml",
+"namespacefcarouge_1_1sparse.xhtml#a4878f89526272a6edbf9099732f4a690",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml#addb234c29ba0c7e16947a8b391f0753f",
+"spmv__mkl_8cpp.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a19b6c5e6ec987a278ac543fdd48caa28"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

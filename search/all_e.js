@@ -4,7 +4,7 @@ var searchData=
   ['named_2ecpp_1',['named.cpp',['../named_8cpp.xhtml',1,'']]],
   ['namespace_2',['Namespace',['../index.xhtml#namespace',1,'']]],
   ['nanoseconds_5fper_5fsecond_3',['nanoseconds_per_second',['../namespacefcarouge_1_1benchmark.xhtml#a9a45ced182795bd472a188a502e08756',1,'fcarouge::benchmark::nanoseconds_per_second'],['../namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02product_8cpp_03.xhtml#ab4562d2f9a2c5d969d1c1f3fd7bf6a3d',1,'fcarouge::benchmark::anonymous_namespace{product.cpp}::nanoseconds_per_second']]],
-  ['narrowing_5ffail_2ecpp_4',['narrowing_fail.cpp',['../assign_2narrowing__fail_8cpp.xhtml',1,'(Global Namespace)'],['../constructor_2narrowing__fail_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['narrowing_5ffail_2ecpp_4',['narrowing_fail.cpp',['../assign_2narrowing__fail_8cpp.xhtml',1,'(Global Namespace)'],['../constructor_2narrowing__fail_8cpp.xhtml',1,'(Global Namespace)'],['../scale_2narrowing__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['negated_5',['negated',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a427caa882f559c65fb474ca85059f0f1',1,'fcarouge::test::anonymous_namespace{arithmetic.cpp}']]],
   ['negation_6',['negation',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a80a9c999679ea896e70af624be78df2d',1,'fcarouge::sparse_linear_algebra::internal::negation'],['../configuration_8cpp.xhtml#a8c0b14671bb13634fe5f9d134482eaaa',1,'negation(const matrix &amp;value) -&gt; const matrix *:&#160;configuration.cpp']]],
   ['non_5ffinite_2ecpp_7',['non_finite.cpp',['../non__finite_8cpp.xhtml',1,'']]],
