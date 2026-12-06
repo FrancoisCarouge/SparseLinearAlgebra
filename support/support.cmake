@@ -69,6 +69,12 @@ function(bench NAME SIZE)
     PRIVATE
       slinalg sparse_linear_algebra_realtime sparse_linear_algebra_options
       nanobench::nanobench)
+  # MSVC's default inlining level, `/Ob2`, leaves the library's products
+  # expanded to their elementary products slow: the benchmarks are built as the
+  # library recommends, at `/Ob3`, outside of the debug configuration.
+  target_compile_options(
+    ${BENCH_TARGET}_driver
+    PRIVATE "$<$<AND:$<CXX_COMPILER_ID:MSVC>,$<NOT:$<CONFIG:Debug>>>:/Ob3>")
   if(IPO_SUPPORTED)
     set_target_properties(
       ${BENCH_TARGET}_driver

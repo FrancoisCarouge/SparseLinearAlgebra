@@ -17,7 +17,7 @@ The tests write the measurements to `build/footprint/index.html`, and fail on an
 
 ## Speed
 
-Build and run the benchmarks on Linux platform, building the benchmark drivers only:
+Build and run the benchmarks on Linux, building the benchmark drivers only:
 
 ```shell
 git clone --depth 1 "https://github.com/FrancoisCarouge/SparseLinearAlgebra" "sparse"
@@ -27,57 +27,67 @@ cmake --build "build" --parallel --target $(ninja -C "build" -t targets all | gr
 for run in $(seq 10); do taskset --cpu-list 2 ctest --test-dir "build" --tests-regex "bench" --parallel 1; done
 ```
 
-The benchmarks run serially, pinned by `taskset` to one processor, and the libraries of the comparison in turn at each order, so that they share the conditions of the processor: on a hybrid processor, and under a virtual machine, the scheduler moves the benchmarks between performance and efficiency cores, and the same benchmark measures up to twice as long from one run to the next. The ten runs append to the results, `build/benchmark/results.txt`, and the comparison's plots keep the fastest of each benchmark's runs.
+The benchmarks run serially, pinned to one processor, the libraries in turn at each order, so that they share the processor's conditions: on a hybrid processor or a virtual machine, a single run varies up to twice. The ten runs append to `build/benchmark/results.txt`, and the plots keep the fastest run of each benchmark.
 
-The sparse library comparison appends its results to `build/benchmark/spmv.txt`, `spmm.txt`, and `spgemm.txt`, with a last column of the median count of instructions where the hardware performance counters are available, as Kalman's benchmarks report, and plots them into `spmv.png`, `spmm.png`, and `spgemm.png` with [Matplot++](https://github.com/alandefreitas/matplotplusplus), which requires [gnuplot](http://www.gnuplot.info). It fetches [Eigen](https://gitlab.com/libeigen/eigen), [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse), and, on Linux x86-64, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) from Intel's Python package distribution: about 250 MB to download. Its 3,484 benchmark drivers take about 90 GB, about 100 MB per oneMKL driver, statically linked.
+The sparse library comparison writes `build/benchmark/spmv.txt`, `spmm.txt`, and `spgemm.txt`, with the median instruction count where hardware performance counters are available, and plots them into `spmv.png`, `spmm.png`, and `spgemm.png` with [Matplot++](https://github.com/alandefreitas/matplotplusplus), which requires [gnuplot](http://www.gnuplot.info). Each plot is stamped with its time, commit (`-dirty` with uncommitted changes; configure again after a commit), compiler, standard library, and system, and shares the elapsed time axis of every plot, from 0.1 ns to 1 ms. The comparison fetches [Eigen](https://gitlab.com/libeigen/eigen), [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse), and, on Linux x86-64, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html): about 250 MB to download, and about 90 GB for its 3,484 statically linked drivers.
+
+### Windows
+
+Build natively with MSVC from a Developer PowerShell for Visual Studio 2026, with [CMake](https://cmake.org/download) 4.5 or later and [gnuplot](http://www.gnuplot.info) first on the `PATH`. The drivers build in batches to fit the Windows command line, and the library's drivers last, with fewer jobs: one takes up to 9 GB of memory to compile.
+
+```powershell
+& "${env:ProgramFiles}\Microsoft Visual Studio\18\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+git clone --depth 1 "https://github.com/FrancoisCarouge/SparseLinearAlgebra" "sparse"
+Remove-Item -Recurse -Force "build" -ErrorAction SilentlyContinue
+cmake -S "sparse" -B "build" -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKING=ON
+$drivers = ninja -C "build" -t targets all | Select-String -Pattern '^(sparse_linear_algebra_benchmark_[a-z_0-9]*_bench_driver):' | ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique
+$library = $drivers | Where-Object { $_ -match '_sparse_linear_algebra_\d+_bench_driver$' }
+$others = $drivers | Where-Object { $_ -notmatch '_sparse_linear_algebra_\d+_bench_driver$' }
+for ($first = 0; $first -lt $others.Count; $first += 300) { cmake --build "build" --parallel --target $others[$first..([Math]::Min($first + 299, $others.Count - 1))] }
+for ($first = 0; $first -lt $library.Count; $first += 300) { cmake --build "build" --parallel 5 --target $library[$first..([Math]::Min($first + 299, $library.Count - 1))] }
+```
+
+The 2,584 drivers, without oneMKL, take a build tree of about 20 GB. Each links with an 8 MiB stack, as Linux reserves by default.
+
+Before running, use the *Best performance* power mode on AC power, close other applications, pause cloud synchronization, Windows Update, and antivirus scans, and leave the computer untouched. Pin the benchmarks to one performance core other than the first logical processor: Windows has no `taskset`, so pin the PowerShell session, whose affinity CTest and the benchmarks inherit. List the efficiency class of each logical processor, the highest being the performance cores:
+
+```powershell
+Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class CpuSets { [DllImport("kernel32.dll")] static extern bool GetSystemCpuSetInformation(IntPtr information, uint length, out uint returned, IntPtr process, uint flags); public static string[] Query() { uint length; GetSystemCpuSetInformation(IntPtr.Zero, 0, out length, IntPtr.Zero, 0); IntPtr buffer = Marshal.AllocHGlobal((int)length); GetSystemCpuSetInformation(buffer, length, out length, IntPtr.Zero, 0); var rows = new System.Collections.Generic.List<string>(); for (int offset = 0; offset < length; offset += Marshal.ReadInt32(buffer, offset)) { rows.Add(Marshal.ReadByte(buffer, offset + 14) + "," + Marshal.ReadByte(buffer, offset + 18)); } Marshal.FreeHGlobal(buffer); return rows.ToArray(); } }'
+[CpuSets]::Query() | ConvertFrom-Csv -Header "LogicalProcessor", "EfficiencyClass" | Format-Table
+```
+
+Run the benchmarks ten times, here pinned to logical processor 10, then restore the affinity:
+
+```powershell
+$session = Get-Process -Id $PID
+$affinity = $session.ProcessorAffinity
+$session.ProcessorAffinity = 1 -shl 10
+foreach ($run in 1..10) { ctest --test-dir "build" --tests-regex "bench" --parallel 1 }
+$session.ProcessorAffinity = $affinity
+```
+
+nanobench reads no hardware performance counter on Windows: the instruction counts are not measured.
 
 # Results
 
 Disclaimer: naive benchmark results for illustration purposes only.
 
-The square matrix-matrix product of a dense, a tridiagonal, and a diagonal pattern, of random double precision floating point elements. The cost follows the count of elementary products of each pattern, not the shape: cubic for the dense pattern, linear for the tridiagonal and the diagonal patterns.
-
-Clang 21.1.8, libc++, x86-64.
-
-| Title | Size | Median Elapsed Time (ns) | Median Absolute Percentage Error (%) |
-| --- | --- | --- | --- |
-| dense | 2x2 | 0.88 | 7.96 |
-| tridiagonal | 2x2 | 0.84 | 4.63 |
-| diagonal | 2x2 | 0.20 | 1.38 |
-| dense | 4x4 | 39.00 | 5.70 |
-| tridiagonal | 4x4 | 16.17 | 2.17 |
-| diagonal | 4x4 | 0.34 | 6.18 |
-| dense | 8x8 | 237.69 | 2.74 |
-| tridiagonal | 8x8 | 39.56 | 2.91 |
-| diagonal | 8x8 | 0.60 | 2.66 |
-| dense | 16x16 | 2061.06 | 4.22 |
-| tridiagonal | 16x16 | 72.84 | 2.66 |
-| diagonal | 16x16 | 1.21 | 2.44 |
-
-## Sparse Library Comparison
-
-The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of [Eigen](https://gitlab.com/libeigen/eigen) `SparseMatrix`, [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) CHOLMOD (`cholmod_sdmult` and `cholmod_ssmult`), [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) sparse BLAS (`mkl_sparse_d_mv`, `mkl_sparse_d_mm`, and `mkl_sparse_spmm`, sequential, optimized with hints before the measurement), and the library, of every order from 1 to 300. The left-hand side is a square tridiagonal matrix of the order, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix of the order respectively, of the same random double precision floating point elements for every library. The library's SpMM stops at order 184, where its product terms exceed Clang's default constant evaluation limits; its SpMV and SpGEMM compile at every order.
+The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of [Eigen](https://gitlab.com/libeigen/eigen) `SparseMatrix`, [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) CHOLMOD, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) sparse BLAS (sequential, optimized with hints), and the library, at every order from 1 to 300. The left-hand side is a square tridiagonal matrix, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix respectively, of the same random double precision elements for every library. The library's SpMM stops at order 184, at Clang's default constant evaluation limits.
 
 The comparison holds the libraries to the same terms:
 
-- Each benchmark verifies its product against the product of the operands by definition before measuring it.
-- Each iteration passes the operands through nanobench's `doNotOptimizeAway`, so that no library's product is computed once, out of the measured loop.
-- Each library uses its default layout: compressed sparse column for Eigen and CHOLMOD, compressed sparse row for oneMKL, and the library's compile-time pattern. Each returns its own result: in place for the sparse matrix-dense products of Eigen, CHOLMOD, and oneMKL, a new sparse matrix for their SpGEMM, and a new matrix by value for the library.
-- The library's SpGEMM knows the pattern of its result at compile time, where Eigen, CHOLMOD, and oneMKL compute it, then allocate and fill their result at every product: the cost of a run-time sparsity pattern, measured as such.
-- The benchmarks are built with the project's options, its assertions and hardening included, as Kalman's are. They apply to the header-only Eigen and the library, not to the prebuilt CHOLMOD and oneMKL libraries.
+- Each benchmark verifies its product before measuring it, and passes the operands through `doNotOptimizeAway` at each iteration.
+- Each library uses its default layout and returns its own result. The library's SpGEMM knows its result's pattern at compile time, where the others compute it and allocate their result at every product: the cost of a run-time sparsity pattern, measured as such.
+- The benchmarks build with the project's options, assertions and hardening included, which apply to the header-only Eigen and the library, not to the prebuilt CHOLMOD and oneMKL.
 
-The library is the fastest SpMV up to order 54, 7 times faster than the next library up to order 10 and 3 times at order 25. It is on par with oneMKL from order 55 to order 113, each within a few percent of the other, then slower than oneMKL: 1.3 times at order 200, 1.6 times at order 300. It stays 2.5 to 8 times faster than Eigen and CHOLMOD at every order.
+On Linux, the library is the fastest SpMV up to order 54, on par with oneMKL to order 113, then up to 1.6 times slower than oneMKL. It is the fastest SpMM up to order 31, then 2.6 to 3.2 times slower than oneMKL. It is the fastest SpGEMM at every order, 9.5 to 26 times faster than the next library.
 
-The library is the fastest SpMM up to order 31, 2 times faster than the next library at order 10 and 1.5 times at order 25. oneMKL is the fastest from order 32: from order 50 to order 184, the library is 2.5 to 3.5 times slower than oneMKL, and 1.25 times slower than Eigen at the median order.
+On Windows, built with MSVC at `/Ob3`, the library is the fastest SpMV up to order 84, on par with SuiteSparse to order 153, then up to 1.5 times slower. It is the fastest SpMM up to order 9; from order 50, a slowdown of MSVC alone makes it 10 to 12 times slower than SuiteSparse. It is the fastest SpGEMM at every order, 2 to 21 times faster than SuiteSparse.
 
-The library is the fastest SpGEMM at every order, 8 to 26 times faster than the next library, CHOLMOD or oneMKL, from order 10 to order 300.
+| Linux (WSL2), Clang, libc++ | Windows, MSVC, Microsoft STL |
+| --- | --- |
+| <img src="spmv_wsl2.png"> | <img src="spmv_windows.png"> |
+| <img src="spmm_wsl2.png"> | <img src="spmm_windows.png"> |
+| <img src="spgemm_wsl2.png"> | <img src="spgemm_windows.png"> |
 
-Over two sets of five runs, each library's time relative to the library's agreed within 5% to 9% at the median order, and the fastest library of an order changed only between the library and oneMKL, where their SpMV are on par.
-
-Clang 21.1.8, libc++, Intel Core Ultra 9 275HX, x86-64, Linux (WSL2), pinned to one processor, the fastest of ten runs. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5), oneMKL 2026.2.2. WSL2 exposes no hardware performance counter: the instruction counts are not measured.
-
-<img src="spmv.png">
-
-<img src="spmm.png">
-
-<img src="spgemm.png">
+Intel Core Ultra 9 275HX, x86-64, pinned to one performance core, the fastest of ten runs. Linux: Clang 21.1.8, libc++ 20.1, WSL2, oneMKL 2026.2.2. Windows: MSVC 19.52 `/Ob3`, Microsoft STL, Windows 11 Pro. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5).

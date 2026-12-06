@@ -177,6 +177,12 @@ foreach(OPERATION IN ITEMS "spgemm" "spmm" "spmv")
         ${BENCH_TARGET}_driver
         PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
       target_link_libraries(${BENCH_TARGET}_driver PRIVATE ${LINK_${LIBRARY}})
+      # The library's operands and products are stored in place, on the stack:
+      # an 8 MiB stack, as Linux reserves by default, where Windows reserves 1
+      # MiB, which the library's largest SpMM overflows.
+      target_link_options(
+        ${BENCH_TARGET}_driver
+        PRIVATE "$<$<LINK_LANG_AND_ID:CXX,MSVC>:/STACK:8388608>")
       if(LIBRARY STREQUAL "eigen")
         # Eigen's internal assertions are left out of its measurement, as the
         # other libraries' are.
@@ -189,12 +195,56 @@ foreach(OPERATION IN ITEMS "spgemm" "spmm" "spmv")
   endforeach()
 endforeach()
 
+# The plots are stamped with the commit of the code configured, unknown outside
+# of a git repository, and the compiler and its version, and the system of the
+# benchmarks, replacing
+# the `${COMMIT}`, `${CMAKE_CXX_COMPILER_ID}`, and `${CMAKE_SYSTEM_NAME}`
+# placeholders of the plot.
+find_package(Git QUIET)
+set(COMMIT "")
+if(GIT_FOUND)
+  execute_process(
+    COMMAND "${GIT_EXECUTABLE}" describe --always --dirty --abbrev=12
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    OUTPUT_VARIABLE COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+endif()
+if(NOT COMMIT)
+  set(COMMIT "unknown")
+endif()
+configure_file("plot.cpp" "plot_configured.cpp")
+
+# The plots are also stamped with the standard library implementation of the
+# benchmarks, which the plot, built with the default standard library of the
+# compiler, does not share: a program built with the options of the benchmarks
+# writes it into the `standard_library.txt` file, which the plot reads.
+add_executable(sparse_linear_algebra_benchmark_standard_library
+               "standard_library.cpp")
+target_link_libraries(
+  sparse_linear_algebra_benchmark_standard_library
+  PRIVATE sparse_linear_algebra_options)
+add_custom_command(
+  OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/standard_library.txt"
+  COMMAND sparse_linear_algebra_benchmark_standard_library
+  WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+  DEPENDS sparse_linear_algebra_benchmark_standard_library)
+add_custom_target(
+  sparse_linear_algebra_benchmark_standard_library_text
+  DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/standard_library.txt")
+
 # The plot links Matplot++ with the default standard library of the compiler,
 # not the project's options.
-add_executable(sparse_linear_algebra_benchmark_plot_bench_driver "plot.cpp")
+add_executable(sparse_linear_algebra_benchmark_plot_bench_driver
+               "${CMAKE_CURRENT_BINARY_DIR}/plot_configured.cpp")
+# Matplot++ requires C++17 only: the plot requires the C++23 dialect it uses,
+# which MSVC, without a recorded C++26 standard, would not otherwise select.
+target_compile_features(
+  sparse_linear_algebra_benchmark_plot_bench_driver
+  PRIVATE cxx_std_23)
 target_link_libraries(
   sparse_linear_algebra_benchmark_plot_bench_driver
   PRIVATE Matplot++::matplot sparse_linear_algebra_realtime)
+add_dependencies(sparse_linear_algebra_benchmark_plot_bench_driver
+                 sparse_linear_algebra_benchmark_standard_library_text)
 add_test(
   NAME sparse_linear_algebra_benchmark_plot_bench
   COMMAND $<TARGET_FILE:sparse_linear_algebra_benchmark_plot_bench_driver>)

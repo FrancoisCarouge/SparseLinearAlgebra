@@ -42,6 +42,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <chrono>
 #include <cstddef>
 #include <format>
 #include <fstream>
@@ -91,6 +92,51 @@ constexpr float other_width{1.5F};
 
 //! @brief The matrix orders of the axis ticks.
 const std::vector<double> ticks{1., 50., 100., 150., 200., 250., 300.};
+
+//! @brief The fixed range of the elapsed time axis of every plot, in
+//! nanoseconds, so that the plots of different platforms compare side by side.
+constexpr std::array<double, 2> time_range{0.1, 1'000'000.};
+
+//! @brief The position of the axes in the figure, left, bottom, width, and
+//! height, lowered from Matplot++'s default for the three lines of the title
+//! and its stamp.
+constexpr std::array<float, 4> position{.13F, .11F, .775F, .78F};
+
+//! @brief The stamp of the plots: their generation time, the commit of the
+//! code configured, the compiler and its version, configured by CMake, the
+//! standard library implementation, read from the `standard_library.txt` file,
+//! and the system of the benchmarks, configured by CMake.
+auto stamp() -> std::string {
+  std::ifstream file{"standard_library.txt"};
+  std::string standard_library{"Unknown standard library"};
+  std::getline(file, standard_library);
+
+  const auto text{std::format(
+      "Generated {:%Y-%m-%d %H:%M:%S} UTC, commit {}\n{} {}, {}, {} {} {}",
+      std::chrono::floor<std::chrono::seconds>(
+          std::chrono::system_clock::now()),
+      "${COMMIT}", "${CMAKE_CXX_COMPILER_ID}", "${CMAKE_CXX_COMPILER_VERSION}",
+      standard_library, "${CMAKE_SYSTEM_NAME}", "${CMAKE_SYSTEM_VERSION}",
+      "${CMAKE_SYSTEM_PROCESSOR}")};
+
+  // Matplot++ quotes the title for gnuplot, whose enhanced text mode reads
+  // `_`, `^`, `@`, `&`, `~`, `{`, and `}` as markup, such as the subscript of
+  // the `x86_64` processor: each one is escaped, and a new line is a gnuplot
+  // escape sequence.
+  std::string escaped;
+  for (const char character : text) {
+    if (character == '\n') {
+      escaped += "\\n";
+    } else {
+      if (std::string_view{"_^@&~{}"}.contains(character)) {
+        escaped += "\\\\";
+      }
+      escaped += character;
+    }
+  }
+
+  return escaped;
+}
 
 //! @brief A library's median elapsed times, by matrix order.
 using series = std::vector<std::pair<double, double>>;
@@ -154,11 +200,13 @@ auto read(std::string_view name)
 }
 
 //! @brief Plots the median elapsed time of each library by matrix order of the
-//! given operation, into the `<operation>.png` file.
-void plot(const operation &measured) {
+//! given operation, into the `<operation>.png` file, under its generation
+//! stamp.
+void plot(const operation &measured, std::string_view generation) {
   const auto figure{matplot::figure(true)};
   figure->size(1200, 800);
   const auto axes{figure->current_axes()};
+  axes->position(position);
   axes->hold(true);
 
   std::size_t pastel{0};
@@ -181,12 +229,14 @@ void plot(const operation &measured) {
     }
   }
 
-  axes->title(std::string{measured.title});
+  // A gnuplot escape sequence, as Matplot++ quotes the title for gnuplot.
+  axes->title(std::format("{}\\n{}", measured.title, generation));
   axes->xlabel("Matrix Order N");
   axes->ylabel("Median Elapsed Time (ns)");
   matplot::legend(axes)->location(matplot::legend::general_alignment::topleft);
   axes->grid(true);
   axes->y_axis().scale(matplot::axis_type::axis_scale::log);
+  axes->ylim(time_range);
   axes->xlim({ticks.front(), ticks.back()});
   axes->xticks(ticks);
   figure->save(std::format("{}.png", measured.name));
@@ -197,8 +247,10 @@ void plot(const operation &measured) {
 //! @benchmark The plots of the sparse library comparison, from the results of
 //! its benchmarks.
 auto main() -> int {
+  const auto generation{fcarouge::benchmark::stamp()};
+
   for (const auto &measured : fcarouge::benchmark::operations) {
-    fcarouge::benchmark::plot(measured);
+    fcarouge::benchmark::plot(measured, generation);
   }
 
   return 0;
