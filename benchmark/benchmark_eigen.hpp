@@ -48,11 +48,13 @@ namespace fcarouge::benchmark {
 //! compressed sparse column layout.
 inline auto sparse(const operands &data, side operand)
     -> Eigen::SparseMatrix<double> {
+  using storage_index = Eigen::SparseMatrix<double>::StorageIndex;
+
   const auto order{static_cast<Eigen::Index>(data.size)};
   std::vector<Eigen::Triplet<double>> triplets;
   for (const auto &[column, row] : tridiagonal(data.size)) {
-    triplets.emplace_back(static_cast<Eigen::Index>(row),
-                          static_cast<Eigen::Index>(column),
+    triplets.emplace_back(static_cast<storage_index>(row),
+                          static_cast<storage_index>(column),
                           operand(data, row, column));
   }
   Eigen::SparseMatrix<double> matrix{order, order};
