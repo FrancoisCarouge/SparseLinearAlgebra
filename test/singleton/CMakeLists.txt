@@ -29,4 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("assign_fail")
+fail("conversion_fail")
+fail("subscript_fail")
 pass("singleton")

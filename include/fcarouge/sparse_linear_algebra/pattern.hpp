@@ -79,6 +79,15 @@ inline constexpr auto within_band{
       return row <= column + Lower && column <= row + Upper;
     }};
 
+//! @brief The predicate of the positions of a row or column vector at the
+//! given indexes: one of the row and the column is zero, their sum is the
+//! index.
+template <std::size_t... Indexes>
+inline constexpr auto at_indexes{
+    [](std::size_t row, std::size_t column) -> bool {
+      return ((row + column == Indexes) or ...);
+    }};
+
 //! @brief Concept of a predicate of a row and a column, stateless, so that its
 //! type alone determines the positions it selects.
 template <typename Predicate>
@@ -106,6 +115,14 @@ template <std::size_t Rows, std::size_t Columns, position_predicate Predicate>
 
   return result;
 }
+
+//! @brief Whether the indexes are of a vector of the given size, each once: in
+//! range and distinct, each selects a position of its own.
+template <std::size_t Size, std::size_t... Indexes>
+inline constexpr bool are_vector_indexes{
+    count_of<Size, 1,
+             std::remove_const_t<decltype(at_indexes<Indexes...>)>>() ==
+    sizeof...(Indexes)};
 } // namespace sparse_linear_algebra::internal
 
 namespace sparse {
@@ -388,6 +405,20 @@ inline constexpr auto lower_triangular{banded<Size, Size, Size, 0>};
 //! @brief The main diagonal and above of a square matrix.
 template <std::size_t Size>
 inline constexpr auto upper_triangular{banded<Size, Size, 0, Size>};
+
+//! @brief The given indexes of a row vector, in any order: a pattern of one
+//! row. An index out of range or given twice does not compile.
+template <std::size_t Size, std::size_t... Indexes>
+  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
+inline constexpr pattern row_vector{
+    shape<1, Size>, sparse_linear_algebra::internal::at_indexes<Indexes...>};
+
+//! @brief The given indexes of a column vector, in any order: a pattern of one
+//! column. An index out of range or given twice does not compile.
+template <std::size_t Size, std::size_t... Indexes>
+  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
+inline constexpr pattern column_vector{
+    shape<Size, 1>, sparse_linear_algebra::internal::at_indexes<Indexes...>};
 
 //! @}
 } // namespace sparse

@@ -185,6 +185,13 @@ inline constexpr bool are_given_in_row{
     are_given_in_row_at<Type, Pattern, Row, std::index_sequence_for<Values...>,
                         Values...>};
 
+//! @brief Whether the values may be given at every position of a pattern, in
+//! row-major order: the first row's columns, then the next row's.
+template <typename Type, auto Pattern, typename... Values>
+inline constexpr bool are_given{
+    are_given_in_row_at<Type, Pattern, 0, std::index_sequence_for<Values...>,
+                        Values...>};
+
 //! @brief The count of stored elements of a row of a pattern.
 template <auto Pattern, std::size_t Row>
 inline constexpr std::size_t stored_in_row{[] consteval -> std::size_t {
@@ -255,6 +262,15 @@ template <auto Pattern> inline constexpr std::size_t row_count{Pattern.rows};
 //! argument list.
 template <auto Pattern>
 inline constexpr std::size_t column_count{Pattern.columns};
+
+//! @brief The number of dimensions of a matrix of a pattern: none for a
+//! singleton, one for a row or column vector, two otherwise.
+//!
+//! @details Named, for the constraints of the out-of-class member definitions,
+//! which are outside the class scope, and for CppCheck.
+template <auto Pattern>
+inline constexpr std::size_t pattern_rank{
+    rank<row_count<Pattern>, column_count<Pattern>>};
 
 //! @brief For each row of a pattern, the index of its first stored element,
 //! then the count of stored elements: the stored elements of a row are

@@ -127,12 +127,17 @@ class sparse_matrix;
 | `(explicit constructor)` | Construct from every stored element, in row-major order. `Type` holds each one exactly, and there is at least one. |
 | `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal). |
 | `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type `Type` holds every value of exactly. |
+| `(explicit constructor)` | Construct a row or column vector with a structural zero from every element, in order: each stored element a value `Type` holds exactly, each structural zero `0_o`. |
+| `operator=(value)` | Assign the element of a stored singleton, a value `Type` holds exactly. |
+| `explicit operator Type() const` | Read the element of a singleton. A structural zero reads as `Type{}`. |
 | `at<Row, Column>()` | Access the stored element at the compile-time position, by reference. Only for a stored element. |
 | `at<Row, Column>() const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. |
 | `operator[row, column] const` | Read the element at the run-time position, by constant value. A structural zero reads as `Type{}`. |
 | `operator[row, column]` | Access the element at the run-time position, by reference. Only without a structural zero. |
 | `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>]` | Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position. |
 | `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. The generic read of a linear algebra library by compile-time position. |
+| `at<Index>()`, `operator[index]`, `operator[std::integral_constant<std::size_t, Index>]`, and their `const` | The accesses of a row or column vector by a single index, as those by a row and a column. |
+| `at<>()`, `operator[]`, and their `const` | The accesses of a singleton without an index, as those by a row and a column. |
 
 ### Class Pattern
 
@@ -201,8 +206,10 @@ A pattern is constructed at compile time from the shape of its matrix, `shape<R,
 | `tridiagonal<N>` | ![A 6 by 6 tridiagonal pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/tridiagonal.svg) | The three central diagonals of a square matrix. |
 | `lower_triangular<N>` | ![A 6 by 6 lower triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/lower_triangular.svg) | The main diagonal and below of a square matrix. |
 | `upper_triangular<N>` | ![A 6 by 6 upper triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/upper_triangular.svg) | The main diagonal and above of a square matrix. |
+| `row_vector<N, i...>` | ![A row vector pattern of size 6 storing the indexes 0, 3, and 5.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/row_vector.svg) | The listed indexes of a row vector, in any order. A duplicate or out-of-range index does not compile. |
+| `column_vector<N, i...>` | ![A column vector pattern of size 6 storing the indexes 1, 2, and 4.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/column_vector.svg) | The listed indexes of a column vector, in any order. A duplicate or out-of-range index does not compile. |
 
-The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, and the band `banded<6, 6, 1, 2>`.
+The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, the band `banded<6, 6, 1, 2>`, and the vectors `row_vector<6, 0, 3, 5>` and `column_vector<6, 1, 2, 4>`.
 
 ### Pattern Algebra
 
@@ -253,6 +260,8 @@ A structural zero has nothing to refer to. A read is by constant value, and a wr
 | Construction from the stored elements | Yes, in row-major order. | Takes no value. |
 | Construction from every row | Yes, of a value `Type` holds exactly. | Yes, `0_o`. |
 | Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. |
+
+A row or column vector is also accessed by a single index, `at<i>()` and `operator[i]`, and constructed from every element, `{1., 0_o, 3.}`; a singleton is accessed without an index, `at<>()` and `operator[]`, and explicitly converts to its element. The same rules apply.
 
 The rejections of the writes and of the constructions are compile errors, which a `requires` expression detects. To ask whether a position can be written, use `decltype(value)::structure.stores(i, j)`.
 
