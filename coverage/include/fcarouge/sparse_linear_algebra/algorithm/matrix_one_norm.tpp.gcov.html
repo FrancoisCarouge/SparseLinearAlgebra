@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-04 13:09:00</td>
+            <td class="headerValue">2026-12-06 01:06:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -135,7 +135,7 @@
 <span id="L57"><span class="lineNum">      57</span>                 :             :   // Without a structural zero, the storage is row-major: the column of each</span>
 <span id="L58"><span class="lineNum">      58</span>                 :             :   // stored element is the arithmetic of its index, which the compilers</span>
 <span id="L59"><span class="lineNum">      59</span>                 :             :   // vectorize, rather than a read of its position.</span>
-<span id="L60"><span class="lineNum">      60</span>                 :             :   if constexpr (Pattern.count == Pattern.rows * Pattern.columns) {</span>
+<span id="L60"><span class="lineNum">      60</span>                 :             :   if constexpr (Pattern.stored == Pattern.rows * Pattern.columns) {</span>
 <span id="L61"><span class="lineNum">      61</span>                 :             :     for (std::size_t row{0}; row &lt; Pattern.rows; ++row) {</span>
 <span id="L62"><span class="lineNum">      62</span>                 :             :       for (std::size_t column{0}; column &lt; Pattern.columns; ++column) {</span>
 <span id="L63"><span class="lineNum">      63</span>                 :             :         sums[column] += sparse_linear_algebra::internal::absolute(</span>
@@ -146,7 +146,7 @@
 <span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">           9 :     constexpr const auto &amp;columns{</span></span>
 <span id="L69"><span class="lineNum">      69</span>                 :             :         sparse_linear_algebra::internal::columns_table&lt;Pattern&gt;};</span>
 <span id="L70"><span class="lineNum">      70</span>                 :             : </span>
-<span id="L71"><span class="lineNum">      71</span>         [<span class="tlaGBC" title="Branch 0 was taken 114 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">         123 :     for (std::size_t i{0}; i &lt; Pattern.count; ++i) {</span></span>
+<span id="L71"><span class="lineNum">      71</span>         [<span class="tlaGBC" title="Branch 0 was taken 114 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">         123 :     for (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</span></span>
 <span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         114 :       sums[columns[i]] +=</span></span>
 <span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         114 :           sparse_linear_algebra::internal::absolute(value.values[i]);</span></span>
 <span id="L74"><span class="lineNum">      74</span>                 :             :     }</span>

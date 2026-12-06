@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-04 13:09:00</td>
+            <td class="headerValue">2026-12-06 01:06:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -129,10 +129,10 @@
 <span id="L51"><span class="lineNum">      51</span>                 :             :     [] -&gt; std::array&lt;term, sparse::product_term_count&lt;Lhs, Rhs&gt;&gt; {</span>
 <span id="L52"><span class="lineNum">      52</span>                 :             :       constexpr auto result_pattern{sparse::pattern_product&lt;Lhs, Rhs&gt;};</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             :       std::array&lt;term, sparse::product_term_count&lt;Lhs, Rhs&gt;&gt; listed{};</span>
-<span id="L54"><span class="lineNum">      54</span>                 :             :       std::array&lt;std::size_t, result_pattern.count + 1&gt; next{};</span>
+<span id="L54"><span class="lineNum">      54</span>                 :             :       std::array&lt;std::size_t, result_pattern.stored + 1&gt; next{};</span>
 <span id="L55"><span class="lineNum">      55</span>                 :             :       std::size_t index{0};</span>
 <span id="L56"><span class="lineNum">      56</span>                 :             : </span>
-<span id="L57"><span class="lineNum">      57</span>                 :             :       for (std::size_t i{0}; i &lt; Lhs.count; ++i) {</span>
+<span id="L57"><span class="lineNum">      57</span>                 :             :       for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span>
 <span id="L58"><span class="lineNum">      58</span>                 :             :         const auto [row, inner]{Lhs.positions[i]};</span>
 <span id="L59"><span class="lineNum">      59</span>                 :             :         const std::size_t inner_end{row_bounds&lt;Rhs&gt;[inner + 1]};</span>
 <span id="L60"><span class="lineNum">      60</span>                 :             : </span>
@@ -148,7 +148,7 @@
 <span id="L70"><span class="lineNum">      70</span>                 :             : </span>
 <span id="L71"><span class="lineNum">      71</span>                 :             :       // A stable counting sort by result element: the first position of each</span>
 <span id="L72"><span class="lineNum">      72</span>                 :             :       // group, then the terms in their listed order.</span>
-<span id="L73"><span class="lineNum">      73</span>                 :             :       for (std::size_t i{0}; i &lt; result_pattern.count; ++i) {</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :       for (std::size_t i{0}; i &lt; result_pattern.stored; ++i) {</span>
 <span id="L74"><span class="lineNum">      74</span>                 :             :         next[i + 1] += next[i];</span>
 <span id="L75"><span class="lineNum">      75</span>                 :             :       }</span>
 <span id="L76"><span class="lineNum">      76</span>                 :             : </span>
@@ -201,24 +201,24 @@
 <span id="L123"><span class="lineNum">     123</span>                 :             : template &lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type,</span>
 <span id="L124"><span class="lineNum">     124</span>                 :             :           std::size_t... Terms&gt;</span>
 <span id="L125"><span class="lineNum">     125</span>                 :             : constexpr void</span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">       51179 : product_fold(sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; &amp;result,</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">       52707 : product_fold(sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; &amp;result,</span></span>
 <span id="L127"><span class="lineNum">     127</span>                 :             :              const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span>
 <span id="L128"><span class="lineNum">     128</span>                 :             :              const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :              std::index_sequence&lt;Terms...&gt; terms) {</span>
 <span id="L130"><span class="lineNum">     130</span>                 :             :   static_cast&lt;void&gt;(terms);</span>
 <span id="L131"><span class="lineNum">     131</span>                 :             : </span>
-<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">       51179 :   constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">       51179 :   constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">       51179 :   constexpr std::size_t first{Fold * fold_size};</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">       52707 :   constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">       52707 :   constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">       52707 :   constexpr std::size_t first{Fold * fold_size};</span></span>
 <span id="L135"><span class="lineNum">     135</span>                 :             : </span>
-<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">     1118312 :   ((starts[first + Terms] ? result.values[table[first + Terms].result] =</span></span>
-<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">     2236624 :                                 lhs.values[table[first + Terms].lhs] *</span></span>
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">     1118312 :                                 rhs.values[table[first + Terms].rhs]</span></span>
-<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">      620351 :                           : result.values[table[first + Terms].result] +=</span></span>
-<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">     1240702 :                             lhs.values[table[first + Terms].lhs] *</span></span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">      620351 :                             rhs.values[table[first + Terms].rhs]),</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">     1139802 :   ((starts[first + Terms] ? result.values[table[first + Terms].result] =</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">     2279604 :                                 lhs.values[table[first + Terms].lhs] *</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">     1139802 :                                 rhs.values[table[first + Terms].rhs]</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">      613451 :                           : result.values[table[first + Terms].result] +=</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">     1226902 :                             lhs.values[table[first + Terms].lhs] *</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">      613451 :                             rhs.values[table[first + Terms].rhs]),</span></span>
 <span id="L142"><span class="lineNum">     142</span>                 :             :    ...);</span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">       51179 : }</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">       52707 : }</span></span>
 <span id="L144"><span class="lineNum">     144</span>                 :             : </span>
 <span id="L145"><span class="lineNum">     145</span>                 :             : //! @brief The most elementary products a matrix product expands at compile</span>
 <span id="L146"><span class="lineNum">     146</span>                 :             : //! time, beyond which it accumulates them in a loop.</span>
@@ -287,20 +287,20 @@
 <span id="L209"><span class="lineNum">     209</span>                 :             : </span>
 <span id="L210"><span class="lineNum">     210</span>                 :             : //! @brief A matrix product, of all its elementary products.</span>
 <span id="L211"><span class="lineNum">     211</span>                 :             : template &lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt;</span>
-<span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaGNC">       50019 : [[nodiscard]] constexpr auto product(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaGNC">       51562 : [[nodiscard]] constexpr auto product(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L213"><span class="lineNum">     213</span>                 :             :                                      const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L214"><span class="lineNum">     214</span>                 :             :                                      std::index_sequence&lt;Folds...&gt; folds)</span>
 <span id="L215"><span class="lineNum">     215</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; {</span>
 <span id="L216"><span class="lineNum">     216</span>                 :             :   static_cast&lt;void&gt;(folds);</span>
 <span id="L217"><span class="lineNum">     217</span>                 :             : </span>
-<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">       49976 :   sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; result;</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">       51519 :   sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; result;</span></span>
 <span id="L219"><span class="lineNum">     219</span>                 :             : </span>
-<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">       49976 :   (product_fold&lt;Lhs, Rhs, Folds&gt;(</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">       51519 :   (product_fold&lt;Lhs, Rhs, Folds&gt;(</span></span>
 <span id="L221"><span class="lineNum">     221</span>                 :             :        result, lhs, rhs,</span>
 <span id="L222"><span class="lineNum">     222</span>                 :             :        std::make_index_sequence&lt;product_fold_term_count&lt;Lhs, Rhs, Folds&gt;&gt;{}),</span>
 <span id="L223"><span class="lineNum">     223</span>                 :             :    ...);</span>
 <span id="L224"><span class="lineNum">     224</span>                 :             : </span>
-<span id="L225"><span class="lineNum">     225</span>                 :<span class="tlaGNC">       50019 :   return result;</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :<span class="tlaGNC">       51562 :   return result;</span></span>
 <span id="L226"><span class="lineNum">     226</span>                 :             : }</span>
 <span id="L227"><span class="lineNum">     227</span>                 :             : } // namespace sparse_linear_algebra::internal</span>
 <span id="L228"><span class="lineNum">     228</span>                 :             : </span>
@@ -315,15 +315,15 @@
 <span id="L237"><span class="lineNum">     237</span>                 :             : //! elementary products, `product_term_count`.</span>
 <span id="L238"><span class="lineNum">     238</span>                 :             : template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</span>
 <span id="L239"><span class="lineNum">     239</span>                 :             :   requires(Lhs.columns == Rhs.rows)</span>
-<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaGNC">       50028 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaGNC">       51571 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L241"><span class="lineNum">     241</span>                 :             :                                        const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
 <span id="L242"><span class="lineNum">     242</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; {</span>
 <span id="L243"><span class="lineNum">     243</span>                 :             :   if constexpr (sparse::product_term_count&lt;Lhs, Rhs&gt; &lt;=</span>
 <span id="L244"><span class="lineNum">     244</span>                 :             :                 sparse_linear_algebra::internal::unrolled_term_limit) {</span>
-<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaGNC">       50019 :     return sparse_linear_algebra::internal::product(</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaGNC">       51562 :     return sparse_linear_algebra::internal::product(</span></span>
 <span id="L246"><span class="lineNum">     246</span>                 :             :         lhs, rhs,</span>
 <span id="L247"><span class="lineNum">     247</span>                 :             :         std::make_index_sequence&lt;</span>
-<span id="L248"><span class="lineNum">     248</span>                 :<span class="tlaGNC">       50019 :             sparse_linear_algebra::internal::product_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :<span class="tlaGNC">       51562 :             sparse_linear_algebra::internal::product_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
 <span id="L249"><span class="lineNum">     249</span>                 :             :   } else {</span>
 <span id="L250"><span class="lineNum">     250</span>                 :<span class="tlaGNC">           9 :     return sparse_linear_algebra::internal::row_product(lhs, rhs);</span></span>
 <span id="L251"><span class="lineNum">     251</span>                 :             :   }</span>

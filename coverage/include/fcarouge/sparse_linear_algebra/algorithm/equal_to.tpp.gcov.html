@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-04 13:09:00</td>
+            <td class="headerValue">2026-12-06 01:06:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -133,7 +133,7 @@
 <span id="L55"><span class="lineNum">      55</span>                 :             :     -&gt; bool {</span>
 <span id="L56"><span class="lineNum">      56</span>                 :             :   // The same patterns store the same positions at the same indexes.</span>
 <span id="L57"><span class="lineNum">      57</span>                 :             :   if constexpr (Lhs == Rhs) {</span>
-<span id="L58"><span class="lineNum">      58</span>         [<span class="tlaGBC" title="Branch 0 was taken 906 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 121 times"> + </span>]:<span class="tlaGNC">        1027 :     for (std::size_t i{0}; i &lt; Lhs.count; ++i) {</span></span>
+<span id="L58"><span class="lineNum">      58</span>         [<span class="tlaGBC" title="Branch 0 was taken 906 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 121 times"> + </span>]:<span class="tlaGNC">        1027 :     for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span></span>
 <span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 903 times"> + </span>]:<span class="tlaGNC">         906 :       if (not(lhs.values[i] == rhs.values[i])) {</span></span>
 <span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">           3 :         return false;</span></span>
 <span id="L61"><span class="lineNum">      61</span>                 :             :       }</span>

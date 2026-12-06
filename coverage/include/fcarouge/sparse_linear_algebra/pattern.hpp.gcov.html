@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-04 13:09:00</td>
+            <td class="headerValue">2026-12-06 01:06:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -255,220 +255,224 @@
 <span id="L176"><span class="lineNum">     176</span>                 :             :   //! @brief The count of columns of the matrix.</span>
 <span id="L177"><span class="lineNum">     177</span>                 :             :   std::size_t columns{Columns};</span>
 <span id="L178"><span class="lineNum">     178</span>                 :             : </span>
-<span id="L179"><span class="lineNum">     179</span>                 :             :   //! @brief The count of stored elements of the matrix.</span>
-<span id="L180"><span class="lineNum">     180</span>                 :             :   std::size_t count{Count};</span>
+<span id="L179"><span class="lineNum">     179</span>                 :             :   //! @brief The count of stored elements of the matrix: its values in memory.</span>
+<span id="L180"><span class="lineNum">     180</span>                 :             :   std::size_t stored{Count};</span>
 <span id="L181"><span class="lineNum">     181</span>                 :             : </span>
-<span id="L182"><span class="lineNum">     182</span>                 :             :   //! @brief The stored positions, in row-major order.</span>
-<span id="L183"><span class="lineNum">     183</span>                 :             :   //!</span>
-<span id="L184"><span class="lineNum">     184</span>                 :             :   //! @details One unused position when none is stored: not every standard</span>
-<span id="L185"><span class="lineNum">     185</span>                 :             :   //! library's empty array is a structural type.</span>
-<span id="L186"><span class="lineNum">     186</span>                 :             :   std::array&lt;position, (Count &gt; 0 ? Count : 1)&gt; positions{};</span>
-<span id="L187"><span class="lineNum">     187</span>                 :             : </span>
-<span id="L188"><span class="lineNum">     188</span>                 :             :   //! @brief The pattern without any stored position.</span>
-<span id="L189"><span class="lineNum">     189</span>                 :             :   //!</span>
-<span id="L190"><span class="lineNum">     190</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
-<span id="L191"><span class="lineNum">     191</span>                 :             :   consteval explicit pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions)</span>
-<span id="L192"><span class="lineNum">     192</span>                 :             :     requires(Count == 0)</span>
-<span id="L193"><span class="lineNum">     193</span>                 :             :   {}</span>
-<span id="L194"><span class="lineNum">     194</span>                 :             : </span>
-<span id="L195"><span class="lineNum">     195</span>                 :             :   //! @brief The pattern of the given positions, in any order.</span>
-<span id="L196"><span class="lineNum">     196</span>                 :             :   //!</span>
-<span id="L197"><span class="lineNum">     197</span>                 :             :   //! @details A position out of the matrix, or a duplicate position, does not</span>
-<span id="L198"><span class="lineNum">     198</span>                 :             :   //! compile.</span>
-<span id="L199"><span class="lineNum">     199</span>                 :             :   //!</span>
-<span id="L200"><span class="lineNum">     200</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
-<span id="L201"><span class="lineNum">     201</span>                 :             :   //! @param stored The stored positions, in any order.</span>
-<span id="L202"><span class="lineNum">     202</span>                 :             :   //!</span>
-<span id="L203"><span class="lineNum">     203</span>                 :             :   //! @tparam Size The count of the given positions, a template parameter of</span>
-<span id="L204"><span class="lineNum">     204</span>                 :             :   //! its own: an array of no position is not a type.</span>
-<span id="L205"><span class="lineNum">     205</span>                 :             :   //!</span>
-<span id="L206"><span class="lineNum">     206</span>                 :             :   //! @complexity Quadratic in the count of stored elements, linear when they</span>
-<span id="L207"><span class="lineNum">     207</span>                 :             :   //! are given in row-major order.</span>
-<span id="L208"><span class="lineNum">     208</span>                 :             :   template &lt;std::size_t Size&gt;</span>
-<span id="L209"><span class="lineNum">     209</span>                 :             :     requires(Size == Count)</span>
-<span id="L210"><span class="lineNum">     210</span>                 :             :   consteval pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
-<span id="L211"><span class="lineNum">     211</span>                 :             :                     const position (&amp;stored)[Size]) {</span>
-<span id="L212"><span class="lineNum">     212</span>                 :             :     for (std::size_t i{0}; i &lt; Count; ++i) {</span>
-<span id="L213"><span class="lineNum">     213</span>                 :             :       const position value{stored[i]};</span>
-<span id="L214"><span class="lineNum">     214</span>                 :             :       std::size_t j{i};</span>
-<span id="L215"><span class="lineNum">     215</span>                 :             : </span>
-<span id="L216"><span class="lineNum">     216</span>                 :             :       if (value.row &gt;= Rows || value.column &gt;= Columns) {</span>
-<span id="L217"><span class="lineNum">     217</span>                 :             :         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();</span>
-<span id="L218"><span class="lineNum">     218</span>                 :             :       }</span>
+<span id="L182"><span class="lineNum">     182</span>                 :             :   //! @brief The count of structural constants of the matrix: its positions</span>
+<span id="L183"><span class="lineNum">     183</span>                 :             :   //! reading no stored element, its structural zeros.</span>
+<span id="L184"><span class="lineNum">     184</span>                 :             :   std::size_t constants{(Rows * Columns) - Count};</span>
+<span id="L185"><span class="lineNum">     185</span>                 :             : </span>
+<span id="L186"><span class="lineNum">     186</span>                 :             :   //! @brief The stored positions, in row-major order.</span>
+<span id="L187"><span class="lineNum">     187</span>                 :             :   //!</span>
+<span id="L188"><span class="lineNum">     188</span>                 :             :   //! @details One unused position when none is stored: not every standard</span>
+<span id="L189"><span class="lineNum">     189</span>                 :             :   //! library's empty array is a structural type.</span>
+<span id="L190"><span class="lineNum">     190</span>                 :             :   std::array&lt;position, (Count &gt; 0 ? Count : 1)&gt; positions{};</span>
+<span id="L191"><span class="lineNum">     191</span>                 :             : </span>
+<span id="L192"><span class="lineNum">     192</span>                 :             :   //! @brief The pattern without any stored position.</span>
+<span id="L193"><span class="lineNum">     193</span>                 :             :   //!</span>
+<span id="L194"><span class="lineNum">     194</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             :   consteval explicit pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions)</span>
+<span id="L196"><span class="lineNum">     196</span>                 :             :     requires(Count == 0)</span>
+<span id="L197"><span class="lineNum">     197</span>                 :             :   {}</span>
+<span id="L198"><span class="lineNum">     198</span>                 :             : </span>
+<span id="L199"><span class="lineNum">     199</span>                 :             :   //! @brief The pattern of the given positions, in any order.</span>
+<span id="L200"><span class="lineNum">     200</span>                 :             :   //!</span>
+<span id="L201"><span class="lineNum">     201</span>                 :             :   //! @details A position out of the matrix, or a duplicate position, does not</span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :   //! compile.</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :   //!</span>
+<span id="L204"><span class="lineNum">     204</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
+<span id="L205"><span class="lineNum">     205</span>                 :             :   //! @param listed The stored positions, in any order.</span>
+<span id="L206"><span class="lineNum">     206</span>                 :             :   //!</span>
+<span id="L207"><span class="lineNum">     207</span>                 :             :   //! @tparam Size The count of the given positions, a template parameter of</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             :   //! its own: an array of no position is not a type.</span>
+<span id="L209"><span class="lineNum">     209</span>                 :             :   //!</span>
+<span id="L210"><span class="lineNum">     210</span>                 :             :   //! @complexity Quadratic in the count of stored elements, linear when they</span>
+<span id="L211"><span class="lineNum">     211</span>                 :             :   //! are given in row-major order.</span>
+<span id="L212"><span class="lineNum">     212</span>                 :             :   template &lt;std::size_t Size&gt;</span>
+<span id="L213"><span class="lineNum">     213</span>                 :             :     requires(Size == Count)</span>
+<span id="L214"><span class="lineNum">     214</span>                 :             :   consteval pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
+<span id="L215"><span class="lineNum">     215</span>                 :             :                     const position (&amp;listed)[Size]) {</span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :     for (std::size_t i{0}; i &lt; Count; ++i) {</span>
+<span id="L217"><span class="lineNum">     217</span>                 :             :       const position value{listed[i]};</span>
+<span id="L218"><span class="lineNum">     218</span>                 :             :       std::size_t j{i};</span>
 <span id="L219"><span class="lineNum">     219</span>                 :             : </span>
-<span id="L220"><span class="lineNum">     220</span>                 :             :       for (; j &gt; 0 &amp;&amp; value &lt; positions[j - 1]; --j) {</span>
-<span id="L221"><span class="lineNum">     221</span>                 :             :         positions[j] = positions[j - 1];</span>
+<span id="L220"><span class="lineNum">     220</span>                 :             :       if (value.row &gt;= Rows || value.column &gt;= Columns) {</span>
+<span id="L221"><span class="lineNum">     221</span>                 :             :         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();</span>
 <span id="L222"><span class="lineNum">     222</span>                 :             :       }</span>
 <span id="L223"><span class="lineNum">     223</span>                 :             : </span>
-<span id="L224"><span class="lineNum">     224</span>                 :             :       if (j &gt; 0 &amp;&amp; value == positions[j - 1]) {</span>
-<span id="L225"><span class="lineNum">     225</span>                 :             :         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();</span>
+<span id="L224"><span class="lineNum">     224</span>                 :             :       for (; j &gt; 0 &amp;&amp; value &lt; positions[j - 1]; --j) {</span>
+<span id="L225"><span class="lineNum">     225</span>                 :             :         positions[j] = positions[j - 1];</span>
 <span id="L226"><span class="lineNum">     226</span>                 :             :       }</span>
 <span id="L227"><span class="lineNum">     227</span>                 :             : </span>
-<span id="L228"><span class="lineNum">     228</span>                 :             :       positions[j] = value;</span>
-<span id="L229"><span class="lineNum">     229</span>                 :             :     }</span>
-<span id="L230"><span class="lineNum">     230</span>                 :             :   }</span>
+<span id="L228"><span class="lineNum">     228</span>                 :             :       if (j &gt; 0 &amp;&amp; value == positions[j - 1]) {</span>
+<span id="L229"><span class="lineNum">     229</span>                 :             :         sparse_linear_algebra::internal::position_out_of_range_or_duplicate();</span>
+<span id="L230"><span class="lineNum">     230</span>                 :             :       }</span>
 <span id="L231"><span class="lineNum">     231</span>                 :             : </span>
-<span id="L232"><span class="lineNum">     232</span>                 :             :   //! @brief The pattern of positions already in strictly ascending row-major</span>
-<span id="L233"><span class="lineNum">     233</span>                 :             :   //! order.</span>
-<span id="L234"><span class="lineNum">     234</span>                 :             :   //!</span>
-<span id="L235"><span class="lineNum">     235</span>                 :             :   //! @details The construction of the pattern algebra's results: not verified.</span>
-<span id="L236"><span class="lineNum">     236</span>                 :             :   //!</span>
-<span id="L237"><span class="lineNum">     237</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
-<span id="L238"><span class="lineNum">     238</span>                 :             :   //! @param tag The tag of the construction from sorted positions.</span>
-<span id="L239"><span class="lineNum">     239</span>                 :             :   //! @param sorted The positions, in strictly ascending row-major order.</span>
+<span id="L232"><span class="lineNum">     232</span>                 :             :       positions[j] = value;</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             :     }</span>
+<span id="L234"><span class="lineNum">     234</span>                 :             :   }</span>
+<span id="L235"><span class="lineNum">     235</span>                 :             : </span>
+<span id="L236"><span class="lineNum">     236</span>                 :             :   //! @brief The pattern of positions already in strictly ascending row-major</span>
+<span id="L237"><span class="lineNum">     237</span>                 :             :   //! order.</span>
+<span id="L238"><span class="lineNum">     238</span>                 :             :   //!</span>
+<span id="L239"><span class="lineNum">     239</span>                 :             :   //! @details The construction of the pattern algebra's results: not verified.</span>
 <span id="L240"><span class="lineNum">     240</span>                 :             :   //!</span>
-<span id="L241"><span class="lineNum">     241</span>                 :             :   //! @complexity Linear in the count of stored elements.</span>
-<span id="L242"><span class="lineNum">     242</span>                 :             :   consteval pattern(</span>
-<span id="L243"><span class="lineNum">     243</span>                 :             :       [[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
-<span id="L244"><span class="lineNum">     244</span>                 :             :       [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,</span>
-<span id="L245"><span class="lineNum">     245</span>                 :             :       const std::array&lt;position, Count&gt; &amp;sorted)</span>
-<span id="L246"><span class="lineNum">     246</span>                 :             :     requires(Count &gt; 0)</span>
-<span id="L247"><span class="lineNum">     247</span>                 :             :   {</span>
-<span id="L248"><span class="lineNum">     248</span>                 :             :     // Each position is a new value, of its fields: GCC keeps the</span>
-<span id="L249"><span class="lineNum">     249</span>                 :             :     // qualification of a copied constant object in a template argument, and</span>
-<span id="L250"><span class="lineNum">     250</span>                 :             :     // two patterns equal but for it would be two types.</span>
-<span id="L251"><span class="lineNum">     251</span>                 :             :     for (std::size_t i{0}; i &lt; Count; ++i) {</span>
-<span id="L252"><span class="lineNum">     252</span>                 :             :       positions[i] = {sorted[i].row, sorted[i].column};</span>
-<span id="L253"><span class="lineNum">     253</span>                 :             :     }</span>
-<span id="L254"><span class="lineNum">     254</span>                 :             :   }</span>
-<span id="L255"><span class="lineNum">     255</span>                 :             : </span>
-<span id="L256"><span class="lineNum">     256</span>                 :             :   //! @brief The pattern of the positions satisfying a predicate.</span>
-<span id="L257"><span class="lineNum">     257</span>                 :             :   //!</span>
-<span id="L258"><span class="lineNum">     258</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
-<span id="L259"><span class="lineNum">     259</span>                 :             :   //! @param predicate A stateless predicate of a row and a column.</span>
-<span id="L260"><span class="lineNum">     260</span>                 :             :   //!</span>
-<span id="L261"><span class="lineNum">     261</span>                 :             :   //! @complexity Linear in the count of positions of the matrix.</span>
-<span id="L262"><span class="lineNum">     262</span>                 :             :   template &lt;sparse_linear_algebra::internal::position_predicate Predicate&gt;</span>
-<span id="L263"><span class="lineNum">     263</span>                 :             :     requires(</span>
-<span id="L264"><span class="lineNum">     264</span>                 :             :         sparse_linear_algebra::internal::count_of&lt;Rows, Columns, Predicate&gt;() ==</span>
-<span id="L265"><span class="lineNum">     265</span>                 :             :         Count)</span>
-<span id="L266"><span class="lineNum">     266</span>                 :             :   consteval pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
-<span id="L267"><span class="lineNum">     267</span>                 :             :                     const Predicate &amp;predicate) {</span>
-<span id="L268"><span class="lineNum">     268</span>                 :             :     std::size_t index{0};</span>
-<span id="L269"><span class="lineNum">     269</span>                 :             : </span>
-<span id="L270"><span class="lineNum">     270</span>                 :             :     for (std::size_t row{0}; row &lt; Rows; ++row) {</span>
-<span id="L271"><span class="lineNum">     271</span>                 :             :       for (std::size_t column{0}; column &lt; Columns; ++column) {</span>
-<span id="L272"><span class="lineNum">     272</span>                 :             :         if (predicate(row, column)) {</span>
-<span id="L273"><span class="lineNum">     273</span>                 :             :           positions[index] = {row, column};</span>
-<span id="L274"><span class="lineNum">     274</span>                 :             :           ++index;</span>
-<span id="L275"><span class="lineNum">     275</span>                 :             :         }</span>
-<span id="L276"><span class="lineNum">     276</span>                 :             :       }</span>
-<span id="L277"><span class="lineNum">     277</span>                 :             :     }</span>
-<span id="L278"><span class="lineNum">     278</span>                 :             :   }</span>
-<span id="L279"><span class="lineNum">     279</span>                 :             : </span>
-<span id="L280"><span class="lineNum">     280</span>                 :             :   //! @brief The index of the first stored position not before the given one.</span>
-<span id="L281"><span class="lineNum">     281</span>                 :             :   //!</span>
-<span id="L282"><span class="lineNum">     282</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
-<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto lower_bound(position value) const</span></span>
-<span id="L284"><span class="lineNum">     284</span>                 :             :       -&gt; std::size_t {</span>
-<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">      102472 :     std::size_t first{0};</span></span>
-<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">      102472 :     std::size_t size{Count};</span></span>
-<span id="L287"><span class="lineNum">     287</span>                 :             : </span>
-<span id="L288"><span class="lineNum">     288</span>         [<span class="tlaGBC" title="Branch 0 was taken 959771 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 102472 times"> + </span>]:<span class="tlaGNC">     1062243 :     while (size &gt; 0) {</span></span>
-<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">      959771 :       const std::size_t half{size / 2};</span></span>
-<span id="L290"><span class="lineNum">     290</span>                 :             : </span>
-<span id="L291"><span class="lineNum">     291</span>         [<span class="tlaGBC" title="Branch 0 was taken 463185 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 496586 times"> + </span>]:<span class="tlaGNC">      959771 :       if (positions[first + half] &lt; value) {</span></span>
-<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">      463185 :         first += half + 1;</span></span>
-<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">      463185 :         size -= half + 1;</span></span>
-<span id="L294"><span class="lineNum">     294</span>                 :             :       } else {</span>
-<span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaGNC">      496586 :         size = half;</span></span>
-<span id="L296"><span class="lineNum">     296</span>                 :             :       }</span>
-<span id="L297"><span class="lineNum">     297</span>                 :             :     }</span>
-<span id="L298"><span class="lineNum">     298</span>                 :             : </span>
-<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaGNC">      102472 :     return first;</span></span>
-<span id="L300"><span class="lineNum">     300</span>                 :             :   }</span>
-<span id="L301"><span class="lineNum">     301</span>                 :             : </span>
-<span id="L302"><span class="lineNum">     302</span>                 :             :   //! @brief The index of the stored element at the given row and column, or</span>
-<span id="L303"><span class="lineNum">     303</span>                 :             :   //! `absent` for a structural zero.</span>
-<span id="L304"><span class="lineNum">     304</span>                 :             :   //!</span>
-<span id="L305"><span class="lineNum">     305</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
-<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto index_of(std::size_t row,</span></span>
-<span id="L307"><span class="lineNum">     307</span>                 :             :                                         std::size_t column) const</span>
-<span id="L308"><span class="lineNum">     308</span>                 :             :       -&gt; std::size_t {</span>
-<span id="L309"><span class="lineNum">     309</span>                 :<span class="tlaGNC">      102472 :     const position value{row, column};</span></span>
-<span id="L310"><span class="lineNum">     310</span>                 :<span class="tlaGNC">      102472 :     const std::size_t index{lower_bound(value)};</span></span>
-<span id="L311"><span class="lineNum">     311</span>                 :             : </span>
-<span id="L312"><span class="lineNum">     312</span>   [<span class="tlaGBC" title="Branch 0 was taken 101789 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 71 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 26368 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 75421 times"> + </span>]:<span class="tlaGNC">      102472 :     return index &lt; Count &amp;&amp; positions[index] == value ? index : absent;</span></span>
-<span id="L313"><span class="lineNum">     313</span>                 :             :   }</span>
-<span id="L314"><span class="lineNum">     314</span>                 :             : </span>
-<span id="L315"><span class="lineNum">     315</span>                 :             :   //! @brief Whether the given row and column is a stored element.</span>
-<span id="L316"><span class="lineNum">     316</span>                 :             :   //!</span>
-<span id="L317"><span class="lineNum">     317</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
-<span id="L318"><span class="lineNum">     318</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto stores(std::size_t row, std::size_t column) const</span></span>
-<span id="L319"><span class="lineNum">     319</span>                 :             :       -&gt; bool {</span>
-<span id="L320"><span class="lineNum">     320</span>                 :<span class="tlaGNC">      102472 :     return index_of(row, column) != absent;</span></span>
-<span id="L321"><span class="lineNum">     321</span>                 :             :   }</span>
-<span id="L322"><span class="lineNum">     322</span>                 :             : };</span>
-<span id="L323"><span class="lineNum">     323</span>                 :             : </span>
-<span id="L324"><span class="lineNum">     324</span>                 :             : //! @brief Whether two patterns, of any sizes, store the same positions of the</span>
-<span id="L325"><span class="lineNum">     325</span>                 :             : //! same shape.</span>
-<span id="L326"><span class="lineNum">     326</span>                 :             : template &lt;std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,</span>
-<span id="L327"><span class="lineNum">     327</span>                 :             :           std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount&gt;</span>
-<span id="L328"><span class="lineNum">     328</span>                 :             : [[nodiscard]] constexpr auto</span>
-<span id="L329"><span class="lineNum">     329</span>                 :             : operator==(const pattern&lt;LhsRows, LhsColumns, LhsCount&gt; &amp;lhs,</span>
-<span id="L330"><span class="lineNum">     330</span>                 :             :            const pattern&lt;RhsRows, RhsColumns, RhsCount&gt; &amp;rhs) -&gt; bool {</span>
-<span id="L331"><span class="lineNum">     331</span>                 :             :   if constexpr (LhsRows != RhsRows || LhsColumns != RhsColumns ||</span>
-<span id="L332"><span class="lineNum">     332</span>                 :             :                 LhsCount != RhsCount) {</span>
-<span id="L333"><span class="lineNum">     333</span>                 :             :     return false;</span>
-<span id="L334"><span class="lineNum">     334</span>                 :             :   } else {</span>
-<span id="L335"><span class="lineNum">     335</span>                 :             :     return lhs.positions == rhs.positions;</span>
-<span id="L336"><span class="lineNum">     336</span>                 :             :   }</span>
-<span id="L337"><span class="lineNum">     337</span>                 :             : }</span>
-<span id="L338"><span class="lineNum">     338</span>                 :             : </span>
-<span id="L339"><span class="lineNum">     339</span>                 :             : //! @brief Deduce the pattern without any stored position.</span>
-<span id="L340"><span class="lineNum">     340</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
-<span id="L341"><span class="lineNum">     341</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;) -&gt; pattern&lt;Rows, Columns, 0&gt;;</span>
+<span id="L241"><span class="lineNum">     241</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
+<span id="L242"><span class="lineNum">     242</span>                 :             :   //! @param tag The tag of the construction from sorted positions.</span>
+<span id="L243"><span class="lineNum">     243</span>                 :             :   //! @param sorted The positions, in strictly ascending row-major order.</span>
+<span id="L244"><span class="lineNum">     244</span>                 :             :   //!</span>
+<span id="L245"><span class="lineNum">     245</span>                 :             :   //! @complexity Linear in the count of stored elements.</span>
+<span id="L246"><span class="lineNum">     246</span>                 :             :   consteval pattern(</span>
+<span id="L247"><span class="lineNum">     247</span>                 :             :       [[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
+<span id="L248"><span class="lineNum">     248</span>                 :             :       [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,</span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :       const std::array&lt;position, Count&gt; &amp;sorted)</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             :     requires(Count &gt; 0)</span>
+<span id="L251"><span class="lineNum">     251</span>                 :             :   {</span>
+<span id="L252"><span class="lineNum">     252</span>                 :             :     // Each position is a new value, of its fields: GCC keeps the</span>
+<span id="L253"><span class="lineNum">     253</span>                 :             :     // qualification of a copied constant object in a template argument, and</span>
+<span id="L254"><span class="lineNum">     254</span>                 :             :     // two patterns equal but for it would be two types.</span>
+<span id="L255"><span class="lineNum">     255</span>                 :             :     for (std::size_t i{0}; i &lt; Count; ++i) {</span>
+<span id="L256"><span class="lineNum">     256</span>                 :             :       positions[i] = {sorted[i].row, sorted[i].column};</span>
+<span id="L257"><span class="lineNum">     257</span>                 :             :     }</span>
+<span id="L258"><span class="lineNum">     258</span>                 :             :   }</span>
+<span id="L259"><span class="lineNum">     259</span>                 :             : </span>
+<span id="L260"><span class="lineNum">     260</span>                 :             :   //! @brief The pattern of the positions satisfying a predicate.</span>
+<span id="L261"><span class="lineNum">     261</span>                 :             :   //!</span>
+<span id="L262"><span class="lineNum">     262</span>                 :             :   //! @param dimensions The shape of the matrix.</span>
+<span id="L263"><span class="lineNum">     263</span>                 :             :   //! @param predicate A stateless predicate of a row and a column.</span>
+<span id="L264"><span class="lineNum">     264</span>                 :             :   //!</span>
+<span id="L265"><span class="lineNum">     265</span>                 :             :   //! @complexity Linear in the count of positions of the matrix.</span>
+<span id="L266"><span class="lineNum">     266</span>                 :             :   template &lt;sparse_linear_algebra::internal::position_predicate Predicate&gt;</span>
+<span id="L267"><span class="lineNum">     267</span>                 :             :     requires(</span>
+<span id="L268"><span class="lineNum">     268</span>                 :             :         sparse_linear_algebra::internal::count_of&lt;Rows, Columns, Predicate&gt;() ==</span>
+<span id="L269"><span class="lineNum">     269</span>                 :             :         Count)</span>
+<span id="L270"><span class="lineNum">     270</span>                 :             :   consteval pattern([[maybe_unused]] shape_t&lt;Rows, Columns&gt; dimensions,</span>
+<span id="L271"><span class="lineNum">     271</span>                 :             :                     const Predicate &amp;predicate) {</span>
+<span id="L272"><span class="lineNum">     272</span>                 :             :     std::size_t index{0};</span>
+<span id="L273"><span class="lineNum">     273</span>                 :             : </span>
+<span id="L274"><span class="lineNum">     274</span>                 :             :     for (std::size_t row{0}; row &lt; Rows; ++row) {</span>
+<span id="L275"><span class="lineNum">     275</span>                 :             :       for (std::size_t column{0}; column &lt; Columns; ++column) {</span>
+<span id="L276"><span class="lineNum">     276</span>                 :             :         if (predicate(row, column)) {</span>
+<span id="L277"><span class="lineNum">     277</span>                 :             :           positions[index] = {row, column};</span>
+<span id="L278"><span class="lineNum">     278</span>                 :             :           ++index;</span>
+<span id="L279"><span class="lineNum">     279</span>                 :             :         }</span>
+<span id="L280"><span class="lineNum">     280</span>                 :             :       }</span>
+<span id="L281"><span class="lineNum">     281</span>                 :             :     }</span>
+<span id="L282"><span class="lineNum">     282</span>                 :             :   }</span>
+<span id="L283"><span class="lineNum">     283</span>                 :             : </span>
+<span id="L284"><span class="lineNum">     284</span>                 :             :   //! @brief The index of the first stored position not before the given one.</span>
+<span id="L285"><span class="lineNum">     285</span>                 :             :   //!</span>
+<span id="L286"><span class="lineNum">     286</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto lower_bound(position value) const</span></span>
+<span id="L288"><span class="lineNum">     288</span>                 :             :       -&gt; std::size_t {</span>
+<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">      102472 :     std::size_t first{0};</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">      102472 :     std::size_t size{Count};</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :             : </span>
+<span id="L292"><span class="lineNum">     292</span>         [<span class="tlaGBC" title="Branch 0 was taken 959771 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 102472 times"> + </span>]:<span class="tlaGNC">     1062243 :     while (size &gt; 0) {</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">      959771 :       const std::size_t half{size / 2};</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :             : </span>
+<span id="L295"><span class="lineNum">     295</span>         [<span class="tlaGBC" title="Branch 0 was taken 463185 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 496586 times"> + </span>]:<span class="tlaGNC">      959771 :       if (positions[first + half] &lt; value) {</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 :<span class="tlaGNC">      463185 :         first += half + 1;</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">      463185 :         size -= half + 1;</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :             :       } else {</span>
+<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaGNC">      496586 :         size = half;</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :             :       }</span>
+<span id="L301"><span class="lineNum">     301</span>                 :             :     }</span>
+<span id="L302"><span class="lineNum">     302</span>                 :             : </span>
+<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">      102472 :     return first;</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :             :   }</span>
+<span id="L305"><span class="lineNum">     305</span>                 :             : </span>
+<span id="L306"><span class="lineNum">     306</span>                 :             :   //! @brief The index of the stored element at the given row and column, or</span>
+<span id="L307"><span class="lineNum">     307</span>                 :             :   //! `absent` for a structural zero.</span>
+<span id="L308"><span class="lineNum">     308</span>                 :             :   //!</span>
+<span id="L309"><span class="lineNum">     309</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
+<span id="L310"><span class="lineNum">     310</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto index_of(std::size_t row,</span></span>
+<span id="L311"><span class="lineNum">     311</span>                 :             :                                         std::size_t column) const</span>
+<span id="L312"><span class="lineNum">     312</span>                 :             :       -&gt; std::size_t {</span>
+<span id="L313"><span class="lineNum">     313</span>                 :<span class="tlaGNC">      102472 :     const position value{row, column};</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :<span class="tlaGNC">      102472 :     const std::size_t index{lower_bound(value)};</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :             : </span>
+<span id="L316"><span class="lineNum">     316</span>   [<span class="tlaGBC" title="Branch 0 was taken 101789 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 71 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 26368 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 75421 times"> + </span>]:<span class="tlaGNC">      102472 :     return index &lt; Count &amp;&amp; positions[index] == value ? index : absent;</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :             :   }</span>
+<span id="L318"><span class="lineNum">     318</span>                 :             : </span>
+<span id="L319"><span class="lineNum">     319</span>                 :             :   //! @brief Whether the given row and column is a stored element.</span>
+<span id="L320"><span class="lineNum">     320</span>                 :             :   //!</span>
+<span id="L321"><span class="lineNum">     321</span>                 :             :   //! @complexity Logarithmic in the count of stored elements.</span>
+<span id="L322"><span class="lineNum">     322</span>                 :<span class="tlaGNC">      102472 :   [[nodiscard]] constexpr auto stores(std::size_t row, std::size_t column) const</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :             :       -&gt; bool {</span>
+<span id="L324"><span class="lineNum">     324</span>                 :<span class="tlaGNC">      102472 :     return index_of(row, column) != absent;</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :             :   }</span>
+<span id="L326"><span class="lineNum">     326</span>                 :             : };</span>
+<span id="L327"><span class="lineNum">     327</span>                 :             : </span>
+<span id="L328"><span class="lineNum">     328</span>                 :             : //! @brief Whether two patterns, of any sizes, store the same positions of the</span>
+<span id="L329"><span class="lineNum">     329</span>                 :             : //! same shape.</span>
+<span id="L330"><span class="lineNum">     330</span>                 :             : template &lt;std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,</span>
+<span id="L331"><span class="lineNum">     331</span>                 :             :           std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount&gt;</span>
+<span id="L332"><span class="lineNum">     332</span>                 :             : [[nodiscard]] constexpr auto</span>
+<span id="L333"><span class="lineNum">     333</span>                 :             : operator==(const pattern&lt;LhsRows, LhsColumns, LhsCount&gt; &amp;lhs,</span>
+<span id="L334"><span class="lineNum">     334</span>                 :             :            const pattern&lt;RhsRows, RhsColumns, RhsCount&gt; &amp;rhs) -&gt; bool {</span>
+<span id="L335"><span class="lineNum">     335</span>                 :             :   if constexpr (LhsRows != RhsRows || LhsColumns != RhsColumns ||</span>
+<span id="L336"><span class="lineNum">     336</span>                 :             :                 LhsCount != RhsCount) {</span>
+<span id="L337"><span class="lineNum">     337</span>                 :             :     return false;</span>
+<span id="L338"><span class="lineNum">     338</span>                 :             :   } else {</span>
+<span id="L339"><span class="lineNum">     339</span>                 :             :     return lhs.positions == rhs.positions;</span>
+<span id="L340"><span class="lineNum">     340</span>                 :             :   }</span>
+<span id="L341"><span class="lineNum">     341</span>                 :             : }</span>
 <span id="L342"><span class="lineNum">     342</span>                 :             : </span>
-<span id="L343"><span class="lineNum">     343</span>                 :             : //! @brief Deduce the pattern of the given positions.</span>
-<span id="L344"><span class="lineNum">     344</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt;</span>
-<span id="L345"><span class="lineNum">     345</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;, const position (&amp;)[Count])</span>
-<span id="L346"><span class="lineNum">     346</span>                 :             :     -&gt; pattern&lt;Rows, Columns, Count&gt;;</span>
-<span id="L347"><span class="lineNum">     347</span>                 :             : </span>
-<span id="L348"><span class="lineNum">     348</span>                 :             : //! @brief Deduce the pattern of the positions satisfying a predicate.</span>
-<span id="L349"><span class="lineNum">     349</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns,</span>
-<span id="L350"><span class="lineNum">     350</span>                 :             :           sparse_linear_algebra::internal::position_predicate Predicate&gt;</span>
-<span id="L351"><span class="lineNum">     351</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;, Predicate) -&gt; pattern&lt;</span>
-<span id="L352"><span class="lineNum">     352</span>                 :             :     Rows, Columns,</span>
-<span id="L353"><span class="lineNum">     353</span>                 :             :     sparse_linear_algebra::internal::count_of&lt;Rows, Columns, Predicate&gt;()&gt;;</span>
-<span id="L354"><span class="lineNum">     354</span>                 :             : </span>
-<span id="L355"><span class="lineNum">     355</span>                 :             : //! @brief Every position is stored: a matrix without structural zeros.</span>
-<span id="L356"><span class="lineNum">     356</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
-<span id="L357"><span class="lineNum">     357</span>                 :             : inline constexpr pattern dense{shape&lt;Rows, Columns&gt;,</span>
-<span id="L358"><span class="lineNum">     358</span>                 :             :                                sparse_linear_algebra::internal::every};</span>
-<span id="L359"><span class="lineNum">     359</span>                 :             : </span>
-<span id="L360"><span class="lineNum">     360</span>                 :             : //! @brief No position is stored: the zero matrix.</span>
-<span id="L361"><span class="lineNum">     361</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
-<span id="L362"><span class="lineNum">     362</span>                 :             : inline constexpr pattern zero{shape&lt;Rows, Columns&gt;};</span>
+<span id="L343"><span class="lineNum">     343</span>                 :             : //! @brief Deduce the pattern without any stored position.</span>
+<span id="L344"><span class="lineNum">     344</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
+<span id="L345"><span class="lineNum">     345</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;) -&gt; pattern&lt;Rows, Columns, 0&gt;;</span>
+<span id="L346"><span class="lineNum">     346</span>                 :             : </span>
+<span id="L347"><span class="lineNum">     347</span>                 :             : //! @brief Deduce the pattern of the given positions.</span>
+<span id="L348"><span class="lineNum">     348</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt;</span>
+<span id="L349"><span class="lineNum">     349</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;, const position (&amp;)[Count])</span>
+<span id="L350"><span class="lineNum">     350</span>                 :             :     -&gt; pattern&lt;Rows, Columns, Count&gt;;</span>
+<span id="L351"><span class="lineNum">     351</span>                 :             : </span>
+<span id="L352"><span class="lineNum">     352</span>                 :             : //! @brief Deduce the pattern of the positions satisfying a predicate.</span>
+<span id="L353"><span class="lineNum">     353</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns,</span>
+<span id="L354"><span class="lineNum">     354</span>                 :             :           sparse_linear_algebra::internal::position_predicate Predicate&gt;</span>
+<span id="L355"><span class="lineNum">     355</span>                 :             : pattern(shape_t&lt;Rows, Columns&gt;, Predicate) -&gt; pattern&lt;</span>
+<span id="L356"><span class="lineNum">     356</span>                 :             :     Rows, Columns,</span>
+<span id="L357"><span class="lineNum">     357</span>                 :             :     sparse_linear_algebra::internal::count_of&lt;Rows, Columns, Predicate&gt;()&gt;;</span>
+<span id="L358"><span class="lineNum">     358</span>                 :             : </span>
+<span id="L359"><span class="lineNum">     359</span>                 :             : //! @brief Every position is stored: a matrix without structural zeros.</span>
+<span id="L360"><span class="lineNum">     360</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
+<span id="L361"><span class="lineNum">     361</span>                 :             : inline constexpr pattern dense{shape&lt;Rows, Columns&gt;,</span>
+<span id="L362"><span class="lineNum">     362</span>                 :             :                                sparse_linear_algebra::internal::every};</span>
 <span id="L363"><span class="lineNum">     363</span>                 :             : </span>
-<span id="L364"><span class="lineNum">     364</span>                 :             : //! @brief The positions of the `Lower` sub-diagonals, the main diagonal, and</span>
-<span id="L365"><span class="lineNum">     365</span>                 :             : //! the `Upper` super-diagonals.</span>
-<span id="L366"><span class="lineNum">     366</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns, std::size_t Lower,</span>
-<span id="L367"><span class="lineNum">     367</span>                 :             :           std::size_t Upper&gt;</span>
-<span id="L368"><span class="lineNum">     368</span>                 :             : inline constexpr pattern banded{</span>
-<span id="L369"><span class="lineNum">     369</span>                 :             :     shape&lt;Rows, Columns&gt;,</span>
-<span id="L370"><span class="lineNum">     370</span>                 :             :     sparse_linear_algebra::internal::within_band&lt;Lower, Upper&gt;};</span>
-<span id="L371"><span class="lineNum">     371</span>                 :             : </span>
-<span id="L372"><span class="lineNum">     372</span>                 :             : //! @brief The main diagonal of a square matrix.</span>
-<span id="L373"><span class="lineNum">     373</span>                 :             : template &lt;std::size_t Size&gt;</span>
-<span id="L374"><span class="lineNum">     374</span>                 :             : inline constexpr auto diagonal{banded&lt;Size, Size, 0, 0&gt;};</span>
+<span id="L364"><span class="lineNum">     364</span>                 :             : //! @brief No position is stored: the zero matrix.</span>
+<span id="L365"><span class="lineNum">     365</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns&gt;</span>
+<span id="L366"><span class="lineNum">     366</span>                 :             : inline constexpr pattern zero{shape&lt;Rows, Columns&gt;};</span>
+<span id="L367"><span class="lineNum">     367</span>                 :             : </span>
+<span id="L368"><span class="lineNum">     368</span>                 :             : //! @brief The positions of the `Lower` sub-diagonals, the main diagonal, and</span>
+<span id="L369"><span class="lineNum">     369</span>                 :             : //! the `Upper` super-diagonals.</span>
+<span id="L370"><span class="lineNum">     370</span>                 :             : template &lt;std::size_t Rows, std::size_t Columns, std::size_t Lower,</span>
+<span id="L371"><span class="lineNum">     371</span>                 :             :           std::size_t Upper&gt;</span>
+<span id="L372"><span class="lineNum">     372</span>                 :             : inline constexpr pattern banded{</span>
+<span id="L373"><span class="lineNum">     373</span>                 :             :     shape&lt;Rows, Columns&gt;,</span>
+<span id="L374"><span class="lineNum">     374</span>                 :             :     sparse_linear_algebra::internal::within_band&lt;Lower, Upper&gt;};</span>
 <span id="L375"><span class="lineNum">     375</span>                 :             : </span>
-<span id="L376"><span class="lineNum">     376</span>                 :             : //! @brief The three central diagonals of a square matrix.</span>
+<span id="L376"><span class="lineNum">     376</span>                 :             : //! @brief The main diagonal of a square matrix.</span>
 <span id="L377"><span class="lineNum">     377</span>                 :             : template &lt;std::size_t Size&gt;</span>
-<span id="L378"><span class="lineNum">     378</span>                 :             : inline constexpr auto tridiagonal{banded&lt;Size, Size, 1, 1&gt;};</span>
+<span id="L378"><span class="lineNum">     378</span>                 :             : inline constexpr auto diagonal{banded&lt;Size, Size, 0, 0&gt;};</span>
 <span id="L379"><span class="lineNum">     379</span>                 :             : </span>
-<span id="L380"><span class="lineNum">     380</span>                 :             : //! @brief The main diagonal and below of a square matrix.</span>
+<span id="L380"><span class="lineNum">     380</span>                 :             : //! @brief The three central diagonals of a square matrix.</span>
 <span id="L381"><span class="lineNum">     381</span>                 :             : template &lt;std::size_t Size&gt;</span>
-<span id="L382"><span class="lineNum">     382</span>                 :             : inline constexpr auto lower_triangular{banded&lt;Size, Size, Size, 0&gt;};</span>
+<span id="L382"><span class="lineNum">     382</span>                 :             : inline constexpr auto tridiagonal{banded&lt;Size, Size, 1, 1&gt;};</span>
 <span id="L383"><span class="lineNum">     383</span>                 :             : </span>
-<span id="L384"><span class="lineNum">     384</span>                 :             : //! @brief The main diagonal and above of a square matrix.</span>
+<span id="L384"><span class="lineNum">     384</span>                 :             : //! @brief The main diagonal and below of a square matrix.</span>
 <span id="L385"><span class="lineNum">     385</span>                 :             : template &lt;std::size_t Size&gt;</span>
-<span id="L386"><span class="lineNum">     386</span>                 :             : inline constexpr auto upper_triangular{banded&lt;Size, Size, 0, Size&gt;};</span>
+<span id="L386"><span class="lineNum">     386</span>                 :             : inline constexpr auto lower_triangular{banded&lt;Size, Size, Size, 0&gt;};</span>
 <span id="L387"><span class="lineNum">     387</span>                 :             : </span>
-<span id="L388"><span class="lineNum">     388</span>                 :             : //! @}</span>
-<span id="L389"><span class="lineNum">     389</span>                 :             : } // namespace sparse</span>
-<span id="L390"><span class="lineNum">     390</span>                 :             : } // namespace fcarouge</span>
+<span id="L388"><span class="lineNum">     388</span>                 :             : //! @brief The main diagonal and above of a square matrix.</span>
+<span id="L389"><span class="lineNum">     389</span>                 :             : template &lt;std::size_t Size&gt;</span>
+<span id="L390"><span class="lineNum">     390</span>                 :             : inline constexpr auto upper_triangular{banded&lt;Size, Size, 0, Size&gt;};</span>
 <span id="L391"><span class="lineNum">     391</span>                 :             : </span>
-<span id="L392"><span class="lineNum">     392</span>                 :             : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_HPP</span>
+<span id="L392"><span class="lineNum">     392</span>                 :             : //! @}</span>
+<span id="L393"><span class="lineNum">     393</span>                 :             : } // namespace sparse</span>
+<span id="L394"><span class="lineNum">     394</span>                 :             : } // namespace fcarouge</span>
+<span id="L395"><span class="lineNum">     395</span>                 :             : </span>
+<span id="L396"><span class="lineNum">     396</span>                 :             : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_HPP</span>
         </pre>
               </td>
             </tr>

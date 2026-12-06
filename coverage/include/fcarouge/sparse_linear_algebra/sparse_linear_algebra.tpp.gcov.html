@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-04 13:09:00</td>
+            <td class="headerValue">2026-12-06 01:06:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -127,9 +127,9 @@
 <span id="L49"><span class="lineNum">      49</span>                 :             : template &lt;typename Type, auto Pattern&gt;</span>
 <span id="L50"><span class="lineNum">      50</span>                 :             :   requires sparsity_pattern&lt;decltype(Pattern)&gt;</span>
 <span id="L51"><span class="lineNum">      51</span>                 :             : template &lt;std::same_as&lt;Type&gt;... Values&gt;</span>
-<span id="L52"><span class="lineNum">      52</span>                 :             :   requires(sizeof...(Values) == Pattern.count and Pattern.count &gt; 0)</span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :   requires(sizeof...(Values) == Pattern.stored and Pattern.stored &gt; 0)</span>
 <span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">           7 : constexpr sparse_matrix&lt;Type, Pattern&gt;::sparse_matrix(const Values &amp;...stored) {</span></span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">           7 :   values = std::array&lt;Type, Pattern.count&gt;{stored...};</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">           7 :   values = std::array&lt;Type, Pattern.stored&gt;{stored...};</span></span>
 <span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">           7 : }</span></span>
 <span id="L56"><span class="lineNum">      56</span>                 :             : </span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : template &lt;typename Type, auto Pattern&gt;</span>
