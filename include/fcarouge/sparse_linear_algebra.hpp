@@ -85,6 +85,21 @@ public:
   //! @brief The sparsity pattern of the matrix.
   static constexpr auto structure{Pattern};
 
+  //! @brief The count of rows.
+  static constexpr std::size_t rows{Pattern.rows};
+
+  //! @brief The count of columns.
+  static constexpr std::size_t columns{Pattern.columns};
+
+  //! @brief The number of dimensions of the matrix: none for a singleton, one
+  //! for a row or column vector, two otherwise.
+  //!
+  //! @details A property of the shape alone, whatever the pattern stores: not
+  //! the rank of the matrix in the linear algebra sense, which the
+  //! `sparse::structural_rank` of its pattern bounds.
+  static constexpr std::size_t rank{
+      sparse_linear_algebra::internal::rank<rows, columns>};
+
   //! @brief The stored elements, zero-initialized, in row-major order.
   using sparse_linear_algebra::internal::storage<Type, Pattern>::values;
 

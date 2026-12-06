@@ -114,6 +114,9 @@ class sparse_matrix;
 | Member Variable | Definition |
 | --- | --- |
 | `structure` | Static. The sparsity pattern of the matrix. |
+| `rows` | Static. The `std::size_t` count of rows. |
+| `columns` | Static. The `std::size_t` count of columns. |
+| `rank` | Static. The `std::size_t` number of dimensions: `0` for a singleton, `1` for a row or column vector, `2` otherwise. A property of the shape, not the linear algebra rank of the matrix. |
 | `values` | The `std::array` of the stored elements, zero-initialized, in row-major order. |
 
 #### Member Functions

@@ -127,6 +127,19 @@ template <auto Pattern>
 inline constexpr bool is_dense{Pattern.stored ==
                                Pattern.rows * Pattern.columns};
 
+//! @brief The number of dimensions of a matrix of the given shape: none for a
+//! singleton, one for a row or column vector, two otherwise.
+template <std::size_t Rows, std::size_t Columns>
+inline constexpr std::size_t rank{[] -> std::size_t {
+  if constexpr ((Rows > 1) and (Columns > 1)) {
+    return 2;
+  } else if constexpr ((Rows == 1) and (Columns == 1)) {
+    return 0;
+  } else {
+    return 1;
+  }
+}()};
+
 //! @brief The type of the value of a structural zero in a construction from
 //! every row, the result of the `_o` literal.
 struct structural_zero {};
