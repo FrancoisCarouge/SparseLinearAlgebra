@@ -71,6 +71,107 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
   }
 }
 
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <typename... Values>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+           not sparse_linear_algebra::internal::is_dense<Pattern> and
+           sizeof...(Values) == Pattern.rows * Pattern.columns and
+           sparse_linear_algebra::internal::are_given<Type, Pattern, Values...>)
+constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
+    const Values &...elements) {
+  std::size_t index{0};
+
+  (sparse_linear_algebra::internal::store_given(values, index, elements), ...);
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <typename Value>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
+           Pattern.stored == 1 and
+           sparse_linear_algebra::internal::is_lossless<Value, Type>)
+constexpr auto sparse_matrix<Type, Pattern>::operator=(const Value &value)
+    -> sparse_matrix & {
+  values[0] = static_cast<Type>(value);
+
+  return *this;
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr sparse_matrix<Type, Pattern>::operator Type() const
+  requires(rank == 0)
+{
+  return at<0, 0>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::operator[]() const
+    -> std::add_const_t<Type>
+  requires(rank == 0)
+{
+  return at<0, 0>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::operator[]() -> Type &
+  requires(rank == 0 and Pattern.stored == 1)
+{
+  return values[0];
+}
+
+// The index of a vector is its row or its column, whichever the vector spans,
+// selected at compile time rather than divided at run time.
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t index) const
+    -> std::add_const_t<Type>
+  requires(rank == 1)
+{
+  if constexpr (Pattern.columns == 1) {
+    return (*this)[index, 0];
+  } else {
+    return (*this)[0, index];
+  }
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t index)
+    -> Type &
+  requires(rank == 1 and sparse_linear_algebra::internal::is_dense<Pattern>)
+{
+  return values[index];
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t Index>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+           Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
+constexpr auto sparse_matrix<Type, Pattern>::operator[](
+    std::integral_constant<std::size_t, Index> index) -> Type & {
+  static_cast<void>(index);
+
+  return at<Index>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t Index>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+           Index < Pattern.rows * Pattern.columns)
+constexpr auto sparse_matrix<Type, Pattern>::operator[](
+    std::integral_constant<std::size_t, Index> index) const
+    -> std::add_const_t<Type> {
+  static_cast<void>(index);
+
+  return at<Index>();
+}
+
 // A read by value is a constant value: a temporary of a class type would take
 // a write, by assignment or by a modifying member function, and lose it. The
 // constant qualification is a type trait rather than a spelled `const`, which
@@ -150,6 +251,45 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
   } else {
     return values[index];
   }
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t Index>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+           Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
+constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
+  return at<Index / Pattern.columns, Index % Pattern.columns>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t Index>
+  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+           Index < Pattern.rows * Pattern.columns)
+constexpr auto sparse_matrix<Type, Pattern>::at() const
+    -> std::add_const_t<Type> {
+  return at<Index / Pattern.columns, Index % Pattern.columns>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t... Indexes>
+  requires(sizeof...(Indexes) == 0 and
+           sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
+           Pattern.stored == 1)
+constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
+  return values[0];
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+template <std::size_t... Indexes>
+  requires(sizeof...(Indexes) == 0 and
+           sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
+constexpr auto sparse_matrix<Type, Pattern>::at() const
+    -> std::add_const_t<Type> {
+  return at<0, 0>();
 }
 } // namespace fcarouge
 

@@ -155,6 +155,118 @@ public:
   constexpr explicit(false)
       sparse_matrix(const sparse_matrix<OtherType, Other> &other);
 
+  //! @brief Construct a row or column vector with a structural zero from every
+  //! element, in order: the vector as it reads.
+  //!
+  //! @details Each stored element converts to the element type without a
+  //! loss, and each structural zero is the `0_o` literal, as in the
+  //! construction from every row. A vector without a structural zero is
+  //! constructed from its stored elements, which are all of its elements.
+  //!
+  //! @param elements The value of every element, in order.
+  //!
+  //! @complexity Linear in the count of positions.
+  template <typename... Values>
+    requires(
+        sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+        not sparse_linear_algebra::internal::is_dense<Pattern> and
+        sizeof...(Values) == Pattern.rows * Pattern.columns and
+        sparse_linear_algebra::internal::are_given<Type, Pattern, Values...>)
+  constexpr explicit sparse_matrix(const Values &...elements);
+
+  //! @brief Assign the element of a stored singleton.
+  //!
+  //! @details The value converts to the element type without a loss. A
+  //! structural zero singleton has nothing to assign: the write would be
+  //! lost, and does not compile.
+  //!
+  //! @param value The value of the element.
+  template <typename Value>
+    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
+             Pattern.stored == 1 and
+             sparse_linear_algebra::internal::is_lossless<Value, Type>)
+  constexpr auto operator=(const Value &value) -> sparse_matrix &;
+
+  //! @brief Read the element of a singleton, by value.
+  //!
+  //! @details A structural zero singleton reads as a zero of the element type.
+  //! Explicit, as a matrix is not a scalar: `static_cast<Type>(value)`.
+  [[nodiscard]] constexpr explicit operator Type() const
+    requires(rank == 0);
+
+  //! @brief Read the element of a singleton, by constant value.
+  //!
+  //! @details A structural zero singleton reads as a zero of the element type.
+  //!
+  //! @complexity Constant.
+  [[nodiscard]] constexpr auto operator[]() const -> std::add_const_t<Type>
+    requires(rank == 0);
+
+  //! @brief The element of a stored singleton.
+  //!
+  //! @complexity Constant.
+  [[nodiscard]] constexpr auto operator[]() -> Type &
+    requires(rank == 0 and Pattern.stored == 1);
+
+  //! @brief Read the element of a row or column vector at the given index, by
+  //! constant value.
+  //!
+  //! @details A structural zero reads as a zero of the element type. Selected
+  //! for a modifiable vector with a structural zero too, as the read at a
+  //! run-time row and column is.
+  //!
+  //! @param index The index of the element.
+  //!
+  //! @complexity Logarithmic in the count of stored elements. Constant without
+  //! a structural zero.
+  [[nodiscard]] constexpr auto operator[](std::size_t index) const
+      -> std::add_const_t<Type>
+    requires(rank == 1);
+
+  //! @brief The element of a row or column vector at the given index, without
+  //! a structural zero.
+  //!
+  //! @param index The index of the element.
+  //!
+  //! @complexity Constant.
+  [[nodiscard]] constexpr auto operator[](std::size_t index) -> Type &
+    requires(rank == 1 and sparse_linear_algebra::internal::is_dense<Pattern>);
+
+  //! @brief The stored element of a row or column vector at the given
+  //! compile-time index.
+  //!
+  //! @details A structural zero has nothing to refer to, and no such access.
+  //!
+  //! @tparam Index The index of the element.
+  //!
+  //! @param index The compile-time index of the element.
+  //!
+  //! @complexity Constant.
+  template <std::size_t Index>
+    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+             Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
+  [[nodiscard]] constexpr auto
+  operator[](std::integral_constant<std::size_t, Index> index) -> Type &;
+
+  //! @brief Read the element of a row or column vector at the given
+  //! compile-time index, by constant value.
+  //!
+  //! @details A structural zero reads as a zero of the element type. Selected
+  //! for a structural zero of a modifiable vector too, so that a write to it
+  //! does not compile.
+  //!
+  //! @tparam Index The index of the element.
+  //!
+  //! @param index The compile-time index of the element.
+  //!
+  //! @complexity Constant.
+  template <std::size_t Index>
+    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+             Index < Pattern.rows * Pattern.columns)
+  [[nodiscard]] constexpr auto
+  operator[](std::integral_constant<std::size_t, Index> index) const
+      -> std::add_const_t<Type>;
+
   //! @brief Read the element at the given position, by constant value.
   //!
   //! @details A structural zero reads as a zero of the element type. Selected
@@ -256,6 +368,62 @@ public:
   //! @complexity Constant.
   template <std::size_t Row, std::size_t Column>
     requires(Row < Pattern.rows and Column < Pattern.columns)
+  [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
+
+  //! @brief The stored element of a row or column vector at the given
+  //! compile-time index.
+  //!
+  //! @details A structural zero has nothing to refer to, and no such access:
+  //! the read-only overload reads it, by value.
+  //!
+  //! @tparam Index The index of the element.
+  //!
+  //! @complexity Constant.
+  template <std::size_t Index>
+    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+             Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
+  [[nodiscard]] constexpr auto at() -> Type &;
+
+  //! @brief Read the element of a row or column vector at the given
+  //! compile-time index, by constant value.
+  //!
+  //! @details A structural zero reads as a zero of the element type. Selected
+  //! for a structural zero of a modifiable vector too, so that a write to it
+  //! does not compile.
+  //!
+  //! @tparam Index The index of the element.
+  //!
+  //! @complexity Constant.
+  template <std::size_t Index>
+    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+             Index < Pattern.rows * Pattern.columns)
+  [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
+
+  //! @brief The element of a stored singleton, without an index: `at<>()`.
+  //!
+  //! @details A structural zero singleton has nothing to refer to, and no such
+  //! access: the read-only overload reads it, by value.
+  //!
+  //! @tparam Indexes No index.
+  //!
+  //! @complexity Constant.
+  template <std::size_t... Indexes>
+    requires(sizeof...(Indexes) == 0 and
+             sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
+             Pattern.stored == 1)
+  [[nodiscard]] constexpr auto at() -> Type &;
+
+  //! @brief Read the element of a singleton, without an index, by constant
+  //! value: `at<>()`.
+  //!
+  //! @details A structural zero singleton reads as a zero of the element type.
+  //!
+  //! @tparam Indexes No index.
+  //!
+  //! @complexity Constant.
+  template <std::size_t... Indexes>
+    requires(sizeof...(Indexes) == 0 and
+             sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
   [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
 
   //! @}
