@@ -338,8 +338,8 @@ template <auto Pattern>
 
 //! @brief The storage of a matrix, and its construction from every row.
 //!
-//! @details A base of the matrix: the parameters of the construction from every
-//! row are of a type each, the pack expansion of the rows of the pattern.
+//! @details The base of the matrix. Its constructor takes one parameter per row
+//! of the pattern, and each parameter has its own row type.
 template <typename Type, auto Pattern,
           typename Rows = std::make_index_sequence<row_count<Pattern>>>
 struct storage;
