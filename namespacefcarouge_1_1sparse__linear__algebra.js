@@ -74,6 +74,7 @@ var namespacefcarouge_1_1sparse__linear__algebra =
       [ "product_terms", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aba40f2cfd04875adc022c8d799bae415", null ],
       [ "projection", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5", null ],
       [ "quotient_reach", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acf4b5c478bb1b1121931c610348de9c6", null ],
+      [ "rank", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a8b27fb567d6bd2de5007c47029557210", null ],
       [ "row_bounds", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9af356b554c67eca0ded2fcbc40c50e2", null ],
       [ "row_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a433b211012e809ad37ff6b444f78dab1", null ],
       [ "sorted_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa563497ca0bd75647d0655a8e0505315", null ],

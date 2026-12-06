@@ -46,6 +46,7 @@ var utility_8hpp =
     [ "fcarouge::sparse_linear_algebra::internal::product_position_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#af128f589c6ce61202cf6dede7f8a46d1", null ],
     [ "fcarouge::sparse_linear_algebra::internal::projection", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab78ed1654f8b785d7aeb30758dec99e5", null ],
     [ "fcarouge::sparse_linear_algebra::internal::quotient_reach", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#acf4b5c478bb1b1121931c610348de9c6", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::rank", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a8b27fb567d6bd2de5007c47029557210", null ],
     [ "fcarouge::sparse_linear_algebra::internal::row_bounds", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9af356b554c67eca0ded2fcbc40c50e2", null ],
     [ "fcarouge::sparse_linear_algebra::internal::row_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a433b211012e809ad37ff6b444f78dab1", null ],
     [ "fcarouge::sparse_linear_algebra::internal::stored_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a42702f4f3e8882576fbcbbcf8a80072f", null ],

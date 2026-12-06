@@ -9,5 +9,8 @@ var classfcarouge_1_1sparse__matrix =
     [ "operator[]", "classfcarouge_1_1sparse__matrix.xhtml#ad90d66567f08c110c88161741f01d611", null ],
     [ "operator[]", "classfcarouge_1_1sparse__matrix.xhtml#abb5f3ab6d854e70040b0d780c0e38e75", null ],
     [ "operator[]", "classfcarouge_1_1sparse__matrix.xhtml#aac0c5e141b46c85735832bea5b79b104", null ],
+    [ "columns", "classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97", null ],
+    [ "rank", "classfcarouge_1_1sparse__matrix.xhtml#aa2203069581f6fe041a3f5c47a4df298", null ],
+    [ "rows", "classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c", null ],
     [ "structure", "classfcarouge_1_1sparse__matrix.xhtml#acf6f8835abf3fab8e1e175e4367b7c29", null ]
 ];

@@ -174,6 +174,16 @@ var namespacefcarouge_1_1test =
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scalar__type__fail_8cpp_03.xhtml#adcdfb8526cf768f14c61c9df8aa24aee", null ]
     ] ],
     [ "anonymous_namespace{scale.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scale_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scale_8cpp_03" ],
+    [ "anonymous_namespace{shape.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml", [
+      [ "column", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#a03bf5db7fa358d4fc8cf0393fb42370f", null ],
+      [ "rectangle", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#a29107a0590f5572eaaeb1fbaefb52944", null ],
+      [ "row", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#a1214699bd8c4a0132e21f87f2d58c593", null ],
+      [ "singleton", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#ae6d9f5e73a67c54ecc02bff31d30dca5", null ],
+      [ "banded", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212", null ],
+      [ "diagonal", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260", null ],
+      [ "square", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#ab9d345ea820a6d12976289c65640826b", null ],
+      [ "zero", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml#a62b8c9f55156b44f717276e36b5337bb", null ]
+    ] ],
     [ "anonymous_namespace{shape_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape__fail_8cpp_03.xhtml#a63df85fc6192298ee5eec87647d2053f", null ]
     ] ],
