@@ -48,24 +48,26 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
-template <std::same_as<Type>... Values>
-  requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0)
+template <std::convertible_to<Type>... Values>
+  requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
+           (sparse_linear_algebra::internal::is_lossless<Values, Type> and ...))
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(const Values &...stored) {
-  values = std::array<Type, Pattern.stored>{stored...};
+  values = std::array<Type, Pattern.stored>{static_cast<Type>(stored)...};
 }
 
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
-template <auto Other>
+template <typename OtherType, auto Other>
   requires(sparsity_pattern<decltype(Other)> and
-           sparse::is_subset_of<Other, Pattern>)
+           sparse::is_subset_of<Other, Pattern> and
+           sparse_linear_algebra::internal::is_lossless<OtherType, Type>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
-    const sparse_matrix<Type, Other> &other) {
+    const sparse_matrix<OtherType, Other> &other) {
   constexpr const auto &table{
       sparse_linear_algebra::internal::stored_terms<Other, Pattern, Pattern>};
 
   for (const sparse_linear_algebra::internal::term &element : table.both) {
-    values[element.result] = other.values[element.lhs];
+    values[element.result] = static_cast<Type>(other.values[element.lhs]);
   }
 }
 

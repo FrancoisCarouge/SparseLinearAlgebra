@@ -31,6 +31,7 @@ For more information, please refer to <https://unlicense.org> ]]
 
 build("convertible")
 fail("count_fail")
+fail("element_narrowing_fail")
 fail("narrowing_fail")
 fail("position_count_fail")
 fail("position_type_fail")

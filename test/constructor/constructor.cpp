@@ -97,6 +97,30 @@ namespace {
   assert((widened.at<1, 1>() == 2.));
   assert((converted == widened));
 
+  // An element type holding every value of the other exactly is constructed
+  // from it, explicitly or implicitly, of the same or a wider pattern.
+  const sparse_matrix<float, diagonal<2>> single{{1.5F, 0_o}, //
+                                                 {0_o, 2.F}}; //
+  const diagonal_matrix promoted{single};
+  const dense_matrix promoted_widened = single;
+
+  assert((promoted.at<0, 0>() == 1.5));
+  assert((promoted.at<1, 1>() == 2.));
+  assert((promoted_widened.at<0, 0>() == 1.5));
+  assert((promoted_widened.at<0, 1>() == 0.));
+  assert((promoted_widened.at<1, 1>() == 2.));
+
+  // Stored elements of types the element type holds exactly.
+  const diagonal_matrix mixed{1.5F, 2};
+
+  assert((mixed == promoted));
+
+  // Every row, of values of types the element type holds exactly.
+  const diagonal_matrix mixed_rows{{1.5F, 0_o}, //
+                                   {0_o, 2}};   //
+
+  assert((mixed_rows == promoted));
+
   return 0;
 }()};
 } // namespace

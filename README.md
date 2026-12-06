@@ -121,9 +121,9 @@ class sparse_matrix;
 | Member Function | Definition |
 | --- | --- |
 | `(default constructor)` | Construct a zero matrix. |
-| `(explicit constructor)` | Construct from every stored element, in row-major order. Each one is exactly of `Type`, and there is at least one. |
-| `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element exactly of `Type`, each structural zero the [`0_o` literal](#structural-zero-literal). |
-| `(conversion constructor)` | Implicitly convert from a matrix of the same element type and shape, whose stored positions this pattern all stores. |
+| `(explicit constructor)` | Construct from every stored element, in row-major order. `Type` holds each one exactly, and there is at least one. |
+| `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal). |
+| `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type `Type` holds every value of exactly. |
 | `at<Row, Column>()` | Access the stored element at the compile-time position, by reference. Only for a stored element. |
 | `at<Row, Column>() const` | Read the element at the compile-time position, by value. A structural zero reads as `Type{}`. |
 | `operator[row, column] const` | Read the element at the run-time position, by value. A structural zero reads as `Type{}`. |
@@ -248,7 +248,7 @@ A structural zero has nothing to refer to. A read is by value, and a write that 
 | Write: `at<i, j>() = value` | Yes. | Does not compile. |
 | Write: `operator[i, j] = value` | Without a structural zero only: its position is only known at run time. | Does not compile. |
 | Construction from the stored elements | Yes, in row-major order. | Takes no value. |
-| Construction from every row | Yes, of exactly `Type`. | Yes, `0_o`. |
+| Construction from every row | Yes, of a value `Type` holds exactly. | Yes, `0_o`. |
 | Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. |
 
 The rejections of the writes and of the constructions are compile errors, which a `requires` expression detects. To ask whether a position can be written, use `decltype(value)::structure.stores(i, j)`.
@@ -262,7 +262,7 @@ The operations below are supported, each as a function or an operator of the `fc
 | `+`, binary `-` | The union of the patterns, of the same shape. | `O(K)` of the result. |
 | Unary `-` | The same pattern. | `O(K)`. |
 | `*`, of matrices and vectors | The structural product of the patterns. | `O(K + T)` of the result. |
-| `*`, `/`, by a scalar | The same pattern. | `O(K)`. |
+| `*`, `/`, by a scalar `Type` holds exactly | The same pattern. | `O(K)`. |
 | `/`, of matrices, the quotient `x` of `x * rhs = lhs` | The structural quotient of the patterns, by a square denominator of full structural rank. | `O(K + T)` of the operands, the result, and the terms coupling the blocks of the denominator's block triangular form, plus `O(B³)` for each irreducible diagonal block of `B` unknowns, which is eliminated dense, with partial pivoting. A diagonal or a triangular denominator is a substitution. |
 | `==` | Not applicable. Compares every position of the same shape: a structural zero equals a stored zero. | `O(K)` of the union. |
 | `transposed` | The transposed pattern. Returns a matrix, not a view. | `O(K)`. |
@@ -314,7 +314,7 @@ In theory there is no difference between theory and practice, while in practice 
 - A structural zero is never computed: unlike a dense computation, a non-finite operand does not propagate through it, and `0 * infinity` is not a not-a-number value.
 - A sum of elementary products, of a matrix or a dot product, starts at its first product rather than at a zero: a negative zero product stays a negative zero, and no addition is spent on the zero. `std::linalg::dot`, as the reference BLAS, adds its products to `T{}` instead, and a sum of negative zero products is a positive zero there. A sum of no product is a positive zero, as the IEEE 754 reduction operations of no term (§9.4).
 - An element stored by one term only of a sum is copied, and of the right term only of a difference negated: a zero element keeps its sign, or flips it, where a dense computation adds it to, or subtracts it from, a positive zero.
-- A matrix converts implicitly only to a pattern storing all of its positions, never to a narrower one, which could lose an element. Matrices of different element types do not mix: a conversion is the user's decision.
+- A value converts implicitly only where nothing can be lost, and a lossy conversion does not compile: it is the user's decision, a named `static_cast`. A matrix converts only to a pattern storing all of its positions, never to a narrower one, which could lose an element. A matrix, a stored element, or a scalar factor converts only to an element type holding every value of its own type exactly: between arithmetic types, a floating-point type of no fewer digits and no narrower exponent range, or an integer type of no fewer digits, signed if the source is, `float` and `int` to `double` but not `double` or `int` to `float`, and a class type by its implicit, non-narrowing conversions, their constructor's argument included. A class value converted by its own conversion function, `operator double()` into a `float` element, escapes the check: the language does not see that conversion's result narrowed. The rule is by type, not by value: `0.5`, a `double`, does not scale a `float` matrix, `0.5F` does. A write through a reference to a stored element is an assignment of the language, not of the library, and converts as it does. Operands of two matrices of different element types do not mix: convert one first.
 - A matrix division eliminates each irreducible diagonal block of its denominator densely, with partial pivoting, a structural zero taking part as a zero: a diagonal or a triangular denominator computes no structural zero.
 - The library is freestanding, as its freestanding and bare-metal Cortex-M4 builds verify: no hosted-only standard header on a freestanding implementation, no exception, no run-time type information, and no memory allocation. At compile time and on a freestanding implementation, the Frobenius norm uses its own square root, not guaranteed identical to the last digit to `std::sqrt`.
 - The compile-time cost suits up to about ten thousand stored elements: the pattern operations and a dense product are verified at 100 x 100. A division by an irreducible denominator fills a dense quotient, verified up to a 48 x 48 tridiagonal denominator.
