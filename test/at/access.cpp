@@ -31,6 +31,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
+#include <complex>
 #include <concepts>
 #include <cstddef>
 #include <type_traits>
@@ -65,14 +66,47 @@ concept readable_at = requires(const Matrix value) {
 
 template <typename Matrix, std::size_t Row, std::size_t Column>
 concept constant_readable_at = requires {
-  static_cast<double (Matrix::*)(std::integral_constant<std::size_t, Row>,
-                                 std::integral_constant<std::size_t, Column>)
-                  const>(&Matrix::template operator[]<Row, Column>);
+  static_cast<std::add_const_t<double> (Matrix::*)(
+      std::integral_constant<std::size_t, Row>,
+      std::integral_constant<std::size_t, Column>) const>(
+      &Matrix::template operator[]<Row, Column>);
 };
 
 template <typename Matrix, std::size_t Row, std::size_t Column>
 concept assignable_at =
     requires(Matrix value) { value.template at<Row, Column>() = 1.; };
+
+using complex = std::complex<double>;
+using complex_diagonal = sparse_matrix<complex, sparse::diagonal<2>>;
+using complex_dense = sparse_matrix<complex, sparse::dense<2, 2>>;
+
+// The element each access yields at the position, of a modifiable or a
+// constant matrix.
+template <typename Matrix, std::size_t Row, std::size_t Column>
+using read_at = decltype(std::declval<Matrix &>().template at<Row, Column>());
+
+template <typename Matrix, std::size_t Row, std::size_t Column>
+using read_at_constant_index =
+    decltype(std::declval<
+             Matrix &>()[std::integral_constant<std::size_t, Row>{},
+                         std::integral_constant<std::size_t, Column>{}]);
+
+template <typename Matrix, std::size_t Row, std::size_t Column>
+using read_at_run_time_index = decltype(std::declval<Matrix &>()[Row, Column]);
+
+// Whether the element an access yields, of a class type, takes a write: by its
+// assignment operator, or by a modifying member function. A temporary does,
+// unless it is constant.
+template <typename Element>
+concept class_assignable =
+    requires(const complex &other) { std::declval<Element>() = other; };
+
+template <typename Element>
+concept class_modifiable = requires { std::declval<Element>().real(1.); };
+
+template <typename Element>
+concept class_writable =
+    (class_assignable<Element>) or (class_modifiable<Element>);
 
 //! @test Verifies every position can be read, a structural zero included, but
 //! only a stored position has a reference for a write, at compile time.
@@ -116,6 +150,46 @@ static_assert(not writable_at<empty_singleton, 0, 0>);
 //! assignable: the write would be lost.
 static_assert(assignable_at<diagonal_matrix, 0, 0>);
 static_assert(not assignable_at<diagonal_matrix, 0, 1>);
+
+//! @test Verifies a read by value of an element of a class type, whose
+//! temporary its assignment operator and its modifying member functions would
+//! otherwise write, takes no write: the write would be lost. A reference to a
+//! stored element takes it.
+static_assert(class_writable<read_at<complex_diagonal, 0, 0>>);
+static_assert(class_writable<read_at_constant_index<complex_diagonal, 0, 0>>);
+static_assert(
+    not class_writable<read_at_run_time_index<complex_diagonal, 0, 0>>);
+static_assert(not class_writable<read_at<complex_diagonal, 0, 1>>);
+static_assert(
+    not class_writable<read_at_constant_index<complex_diagonal, 0, 1>>);
+static_assert(
+    not class_writable<read_at_run_time_index<complex_diagonal, 0, 1>>);
+static_assert(not class_writable<read_at<const complex_diagonal, 0, 0>>);
+static_assert(
+    not class_writable<read_at_constant_index<const complex_diagonal, 0, 0>>);
+static_assert(
+    not class_writable<read_at_run_time_index<const complex_diagonal, 0, 0>>);
+static_assert(not class_writable<read_at<const complex_diagonal, 0, 1>>);
+static_assert(
+    not class_writable<read_at_constant_index<const complex_diagonal, 0, 1>>);
+static_assert(
+    not class_writable<read_at_run_time_index<const complex_diagonal, 0, 1>>);
+static_assert(class_writable<read_at<complex_dense, 0, 1>>);
+static_assert(class_writable<read_at_constant_index<complex_dense, 0, 1>>);
+static_assert(class_writable<read_at_run_time_index<complex_dense, 0, 1>>);
+static_assert(not class_writable<read_at<const complex_dense, 0, 1>>);
+static_assert(
+    not class_writable<read_at_constant_index<const complex_dense, 0, 1>>);
+static_assert(
+    not class_writable<read_at_run_time_index<const complex_dense, 0, 1>>);
+
+//! @test Verifies a read by value is a constant value.
+static_assert(std::same_as<read_at<complex_diagonal, 0, 1>, const complex>);
+static_assert(std::same_as<read_at_constant_index<complex_diagonal, 0, 1>,
+                           const complex>);
+static_assert(std::same_as<read_at_run_time_index<complex_diagonal, 0, 0>,
+                           const complex>);
+static_assert(std::same_as<read_at<const complex_dense, 0, 0>, const complex>);
 
 //! @test Verifies a run-time position only has a reference without a
 //! structural zero.

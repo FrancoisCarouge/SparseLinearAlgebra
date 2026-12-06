@@ -71,11 +71,15 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
   }
 }
 
+// A read by value is a constant value: a temporary of a class type would take
+// a write, by assignment or by a modifying member function, and lose it. The
+// constant qualification is a type trait rather than a spelled `const`, which
+// the `readability-const-return-type` check would take for an ineffective
+// qualification, as it is on a non-class type.
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
-constexpr auto
-sparse_matrix<Type, Pattern>::operator[](std::size_t row,
-                                         std::size_t column) const -> Type {
+constexpr auto sparse_matrix<Type, Pattern>::operator[](
+    std::size_t row, std::size_t column) const -> std::add_const_t<Type> {
   if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
     return values[(row * Pattern.columns) + column];
   } else {
@@ -115,7 +119,8 @@ template <std::size_t Row, std::size_t Column>
   requires(Row < Pattern.rows and Column < Pattern.columns)
 constexpr auto sparse_matrix<Type, Pattern>::operator[](
     std::integral_constant<std::size_t, Row> row,
-    std::integral_constant<std::size_t, Column> column) const -> Type {
+    std::integral_constant<std::size_t, Column> column) const
+    -> std::add_const_t<Type> {
   static_cast<void>(row);
   static_cast<void>(column);
 
@@ -136,7 +141,8 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t Row, std::size_t Column>
   requires(Row < Pattern.rows and Column < Pattern.columns)
-constexpr auto sparse_matrix<Type, Pattern>::at() const -> Type {
+constexpr auto sparse_matrix<Type, Pattern>::at() const
+    -> std::add_const_t<Type> {
   static constexpr std::size_t index{Pattern.index_of(Row, Column)};
 
   if constexpr (index == sparse::absent) {
