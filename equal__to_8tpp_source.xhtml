@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('equal__to_8tpp
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">// The same patterns store the same positions at the same indexes.</span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (Lhs == Rhs) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Lhs.count; ++i) {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      <span class="keywordflow">if</span> (not(lhs.values[i] == rhs.values[i])) {</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>      }</div>

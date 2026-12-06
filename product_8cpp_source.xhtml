@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('product_8cpp_s
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  std::mt19937 generator{device()};</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  std::uniform_real_distribution&lt;&gt; distribution{0., 1.};</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.count; ++i) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    lhs.values[i] = distribution(generator);</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    rhs.values[i] = distribution(generator);</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  }</div>

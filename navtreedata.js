@@ -117,7 +117,7 @@ var NAVTREEINDEX =
 "namespacefcarouge_1_1sparse.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260",
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5d541c7e3c2e568a58c37d81e8a24153",
 "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a4dd8717230d40ac0baff0e4e60b1c1dd",
-"structfcarouge_1_1test_1_1counted.xhtml#a5e2b997767ff310e50e7e07bc68cc00e"
+"structfcarouge_1_1test_1_1counted.xhtml#a0480f2518438580e19c405f2312f7f01"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

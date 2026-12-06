@@ -227,7 +227,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="fragment"><div class="line"><span class="lineno">   52</span>                                        {</div>
 <div class="line"><span class="lineno">   53</span>    sparse_matrix&lt;double, Pattern&gt; result;</div>
 <div class="line"><span class="lineno">   54</span> </div>
-<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.count; ++i) {</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
 <div class="line"><span class="lineno">   56</span>      <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a>{seed + <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(i)};</div>
 <div class="line"><span class="lineno">   57</span> </div>
 <div class="line"><span class="lineno">   58</span>      result.values.at(i) = i % 2 == 0 ? <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a> : -<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">value</a>;</div>
@@ -286,7 +286,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="fragment"><div class="line"><span class="lineno">  140</span>                                        {</div>
 <div class="line"><span class="lineno">  141</span>    sparse_matrix&lt;double, Pattern&gt; result{<a class="code hl_function" href="#a34ebea5c1d02a095bab5b88053d79a43">fill&lt;Pattern&gt;</a>(11.)};</div>
 <div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.count; ++i) {</div>
+<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
 <div class="line"><span class="lineno">  144</span>      <span class="keywordflow">if</span> (Pattern.positions.at(i).row == Pattern.positions.at(i).column) {</div>
 <div class="line"><span class="lineno">  145</span>        result.values.at(i) += 1000.;</div>
 <div class="line"><span class="lineno">  146</span>      }</div>
@@ -636,10 +636,10 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <div class="line"><span class="lineno">  260</span>    assert(<a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>(lhs) == <a class="code hl_function" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">transposed</a>(dense_matrix{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>}));</div>
 <div class="line"><span class="lineno">  261</span>    assert((lhs * 2.) == (dense_matrix{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>} * 2.));</div>
 <div class="line"><span class="lineno">  262</span>  }</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a1b06cc8547501f1115d9479a339dad6f"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a1b06cc8547501f1115d9479a339dad6f">fcarouge::sparse::dense</a></div><div class="ttdeci">constexpr pattern dense</div><div class="ttdoc">Every position is stored: a matrix without structural zeros.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00357">pattern.hpp:357</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a1b06cc8547501f1115d9479a339dad6f"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a1b06cc8547501f1115d9479a339dad6f">fcarouge::sparse::dense</a></div><div class="ttdeci">constexpr pattern dense</div><div class="ttdoc">Every position is stored: a matrix without structural zeros.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00361">pattern.hpp:361</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml_a821fb938001c910c812a0da69c11003f"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml#a821fb938001c910c812a0da69c11003f">fcarouge::sparse::pattern::rows</a></div><div class="ttdeci">std::size_t rows</div><div class="ttdoc">The count of rows of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00174">pattern.hpp:174</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00357">fcarouge::sparse::dense</a>, <a class="el" href="differential_8cpp_source.xhtml#l00051">fill()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00067">fcarouge::transposed()</a>.</p>
+<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00361">fcarouge::sparse::dense</a>, <a class="el" href="differential_8cpp_source.xhtml#l00051">fill()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00067">fcarouge::transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="differential_8cpp_source.xhtml#l00264">verify_with()</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
