@@ -221,15 +221,15 @@ Member Functions</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">at&lt;Row, Column&gt;()</span>  </td><td class="markdownTableBodyNone">Access the stored element at the compile-time position, by reference. Only for a stored element.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">at&lt;Row, Column&gt;() const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">at&lt;Row, Column&gt;() const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>] const</span>  </td><td class="markdownTableBodyNone">Read the element at the run-time position, by value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>] const</span>  </td><td class="markdownTableBodyNone">Read the element at the run-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>]</span>  </td><td class="markdownTableBodyNone">Access the element at the run-time position, by reference. Only without a structural zero.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;]</span>  </td><td class="markdownTableBodyNone">Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;] const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by value. A structural zero reads as <span class="tt">Type{}</span>. The generic read of a linear algebra library by compile-time position.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;] const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>. The generic read of a linear algebra library by compile-time position.  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="class-pattern"></a>
 Class Pattern</h2>
@@ -360,7 +360,7 @@ Structural Zero Literal</h2>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
 <div class="line">[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00243">sparse_linear_algebra.hpp:243</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00254">sparse_linear_algebra.hpp:254</a></div></div>
 </div><!-- fragment --><p>The value of a structural zero in a construction from every row, so that the declaration reads as the matrix. A value at a structural zero, even <span class="tt">0.</span>, does not compile, nor does <span class="tt">0_o</span> at a stored element. The literal is a zero only, <span class="tt">0_o</span> or <span class="tt">0._o</span>: <span class="tt">1_o</span> does not compile.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_o;</div>
 <div class="line"> </div>
@@ -368,12 +368,12 @@ Structural Zero Literal</h2>
 <div class="line">                                                       {2., 3.}}; <span class="comment">//</span></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="element-access"></a>
 Element Access</h2>
-<p>A structural zero has nothing to refer to. A read is by value, and a write that would be lost does not compile, whatever the value. A pattern without a structural zero is an ordinary dense storage.</p>
+<p>A structural zero has nothing to refer to. A read is by constant value, and a write that would be lost does not compile, whatever the value and the element type: neither an assignment nor a modifying member function of an element of a class type reaches a read. A pattern without a structural zero is an ordinary dense storage.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Access  </th><th class="markdownTableHeadNone">Stored Element  </th><th class="markdownTableHeadNone">Structural Zero  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Read: <span class="tt">at&lt;i, j&gt;()</span>, <span class="tt">operator[i, j]</span>  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, by value. A zero of the element type.  </td></tr>
+<td class="markdownTableBodyNone">Read: <span class="tt">at&lt;i, j&gt;()</span>, <span class="tt">operator[i, j]</span>  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, by constant value. A zero of the element type.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Write: <span class="tt">at&lt;i, j&gt;() = value</span>  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Does not compile.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -478,7 +478,7 @@ Roadmap &amp; Vision</h2>
 <h2 class="doxsection"><a class="anchor" id="lessons-learned"></a>
 Lessons Learned</h2>
 <p><b>The pattern is in the type</b>, not in the object. A run-time sparse format stores its indexes beside its values and pays an indirection for each element. A compile-time pattern stores nothing but its values: the indexes, the result patterns, and the exact list of elementary products of each operation are constants of the program, computed once, by the compiler. The run-time code reads none of the pattern itself, only the tables it needs: a run-time read of a pattern, a template parameter object, would place all of it in the program, every position included.</p>
-<p><b>A structural zero has nothing to refer to.</b> A reference to a structural zero would either write to nowhere, silently losing a value, or need a run-time check. Element writes are therefore compile-time positions only, and a run-time position is read by value. A pattern without structural zeros is an ordinary dense storage, with every element addressable.</p>
+<p><b>A structural zero has nothing to refer to.</b> A reference to a structural zero would either write to nowhere, silently losing a value, or need a run-time check. Element writes are therefore compile-time positions only, and a run-time position is read by constant value: a read by value alone would still take the assignment of an element of a class type, to a temporary, and lose it. A pattern without structural zeros is an ordinary dense storage, with every element addressable.</p>
 <p><b>A structural zero is not a stored zero.</b> It is a property of the type: the product of a structural zero and an infinity is never computed. A stored zero is a value, which may become non-zero, and multiplies as any other value.</p>
 <p><b>Construction states the structure.</b> A value given for a structural zero, even a zero, is a defect: it says the author expected an element there. The <span class="tt">0_o</span> literal makes the intent explicit and checks it at compile time, at no run-time cost.</p>
 <h2 class="doxsection"><a class="anchor" id="performance"></a>

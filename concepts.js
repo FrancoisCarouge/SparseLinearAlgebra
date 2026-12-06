@@ -6,7 +6,10 @@ var concepts =
           [ "writable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1writable__at.xhtml", null ],
           [ "readable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1readable__at.xhtml", null ],
           [ "constant_readable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1constant__readable__at.xhtml", null ],
-          [ "assignable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml", null ]
+          [ "assignable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml", null ],
+          [ "class_assignable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__assignable.xhtml", null ],
+          [ "class_modifiable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__modifiable.xhtml", null ],
+          [ "class_writable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__writable.xhtml", null ]
         ] ],
         [ "anonymous_namespace{convertible.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml", [
           [ "from_rows", "conceptfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1from__rows.xhtml", null ],

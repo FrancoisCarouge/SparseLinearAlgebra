@@ -28,7 +28,7 @@ var searchData=
   ['assign_2ecpp_25',['assign.cpp',['../assign_8cpp.xhtml',1,'']]],
   ['assign_5ffail_2ecpp_26',['assign_fail.cpp',['../assign__fail_8cpp.xhtml',1,'']]],
   ['assignable_5fat_27',['assignable_at',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml',1,'fcarouge::test::anonymous_namespace{access.cpp}']]],
-  ['at_28',['at',['../classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e',1,'fcarouge::sparse_matrix::at() -&gt; Type &amp;'],['../classfcarouge_1_1sparse__matrix.xhtml#af1aaf26be336df4fa5365d9be9d7da46',1,'fcarouge::sparse_matrix::at() const -&gt; Type']]],
+  ['at_28',['at',['../classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e',1,'fcarouge::sparse_matrix::at() -&gt; Type &amp;'],['../classfcarouge_1_1sparse__matrix.xhtml#a45da9d6d3e91c34a24eef4df63c515f6',1,'fcarouge::sparse_matrix::at() const -&gt; std::add_const_t&lt; Type &gt;']]],
   ['at_2ecpp_29',['at.cpp',['../at_8cpp.xhtml',1,'']]],
   ['attribution_30',['Attribution',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution',1,'']]],
   ['augment_31',['augment',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5394438da5772db9bf12772eda56aaba',1,'fcarouge::sparse_linear_algebra::internal']]]

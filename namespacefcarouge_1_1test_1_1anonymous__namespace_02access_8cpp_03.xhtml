@@ -128,6 +128,9 @@ Concepts</h2></td></tr>
 <tr class="memitem:readable_5Fat" id="r_readable_5Fat"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1readable__at.xhtml">readable_at</a></td></tr>
 <tr class="memitem:constant_5Freadable_5Fat" id="r_constant_5Freadable_5Fat"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1constant__readable__at.xhtml">constant_readable_at</a></td></tr>
 <tr class="memitem:assignable_5Fat" id="r_assignable_5Fat"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1assignable__at.xhtml">assignable_at</a></td></tr>
+<tr class="memitem:class_5Fassignable" id="r_class_5Fassignable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__assignable.xhtml">class_assignable</a></td></tr>
+<tr class="memitem:class_5Fmodifiable" id="r_class_5Fmodifiable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__modifiable.xhtml">class_modifiable</a></td></tr>
+<tr class="memitem:class_5Fwritable" id="r_class_5Fwritable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1class__writable.xhtml">class_writable</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -136,6 +139,15 @@ Typedefs</h2></td></tr>
 <tr class="memitem:aabe067ba97effae267b50cf08b9144de" id="r_aabe067ba97effae267b50cf08b9144de"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aabe067ba97effae267b50cf08b9144de">row</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="#a673337de1e05cc27599bcaf38df180a9">row_pattern</a>&gt;</td></tr>
 <tr class="memitem:a632778c998c5c1de31f4e3840e439337" id="r_a632778c998c5c1de31f4e3840e439337"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a632778c998c5c1de31f4e3840e439337">singleton</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1b06cc8547501f1115d9479a339dad6f">sparse::dense</a>&lt;1, 1&gt;&gt;</td></tr>
 <tr class="memitem:a5f6ca2196431ccad9c3c05524c142508" id="r_a5f6ca2196431ccad9c3c05524c142508"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5f6ca2196431ccad9c3c05524c142508">empty_singleton</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a62b8c9f55156b44f717276e36b5337bb">sparse::zero</a>&lt;1, 1&gt;&gt;</td></tr>
+<tr class="memitem:a98cf64171c614cc1e2d175737e1daad2" id="r_a98cf64171c614cc1e2d175737e1daad2"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a98cf64171c614cc1e2d175737e1daad2">complex</a> = std::complex&lt;double&gt;</td></tr>
+<tr class="memitem:a554a888925a7bcb3557f151cb794661b" id="r_a554a888925a7bcb3557f151cb794661b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a554a888925a7bcb3557f151cb794661b">complex_diagonal</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;<a class="el" href="#a98cf64171c614cc1e2d175737e1daad2">complex</a>, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260">sparse::diagonal</a>&lt;2&gt;&gt;</td></tr>
+<tr class="memitem:a1d0ec1f6a3856114f21ae6bed90f51d7" id="r_a1d0ec1f6a3856114f21ae6bed90f51d7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a1d0ec1f6a3856114f21ae6bed90f51d7">complex_dense</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;<a class="el" href="#a98cf64171c614cc1e2d175737e1daad2">complex</a>, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1b06cc8547501f1115d9479a339dad6f">sparse::dense</a>&lt;2, 2&gt;&gt;</td></tr>
+<tr class="memitem:a74a7f0938c2e9c23fc2256bd3f93bc13" id="r_a74a7f0938c2e9c23fc2256bd3f93bc13"><td class="memTemplParams" colspan="2">template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </td></tr>
+<tr class="memitem:a74a7f0938c2e9c23fc2256bd3f93bc13 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a74a7f0938c2e9c23fc2256bd3f93bc13">read_at</a> = decltype(std::declval&lt;Matrix &amp;&gt;().template at&lt;Row, Column&gt;())</td></tr>
+<tr class="memitem:accd7c90cec703566a7b657b76a4c31e4" id="r_accd7c90cec703566a7b657b76a4c31e4"><td class="memTemplParams" colspan="2">template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </td></tr>
+<tr class="memitem:accd7c90cec703566a7b657b76a4c31e4 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#accd7c90cec703566a7b657b76a4c31e4">read_at_constant_index</a></td></tr>
+<tr class="memitem:a71f4663f6e43673faf0d8fbe83beaf1b" id="r_a71f4663f6e43673faf0d8fbe83beaf1b"><td class="memTemplParams" colspan="2">template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </td></tr>
+<tr class="memitem:a71f4663f6e43673faf0d8fbe83beaf1b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a71f4663f6e43673faf0d8fbe83beaf1b">read_at_run_time_index</a> = decltype(std::declval&lt;Matrix &amp;&gt;()[Row, Column])</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -158,7 +170,55 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a98cf64171c614cc1e2d175737e1daad2" name="a98cf64171c614cc1e2d175737e1daad2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98cf64171c614cc1e2d175737e1daad2">&#9670;&#160;</a></span>complex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::complex = std::complex&lt;double&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00079">79</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1d0ec1f6a3856114f21ae6bed90f51d7" name="a1d0ec1f6a3856114f21ae6bed90f51d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d0ec1f6a3856114f21ae6bed90f51d7">&#9670;&#160;</a></span>complex_dense</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::complex_dense = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;<a class="el" href="#a98cf64171c614cc1e2d175737e1daad2">complex</a>, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1b06cc8547501f1115d9479a339dad6f">sparse::dense</a>&lt;2, 2&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00081">81</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a554a888925a7bcb3557f151cb794661b" name="a554a888925a7bcb3557f151cb794661b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a554a888925a7bcb3557f151cb794661b">&#9670;&#160;</a></span>complex_diagonal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::complex_diagonal = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;<a class="el" href="#a98cf64171c614cc1e2d175737e1daad2">complex</a>, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260">sparse::diagonal</a>&lt;2&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00080">80</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -174,7 +234,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -190,7 +250,65 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00050">50</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00051">51</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a74a7f0938c2e9c23fc2256bd3f93bc13" name="a74a7f0938c2e9c23fc2256bd3f93bc13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74a7f0938c2e9c23fc2256bd3f93bc13">&#9670;&#160;</a></span>read_at</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::read_at = decltype(std::declval&lt;Matrix &amp;&gt;().template at&lt;Row, Column&gt;())</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00086">86</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="accd7c90cec703566a7b657b76a4c31e4" name="accd7c90cec703566a7b657b76a4c31e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accd7c90cec703566a7b657b76a4c31e4">&#9670;&#160;</a></span>read_at_constant_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::read_at_constant_index</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line"><span class="keyword">decltype</span>(std::declval&lt;</div>
+<div class="line">         Matrix &amp;&gt;()[std::integral_constant&lt;std::size_t, Row&gt;{},</div>
+<div class="line">                     std::integral_constant&lt;std::size_t, Column&gt;{}])</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00089">89</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a71f4663f6e43673faf0d8fbe83beaf1b" name="a71f4663f6e43673faf0d8fbe83beaf1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71f4663f6e43673faf0d8fbe83beaf1b">&#9670;&#160;</a></span>read_at_run_time_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Matrix, std::size_t Row, std::size_t Column&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{access.cpp}::read_at_run_time_index = decltype(std::declval&lt;Matrix &amp;&gt;()[Row, Column])</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00095">95</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -206,7 +324,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00048">48</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -222,7 +340,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00050">50</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -247,7 +365,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
@@ -271,7 +389,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="access_8cpp_source.xhtml#l00048">48</a> of file <a class="el" href="access_8cpp_source.xhtml">access.cpp</a>.</p>
 
 </div>
 </div>
