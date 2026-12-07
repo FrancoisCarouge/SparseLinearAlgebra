@@ -338,8 +338,10 @@ template <auto Pattern>
 
 //! @brief The storage of a matrix, and its construction from every row.
 //!
-//! @details The base of the matrix. Its constructor takes one parameter per row
-//! of the pattern, and each parameter has its own row type.
+//! @details The base of the matrix, so that a matrix is declared as it reads,
+//! one braced list per row, with each column checked against the pattern at
+//! compile time. A braced list deduces no type, so each row parameter has its
+//! own row type, indexed by a class template parameter pack.
 template <typename Type, auto Pattern,
           typename Rows = std::make_index_sequence<row_count<Pattern>>>
 struct storage;
