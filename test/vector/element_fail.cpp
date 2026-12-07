@@ -41,9 +41,9 @@ using literals::operator""_o;
 //! every element does not compile, even a zero.
 [[maybe_unused]] const auto test{[] -> int {
   // Intended:
-  // const sparse_matrix<double, sparse::row_vector<3, 0, 2>> value{1., 0_o,
+  // const sparse_row_vector<double, 3, 0, 2> value{1., 0_o,
   // 3.};
-  const sparse_matrix<double, sparse::row_vector<3, 0, 2>> value{1., 0., 3.};
+  const sparse_row_vector<double, 3, 0, 2> value{1., 0., 3.};
 
   assert(value.at<1>() == 0.);
 

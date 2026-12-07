@@ -282,6 +282,32 @@ template <auto Pattern>
 inline constexpr bool is_dense_vector{pattern_rank<Pattern> == 1 and
                                       is_dense<Pattern>};
 
+//! @brief The predicate of the positions of a row or column vector at the
+//! given indexes: one of the row and the column is zero, their sum is the
+//! index.
+template <std::size_t... Indexes>
+inline constexpr auto at_indexes{
+    [](std::size_t row, std::size_t column) -> bool {
+      // Unused without an index.
+      static_cast<void>(row);
+      static_cast<void>(column);
+
+      return ((row + column == Indexes) or ...);
+    }};
+
+//! @brief Whether the indexes are of a vector of the given size, each once: in
+//! range and distinct, each selects a position of its own.
+template <std::size_t Size, std::size_t... Indexes>
+inline constexpr bool are_vector_indexes{
+    count_of<Size, 1,
+             std::remove_const_t<decltype(at_indexes<Indexes...>)>>() ==
+    sizeof...(Indexes)};
+
+//! @brief The pattern of a row or column vector storing the given indexes.
+template <std::size_t Rows, std::size_t Columns, std::size_t... Indexes>
+inline constexpr sparse::pattern vector_pattern{sparse::shape<Rows, Columns>,
+                                                at_indexes<Indexes...>};
+
 //! @brief For each row of a pattern, the index of its first stored element,
 //! then the count of stored elements: the stored elements of a row are
 //! contiguous, from its bound to the next.

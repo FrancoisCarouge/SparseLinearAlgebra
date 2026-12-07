@@ -109,6 +109,13 @@ class sparse_matrix;
 | `Type` | The type of the stored elements. |
 | `Pattern` | The sparsity pattern of the matrix. |
 
+#### Vector Types
+
+| Alias | Definition |
+| --- | --- |
+| `sparse_row_vector<Type, Size, Indexes...>` | The matrix of one row storing the given indexes, in any order. Without an index, the zero vector. An index out of range or given twice does not compile. |
+| `sparse_column_vector<Type, Size, Indexes...>` | The matrix of one column storing the given indexes, in any order. Without an index, the zero vector. An index out of range or given twice does not compile. |
+
 #### Member Variables
 
 | Member Variable | Definition |
@@ -206,10 +213,8 @@ A pattern is constructed at compile time from the shape of its matrix, `shape<R,
 | `tridiagonal<N>` | ![A 6 by 6 tridiagonal pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/tridiagonal.svg) | The three central diagonals of a square matrix. |
 | `lower_triangular<N>` | ![A 6 by 6 lower triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/lower_triangular.svg) | The main diagonal and below of a square matrix. |
 | `upper_triangular<N>` | ![A 6 by 6 upper triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/upper_triangular.svg) | The main diagonal and above of a square matrix. |
-| `row_vector<N, i...>` | ![A row vector pattern of size 6 storing the indexes 0, 3, and 5.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/row_vector.svg) | The listed indexes of a row vector, in any order. A duplicate or out-of-range index does not compile. |
-| `column_vector<N, i...>` | ![A column vector pattern of size 6 storing the indexes 1, 2, and 4.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/column_vector.svg) | The listed indexes of a column vector, in any order. A duplicate or out-of-range index does not compile. |
 
-The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, the band `banded<6, 6, 1, 2>`, and the vectors `row_vector<6, 0, 3, 5>` and `column_vector<6, 1, 2, 4>`.
+The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, and the band `banded<6, 6, 1, 2>`.
 
 ### Pattern Algebra
 

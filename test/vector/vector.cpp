@@ -49,8 +49,8 @@ using literals::operator""_o;
 
   assert(run_time == 0);
 
-  using column = sparse_matrix<double, sparse::column_vector<3, 2, 0>>;
-  using row = sparse_matrix<double, sparse::row_vector<4, 1, 2>>;
+  using column = sparse_column_vector<double, 3, 2, 0>;
+  using row = sparse_row_vector<double, 4, 1, 2>;
   using dense_column = sparse_matrix<double, sparse::dense<3, 1>>;
   using dense_row = sparse_matrix<double, sparse::dense<1, 2>>;
 

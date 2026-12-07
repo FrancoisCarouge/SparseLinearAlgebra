@@ -40,8 +40,8 @@ namespace fcarouge::test {
 namespace {
 using literals::operator""_o;
 
-using column = sparse_matrix<double, sparse::column_vector<3, 2, 0>>;
-using row = sparse_matrix<double, sparse::row_vector<3, 1>>;
+using column = sparse_column_vector<double, 3, 2, 0>;
+using row = sparse_row_vector<double, 3, 1>;
 using dense_column = sparse_matrix<double, sparse::dense<3, 1>>;
 using diagonal_matrix = sparse_matrix<double, sparse::diagonal<2>>;
 using singleton = sparse_matrix<double, sparse::dense<1, 1>>;
@@ -71,6 +71,21 @@ template <typename Matrix>
 concept run_time_writable = requires(Matrix value, std::size_t index) {
   { value[index] } -> std::same_as<double &>;
 };
+
+//! @test Verifies the vector types are the matrices of one row or one column
+//! storing the given indexes, in any order.
+inline constexpr sparse::pattern column_pattern{sparse::shape<3, 1>,
+                                                {{0, 0}, {2, 0}}};
+inline constexpr sparse::pattern row_pattern{sparse::shape<1, 3>, {{0, 1}}};
+
+static_assert(std::same_as<column, sparse_matrix<double, column_pattern>>);
+static_assert(std::same_as<row, sparse_matrix<double, row_pattern>>);
+static_assert(std::same_as<sparse_column_vector<double, 3>,
+                           sparse_matrix<double, sparse::zero<3, 1>>>);
+static_assert(std::same_as<sparse_row_vector<double, 2, 1, 0>,
+                           sparse_matrix<double, sparse::dense<1, 2>>>);
+static_assert(std::same_as<sparse_column_vector<double, 1, 0>,
+                           sparse_matrix<double, sparse::dense<1, 1>>>);
 
 //! @test Verifies every index of a vector can be read, a structural zero
 //! included, but only a stored element has a reference for a write.
@@ -123,8 +138,7 @@ static_assert(not std::constructible_from<
 static_assert(
     not std::constructible_from<
         row, sparse_linear_algebra::internal::structural_zero, double, double>);
-static_assert(not std::convertible_to<
-              double, sparse_matrix<double, sparse::row_vector<2, 1>>>);
+static_assert(not std::convertible_to<double, sparse_row_vector<double, 2, 1>>);
 
 //! @test Verifies the construction from every element is a constant
 //! expression.

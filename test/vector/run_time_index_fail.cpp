@@ -38,7 +38,7 @@ namespace {
 //! @test Verifies an assignment at a run-time index of a vector with a
 //! structural zero does not compile: the index may have nothing to refer to.
 [[maybe_unused]] const auto test{[] -> int {
-  sparse_matrix<double, sparse::column_vector<3, 0, 2>> value;
+  sparse_column_vector<double, 3, 0, 2> value;
 
   // Intended:
   // value.at<0>() = 1.;

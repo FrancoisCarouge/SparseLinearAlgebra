@@ -66,14 +66,5 @@ static_assert(not sparse::upper_triangular<3>.stores(2, 0));
 static_assert(sparse::banded<3, 3, 2, 2> == sparse::dense<3, 3>);
 static_assert(sparse::banded<3, 3, 0, 0> == sparse::diagonal<3>);
 static_assert(sparse::diagonal<1> == sparse::dense<1, 1>);
-
-//! @test Verifies the vector patterns store their indexes, given in any order.
-static_assert(sparse::column_vector<4, 3, 1> ==
-              sparse::pattern{sparse::shape<4, 1>, {{1, 0}, {3, 0}}});
-static_assert(sparse::row_vector<4, 3, 1> ==
-              sparse::pattern{sparse::shape<1, 4>, {{0, 1}, {0, 3}}});
-static_assert(sparse::column_vector<3> == sparse::zero<3, 1>);
-static_assert(sparse::row_vector<2, 0, 1> == sparse::dense<1, 2>);
-static_assert(sparse::column_vector<1, 0> == sparse::dense<1, 1>);
 } // namespace
 } // namespace fcarouge::test

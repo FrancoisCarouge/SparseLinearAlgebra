@@ -33,9 +33,11 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-//! @test Verifies a vector pattern with an index given twice does not compile.
+//! @test Verifies a vector with an index out of range does not compile.
 // Intended:
-// inline constexpr auto value{sparse::column_vector<3, 0, 2>};
-inline constexpr auto value{sparse::column_vector<3, 2, 2>};
+// using row = sparse_row_vector<double, 3, 0, 2>;
+using row = sparse_row_vector<double, 3, 0, 3>;
+
+[[maybe_unused]] const row value;
 } // namespace
 } // namespace fcarouge::test

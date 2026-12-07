@@ -427,6 +427,34 @@ public:
   //! @}
 };
 
+//! @brief Compile-time sparsity pattern row vector.
+//!
+//! @details A matrix of one row, storing the given indexes, in any order. An
+//! index out of range or given twice does not compile. Without an index, the
+//! zero vector: a dense vector lists every index.
+//!
+//! @tparam Type The vector element type.
+//! @tparam Size The count of elements.
+//! @tparam Indexes The indexes of the stored elements.
+template <typename Type, std::size_t Size, std::size_t... Indexes>
+  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
+using sparse_row_vector = sparse_matrix<
+    Type, sparse_linear_algebra::internal::vector_pattern<1, Size, Indexes...>>;
+
+//! @brief Compile-time sparsity pattern column vector.
+//!
+//! @details A matrix of one column, storing the given indexes, in any order.
+//! An index out of range or given twice does not compile. Without an index,
+//! the zero vector: a dense vector lists every index.
+//!
+//! @tparam Type The vector element type.
+//! @tparam Size The count of elements.
+//! @tparam Indexes The indexes of the stored elements.
+template <typename Type, std::size_t Size, std::size_t... Indexes>
+  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
+using sparse_column_vector = sparse_matrix<
+    Type, sparse_linear_algebra::internal::vector_pattern<Size, 1, Indexes...>>;
+
 //! @}
 
 //! @name Literals
