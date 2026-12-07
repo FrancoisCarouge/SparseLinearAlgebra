@@ -40,7 +40,7 @@ namespace {
 //! @test Verifies an assignment to a structural zero of a vector, at an
 //! `integral_constant` index, does not compile.
 [[maybe_unused]] const auto test{[] -> int {
-  sparse_matrix<double, sparse::row_vector<3, 0, 2>> value;
+  sparse_row_vector<double, 3, 0, 2> value;
 
   // Intended:
   // value[std::integral_constant<std::size_t, 2>{}] = 1.;
