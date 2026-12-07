@@ -102,14 +102,9 @@ public:
 
   //! @brief The stored elements, zero-initialized, in row-major order.
   //!
-  //! @details The array is a member of the storage base, not of the matrix.
-  //! The construction from every row takes one `row` parameter per row of the
-  //! pattern. A braced list cannot deduce a template parameter, so the row
-  //! indexes are a pack of the storage base's class template parameters
-  //! instead, which leaves the matrix's own parameters as they are. The
-  //! matrix inherits that constructor, and a base constructor can only
-  //! initialize the base's own members, so the array lives there too. This
-  //! declaration makes it a member of the matrix's public interface.
+  //! @details A member of the storage base, whose construction from every row
+  //! the matrix inherits: a base constructor initializes only the base's own
+  //! members.
   using sparse_linear_algebra::internal::storage<Type, Pattern>::values;
 
   //! @}
