@@ -272,6 +272,16 @@ template <auto Pattern>
 inline constexpr std::size_t pattern_rank{
     rank<row_count<Pattern>, column_count<Pattern>>};
 
+//! @brief Whether a pattern is a singleton storing its element.
+template <auto Pattern>
+inline constexpr bool is_stored_singleton{pattern_rank<Pattern> == 0 and
+                                          Pattern.stored == 1};
+
+//! @brief Whether a pattern is a row or column vector storing every element.
+template <auto Pattern>
+inline constexpr bool is_dense_vector{pattern_rank<Pattern> == 1 and
+                                      is_dense<Pattern>};
+
 //! @brief For each row of a pattern, the index of its first stored element,
 //! then the count of stored elements: the stored elements of a row are
 //! contiguous, from its bound to the next.

@@ -85,6 +85,10 @@ inline constexpr auto within_band{
 template <std::size_t... Indexes>
 inline constexpr auto at_indexes{
     [](std::size_t row, std::size_t column) -> bool {
+      // Unused without an index.
+      static_cast<void>(row);
+      static_cast<void>(column);
+
       return ((row + column == Indexes) or ...);
     }};
 

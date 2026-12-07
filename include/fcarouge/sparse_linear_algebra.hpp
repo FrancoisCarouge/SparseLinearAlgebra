@@ -186,8 +186,7 @@ public:
   //!
   //! @param value The value of the element.
   template <typename Value>
-    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
-             Pattern.stored == 1 and
+    requires(sparse_linear_algebra::internal::is_stored_singleton<Pattern> and
              sparse_linear_algebra::internal::is_lossless<Value, Type>)
   constexpr auto operator=(const Value &value) -> sparse_matrix &;
 
@@ -210,7 +209,7 @@ public:
   //!
   //! @complexity Constant.
   [[nodiscard]] constexpr auto operator[]() -> Type &
-    requires(rank == 0 and Pattern.stored == 1);
+    requires sparse_linear_algebra::internal::is_stored_singleton<Pattern>;
 
   //! @brief Read the element of a row or column vector at the given index, by
   //! constant value.
@@ -234,7 +233,7 @@ public:
   //!
   //! @complexity Constant.
   [[nodiscard]] constexpr auto operator[](std::size_t index) -> Type &
-    requires(rank == 1 and sparse_linear_algebra::internal::is_dense<Pattern>);
+    requires sparse_linear_algebra::internal::is_dense_vector<Pattern>;
 
   //! @brief The stored element of a row or column vector at the given
   //! compile-time index.
@@ -413,8 +412,7 @@ public:
   //! @complexity Constant.
   template <std::size_t... Indexes>
     requires(sizeof...(Indexes) == 0 and
-             sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
-             Pattern.stored == 1)
+             sparse_linear_algebra::internal::is_stored_singleton<Pattern>)
   [[nodiscard]] constexpr auto at() -> Type &;
 
   //! @brief Read the element of a singleton, without an index, by constant

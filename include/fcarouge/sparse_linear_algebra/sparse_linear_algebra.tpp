@@ -88,8 +88,7 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <typename Value>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
-           Pattern.stored == 1 and
+  requires(sparse_linear_algebra::internal::is_stored_singleton<Pattern> and
            sparse_linear_algebra::internal::is_lossless<Value, Type>)
 constexpr auto sparse_matrix<Type, Pattern>::operator=(const Value &value)
     -> sparse_matrix & {
@@ -118,7 +117,7 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[]() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::operator[]() -> Type &
-  requires(rank == 0 and Pattern.stored == 1)
+  requires sparse_linear_algebra::internal::is_stored_singleton<Pattern>
 {
   return values[0];
 }
@@ -142,7 +141,7 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t index)
     -> Type &
-  requires(rank == 1 and sparse_linear_algebra::internal::is_dense<Pattern>)
+  requires sparse_linear_algebra::internal::is_dense_vector<Pattern>
 {
   return values[index];
 }
@@ -276,8 +275,7 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t... Indexes>
   requires(sizeof...(Indexes) == 0 and
-           sparse_linear_algebra::internal::pattern_rank<Pattern> == 0 and
-           Pattern.stored == 1)
+           sparse_linear_algebra::internal::is_stored_singleton<Pattern>)
 constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
   return values[0];
 }
