@@ -199,13 +199,14 @@ inline constexpr shape_t<Rows, Columns> shape;
 
 ### Patterns
 
-A pattern is constructed at compile time from the shape of its matrix, `shape<R, C>`, and its stored positions, or a predicate selecting them. The count of stored elements is deduced, as are the counts of rows and columns: `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}` is a `pattern<2, 3, 2>`.
+A pattern is constructed at compile time from the shape of its matrix, `shape<R, C>`, and its stored positions, or a predicate selecting them. A row or column vector also takes its stored indexes, each a position of a single index: `pattern{shape<1, 4>, {{0}, {2}}}` is `pattern{shape<1, 4>, {{0, 0}, {0, 2}}}`. The count of stored elements is deduced, as are the counts of rows and columns: `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}` is a `pattern<2, 3, 2>`.
 
 | Pattern | Example | Definition |
 | --- | --- | --- |
 | `pattern{shape<R, C>}` | ![A 4 by 6 pattern without position.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_empty.svg) | No position. |
 | `pattern{shape<R, C>, {{i, j}, ...}}` | ![A 4 by 6 pattern of five listed positions.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_listed.svg) | The listed positions, in any order. A duplicate or out-of-range position does not compile. |
 | `pattern{shape<R, C>, predicate}` | ![A 4 by 6 pattern of the positions whose row and column sum to a multiple of three.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/generate.svg) | The positions satisfying a stateless predicate of a row and a column. |
+| `pattern{shape<1, C>, {{j}, ...}}`, `pattern{shape<R, 1>, {{i}, ...}}` | ![A row vector pattern of size 6 of the listed indexes 0, 3, and 5.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_indexed.svg) | The listed indexes of a row or column vector, in any order. A duplicate or out-of-range index does not compile, nor does an index of a matrix that is not a vector. |
 | `dense<R, C>` | ![A dense 4 by 6 pattern: every position.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/dense.svg) | Every position: a matrix without structural zeros. |
 | `zero<R, C>` | ![A zero 4 by 6 pattern: no position.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/zero.svg) | No position: the zero matrix. |
 | `banded<R, C, L, U>` | ![A 6 by 6 banded pattern of one sub-diagonal and two super-diagonals.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/banded.svg) | The `L` sub-diagonals, the main diagonal, and the `U` super-diagonals. |
@@ -214,7 +215,7 @@ A pattern is constructed at compile time from the shape of its matrix, `shape<R,
 | `lower_triangular<N>` | ![A 6 by 6 lower triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/lower_triangular.svg) | The main diagonal and below of a square matrix. |
 | `upper_triangular<N>` | ![A 6 by 6 upper triangular pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/upper_triangular.svg) | The main diagonal and above of a square matrix. |
 
-The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, and the band `banded<6, 6, 1, 2>`.
+The examples draw the stored positions filled and the structural zeros empty: the listed positions `{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}`, the predicate `(i + j) % 3 == 0`, the indexes `{{0}, {3}, {5}}`, and the band `banded<6, 6, 1, 2>`.
 
 ### Pattern Algebra
 

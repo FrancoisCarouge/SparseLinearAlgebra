@@ -441,7 +441,6 @@ public:
 //! @tparam Size The count of elements.
 //! @tparam Indexes The indexes of the stored elements.
 template <typename Type, std::size_t Size, std::size_t... Indexes>
-  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
 using sparse_row_vector = sparse_matrix<
     Type, sparse_linear_algebra::internal::vector_pattern<1, Size, Indexes...>>;
 
@@ -455,7 +454,6 @@ using sparse_row_vector = sparse_matrix<
 //! @tparam Size The count of elements.
 //! @tparam Indexes The indexes of the stored elements.
 template <typename Type, std::size_t Size, std::size_t... Indexes>
-  requires sparse_linear_algebra::internal::are_vector_indexes<Size, Indexes...>
 using sparse_column_vector = sparse_matrix<
     Type, sparse_linear_algebra::internal::vector_pattern<Size, 1, Indexes...>>;
 

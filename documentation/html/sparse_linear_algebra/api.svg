@@ -18,7 +18,7 @@
   <rect class="card" x="0.5" y="0.5" width="879" height="1619" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
 
   <text class="muted" x="32" y="30" font-size="12" fill="#59636e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">namespace fcarouge</text>
-  <rect class="layer" x="32" y="44" width="400" height="304" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <rect class="layer" x="32" y="44" width="400" height="322" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="32" y1="90" x2="432" y2="90" stroke="#d1d9e0"/>
   <text class="muted" x="44" y="63" font-size="11" fill="#59636e">«structural class template»</text>
   <text class="ink" x="44" y="83" font-size="14" font-weight="700" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">sparse::pattern&lt;Rows, Columns, Count&gt;</text>
@@ -37,16 +37,18 @@
   <text class="muted" x="304" y="219" font-size="12" fill="#59636e">those listed</text>
   <text class="ink" x="44" y="237" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">pattern{shape&lt;R, C&gt;, predicate}</text>
   <text class="muted" x="304" y="237" font-size="12" fill="#59636e">predicate(i, j)</text>
-  <line class="rule" x1="32" y1="250" x2="432" y2="250" stroke="#d1d9e0"/>
-  <text class="muted" x="44" y="265" font-size="11" font-weight="600" fill="#59636e">member functions</text>
-  <text class="ink" x="44" y="281" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lower_bound(position)</text>
-  <text class="muted" x="240" y="281" font-size="12" fill="#59636e">first index not before it</text>
-  <text class="ink" x="44" y="299" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">index_of(row, column)</text>
-  <text class="muted" x="240" y="299" font-size="12" fill="#59636e">its index, or absent</text>
-  <text class="ink" x="44" y="317" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">stores(row, column)</text>
-  <text class="muted" x="240" y="317" font-size="12" fill="#59636e">a stored element</text>
-  <text class="ink" x="44" y="335" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs == rhs</text>
-  <text class="muted" x="240" y="335" font-size="12" fill="#59636e">same shape and positions</text>
+  <text class="ink" x="44" y="255" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">pattern{shape&lt;1, C&gt;, {{j}, …}}</text>
+  <text class="muted" x="304" y="255" font-size="12" fill="#59636e">a vector's indexes</text>
+  <line class="rule" x1="32" y1="268" x2="432" y2="268" stroke="#d1d9e0"/>
+  <text class="muted" x="44" y="283" font-size="11" font-weight="600" fill="#59636e">member functions</text>
+  <text class="ink" x="44" y="299" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lower_bound(position)</text>
+  <text class="muted" x="240" y="299" font-size="12" fill="#59636e">first index not before it</text>
+  <text class="ink" x="44" y="317" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">index_of(row, column)</text>
+  <text class="muted" x="240" y="317" font-size="12" fill="#59636e">its index, or absent</text>
+  <text class="ink" x="44" y="335" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">stores(row, column)</text>
+  <text class="muted" x="240" y="335" font-size="12" fill="#59636e">a stored element</text>
+  <text class="ink" x="44" y="353" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs == rhs</text>
+  <text class="muted" x="240" y="353" font-size="12" fill="#59636e">same shape and positions</text>
   <rect class="layer" x="448" y="44" width="400" height="132" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="448" y1="90" x2="848" y2="90" stroke="#d1d9e0"/>
   <text class="muted" x="460" y="63" font-size="11" fill="#59636e">«structs, constants»</text>
@@ -207,9 +209,9 @@
   <text class="ink" x="460" y="1601" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">std::format("{}", value)</text>
   <text class="muted" x="656" y="1601" font-size="12" fill="#59636e">[[1, 0], [0, 2.5]]</text>
 
-  <path class="link" d="M232 348 L232 508" fill="none" stroke="#59636e" stroke-width="1.5"/>
+  <path class="link" d="M232 366 L232 508" fill="none" stroke="#59636e" stroke-width="1.5"/>
   <path class="hollow" d="M232 524 L227 516 L232 508 L237 516 Z" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
-  <text class="muted" x="244" y="440" font-size="12" fill="#59636e">Pattern: a template argument</text>
+  <text class="muted" x="244" y="449" font-size="12" fill="#59636e">Pattern: a template argument</text>
   <path class="link" d="M648 472 L648 515" fill="none" stroke="#59636e" stroke-width="1.5"/>
   <path class="head" d="M648 524 L643.5 515 L652.5 515 Z" fill="#59636e"/>
   <text class="muted" x="660" y="502" font-size="12" fill="#59636e">constrains</text>
