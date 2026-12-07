@@ -133,5 +133,32 @@ static_assert(
     not std::is_constructible_v<empty_pattern, sparse::shape_t<3, 2>>);
 static_assert(not std::is_default_constructible_v<empty_pattern>);
 static_assert(not std::is_aggregate_v<pattern<2, 2, 1>>);
+
+//! @test Verifies a vector pattern is constructed from its indexes, in any
+//! order, each a position of a single index: the column of a row vector, the
+//! row of a column vector.
+inline constexpr pattern row_indexes{shape<1, 4>, {{3}, {1}}};
+inline constexpr pattern column_indexes{shape<4, 1>, {{3}, {1}}};
+inline constexpr pattern row_positions{shape<1, 4>, {{0, 3}, {0, 1}}};
+
+static_assert(std::same_as<decltype(row_indexes), const pattern<1, 4, 2>>);
+static_assert(std::same_as<decltype(column_indexes), const pattern<4, 1, 2>>);
+static_assert(row_indexes == pattern{shape<1, 4>, {{0, 1}, {0, 3}}});
+static_assert(column_indexes == pattern{shape<4, 1>, {{1, 0}, {3, 0}}});
+static_assert(std::same_as<sparse_matrix<double, row_indexes>,
+                           sparse_matrix<double, row_positions>>);
+
+//! @test Verifies a single index only constructs a vector pattern: neither a
+//! matrix of two dimensions nor a singleton, whose positions take two.
+using indexes = const sparse_linear_algebra::internal::listed_index (&)[1];
+
+static_assert(
+    std::is_constructible_v<pattern<1, 4, 1>, sparse::shape_t<1, 4>, indexes>);
+static_assert(
+    std::is_constructible_v<pattern<4, 1, 1>, sparse::shape_t<4, 1>, indexes>);
+static_assert(not std::is_constructible_v<pattern<2, 2, 1>,
+                                          sparse::shape_t<2, 2>, indexes>);
+static_assert(not std::is_constructible_v<pattern<1, 1, 1>,
+                                          sparse::shape_t<1, 1>, indexes>);
 } // namespace
 } // namespace fcarouge::test

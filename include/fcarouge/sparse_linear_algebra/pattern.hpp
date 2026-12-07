@@ -43,6 +43,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <cstddef>
 #include <limits>
 #include <type_traits>
+#include <utility>
 
 namespace fcarouge {
 namespace sparse_linear_algebra::internal {
@@ -62,6 +63,16 @@ struct sorted_positions_t {
 
 //! @brief The tag of the construction of a pattern from sorted positions.
 inline constexpr sorted_positions_t sorted_positions{};
+
+//! @brief The index of a stored element of a vector, given at the construction
+//! of its pattern as a position of a single index: `{{0}, {2}}`.
+//!
+//! @details An aggregate, of a braced index, as a position is of a braced row
+//! and column.
+struct listed_index {
+  //! @brief The index of the element.
+  std::size_t value;
+};
 
 //! @brief The predicate of every position.
 inline constexpr auto every{[](std::size_t row, std::size_t column) -> bool {
@@ -233,6 +244,28 @@ struct pattern {
     }
   }
 
+  //! @brief The pattern of a row or column vector of the given indexes, in any
+  //! order: each index is a position of a single index, its column in a row,
+  //! its row in a column.
+  //!
+  //! @details Only for a vector, as the access by a single index is. An index
+  //! out of the vector, or a duplicate index, does not compile.
+  //!
+  //! @param dimensions The shape of the vector: one row or one column.
+  //! @param indexes The stored indexes, in any order.
+  //!
+  //! @tparam Size The count of the given indexes, a template parameter of its
+  //! own: an array of no index is not a type.
+  //!
+  //! @complexity Quadratic in the count of stored elements, linear when they
+  //! are given in order.
+  template <std::size_t Size>
+    requires(Size == Count and ((Rows == 1) != (Columns == 1)))
+  consteval pattern(
+      shape_t<Rows, Columns> dimensions,
+      const sparse_linear_algebra::internal::listed_index (&indexes)[Size])
+      : pattern{dimensions, indexes, std::make_index_sequence<Size>{}} {}
+
   //! @brief The pattern of positions already in strictly ascending row-major
   //! order.
   //!
@@ -323,6 +356,37 @@ struct pattern {
       -> bool {
     return index_of(row, column) != absent;
   }
+
+private:
+  //! @brief The pattern of the positions of the listed indexes of a vector:
+  //! the pattern of the positions listed in their stead.
+  //!
+  //! @param dimensions The shape of the vector: one row or one column.
+  //! @param indexes The stored indexes, in any order.
+  //! @param sequence The sequence of the indexes' order.
+  //!
+  //! @tparam Size The count of the given indexes.
+  //! @tparam Order The order of each index.
+  template <std::size_t Size, std::size_t... Order>
+  consteval pattern(
+      shape_t<Rows, Columns> dimensions,
+      const sparse_linear_algebra::internal::listed_index (&indexes)[Size],
+      [[maybe_unused]] std::index_sequence<Order...> sequence)
+      : pattern{dimensions, {as_position(indexes[Order])...}} {}
+
+  //! @brief The position of a listed index of a vector: its column in a row,
+  //! its row in a column.
+  //!
+  //! @param listed The listed index.
+  [[nodiscard]] static consteval auto
+  as_position(const sparse_linear_algebra::internal::listed_index &listed)
+      -> position {
+    if constexpr (Columns == 1) {
+      return {listed.value, 0};
+    } else {
+      return {0, listed.value};
+    }
+  }
 };
 
 //! @brief Whether two patterns, of any sizes, store the same positions of the
@@ -347,6 +411,12 @@ pattern(shape_t<Rows, Columns>) -> pattern<Rows, Columns, 0>;
 //! @brief Deduce the pattern of the given positions.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
 pattern(shape_t<Rows, Columns>, const position (&)[Count])
+    -> pattern<Rows, Columns, Count>;
+
+//! @brief Deduce the pattern of the given indexes of a vector.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+pattern(shape_t<Rows, Columns>,
+        const sparse_linear_algebra::internal::listed_index (&)[Count])
     -> pattern<Rows, Columns, Count>;
 
 //! @brief Deduce the pattern of the positions satisfying a predicate.
