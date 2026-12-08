@@ -7,6 +7,7 @@ var pattern_8hpp =
     [ "fcarouge::sparse::operator==", "namespacefcarouge_1_1sparse.xhtml#a3c6949c0273c292c8266ff66e9d8fb9b", null ],
     [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#a48ebf459a670160993e62b05114ca003", null ],
     [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#afc1d7be1e0472013a55c700cb2e2ad68", null ],
+    [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#a3da8bff4a4a0d524fd30beb205225fd3", null ],
     [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#a7c1dd6688b82140f954a455c3de8e9ec", null ],
     [ "fcarouge::sparse_linear_algebra::internal::position_out_of_range_or_duplicate", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ad0931c574cdfeef4a8bab784750ed93a", null ],
     [ "fcarouge::sparse::absent", "namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0", null ],

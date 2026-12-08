@@ -11,6 +11,7 @@ var index =
       [ "Class Sparse Matrix", "index.xhtml#class-sparse-matrix", [
         [ "Declaration", "index.xhtml#declaration", null ],
         [ "Template Parameters", "index.xhtml#template-parameters", null ],
+        [ "Vector Types", "index.xhtml#vector-types", null ],
         [ "Member Variables", "index.xhtml#member-variables", null ],
         [ "Member Functions", "index.xhtml#member-functions", null ]
       ] ],

@@ -6,6 +6,7 @@ var namespacefcarouge_1_1sparse =
     [ "operator==", "namespacefcarouge_1_1sparse.xhtml#a3c6949c0273c292c8266ff66e9d8fb9b", null ],
     [ "pattern", "namespacefcarouge_1_1sparse.xhtml#a48ebf459a670160993e62b05114ca003", null ],
     [ "pattern", "namespacefcarouge_1_1sparse.xhtml#afc1d7be1e0472013a55c700cb2e2ad68", null ],
+    [ "pattern", "namespacefcarouge_1_1sparse.xhtml#a3da8bff4a4a0d524fd30beb205225fd3", null ],
     [ "pattern", "namespacefcarouge_1_1sparse.xhtml#a7c1dd6688b82140f954a455c3de8e9ec", null ],
     [ "absent", "namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0", null ],
     [ "banded", "namespacefcarouge_1_1sparse.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212", null ],

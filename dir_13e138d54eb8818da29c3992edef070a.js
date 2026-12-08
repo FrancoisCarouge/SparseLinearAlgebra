@@ -31,5 +31,6 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "square_root", "dir_0346ca29b66e17e55fd1a5a0ce22d724.xhtml", "dir_0346ca29b66e17e55fd1a5a0ce22d724" ],
     [ "storage", "dir_8725bce45677786186d9828f11232b57.xhtml", "dir_8725bce45677786186d9828f11232b57" ],
     [ "subtraction", "dir_4f3678926883fd205cbee147b4936add.xhtml", "dir_4f3678926883fd205cbee147b4936add" ],
-    [ "transposed", "dir_1a6ddf7e0d22624ef70b722ca0f63316.xhtml", "dir_1a6ddf7e0d22624ef70b722ca0f63316" ]
+    [ "transposed", "dir_1a6ddf7e0d22624ef70b722ca0f63316.xhtml", "dir_1a6ddf7e0d22624ef70b722ca0f63316" ],
+    [ "vector", "dir_d5eda60f1b4ff282b2a41ea069590407.xhtml", "dir_d5eda60f1b4ff282b2a41ea069590407" ]
 ];

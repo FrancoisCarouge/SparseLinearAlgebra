@@ -92,6 +92,7 @@ var menudata={children:[
 {text:"c",url:"namespacemembers_type.xhtml#index_c"},
 {text:"d",url:"namespacemembers_type.xhtml#index_d"},
 {text:"e",url:"namespacemembers_type.xhtml#index_e"},
+{text:"i",url:"namespacemembers_type.xhtml#index_i"},
 {text:"m",url:"namespacemembers_type.xhtml#index_m"},
 {text:"p",url:"namespacemembers_type.xhtml#index_p"},
 {text:"q",url:"namespacemembers_type.xhtml#index_q"},

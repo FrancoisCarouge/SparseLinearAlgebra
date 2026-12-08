@@ -24,6 +24,8 @@ var hierarchy =
       [ "fcarouge::sparse_matrix< float, sparse::pattern_product< structure, structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< float, sparse::pattern_quotient< structure, structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< float, sparse::pattern_transpose< structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< Type, sparse_linear_algebra::internal::vector_pattern< 1, Size, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< Type, sparse_linear_algebra::internal::vector_pattern< Size, 1, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, sparse::diagonal< 2 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, column_pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, row_pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
@@ -43,6 +45,7 @@ var hierarchy =
       [ "fcarouge::sparse_matrix< double, dense< 3, 1 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, dense< 1, 3 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, dense< 1, 1 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< double, sparse::dense< 3, 1 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< Type, Pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ]
     ] ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::total", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml", null ]

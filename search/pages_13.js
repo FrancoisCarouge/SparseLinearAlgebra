@@ -9,5 +9,6 @@ var searchData=
   ['time_20traces_6',['Compile-Time Traces',['../time_trace.xhtml',1,'']]],
   ['to_20sparselinearalgebra_7',['Contributing to SparseLinearAlgebra',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml',1,'']]],
   ['traces_8',['Traces',['../time_trace.xhtml',1,'Compile-Time Traces'],['../call_trace.xhtml',1,'Run-Time Call Traces']]],
-  ['tradeoffs_9',['Selected Tradeoffs',['../index.xhtml#selected-tradeoffs',1,'']]]
+  ['tradeoffs_9',['Selected Tradeoffs',['../index.xhtml#selected-tradeoffs',1,'']]],
+  ['types_10',['Vector Types',['../index.xhtml#vector-types',1,'']]]
 ];

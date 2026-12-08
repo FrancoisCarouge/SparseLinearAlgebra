@@ -195,6 +195,16 @@ Template Parameters</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Pattern</span>  </td><td class="markdownTableBodyNone">The sparsity pattern of the matrix.  </td></tr>
 </table>
+<h3 class="doxsection"><a class="anchor" id="vector-types"></a>
+Vector Types</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Alias  </th><th class="markdownTableHeadNone">Definition  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">sparse_row_vector&lt;Type, Size, Indexes...&gt;</span>  </td><td class="markdownTableBodyNone">The matrix of one row storing the given indexes, in any order. Without an index, the zero vector. An index out of range or given twice does not compile.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">sparse_column_vector&lt;Type, Size, Indexes...&gt;</span>  </td><td class="markdownTableBodyNone">The matrix of one column storing the given indexes, in any order. Without an index, the zero vector. An index out of range or given twice does not compile.  </td></tr>
+</table>
 <h3 class="doxsection"><a class="anchor" id="member-variables"></a>
 Member Variables</h3>
 <table class="markdownTable">
@@ -225,17 +235,27 @@ Member Functions</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">(conversion constructor)</span>  </td><td class="markdownTableBodyNone">Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type <span class="tt">Type</span> holds every value of exactly.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">(explicit constructor)</span>  </td><td class="markdownTableBodyNone">Construct a row or column vector with a structural zero from every element, in order: each stored element a value <span class="tt">Type</span> holds exactly, each structural zero <span class="tt">0_o</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">operator=(value)</span>  </td><td class="markdownTableBodyNone">Assign the element of a stored singleton, a value <span class="tt">Type</span> holds exactly.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">explicit operator Type() const</span>  </td><td class="markdownTableBodyNone">Read the element of a singleton. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">at&lt;Row, Column&gt;()</span>  </td><td class="markdownTableBodyNone">Access the stored element at the compile-time position, by reference. Only for a stored element.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">at&lt;Row, Column&gt;() const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>] const</span>  </td><td class="markdownTableBodyNone">Read the element at the run-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>]</span>  </td><td class="markdownTableBodyNone">Access the element at the run-time position, by reference. Only without a structural zero.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;]</span>  </td><td class="markdownTableBodyNone">Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">operator[<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5" title="The entry points of the operations, each linked alone, named after their operation.">column</a>]</span>  </td><td class="markdownTableBodyNone">Access the element at the run-time position, by reference. Only without a structural zero.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;]</span>  </td><td class="markdownTableBodyNone">Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">operator[std::integral_constant&lt;std::size_t, Row&gt;, std::integral_constant&lt;std::size_t, Column&gt;] const</span>  </td><td class="markdownTableBodyNone">Read the element at the compile-time position, by constant value. A structural zero reads as <span class="tt">Type{}</span>. The generic read of a linear algebra library by compile-time position.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">at&lt;Index&gt;()</span>, <span class="tt">operator[index]</span>, <span class="tt">operator[std::integral_constant&lt;std::size_t, Index&gt;]</span>, and their <span class="tt">const</span>  </td><td class="markdownTableBodyNone">The accesses of a row or column vector by a single index, as those by a row and a column.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">at&lt;&gt;()</span>, <span class="tt">operator[]</span>, and their <span class="tt">const</span>  </td><td class="markdownTableBodyNone">The accesses of a singleton without an index, as those by a row and a column.  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="class-pattern"></a>
 Class Pattern</h2>
@@ -258,8 +278,8 @@ Declaration</h3>
 <div class="line">}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml">fcarouge::sparse</a></div><div class="ttdoc">Sparse linear algebra public namespace.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a48ebf459a670160993e62b05114ca003"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a48ebf459a670160993e62b05114ca003">fcarouge::sparse::pattern</a></div><div class="ttdeci">pattern(shape_t&lt; Rows, Columns &gt;) -&gt; pattern&lt; Rows, Columns, 0 &gt;</div><div class="ttdoc">Deduce the pattern without any stored position.</div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a60901167b3058282c44c4fe6d9c27da0"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0">fcarouge::sparse::absent</a></div><div class="ttdeci">constexpr std::size_t absent</div><div class="ttdoc">The index of a position a pattern does not store.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00130">pattern.hpp:130</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00127">pattern.hpp:127</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a60901167b3058282c44c4fe6d9c27da0"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0">fcarouge::sparse::absent</a></div><div class="ttdeci">constexpr std::size_t absent</div><div class="ttdoc">The index of a position a pattern does not store.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00141">pattern.hpp:141</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00138">pattern.hpp:138</a></div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="template-parameters-1"></a>
 Template Parameters</h3>
 <table class="markdownTable">
@@ -306,7 +326,7 @@ Member Functions</h3>
 </table>
 <h2 class="doxsection"><a class="anchor" id="patterns"></a>
 Patterns</h2>
-<p>A pattern is constructed at compile time from the shape of its matrix, <span class="tt">shape&lt;R, C&gt;</span>, and its stored positions, or a predicate selecting them. The count of stored elements is deduced, as are the counts of rows and columns: <span class="tt">pattern{shape&lt;2, 3&gt;, {{0, 2}, {1, 0}}}</span> is a <span class="tt">pattern&lt;2, 3, 2&gt;</span>.</p>
+<p>A pattern is constructed at compile time from the shape of its matrix, <span class="tt">shape&lt;R, C&gt;</span>, and its stored positions, or a predicate selecting them. A row or column vector also takes its stored indexes, each a position of a single index: <span class="tt">pattern{shape&lt;1, 4&gt;, {{0}, {2}}}</span> is <span class="tt">pattern{shape&lt;1, 4&gt;, {{0, 0}, {0, 2}}}</span>. The count of stored elements is deduced, as are the counts of rows and columns: <span class="tt">pattern{shape&lt;2, 3&gt;, {{0, 2}, {1, 0}}}</span> is a <span class="tt">pattern&lt;2, 3, 2&gt;</span>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Pattern  </th><th class="markdownTableHeadNone">Example  </th><th class="markdownTableHeadNone">Definition  </th></tr>
@@ -317,21 +337,23 @@ Patterns</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pattern{shape&lt;R, C&gt;, predicate}</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/generate.svg" alt="A 4 by 6 pattern of the positions whose row and column sum to a multiple of three." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The positions satisfying a stateless predicate of a row and a column.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">pattern{shape&lt;1, C&gt;, {{j}, ...}}</span>, <span class="tt">pattern{shape&lt;R, 1&gt;, {{i}, ...}}</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_indexed.svg" alt="A row vector pattern of size 6 of the listed indexes 0, 3, and 5." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The listed indexes of a row or column vector, in any order. A duplicate or out-of-range index does not compile, nor does an index of a matrix that is not a vector.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">dense&lt;R, C&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/dense.svg" alt="A dense 4 by 6 pattern: every position." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">Every position: a matrix without structural zeros.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">zero&lt;R, C&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/zero.svg" alt="A zero 4 by 6 pattern: no position." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">No position: the zero matrix.  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">banded&lt;R, C, L, U&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/banded.svg" alt="A 6 by 6 banded pattern of one sub-diagonal and two super-diagonals." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The <span class="tt">L</span> sub-diagonals, the main diagonal, and the <span class="tt">U</span> super-diagonals.  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">diagonal&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/diagonal.svg" alt="A 6 by 6 diagonal pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The main diagonal of a square matrix.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">tridiagonal&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/tridiagonal.svg" alt="A 6 by 6 tridiagonal pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The three central diagonals of a square matrix.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">lower_triangular&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/lower_triangular.svg" alt="A 6 by 6 lower triangular pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The main diagonal and below of a square matrix.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">tridiagonal&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/tridiagonal.svg" alt="A 6 by 6 tridiagonal pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The three central diagonals of a square matrix.  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">lower_triangular&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/lower_triangular.svg" alt="A 6 by 6 lower triangular pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The main diagonal and below of a square matrix.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">upper_triangular&lt;N&gt;</span>  </td><td class="markdownTableBodyNone"><img src="https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/upper_triangular.svg" alt="A 6 by 6 upper triangular pattern." style="pointer-events: none;" class="inline"/>  </td><td class="markdownTableBodyNone">The main diagonal and above of a square matrix.  </td></tr>
 </table>
-<p>The examples draw the stored positions filled and the structural zeros empty: the listed positions <span class="tt">{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}</span>, the predicate <span class="tt">(i + j) % 3 == 0</span>, and the band <span class="tt">banded&lt;6, 6, 1, 2&gt;</span>.</p>
+<p>The examples draw the stored positions filled and the structural zeros empty: the listed positions <span class="tt">{{0, 1}, {1, 4}, {2, 0}, {2, 3}, {3, 5}}</span>, the predicate <span class="tt">(i + j) % 3 == 0</span>, the indexes <span class="tt">{{0}, {3}, {5}}</span>, and the band <span class="tt">banded&lt;6, 6, 1, 2&gt;</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="pattern-algebra"></a>
 Pattern Algebra</h2>
 <p>The operations use these compile-time computations to find which positions of their result are stored. Each is a variable template of the <span class="tt"><a class="el" href="namespacefcarouge_1_1sparse.xhtml" title="Sparse linear algebra public namespace.">fcarouge::sparse</a></span> namespace, which you can also use directly, for example in a <span class="tt">static_assert</span>.</p>
@@ -366,7 +388,7 @@ Structural Zero Literal</h2>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
 <div class="line">[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00273">sparse_linear_algebra.hpp:273</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00465">sparse_linear_algebra.hpp:465</a></div></div>
 </div><!-- fragment --><p>The value of a structural zero in a construction from every row, so that the declaration reads as the matrix. A value at a structural zero, even <span class="tt">0.</span>, does not compile, nor does <span class="tt">0_o</span> at a stored element. The literal is a zero only, <span class="tt">0_o</span> or <span class="tt">0._o</span>: <span class="tt">1_o</span> does not compile.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_o;</div>
 <div class="line"> </div>
@@ -391,6 +413,7 @@ Element Access</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Conversion from a matrix of a narrower pattern  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, zero.  </td></tr>
 </table>
+<p>A row or column vector is also accessed by a single index, <span class="tt">at&lt;i&gt;()</span> and <span class="tt">operator[i]</span>, and constructed from every element, <span class="tt">{1., 0_o, 3.}</span>; a singleton is accessed without an index, <span class="tt">at&lt;&gt;()</span> and <span class="tt">operator[]</span>, and explicitly converts to its element. The same rules apply.</p>
 <p>The rejections of the writes and of the constructions are compile errors, which a <span class="tt">requires</span> expression detects. To ask whether a position can be written, use <span class="tt">decltype(value)::structure.stores(i, j)</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="operations"></a>
 Operations</h2>

@@ -127,6 +127,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:a90ba51a5f6c36cec3d655c9fabb9f8af" id="r_a90ba51a5f6c36cec3d655c9fabb9f8af"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a90ba51a5f6c36cec3d655c9fabb9f8af">empty_pattern</a> = std::remove_const_t&lt;decltype(<a class="el" href="#a5d03cf61866a8e74c53e56e13a7ee051">empty</a>)&gt;</td></tr>
+<tr class="memitem:a8366a846291b51916af718ef0b01988a" id="r_a8366a846291b51916af718ef0b01988a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a8366a846291b51916af718ef0b01988a">indexes</a> = const sparse_linear_algebra::internal::listed_index (&amp;)[1]</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -136,6 +137,9 @@ Variables</h2></td></tr>
 <tr class="memitem:a5d03cf61866a8e74c53e56e13a7ee051" id="r_a5d03cf61866a8e74c53e56e13a7ee051"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5d03cf61866a8e74c53e56e13a7ee051">empty</a> {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;2, 3&gt;}</td></tr>
 <tr class="memitem:a0a00e32e5d2be21e870201b34bbf69c7" id="r_a0a00e32e5d2be21e870201b34bbf69c7"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0a00e32e5d2be21e870201b34bbf69c7">is_even</a></td></tr>
 <tr class="memitem:aacf3b88864f2bf187e6c7b098405a5b2" id="r_aacf3b88864f2bf187e6c7b098405a5b2"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#aacf3b88864f2bf187e6c7b098405a5b2">checkerboard</a> {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;3, 3&gt;, <a class="el" href="#a0a00e32e5d2be21e870201b34bbf69c7">is_even</a>}</td></tr>
+<tr class="memitem:a4807dfd1adb834a3566822f65642b929" id="r_a4807dfd1adb834a3566822f65642b929"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4807dfd1adb834a3566822f65642b929">row_indexes</a> {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;1, 4&gt;, {{3}, {1}}}</td></tr>
+<tr class="memitem:a317f5cf48cdc55842d5157c76e32beaa" id="r_a317f5cf48cdc55842d5157c76e32beaa"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#a317f5cf48cdc55842d5157c76e32beaa">column_indexes</a> {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;4, 1&gt;, {{3}, {1}}}</td></tr>
+<tr class="memitem:acaef37857daf2ac0fe845d4b3120e48a" id="r_acaef37857daf2ac0fe845d4b3120e48a"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#acaef37857daf2ac0fe845d4b3120e48a">row_positions</a> {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;1, 4&gt;, {{0, 3}, {0, 1}}}</td></tr>
 <tr class="memitem:afc86d359c92e4aed11bb24af084e9a13" id="r_afc86d359c92e4aed11bb24af084e9a13"><td class="memTemplParams" colspan="2">template&lt;std::size_t Rows, std::size_t Columns&gt; </td></tr>
 <tr class="memitem:afc86d359c92e4aed11bb24af084e9a13 template"><td class="memItemLeft">constexpr shape_t&lt; Rows, Columns &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a></td></tr>
 <tr class="memdesc:afc86d359c92e4aed11bb24af084e9a13"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of rows and columns are deduced.  <br /></td></tr>
@@ -152,12 +156,29 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000102">Test</a></b></dt><dd>Verifies the generated and the listed patterns of the same positions are the same matrix type. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000103">Test</a></b></dt><dd>Verifies the class template arguments are deduced from the shape and the positions, or from the shape and the predicate. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000104">Test</a></b></dt><dd>Verifies a pattern of explicit arguments is constructed from a predicate selecting as many positions, and only then. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000105">Test</a></b></dt><dd>Verifies a pattern is only constructed from its shape: not from another shape, not by default, and not from its members, which would skip the order of its positions. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000099">Test</a></b></dt><dd>Verifies the generated and the listed patterns of the same positions are the same matrix type. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000100">Test</a></b></dt><dd>Verifies the class template arguments are deduced from the shape and the positions, or from the shape and the predicate. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000101">Test</a></b></dt><dd>Verifies a pattern of explicit arguments is constructed from a predicate selecting as many positions, and only then. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000102">Test</a></b></dt><dd>Verifies a pattern is only constructed from its shape: not from another shape, not by default, and not from its members, which would skip the order of its positions. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00129">129</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8366a846291b51916af718ef0b01988a" name="a8366a846291b51916af718ef0b01988a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8366a846291b51916af718ef0b01988a">&#9670;&#160;</a></span>indexes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using fcarouge::test::anonymous_namespace{construction.cpp}::indexes = const sparse_linear_algebra::internal::listed_index (&amp;)[1]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000104">Test</a></b></dt><dd>Verifies a single index only constructs a vector pattern: neither a matrix of two dimensions nor a singleton, whose positions take two. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00153">153</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
 </div>
 </div>
@@ -181,11 +202,11 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000094">Test</a></b></dt><dd>Verifies the positions are sorted in row-major order, whatever the order they are given in. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000096">Test</a></b></dt><dd>Verifies the pattern's shape and counts: its stored elements and its structural zeros. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000097">Test</a></b></dt><dd>Verifies a position's index is its row-major rank, and a structural zero has none. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000098">Test</a></b></dt><dd>Verifies a lookup past the last position, or out of the matrix, finds no element. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000099">Test</a></b></dt><dd>Verifies the order of the given positions does not change the type or the value: two equal patterns are the same matrix type. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000092">Test</a></b></dt><dd>Verifies the positions are sorted in row-major order, whatever the order they are given in. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000093">Test</a></b></dt><dd>Verifies the pattern's shape and counts: its stored elements and its structural zeros. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000094">Test</a></b></dt><dd>Verifies a position's index is its row-major rank, and a structural zero has none. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000095">Test</a></b></dt><dd>Verifies a lookup past the last position, or out of the matrix, finds no element. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000096">Test</a></b></dt><dd>Verifies the order of the given positions does not change the type or the value: two equal patterns are the same matrix type. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00079">79</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
@@ -212,6 +233,30 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00098">98</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a317f5cf48cdc55842d5157c76e32beaa" name="a317f5cf48cdc55842d5157c76e32beaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a317f5cf48cdc55842d5157c76e32beaa">&#9670;&#160;</a></span>column_indexes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> fcarouge::test::anonymous_namespace{construction.cpp}::column_indexes {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;4, 1&gt;, {{3}, {1}}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00141">141</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
 </div>
 </div>
@@ -258,7 +303,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000100">Test</a></b></dt><dd>Verifies an empty pattern stores nothing. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000097">Test</a></b></dt><dd>Verifies an empty pattern stores nothing. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00087">87</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
@@ -288,9 +333,58 @@ Variables</h2></td></tr>
 <div class="line">}}</div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000101">Test</a></b></dt><dd>Verifies a pattern generated from a predicate. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000098">Test</a></b></dt><dd>Verifies a pattern generated from a predicate. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00095">95</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4807dfd1adb834a3566822f65642b929" name="a4807dfd1adb834a3566822f65642b929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4807dfd1adb834a3566822f65642b929">&#9670;&#160;</a></span>row_indexes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> fcarouge::test::anonymous_namespace{construction.cpp}::row_indexes {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;1, 4&gt;, {{3}, {1}}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000103">Test</a></b></dt><dd>Verifies a vector pattern is constructed from its indexes, in any order, each a position of a single index: the column of a row vector, the row of a column vector. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00140">140</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acaef37857daf2ac0fe845d4b3120e48a" name="acaef37857daf2ac0fe845d4b3120e48a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaef37857daf2ac0fe845d4b3120e48a">&#9670;&#160;</a></span>row_positions</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> fcarouge::test::anonymous_namespace{construction.cpp}::row_positions {<a class="el" href="#afc86d359c92e4aed11bb24af084e9a13">shape</a>&lt;1, 4&gt;, {{0, 3}, {0, 1}}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00142">142</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
 </div>
 </div>
@@ -318,7 +412,7 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 
 <p>The shape of a matrix, the first argument of the construction of a pattern, from which its counts of rows and columns are deduced. </p>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00127">127</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00138">138</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -343,7 +437,7 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{<a class="code hl_variable" href="#afc86d359c92e4aed11bb24af084e9a13">shape&lt;3, 4&gt;</a>,</div>
 <div class="line">                                   {{2, 3}, {0, 1}, {1, 2}, {0, 0}}}</div>
-<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="#afc86d359c92e4aed11bb24af084e9a13">fcarouge::test::anonymous_namespace{construction.cpp}::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00127">pattern.hpp:127</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="#afc86d359c92e4aed11bb24af084e9a13">fcarouge::test::anonymous_namespace{construction.cpp}::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00138">pattern.hpp:138</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="construction_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="construction_8cpp_source.xhtml">construction.cpp</a>.</p>
 
