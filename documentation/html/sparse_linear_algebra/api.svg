@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1638" width="880" height="1638" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 840 1616" width="840" height="1616" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
   <title id="title">The public API of Sparse Linear Algebra</title>
   <desc id="description">The public API of the fcarouge namespace. The sparse_matrix class template stores the elements of its compile-time pattern, a sparse::pattern of strictly ascending row-major positions, constructed from a shape and positions or a predicate, or taken from the predefined patterns. The sparse_row_vector and sparse_column_vector aliases name the vectors storing given indexes. A row or column vector is also accessed by a single index, and a singleton without an index. The sparsity_pattern concept constrains the matrix. Free functions and operators operate on it, their result patterns computed by the pattern algebra variable templates. The _o literal marks a structural zero in a construction from rows, and a standard formatter specialization formats the matrix.</desc>
   <style>
@@ -15,7 +15,7 @@
     }
   </style>
 
-  <rect class="card" x="0.5" y="0.5" width="879" height="1619" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+  <rect class="card" x="20.5" y="10.5" width="839" height="1615" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
 
   <text class="muted" x="32" y="30" font-size="12" fill="#59636e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">namespace fcarouge</text>
   <rect class="layer" x="32" y="44" width="400" height="322" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
