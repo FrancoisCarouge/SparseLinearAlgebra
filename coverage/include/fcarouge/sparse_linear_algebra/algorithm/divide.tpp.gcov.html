@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-08 07:32:25</td>
+            <td class="headerValue">2026-12-09 08:05:46</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -535,46 +535,48 @@
 <span id="L454"><span class="lineNum">     454</span>                 :             : //! @complexity Linear in the count of stored elements of the operands and of</span>
 <span id="L455"><span class="lineNum">     455</span>                 :             : //! the result, and in the count of terms coupling the blocks, plus, for each</span>
 <span id="L456"><span class="lineNum">     456</span>                 :             : //! irreducible block, cubic in its count of unknowns and linear in the count</span>
-<span id="L457"><span class="lineNum">     457</span>                 :             : //! of rows of the quotient it reaches.</span>
-<span id="L458"><span class="lineNum">     458</span>                 :             : template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</span>
-<span id="L459"><span class="lineNum">     459</span>                 :             :   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and</span>
-<span id="L460"><span class="lineNum">     460</span>                 :             :            sparse::structural_rank&lt;Rhs&gt; == Rhs.rows)</span>
-<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">          92 : [[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
-<span id="L462"><span class="lineNum">     462</span>                 :             :                                        const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
-<span id="L463"><span class="lineNum">     463</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_quotient&lt;Lhs, Rhs&gt;&gt; {</span>
-<span id="L464"><span class="lineNum">     464</span>                 :<span class="tlaGNC">          92 :   return sparse_linear_algebra::internal::divide(</span></span>
-<span id="L465"><span class="lineNum">     465</span>                 :             :       lhs, rhs,</span>
-<span id="L466"><span class="lineNum">     466</span>                 :             :       std::make_index_sequence&lt;sparse_linear_algebra::internal::</span>
-<span id="L467"><span class="lineNum">     467</span>                 :<span class="tlaGNC">          92 :                                    division_constant_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
-<span id="L468"><span class="lineNum">     468</span>                 :             : }</span>
-<span id="L469"><span class="lineNum">     469</span>                 :             : </span>
-<span id="L470"><span class="lineNum">     470</span>                 :             : //! @brief Scaling by the inverse of a scalar divisor, of the same pattern.</span>
-<span id="L471"><span class="lineNum">     471</span>                 :             : //!</span>
-<span id="L472"><span class="lineNum">     472</span>                 :             : //! @details The divisor converts to the element type without a loss: a</span>
-<span id="L473"><span class="lineNum">     473</span>                 :             : //! scalar the element type would not hold exactly does not compile, for</span>
-<span id="L474"><span class="lineNum">     474</span>                 :             : //! example a `double` divisor of a `float` matrix.</span>
-<span id="L475"><span class="lineNum">     475</span>                 :             : //!</span>
-<span id="L476"><span class="lineNum">     476</span>                 :             : //! @note A zero divisor leaves every structural zero an exact zero: see the</span>
-<span id="L477"><span class="lineNum">     477</span>                 :             : //! note on non-finite values.</span>
-<span id="L478"><span class="lineNum">     478</span>                 :             : //!</span>
-<span id="L479"><span class="lineNum">     479</span>                 :             : //! @complexity Linear in the count of stored elements.</span>
-<span id="L480"><span class="lineNum">     480</span>                 :             : template &lt;typename Type, sparsity_pattern auto Pattern, typename Scalar&gt;</span>
-<span id="L481"><span class="lineNum">     481</span>                 :             :   requires sparse_linear_algebra::internal::is_lossless&lt;Scalar, Type&gt;</span>
-<span id="L482"><span class="lineNum">     482</span>                 :<span class="tlaGNC">           7 : [[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</span></span>
-<span id="L483"><span class="lineNum">     483</span>                 :             :                                        const Scalar &amp;rhs)</span>
-<span id="L484"><span class="lineNum">     484</span>                 :             :     -&gt; sparse_matrix&lt;Type, Pattern&gt; {</span>
-<span id="L485"><span class="lineNum">     485</span>                 :<span class="tlaGNC">           7 :   const Type divisor{static_cast&lt;Type&gt;(rhs)};</span></span>
-<span id="L486"><span class="lineNum">     486</span>                 :<span class="tlaGNC">           7 :   sparse_matrix&lt;Type, Pattern&gt; result{lhs};</span></span>
-<span id="L487"><span class="lineNum">     487</span>                 :             : </span>
-<span id="L488"><span class="lineNum">     488</span>         [<span class="tlaGBC" title="Branch 0 was taken 33 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">          40 :   for (Type &amp;element : result.values) {</span></span>
-<span id="L489"><span class="lineNum">     489</span>                 :<span class="tlaGNC">          33 :     element = element / divisor;</span></span>
-<span id="L490"><span class="lineNum">     490</span>                 :             :   }</span>
-<span id="L491"><span class="lineNum">     491</span>                 :             : </span>
-<span id="L492"><span class="lineNum">     492</span>                 :<span class="tlaGNC">           7 :   return result;</span></span>
-<span id="L493"><span class="lineNum">     493</span>                 :             : }</span>
-<span id="L494"><span class="lineNum">     494</span>                 :             : } // namespace fcarouge</span>
-<span id="L495"><span class="lineNum">     495</span>                 :             : </span>
-<span id="L496"><span class="lineNum">     496</span>                 :             : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP</span>
+<span id="L457"><span class="lineNum">     457</span>                 :             : //! of rows of the quotient it reaches. Space of the largest irreducible block,</span>
+<span id="L458"><span class="lineNum">     458</span>                 :             : //! its count of unknowns times the sum of its count of unknowns and of the</span>
+<span id="L459"><span class="lineNum">     459</span>                 :             : //! count of rows of the quotient it reaches.</span>
+<span id="L460"><span class="lineNum">     460</span>                 :             : template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</span>
+<span id="L461"><span class="lineNum">     461</span>                 :             :   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and</span>
+<span id="L462"><span class="lineNum">     462</span>                 :             :            sparse::structural_rank&lt;Rhs&gt; == Rhs.rows)</span>
+<span id="L463"><span class="lineNum">     463</span>                 :<span class="tlaGNC">          92 : [[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L464"><span class="lineNum">     464</span>                 :             :                                        const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
+<span id="L465"><span class="lineNum">     465</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_quotient&lt;Lhs, Rhs&gt;&gt; {</span>
+<span id="L466"><span class="lineNum">     466</span>                 :<span class="tlaGNC">          92 :   return sparse_linear_algebra::internal::divide(</span></span>
+<span id="L467"><span class="lineNum">     467</span>                 :             :       lhs, rhs,</span>
+<span id="L468"><span class="lineNum">     468</span>                 :             :       std::make_index_sequence&lt;sparse_linear_algebra::internal::</span>
+<span id="L469"><span class="lineNum">     469</span>                 :<span class="tlaGNC">          92 :                                    division_constant_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
+<span id="L470"><span class="lineNum">     470</span>                 :             : }</span>
+<span id="L471"><span class="lineNum">     471</span>                 :             : </span>
+<span id="L472"><span class="lineNum">     472</span>                 :             : //! @brief Scaling by the inverse of a scalar divisor, of the same pattern.</span>
+<span id="L473"><span class="lineNum">     473</span>                 :             : //!</span>
+<span id="L474"><span class="lineNum">     474</span>                 :             : //! @details The divisor converts to the element type without a loss: a</span>
+<span id="L475"><span class="lineNum">     475</span>                 :             : //! scalar the element type would not hold exactly does not compile, for</span>
+<span id="L476"><span class="lineNum">     476</span>                 :             : //! example a `double` divisor of a `float` matrix.</span>
+<span id="L477"><span class="lineNum">     477</span>                 :             : //!</span>
+<span id="L478"><span class="lineNum">     478</span>                 :             : //! @note A zero divisor leaves every structural zero an exact zero: see the</span>
+<span id="L479"><span class="lineNum">     479</span>                 :             : //! note on non-finite values.</span>
+<span id="L480"><span class="lineNum">     480</span>                 :             : //!</span>
+<span id="L481"><span class="lineNum">     481</span>                 :             : //! @complexity Linear in the count of stored elements. Constant space.</span>
+<span id="L482"><span class="lineNum">     482</span>                 :             : template &lt;typename Type, sparsity_pattern auto Pattern, typename Scalar&gt;</span>
+<span id="L483"><span class="lineNum">     483</span>                 :             :   requires sparse_linear_algebra::internal::is_lossless&lt;Scalar, Type&gt;</span>
+<span id="L484"><span class="lineNum">     484</span>                 :<span class="tlaGNC">           7 : [[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</span></span>
+<span id="L485"><span class="lineNum">     485</span>                 :             :                                        const Scalar &amp;rhs)</span>
+<span id="L486"><span class="lineNum">     486</span>                 :             :     -&gt; sparse_matrix&lt;Type, Pattern&gt; {</span>
+<span id="L487"><span class="lineNum">     487</span>                 :<span class="tlaGNC">           7 :   const Type divisor{static_cast&lt;Type&gt;(rhs)};</span></span>
+<span id="L488"><span class="lineNum">     488</span>                 :<span class="tlaGNC">           7 :   sparse_matrix&lt;Type, Pattern&gt; result{lhs};</span></span>
+<span id="L489"><span class="lineNum">     489</span>                 :             : </span>
+<span id="L490"><span class="lineNum">     490</span>         [<span class="tlaGBC" title="Branch 0 was taken 33 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">          40 :   for (Type &amp;element : result.values) {</span></span>
+<span id="L491"><span class="lineNum">     491</span>                 :<span class="tlaGNC">          33 :     element = element / divisor;</span></span>
+<span id="L492"><span class="lineNum">     492</span>                 :             :   }</span>
+<span id="L493"><span class="lineNum">     493</span>                 :             : </span>
+<span id="L494"><span class="lineNum">     494</span>                 :<span class="tlaGNC">           7 :   return result;</span></span>
+<span id="L495"><span class="lineNum">     495</span>                 :             : }</span>
+<span id="L496"><span class="lineNum">     496</span>                 :             : } // namespace fcarouge</span>
+<span id="L497"><span class="lineNum">     497</span>                 :             : </span>
+<span id="L498"><span class="lineNum">     498</span>                 :             : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP</span>
         </pre>
               </td>
             </tr>

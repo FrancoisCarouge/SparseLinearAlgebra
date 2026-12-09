@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-08 07:32:25</td>
+            <td class="headerValue">2026-12-09 08:05:46</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -197,20 +197,21 @@
 <span id="L127"><span class="lineNum">     127</span>              : //! @see std::linalg::dot</span>
 <span id="L128"><span class="lineNum">     128</span>              : //!</span>
 <span id="L129"><span class="lineNum">     129</span>              : //! @complexity Linear in the count of elements stored by both vectors.</span>
-<span id="L130"><span class="lineNum">     130</span>              : template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</span>
-<span id="L131"><span class="lineNum">     131</span>              :   requires((Lhs.rows == 1 or Lhs.columns == 1) and</span>
-<span id="L132"><span class="lineNum">     132</span>              :            (Rhs.rows == 1 or Rhs.columns == 1) and</span>
-<span id="L133"><span class="lineNum">     133</span>              :            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)</span>
-<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          15 : [[nodiscard]] constexpr auto dot(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
-<span id="L135"><span class="lineNum">     135</span>              :                                  const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs) -&gt; Type {</span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          15 :   return sparse_linear_algebra::internal::dot_product(</span></span>
-<span id="L137"><span class="lineNum">     137</span>              :       lhs, rhs,</span>
-<span id="L138"><span class="lineNum">     138</span>              :       std::make_index_sequence&lt;</span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          15 :           sparse_linear_algebra::internal::dot_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
-<span id="L140"><span class="lineNum">     140</span>              : }</span>
-<span id="L141"><span class="lineNum">     141</span>              : } // namespace fcarouge</span>
-<span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span>              : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP</span>
+<span id="L130"><span class="lineNum">     130</span>              : //! Constant space.</span>
+<span id="L131"><span class="lineNum">     131</span>              : template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</span>
+<span id="L132"><span class="lineNum">     132</span>              :   requires((Lhs.rows == 1 or Lhs.columns == 1) and</span>
+<span id="L133"><span class="lineNum">     133</span>              :            (Rhs.rows == 1 or Rhs.columns == 1) and</span>
+<span id="L134"><span class="lineNum">     134</span>              :            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)</span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          15 : [[nodiscard]] constexpr auto dot(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L136"><span class="lineNum">     136</span>              :                                  const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs) -&gt; Type {</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          15 :   return sparse_linear_algebra::internal::dot_product(</span></span>
+<span id="L138"><span class="lineNum">     138</span>              :       lhs, rhs,</span>
+<span id="L139"><span class="lineNum">     139</span>              :       std::make_index_sequence&lt;</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          15 :           sparse_linear_algebra::internal::dot_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
+<span id="L141"><span class="lineNum">     141</span>              : }</span>
+<span id="L142"><span class="lineNum">     142</span>              : } // namespace fcarouge</span>
+<span id="L143"><span class="lineNum">     143</span>              : </span>
+<span id="L144"><span class="lineNum">     144</span>              : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP</span>
         </pre>
               </td>
             </tr>
