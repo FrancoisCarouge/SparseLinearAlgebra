@@ -273,24 +273,24 @@ The rejections of the writes and of the constructions are compile errors, which 
 
 ### Operations
 
-The operations below are supported, each as a function or an operator of the `fcarouge` namespace, found by argument-dependent lookup on `sparse_matrix`. `K` is the count of stored elements, `R` and `C` the counts of rows and columns, and `T` the [`product_term_count`](#pattern-algebra). Each result pattern is computed at compile time. The algorithms mirror the names of the C++26 standard linear algebra library, `std::linalg`, and return their results by value.
+The operations below are supported, each as a function or an operator of the `fcarouge` namespace, found by argument-dependent lookup on `sparse_matrix`. Each result pattern is computed at compile time. The algorithms mirror the names of the C++26 standard linear algebra library, `std::linalg`, and return their results by value.
 
-| Operation | Result Pattern | Run-Time Complexity |
-| --- | --- | --- |
-| `+`, binary `-` | The union of the patterns, of the same shape. | `O(K)` of the result. |
-| Unary `-` | The same pattern. | `O(K)`. |
-| `*`, of matrices and vectors | The structural product of the patterns. | `O(K + T)` of the result. |
-| `*`, `/`, by a scalar `Type` holds exactly | The same pattern. | `O(K)`. |
-| `/`, of matrices, the quotient `x` of `x * rhs = lhs` | The structural quotient of the patterns, by a square denominator of full structural rank. | `O(K + T)` of the operands, the result, and the terms coupling the blocks of the denominator's block triangular form, plus `O(B³)` for each irreducible diagonal block of `B` unknowns, which is eliminated dense, with partial pivoting. A diagonal or a triangular denominator is a substitution. |
-| `==` | Not applicable. Compares every position of the same shape: a structural zero equals a stored zero. | `O(K)` of the union. |
-| `transposed` | The transposed pattern. Returns a matrix, not a view. | `O(K)`. |
-| `dot` | Not applicable. Returns an element. Vectors of the same size, of any orientation. | `O(K)`, of the elements stored by both vectors. |
-| `matrix_frob_norm` | Not applicable. Returns an element. Floating-point elements only. | `O(K)`. |
-| `matrix_one_norm` | Not applicable. Returns an element, the largest absolute column sum. | `O(K + C)`. |
-| `matrix_inf_norm` | Not applicable. Returns an element, the largest absolute row sum. | `O(K + R)`. |
-| Construction from every row | The pattern of the matrix. | `O(R * C)`. |
-| Read of an element at a run-time position | Not applicable. Returns an element. | `O(log K)`. `O(1)` without a structural zero. |
-| Access of an element at a compile-time position | Not applicable. Returns an element. | `O(1)`. |
+| Operation | Result Pattern |
+| --- | --- |
+| `+`, binary `-` | The union of the patterns, of the same shape. |
+| Unary `-` | The same pattern. |
+| `*`, of matrices and vectors | The structural product of the patterns. |
+| `*`, `/`, by a scalar `Type` holds exactly | The same pattern. |
+| `/`, of matrices, the quotient `x` of `x * rhs = lhs` | The structural quotient of the patterns, by a square denominator of full structural rank. |
+| `==` | Not applicable. Compares every position of the same shape: a structural zero equals a stored zero. |
+| `transposed` | The transposed pattern. Returns a matrix, not a view. |
+| `dot` | Not applicable. Returns an element. Vectors of the same size, of any orientation. |
+| `matrix_frob_norm` | Not applicable. Returns an element. Floating-point elements only. |
+| `matrix_one_norm` | Not applicable. Returns an element, the largest absolute column sum. |
+| `matrix_inf_norm` | Not applicable. Returns an element, the largest absolute row sum. |
+| Construction from every row | The pattern of the matrix. |
+| Read of an element at a run-time position | Not applicable. Returns an element. |
+| Access of an element at a compile-time position | Not applicable. Returns an element. |
 
 The following are not supported yet:
 
