@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief A constant velocity state prediction, with a triangular transition.
 //!
 //! @details The prediction of a one-dimension constant velocity state estimate

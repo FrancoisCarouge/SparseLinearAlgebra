@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_SPARSE_LINEAR_ALGEBRA_TPP
 
 //! @file
+//!
 //! @brief The member definitions of the compile-time sparsity pattern matrix.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"

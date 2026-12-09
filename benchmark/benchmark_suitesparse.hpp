@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_BENCHMARK_SUITESPARSE_HPP
 
 //! @file
+//!
 //! @brief The operands and products of SuiteSparse CHOLMOD in the sparse
 //! library comparison.
 

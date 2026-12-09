@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_BENCHMARK_MKL_HPP
 
 //! @file
+//!
 //! @brief The operands and products of oneMKL in the sparse library
 //! comparison.
 

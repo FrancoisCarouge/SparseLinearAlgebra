@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_HPP
 
 //! @file
+//!
 //! @brief The sparsity patterns: the positions of the stored elements of a
 //! matrix, their construction, and the named patterns.
 

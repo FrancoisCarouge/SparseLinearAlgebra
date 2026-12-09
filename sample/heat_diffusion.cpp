@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief The heat diffusion along a rod, by a tridiagonal stencil.
 //!
 //! @details An explicit time integration of the one-dimension heat equation

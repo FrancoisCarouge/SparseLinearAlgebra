@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_BENCHMARK_HPP
 
 //! @file
+//!
 //! @brief The common operands, verification, and results of the sparse library
 //! comparison.
 
