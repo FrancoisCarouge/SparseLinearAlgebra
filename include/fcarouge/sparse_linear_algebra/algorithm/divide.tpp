@@ -454,7 +454,9 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! @complexity Linear in the count of stored elements of the operands and of
 //! the result, and in the count of terms coupling the blocks, plus, for each
 //! irreducible block, cubic in its count of unknowns and linear in the count
-//! of rows of the quotient it reaches.
+//! of rows of the quotient it reaches. Space of the largest irreducible block,
+//! its count of unknowns times the sum of its count of unknowns and of the
+//! count of rows of the quotient it reaches.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)
@@ -476,7 +478,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @note A zero divisor leaves every structural zero an exact zero: see the
 //! note on non-finite values.
 //!
-//! @complexity Linear in the count of stored elements.
+//! @complexity Linear in the count of stored elements. Constant space.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,

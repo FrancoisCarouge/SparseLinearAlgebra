@@ -46,7 +46,8 @@ namespace fcarouge {
 //!
 //! @see std::linalg::matrix_inf_norm
 //!
-//! @complexity Linear in the count of stored elements and of rows.
+//! @complexity Linear in the count of stored elements and of rows. Constant
+//! space.
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
