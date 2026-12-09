@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_INTERNAL_UTILITY_HPP
 
 //! @file
+//!
 //! @brief The internal implementation details: the pattern computations the
 //! operations derive their results and their arithmetic terms with.
 

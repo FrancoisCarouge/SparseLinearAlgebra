@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> */
 
 //! @file
+//!
 //! @brief The plots of the sparse library comparison.
 
 #include "fcarouge/realtime.hpp"

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_BENCHMARK_SPARSE_LINEAR_ALGEBRA_HPP
 
 //! @file
+//!
 //! @brief The operands and products of the library in the sparse library
 //! comparison.
 

@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_INTERNAL_COMBINE_HPP
 
 //! @file
+//!
 //! @brief The element-wise combination of two matrices of the same shape.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"

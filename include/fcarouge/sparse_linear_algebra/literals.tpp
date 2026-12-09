@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP
 
 //! @file
+//!
 //! @brief The definitions of the literals.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"

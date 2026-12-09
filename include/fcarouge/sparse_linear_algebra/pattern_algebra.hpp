@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_ALGEBRA_HPP
 
 //! @file
+//!
 //! @brief The pattern algebra: the compile-time computations the operations
 //! derive the patterns of their results with.
 

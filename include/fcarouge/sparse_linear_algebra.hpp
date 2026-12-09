@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_HPP
 
 //! @file
+//!
 //! @brief Compile-time sparsity pattern linear algebra.
 //!
 //! @details The positions of the stored elements are part of the matrix type.

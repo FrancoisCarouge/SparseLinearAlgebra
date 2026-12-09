@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_BENCHMARK_EIGEN_HPP
 
 //! @file
+//!
 //! @brief The operands and products of Eigen in the sparse library comparison.
 
 #include "benchmark.hpp"

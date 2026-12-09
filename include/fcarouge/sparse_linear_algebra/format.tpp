@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORMAT_TPP
 
 //! @file
+//!
 //! @brief Formatting support for the sparse matrix.
 //!
 //! @note The standard `<format>` library is not part of the freestanding
