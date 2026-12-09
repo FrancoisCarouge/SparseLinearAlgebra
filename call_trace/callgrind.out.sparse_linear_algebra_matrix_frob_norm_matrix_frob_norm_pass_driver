@@ -1,7 +1,7 @@
 # callgrind format
 version: 1
 creator: callgrind-3.26.0
-pid: 4985
+pid: 6890
 cmd:  /home/runner/work/SparseLinearAlgebra/SparseLinearAlgebra/build/test/matrix_frob_norm/sparse_linear_algebra_matrix_frob_norm_matrix_frob_norm_pass_driver
 part: 1
 
@@ -98,7 +98,7 @@ fn=(542) 0x000000000495f630
 cob=(2)
 cfi=(160) ./string/../sysdeps/x86_64/multiarch/strrchr-avx2.S
 cfn=(544) __strrchr_avx2
-calls=1 0x1a7db0 53 
+calls=1 0x1a7f30 53 
 * 0 104
 
 fn=(696) 0x0000000004001e5c
@@ -198,7 +198,7 @@ calls=1 0x1060 0
 ob=(2)
 fl=(101) ./wcsmbs/../sysdeps/x86_64/multiarch/wcsncpy.c
 fn=(346) wcsncpy
-0xd1f40 31 1
+0xd2080 31 1
 fi=(187) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcs.h
 +4 +13 1
 +7 * 1
@@ -212,7 +212,7 @@ fe=(101)
 
 fl=(120) ./string/../sysdeps/x86_64/multiarch/strncase.c
 fn=(390) strncasecmp_l
-0xc5940 31 1
+0xc5a80 31 1
 fi=(116) ./string/../sysdeps/x86_64/multiarch/ifunc-strcasecmp.h
 +4 +10 1
 +7 * 1
@@ -228,7 +228,7 @@ fi=(116) ./string/../sysdeps/x86_64/multiarch/ifunc-strcasecmp.h
 fe=(120)
 
 fn=(452) strncasecmp
-0xc5900 31 1
+0xc5a40 31 1
 fi=(116)
 +4 +10 1
 +7 * 1
@@ -245,12 +245,12 @@ fe=(120)
 
 fl=(117) ./string/../sysdeps/x86_64/multiarch/strcpy.c
 fn=(384) strcspn
-0xc4e20 29 1
+0xc4f60 29 1
 +4 * 1
 +7 * 1
 
 fn=(406) strcpy
-0xc4de0 29 1
+0xc4f20 29 1
 fi=(119) ./string/../sysdeps/x86_64/multiarch/ifunc-strcpy.h
 +4 +13 1
 +7 * 1
@@ -267,7 +267,7 @@ fe=(117)
 
 fl=(186) ./posix/../sysdeps/unix/sysv/linux/_exit.c
 fn=(746) _Exit
-0xf92c0 27 1
+0xf9400 27 1
 +4 * 1
 +7 * 1
 jump=1 +6 +3 
@@ -275,7 +275,7 @@ jump=1 +6 +3
 
 fl=(132) ./debug/../sysdeps/x86_64/multiarch/memmove_chk.c
 fn=(428) __memmove_chk
-0x14cbc0 29 1
+0x14cd40 29 1
 fi=(99) ./debug/../sysdeps/x86_64/multiarch/ifunc-memmove.h
 +4 +27 1
 +7 * 1
@@ -304,7 +304,7 @@ fe=(132)
 
 fl=(130) ./wcsmbs/../sysdeps/x86_64/multiarch/wmemcmp.c
 fn=(424) wmemcmp
-0xe37b0 29 1
+0xe38f0 29 1
 fi=(131) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-memcmp.h
 +4 +11 1
 +7 * 1
@@ -321,7 +321,7 @@ fe=(130)
 
 fl=(149) ./resource/../sysdeps/unix/sysv/linux/getrlimit64.c
 fn=(494) getrlimit
-0x132d20 38 1
+0x132ea0 38 1
 +4 * 1
 +3 +1 1
 +2 * 1
@@ -334,7 +334,7 @@ fn=(494) getrlimit
 
 fl=(147) ./elf/./elf/libc_early_init.c
 fn=(490) __libc_early_init
-0x19f4e0 34 1
+0x19f660 34 1
 +4 * 1
 +1 * 1
 +3 * 1
@@ -359,7 +359,7 @@ fi=(150)
 +6 -9 1
 cfi=(149)
 cfn=(494)
-calls=1 0x132d20 +5 
+calls=1 0x132ea0 +5 
 * * 10
 +5 * 1
 +5 * 1
@@ -398,7 +398,7 @@ fi=(150)
 +7 +3 1
 cfi=(151) ./nptl/./nptl/pthread_mutex_conf.c
 cfn=(498) __pthread_tunables_init
-calls=1 0xaebe0 -1 
+calls=1 0xaed20 -1 
 * * 84
 fe=(147)
 +5 -9 1
@@ -415,12 +415,12 @@ calls=1 0x4be20 238
 +1 -1 1
 cfi=(154) ./malloc/./malloc/arena.c
 cfn=(504) __ptmalloc_init
-calls=1 0xbcd60 251 
+calls=1 0xbcea0 251 
 * * 857
 
 fl=(88) ./string/../sysdeps/x86_64/multiarch/strnlen.c
 fn=(312) strnlen
-0xc5aa0 31 2
+0xc5be0 31 2
 fi=(89) ./string/../sysdeps/x86_64/multiarch/ifunc-avx2.h
 +4 +14 2
 +7 * 2
@@ -437,7 +437,7 @@ fe=(88)
 
 fl=(177) ./nptl/./nptl/pthread_mutex_lock.c
 fn=(668) pthread_mutex_lock@@GLIBC_2.2.5
-0xaf5c0 71 1
+0xaf700 71 1
 +4 +3 1
 +3 +2 1
 +1 +2 1
@@ -479,12 +479,12 @@ jcnd=1/1 +52 -51
 +2 * 1
 +6 +1 1
 +7 * 1
-jump=1 0xaf609 +47 
+jump=1 0xaf749 +47 
 * * 
 
 fl=(122) ./string/../sysdeps/x86_64/multiarch/memcmp.c
 fn=(398) bcmp
-0xc13f0 29 1
+0xc1530 29 1
 fi=(123) ./string/../sysdeps/x86_64/multiarch/ifunc-memcmp.h
 +4 +11 1
 +7 * 1
@@ -501,7 +501,7 @@ fe=(122)
 
 fl=(181) ./posix/./posix/register-atfork.c
 fn=(684) __unregister_atfork
-0x121cc0 82 3
+0x121e40 82 3
 +4 * 3
 +1 * 3
 +3 +1 3
@@ -515,9 +515,9 @@ fi=(182) ./posix/../malloc/dynarray-skeleton.c
 fe=(181)
 +7 71 3
 +3 * 3
-jcnd=3/3 0x121df0 +38 
+jcnd=3/3 0x121f70 +38 
 * * 
-0x121df0 +38 3
+0x121f70 +38 3
 +2 * 3
 +6 * 3
 +3 * 3
@@ -557,7 +557,7 @@ calls=1 +18 -57
 
 fl=(113) ./wcsmbs/../sysdeps/x86_64/multiarch/wmemchr.c
 fn=(374) wmemchr
-0xe3760 31 2
+0xe38a0 31 2
 fi=(114) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-evex.h
 +4 +11 2
 +7 * 2
@@ -574,7 +574,7 @@ fe=(113)
 
 fl=(135) ./string/../sysdeps/x86_64/multiarch/memchr.c
 fn=(440) memchr
-0xc13a0 29 1
+0xc14e0 29 1
 fi=(136) ./string/../sysdeps/x86_64/multiarch/ifunc-evex.h
 +4 +13 1
 +7 * 1
@@ -591,7 +591,7 @@ fe=(135)
 
 fl=(98) ./debug/../sysdeps/x86_64/multiarch/mempcpy_chk.c
 fn=(334) __mempcpy_chk
-0x14cc80 29 1
+0x14ce00 29 1
 fi=(99)
 +4 +27 1
 +7 * 1
@@ -620,7 +620,7 @@ fe=(98)
 
 fl=(121) ./string/../sysdeps/x86_64/multiarch/strchrnul.c
 fn=(394) strchrnul
-0xc30d0 31 1
+0xc3210 31 1
 fi=(89)
 +4 +14 1
 +7 * 1
@@ -637,7 +637,7 @@ fe=(121)
 
 fl=(151)
 fn=(498)
-0xaebe0 55 1
+0xaed20 55 1
 +4 * 1
 +1 +1 1
 +5 -1 1
@@ -680,7 +680,7 @@ calls=1 0x495f6f0 -60
 
 fl=(97) ./wcsmbs/../sysdeps/x86_64/multiarch/wcslen.c
 fn=(330) wcslen
-0xd1740 29 1
+0xd1880 29 1
 fi=(93) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wcslen.h
 +4 +16 1
 +7 * 1
@@ -832,7 +832,7 @@ jcnd=1/1 +68 +16
 
 fl=(100) ./debug/../sysdeps/x86_64/multiarch/memcpy_chk.c
 fn=(338) __memcpy_chk
-0x14cb00 29 1
+0x14cc80 29 1
 fi=(99)
 +4 +27 1
 +7 * 1
@@ -861,7 +861,7 @@ fe=(100)
 
 fl=(139) ./string/../sysdeps/x86_64/multiarch/mempcpy.c
 fn=(448) mempcpy
-0xc22f0 33 1
+0xc2430 33 1
 fi=(103) ./string/../sysdeps/x86_64/multiarch/ifunc-memmove.h
 +4 +23 1
 +7 * 1
@@ -942,7 +942,7 @@ jcnd=3/3 +47 -4
 +3 * 3
 cfi=(181)
 cfn=(684)
-calls=3 0x121cc0 -38 
+calls=3 0x121e40 -38 
 * * 54
 +5 +1 3
 +2 * 3
@@ -959,7 +959,7 @@ calls=3 0x121cc0 -38
 
 fl=(183) ./libio/./libio/genops.c
 fn=(736) _IO_cleanup
-0xa62e0 882 1
+0xa6420 882 1
 +4 * 1
 +1 * 1
 +3 * 1
@@ -972,7 +972,7 @@ fn=(736) _IO_cleanup
 +4 * 1
 +2 +1 1
 cfn=(738) _IO_flush_all
-calls=1 0xa5b70 713 
+calls=1 0xa5cb0 713 
 * * 204
 +5 -73 1
 +4 * 1
@@ -982,7 +982,7 @@ calls=1 0xa5b70 713
 +4 * 1
 cfi=(184) ./nptl/./nptl/libc-cleanup.c
 cfn=(740) __libc_cleanup_push_defer
-calls=1 0xa8720 24 
+calls=1 0xa8860 24 
 * * 13
 +5 +1 1
 +7 * 1
@@ -990,13 +990,13 @@ calls=1 0xa8720 24
 +7 * 1
 +2 * 1
 +3 * 1
-jcnd=1/1 0xa6600 * 
+jcnd=1/1 0xa6740 * 
 * * 
 fi=(185) ./libio/./libio/libioP.h
 +59 1037 1
 +7 * 1
 jfi=(183)
-jump=1 0xa6408 818 
+jump=1 0xa6548 818 
 * * 
 fe=(183)
 +20 832 3
@@ -1024,7 +1024,7 @@ jcnd=1/3 +16 +22
 +11 -43 3
 +4 * 3
 +3 * 3
-jcnd=1/3 0xa65a0 +47 
+jcnd=1/3 0xa66e0 +47 
 * * 
 +6 +4 3
 +7 +1 3
@@ -1036,7 +1036,7 @@ jcnd=1/3 0xa65a0 +47
 +4 * 3
 +2 * 3
 +3 * 3
-jcnd=3/3 0xa65f0 * 
+jcnd=3/3 0xa6730 * 
 * * 
 +43 +8 3
 +5 * 3
@@ -1045,17 +1045,17 @@ jcnd=3/3 +47 +2
 +47 +2 3
 +6 * 3
 +2 * 3
-jcnd=3/3 0xa6398 +3 
+jcnd=3/3 0xa64d8 +3 
 * * 
-0xa65a0 +32 1
+0xa66e0 +32 1
 +7 * 1
-jcnd=1/1 0xa6630 * 
+jcnd=1/1 0xa6770 * 
 * * 
 +29 +1 1
 +4 * 1
 cfi=(184)
 cfn=(742) __libc_cleanup_pop_restore
-calls=1 0xa8770 54 
+calls=1 0xa88b0 54 
 * * 10
 +5 +33 1
 +4 * 1
@@ -1071,7 +1071,7 @@ calls=1 0xa8770 54
 +1 -76 3
 +6 * 3
 +4 * 3
-jump=3 0xa6460 +8 
+jump=3 0xa65a0 +8 
 * * 
 +6 -8 1
 +7 +3 1
@@ -1079,7 +1079,7 @@ jump=3 0xa6460 +8
 +10 +3 1
 +3 * 1
 jfi=(185)
-jcnd=1/1 0xa637d 1037 
+jcnd=1/1 0xa64bd 1037 
 * * 
 +21 +47 1
 +6 * 1
@@ -1087,11 +1087,11 @@ jcnd=1/1 0xa637d 1037
 +6 * 1
 +11 * 1
 +10 * 1
-jump=1 0xa65c4 +1 
+jump=1 0xa6704 +1 
 * * 
 
 fn=(738)
-0xa5b70 713 1
+0xa5cb0 713 1
 +4 * 1
 +1 * 1
 +3 * 1
@@ -1109,7 +1109,7 @@ fn=(738)
 +4 * 1
 cfi=(184)
 cfn=(740)
-calls=1 0xa8720 24 
+calls=1 0xa8860 24 
 * * 13
 +5 +1 1
 +7 * 1
@@ -1117,14 +1117,14 @@ calls=1 0xa8720 24
 +7 * 1
 +2 * 1
 +3 * 1
-jcnd=1/1 0xa5e70 * 
+jcnd=1/1 0xa5fb0 * 
 * * 
 +59 -5 1
 fi=(185)
 +3 1037 1
 +7 * 1
 jfi=(183)
-jump=1 0xa5cc8 724 
+jump=1 0xa5e08 724 
 * * 
 fe=(183)
 +89 742 3
@@ -1144,7 +1144,7 @@ fe=(183)
 +11 -21 3
 +4 * 3
 +3 * 3
-jcnd=1/3 0xa5e10 +25 
+jcnd=1/3 0xa5f50 +25 
 * * 
 +6 +2 3
 +7 +1 3
@@ -1156,7 +1156,7 @@ jcnd=1/3 0xa5e10 +25
 +4 * 3
 +2 * 3
 +3 * 3
-jcnd=3/3 0xa5e60 * 
+jcnd=3/3 0xa5fa0 * 
 * * 
 +43 +2 3
 +7 * 3
@@ -1171,17 +1171,17 @@ jcnd=3/3 0xa5e60 *
 +4 * 3
 +4 * 3
 +6 * 3
-jump=3 0xa5c68 +7 
+jump=3 0xa5da8 +7 
 * * 
-0xa5e10 +12 1
+0xa5f50 +12 1
 +7 * 1
-jcnd=1/1 0xa5ea0 * 
+jcnd=1/1 0xa5fe0 * 
 * * 
 +29 +1 1
 +4 * 1
 cfi=(184)
 cfn=(742)
-calls=1 0xa8770 54 
+calls=1 0xa88b0 54 
 * * 10
 +5 +4 1
 +4 * 1
@@ -1197,7 +1197,7 @@ calls=1 0xa8770 54
 +1 -27 3
 +6 * 3
 +4 * 3
-jump=3 0xa5d20 +2 
+jump=3 0xa5e60 +2 
 * * 
 +6 -6 1
 +7 +3 1
@@ -1205,7 +1205,7 @@ jump=3 0xa5d20 +2
 +3 +5 1
 +10 +3 1
 +3 * 1
-jcnd=1/1 0xa5c05 -8 
+jcnd=1/1 0xa5d45 -8 
 * * 
 +18 +25 1
 +6 * 1
@@ -1213,7 +1213,7 @@ jcnd=1/1 0xa5c05 -8
 +6 * 1
 +11 * 1
 +10 * 1
-jump=1 0xa5e34 +1 
+jump=1 0xa5f74 +1 
 * * 
 
 fl=(153)
@@ -1241,7 +1241,7 @@ jcnd=1/1 +26 +37
 
 fl=(134) ./string/../sysdeps/x86_64/multiarch/memmove.c
 fn=(436) memmove
-0xc2230 29 1
+0xc2370 29 1
 fi=(103)
 +4 +27 1
 +7 * 1
@@ -1270,7 +1270,7 @@ fe=(134)
 
 fl=(178) ./nptl/./nptl/pthread_mutex_unlock.c
 fn=(670) pthread_mutex_unlock@@GLIBC_2.2.5
-0xb0f90 357 1
+0xb10d0 357 1
 +4 51 1
 +3 +1 1
 +2 * 1
@@ -1300,12 +1300,12 @@ jcnd=1/1 +90 +17
 +3 * 1
 +2 +3 1
 +4 * 1
-jcnd=1/1 0xb0fa8 -15 
+jcnd=1/1 0xb10e8 -15 
 * * 
 
 fl=(102) ./string/../sysdeps/x86_64/multiarch/memcmpeq.c
 fn=(348) memcpy@@GLIBC_2.14
-0xc1470 29 1
+0xc15b0 29 1
 fi=(103)
 +4 +27 1
 +7 * 1
@@ -1335,7 +1335,7 @@ fe=(102)
 
 fl=(109) ./string/../sysdeps/x86_64/multiarch/strrchr.c
 fn=(362) rindex
-0xc5af0 28 1
+0xc5c30 28 1
 fi=(89)
 +4 +17 1
 +7 * 1
@@ -1352,7 +1352,7 @@ fe=(109)
 
 fl=(133) ./string/../sysdeps/x86_64/multiarch/stpcpy.c
 fn=(432) stpcpy
-0xc2570 33 1
+0xc26b0 33 1
 fi=(119)
 +4 +9 1
 +7 * 1
@@ -1369,7 +1369,7 @@ fe=(133)
 
 fl=(115) ./string/../sysdeps/x86_64/multiarch/strncmp.c
 fn=(378) strncmp
-0xc59c0 67 1
+0xc5b00 67 1
 +4 -19 1
 +7 * 1
 +6 +1 1
@@ -1384,7 +1384,7 @@ fn=(378) strncmp
 
 fl=(124) ./wcsmbs/../sysdeps/x86_64/multiarch/wmemset.c
 fn=(402) wmemset
-0xe3820 31 2
+0xe3960 31 2
 fi=(125) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-wmemset.h
 +4 +9 2
 +7 * 2
@@ -1399,7 +1399,7 @@ fe=(124)
 
 fl=(159) ./misc/./misc/init-misc.c
 fn=(540) __init_misc
-0x13f190 30 1
+0x13f310 30 1
 +4 +1 1
 +3 * 1
 +2 * 1
@@ -1517,7 +1517,7 @@ jcnd=1/1 0x4a97f +1
 +3 * 1
 cfi=(186)
 cfn=(746)
-calls=1 0xf92c0 27 
+calls=1 0xf9400 27 
 * * 3
 +79 -29 1
 +4 +1 1
@@ -1554,7 +1554,7 @@ jump=1 0x4a76b +2
 +5 +88 1
 cfi=(183)
 cfn=(736)
-calls=1 0xa62e0 882 
+calls=1 0xa6420 882 
 * * 399
 +5 * 1
 jump=1 0x4a87e +2 
@@ -1574,7 +1574,7 @@ calls=1 0x4a710 45
 
 fl=(104) ./wcsmbs/../sysdeps/x86_64/multiarch/wcschr.c
 fn=(352) wcschr
-0xcf7b0 31 2
+0xcf8f0 31 2
 fi=(105) ./wcsmbs/../sysdeps/x86_64/multiarch/ifunc-avx2.h
 +4 +14 2
 +7 * 2
@@ -1608,7 +1608,7 @@ jcnd=1/1 +30 +1
 
 fl=(128) ./string/../sysdeps/x86_64/multiarch/strlen.c
 fn=(416) strlen
-0xc58c0 29 1
+0xc5a00 29 1
 fi=(89)
 +4 +16 1
 +7 * 1
@@ -1625,7 +1625,7 @@ fe=(128)
 
 fl=(91) ./string/../sysdeps/x86_64/multiarch/strcmp.c
 fn=(318) strcmp
-0xc3110 79 1
+0xc3250 79 1
 +4 -27 1
 +7 * 1
 +6 +1 1
@@ -1640,7 +1640,7 @@ fn=(318) strcmp
 
 fl=(126) ./string/../sysdeps/x86_64/multiarch/strcasecmp.c
 fn=(410) strcasecmp_l
-0xc2630 31 1
+0xc2770 31 1
 fi=(116)
 +4 +10 1
 +7 * 1
@@ -1657,7 +1657,7 @@ fe=(126)
 
 fl=(107) ./debug/../sysdeps/x86_64/multiarch/memset_chk.c
 fn=(358) __memset_chk
-0x14cd40 29 1
+0x14cec0 29 1
 fi=(108) ./debug/../sysdeps/x86_64/multiarch/ifunc-memset.h
 +4 +32 1
 +7 * 1
@@ -1728,7 +1728,7 @@ calls=1 0x4a9c0 +64
 
 fl=(110) ./wcsmbs/../sysdeps/x86_64/multiarch/wcscmp.c
 fn=(366) wcscmp
-0xcf810 30 1
+0xcf950 30 1
 fi=(105)
 +4 +15 1
 +7 * 1
@@ -1745,7 +1745,7 @@ fe=(110)
 
 fl=(94) ./string/../sysdeps/x86_64/multiarch/memrchr.c
 fn=(324) memset
-0xc23f0 29 2
+0xc2530 29 2
 fi=(95) ./string/../sysdeps/x86_64/multiarch/ifunc-memset.h
 +4 +32 2
 +7 * 2
@@ -1774,7 +1774,7 @@ fi=(96)
 fe=(94)
 
 fn=(342) memrchr
-0xc23b0 29 1
+0xc24f0 29 1
 fi=(89)
 +4 +16 1
 +7 * 1
@@ -1791,7 +1791,7 @@ fe=(94)
 
 fl=(92) ./wcsmbs/../sysdeps/x86_64/multiarch/wcsnlen.c
 fn=(320) wcsnlen
-0xd1f70 30 1
+0xd20b0 30 1
 fi=(93)
 +4 +15 1
 +7 * 1
@@ -1808,7 +1808,7 @@ fe=(92)
 
 fl=(118) ./string/../sysdeps/x86_64/multiarch/strcat.c
 fn=(386) strcat
-0xc3050 29 1
+0xc3190 29 1
 fi=(119)
 +4 +13 1
 +7 * 1
@@ -1933,7 +1933,7 @@ jcnd=1/2 -18 +2
 
 fl=(106) ./string/../sysdeps/x86_64/multiarch/strchr.c
 fn=(356) index
-0xc3090 65 1
+0xc31d0 65 1
 +4 -18 1
 +7 * 1
 +6 +1 1
@@ -1969,12 +1969,12 @@ fn=(538) _init_first
 +1 -1 1
 cfi=(159)
 cfn=(540)
-calls=1 0x13f190 -41 
+calls=1 0x13f310 -41 
 * * 132
 
 fl=(129) ./string/../sysdeps/x86_64/multiarch/strncpy.c
 fn=(420) strncpy
-0xc5a00 29 1
+0xc5b40 29 1
 fi=(112) ./string/../sysdeps/x86_64/multiarch/ifunc-strncpy.h
 +4 +10 1
 +7 * 1
@@ -1991,7 +1991,7 @@ fe=(129)
 
 fl=(127) ./wcsmbs/../sysdeps/x86_64/multiarch/wcscat.c
 fn=(414) wcscat
-0xcf780 31 1
+0xcf8c0 31 1
 fi=(187)
 +4 +13 1
 +7 * 1
@@ -2005,7 +2005,7 @@ fe=(127)
 
 fl=(90) ./string/../sysdeps/x86_64/multiarch/strpbrk.c
 fn=(316) strpbrk
-0xc5ae0 29 1
+0xc5c20 29 1
 +4 * 1
 +7 * 1
 
@@ -2021,7 +2021,7 @@ calls=1 0x47900 -1
 
 fl=(160)
 fn=(544)
-0x1a7db0 53 1
+0x1a7f30 53 1
 +4 +1 1
 +4 +1 1
 +2 +2 1
@@ -2034,9 +2034,9 @@ fn=(544)
 +4 +1 1
 +4 +1 1
 +2 +1 1
-jcnd=1/1 0x1a7e70 +84 
+jcnd=1/1 0x1a7ff0 +84 
 * * 
-0x1a7e70 +84 1
+0x1a7ff0 +84 1
 +3 +3 1
 +4 +1 1
 +5 +1 1
@@ -2067,9 +2067,9 @@ jcnd=1/1 0x1a7e70 +84
 +2 +4 1
 +5 +1 1
 +2 +1 1
-jcnd=1/1 0x1a7f60 +57 
+jcnd=1/1 0x1a80e0 +57 
 * * 
-0x1a7f60 +57 2
+0x1a80e0 +57 2
 +3 +1 2
 +4 +1 2
 +4 * 2
@@ -2139,7 +2139,7 @@ fn=(492)
 
 fl=(184)
 fn=(740)
-0xa8720 24 2
+0xa8860 24 2
 +4 +1 2
 +9 +2 2
 +9 * 2
@@ -2154,7 +2154,7 @@ fn=(740)
 +9 +1 2
 
 fn=(742)
-0xa8770 54 2
+0xa88b0 54 2
 +4 +1 2
 +9 +2 2
 +4 * 2
@@ -2169,13 +2169,13 @@ jcnd=2/2 +25 +11
 
 fl=(137) ./string/../sysdeps/x86_64/multiarch/strspn.c
 fn=(444) strspn
-0xc5cb0 29 1
+0xc5df0 29 1
 +4 * 1
 +7 * 1
 
 fl=(86) ./string/../sysdeps/x86/cacheinfo.c
 fn=(308) __x86_cacheinfo
-0xcd5b0 86 1
+0xcd6f0 86 1
 fi=(87) ./string/../sysdeps/x86/cacheinfo.h
 +4 -24 1
 +7 +3 1
@@ -2213,7 +2213,7 @@ fe=(86)
 
 fl=(111) ./string/../sysdeps/x86_64/multiarch/stpncpy.c
 fn=(370) stpncpy
-0xc25b0 31 1
+0xc26f0 31 1
 fi=(112)
 +4 +8 1
 +7 * 1
@@ -2229,7 +2229,7 @@ fi=(112)
 fe=(111)
 
 fn=(380) strcasecmp
-0xc25f0 31 1
+0xc2730 31 1
 fi=(116)
 +4 +10 1
 +7 * 1
@@ -2246,7 +2246,7 @@ fe=(111)
 
 fl=(154)
 fn=(504)
-0xbcd60 251 1
+0xbcea0 251 1
 +4 * 1
 fi=(190) ./malloc/../sysdeps/unix/sysv/linux/not-cancel.h
 +1 96 1
@@ -2279,9 +2279,9 @@ fi=(190)
 fi=(155) ./malloc/./malloc/malloc.c
 +2 2960 1
 +4 * 1
-jcnd=1/1 0xbd067 +14 
+jcnd=1/1 0xbd1a7 +14 
 * * 
-0xbce4b +14 1
+0xbcf8b +14 1
 +7 +2 1
 +7 * 1
 +2 -1 1
@@ -2478,13 +2478,13 @@ calls=1 0x495f6f0 0
 fi=(155)
 +1 2974 1
 +7 * 1
-jump=1 0xbce4b * 
+jump=1 0xbcf8b * 
 * * 
 fe=(154)
 
 fl=(138) ./wcsmbs/../sysdeps/x86_64/multiarch/wcpncpy.c
 fn=(446) wcpncpy
-0xcf260 31 1
+0xcf3a0 31 1
 fi=(187)
 +4 +13 1
 +7 * 1
@@ -5379,207 +5379,207 @@ calls=1 0x1d470 76
 cob=(2)
 cfi=(120)
 cfn=(452)
-calls=1 0xc5900 31 
+calls=1 0xc5a40 31 
 * * 12
 cob=(2)
 cfi=(139)
 cfn=(448)
-calls=1 0xc22f0 33 
+calls=1 0xc2430 33 
 * * 18
 cob=(2)
 cfi=(138)
 cfn=(446)
-calls=1 0xcf260 31 
+calls=1 0xcf3a0 31 
 * * 9
 cob=(2)
 cfi=(137)
 cfn=(444)
-calls=1 0xc5cb0 29 
+calls=1 0xc5df0 29 
 * * 3
 cob=(2)
 cfi=(135)
 cfn=(440)
-calls=1 0xc13a0 29 
+calls=1 0xc14e0 29 
 * * 12
 cob=(2)
 cfi=(134)
 cfn=(436)
-calls=1 0xc2230 29 
+calls=1 0xc2370 29 
 * * 18
 cob=(2)
 cfi=(133)
 cfn=(432)
-calls=1 0xc2570 33 
+calls=1 0xc26b0 33 
 * * 12
 cob=(2)
 cfi=(132)
 cfn=(428)
-calls=1 0x14cbc0 29 
+calls=1 0x14cd40 29 
 * * 18
 cob=(2)
 cfi=(130)
 cfn=(424)
-calls=1 0xe37b0 29 
+calls=1 0xe38f0 29 
 * * 12
 cob=(2)
 cfi=(129)
 cfn=(420)
-calls=1 0xc5a00 29 
+calls=1 0xc5b40 29 
 * * 12
 cob=(2)
 cfi=(128)
 cfn=(416)
-calls=1 0xc58c0 29 
+calls=1 0xc5a00 29 
 * * 12
 cob=(2)
 cfi=(127)
 cfn=(414)
-calls=1 0xcf780 31 
+calls=1 0xcf8c0 31 
 * * 9
 cob=(2)
 cfi=(126)
 cfn=(410)
-calls=1 0xc2630 31 
+calls=1 0xc2770 31 
 * * 12
 cob=(2)
 cfi=(117)
 cfn=(406)
-calls=1 0xc4de0 29 
+calls=1 0xc4f20 29 
 * * 12
 cob=(2)
 cfi=(124)
 cfn=(402)
-calls=2 0xe3820 31 
+calls=2 0xe3960 31 
 * * 20
 cob=(2)
 cfi=(122)
 cfn=(398)
-calls=1 0xc13f0 29 
+calls=1 0xc1530 29 
 * * 12
 cob=(2)
 cfi=(121)
 cfn=(394)
-calls=1 0xc30d0 31 
+calls=1 0xc3210 31 
 * * 12
 cob=(2)
 cfi=(120)
 cfn=(390)
-calls=1 0xc5940 31 
+calls=1 0xc5a80 31 
 * * 12
 cob=(2)
 cfi=(118)
 cfn=(386)
-calls=1 0xc3050 29 
+calls=1 0xc3190 29 
 * * 12
 cob=(2)
 cfi=(117)
 cfn=(384)
-calls=1 0xc4e20 29 
+calls=1 0xc4f60 29 
 * * 3
 cob=(2)
 cfi=(111)
 cfn=(380)
-calls=1 0xc25f0 31 
+calls=1 0xc2730 31 
 * * 12
 cob=(2)
 cfi=(115)
 cfn=(378)
-calls=1 0xc59c0 67 
+calls=1 0xc5b00 67 
 * * 12
 cob=(2)
 cfi=(113)
 cfn=(374)
-calls=2 0xe3760 31 
+calls=2 0xe38a0 31 
 * * 24
 cob=(2)
 cfi=(111)
 cfn=(370)
-calls=1 0xc25b0 31 
+calls=1 0xc26f0 31 
 * * 12
 cob=(2)
 cfi=(110)
 cfn=(366)
-calls=1 0xcf810 30 
+calls=1 0xcf950 30 
 * * 12
 cob=(2)
 cfi=(109)
 cfn=(362)
-calls=1 0xc5af0 28 
+calls=1 0xc5c30 28 
 * * 12
 cob=(2)
 cfi=(107)
 cfn=(358)
-calls=1 0x14cd40 29 
+calls=1 0x14cec0 29 
 * * 19
 cob=(2)
 cfi=(106)
 cfn=(356)
-calls=1 0xc3090 65 
+calls=1 0xc31d0 65 
 * * 12
 cob=(2)
 cfi=(104)
 cfn=(352)
-calls=2 0xcf7b0 31 
+calls=2 0xcf8f0 31 
 * * 24
 cob=(2)
 cfi=(102)
 cfn=(348)
-calls=1 0xc1470 29 
+calls=1 0xc15b0 29 
 * * 18
 cob=(2)
 cfi=(101)
 cfn=(346)
-calls=1 0xd1f40 31 
+calls=1 0xd2080 31 
 * * 9
 cob=(2)
 cfi=(94)
 cfn=(342)
-calls=1 0xc23b0 29 
+calls=1 0xc24f0 29 
 * * 12
 cob=(2)
 cfi=(100)
 cfn=(338)
-calls=1 0x14cb00 29 
+calls=1 0x14cc80 29 
 * * 18
 cob=(2)
 cfi=(98)
 cfn=(334)
-calls=1 0x14cc80 29 
+calls=1 0x14ce00 29 
 * * 18
 cob=(2)
 cfi=(97)
 cfn=(330)
-calls=1 0xd1740 29 
+calls=1 0xd1880 29 
 * * 12
 cob=(2)
 cfi=(94)
 cfn=(324)
-calls=1 0xc23f0 29 
+calls=1 0xc2530 29 
 * * 19
 cob=(2)
 cfi=(92)
 cfn=(320)
-calls=1 0xd1f70 30 
+calls=1 0xd20b0 30 
 * * 12
 cob=(2)
 cfi=(91)
 cfn=(318)
-calls=1 0xc3110 79 
+calls=1 0xc3250 79 
 * * 12
 cob=(2)
 cfi=(90)
 cfn=(316)
-calls=1 0xc5ae0 29 
+calls=1 0xc5c20 29 
 * * 3
 cob=(2)
 cfi=(88)
 cfn=(312)
-calls=2 0xc5aa0 31 
+calls=2 0xc5be0 31 
 * * 24
 cob=(2)
 cfi=(86)
 cfn=(308)
-calls=1 0xcd5b0 86 
+calls=1 0xcd6f0 86 
 * * 30
 fi=(5)
 +2 156 46
@@ -5646,7 +5646,7 @@ jcnd=14/14 0x11f46 *
 cob=(2)
 cfi=(94)
 cfn=(324)
-calls=1 0xc23f0 29 
+calls=1 0xc2530 29 
 * * 19
 +3 * 1
 +7 * 1
@@ -7054,7 +7054,7 @@ fn=(666)
 cob=(2)
 cfi=(177)
 cfn=(668)
-calls=1 0xaf5c0 +22 
+calls=1 0xaf700 +22 
 * * 38
 +6 +2 1
 +3 +3 1
@@ -7167,7 +7167,7 @@ calls=1 0x15d00 298
 cob=(2)
 cfi=(178)
 cfn=(670)
-calls=1 0xb0f90 357 
+calls=1 0xb10d0 357 
 * * 28
 +6 +5 1
 +3 * 1
@@ -13578,7 +13578,7 @@ calls=1 0xde50 +41
 cob=(2)
 cfi=(147)
 cfn=(490)
-calls=1 0x19f4e0 -6 
+calls=1 0x19f660 -6 
 * * 1039
 
 fl=(48)
