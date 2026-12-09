@@ -147,52 +147,52 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('standard__libr
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"></span> </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">For more information, please refer to &lt;https://unlicense.org&gt; */</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;cstdlib&gt;</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &lt;format&gt;</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &lt;version&gt;</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge_1_1benchmark.xhtml">fcarouge::benchmark</a> {</div>
-<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml">   43</a></span><span class="keyword">namespace </span>{</div>
-<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">   46</a></span><span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">standard_library</a>() -&gt; std::string {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#if defined(_LIBCPP_VERSION)</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="comment">// libc++ encodes its version as the major, minor, and patch versions of</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// two decimal digits each.</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> major_scale{10&#39;000};</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> minor_scale{100};</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libc++ {}.{}.{}&quot;</span>, _LIBCPP_VERSION / major_scale,</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                     _LIBCPP_VERSION % major_scale / minor_scale,</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                     _LIBCPP_VERSION % minor_scale);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#elif defined(_GLIBCXX_RELEASE)</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libstdc++ {} ({})&quot;</span>, _GLIBCXX_RELEASE, __GLIBCXX__);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#elif defined(_MSVC_STL_VERSION)</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;Microsoft STL {} ({})&quot;</span>, _MSVC_STL_VERSION,</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                     _MSVC_STL_UPDATE);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown standard library&quot;</span>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &lt;cstdlib&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &lt;format&gt;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#include &lt;version&gt;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge_1_1benchmark.xhtml">fcarouge::benchmark</a> {</div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml">   44</a></span><span class="keyword">namespace </span>{</div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">   47</a></span><span class="keyword">auto</span> <a class="code hl_function" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">standard_library</a>() -&gt; std::string {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#if defined(_LIBCPP_VERSION)</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// libc++ encodes its version as the major, minor, and patch versions of</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="comment">// two decimal digits each.</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> major_scale{10&#39;000};</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> minor_scale{100};</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libc++ {}.{}.{}&quot;</span>, _LIBCPP_VERSION / major_scale,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                     _LIBCPP_VERSION % major_scale / minor_scale,</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                     _LIBCPP_VERSION % minor_scale);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#elif defined(_GLIBCXX_RELEASE)</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libstdc++ {} ({})&quot;</span>, _GLIBCXX_RELEASE, __GLIBCXX__);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#elif defined(_MSVC_STL_VERSION)</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;Microsoft STL {} ({})&quot;</span>, _MSVC_STL_VERSION,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                     _MSVC_STL_UPDATE);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown standard library&quot;</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
 </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>} <span class="comment">// namespace</span></div>
 </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>} <span class="comment">// namespace fcarouge::benchmark</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
-<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="standard__library_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">   70</a></span><span class="keyword">auto</span> <a class="code hl_function" href="plot_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">main</a>() -&gt; <span class="keywordtype">int</span> {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  std::ofstream file{<span class="stringliteral">&quot;standard_library.txt&quot;</span>};</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  file &lt;&lt; fcarouge::benchmark::standard_library() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keywordflow">return</span> file.good() ? EXIT_SUCCESS : EXIT_FAILURE;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>} <span class="comment">// namespace fcarouge::benchmark</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="standard__library_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">   71</a></span><span class="keyword">auto</span> <a class="code hl_function" href="plot_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">main</a>() -&gt; <span class="keywordtype">int</span> {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  std::ofstream file{<span class="stringliteral">&quot;standard_library.txt&quot;</span>};</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  file &lt;&lt; fcarouge::benchmark::standard_library() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordflow">return</span> file.good() ? EXIT_SUCCESS : EXIT_FAILURE;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
 </div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03_xhtml_a6f9c368bf6c8386059146dd3045115f5"><div class="ttname"><a href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">fcarouge::benchmark::anonymous_namespace{standard_library.cpp}::standard_library</a></div><div class="ttdeci">auto standard_library() -&gt; std::string</div><div class="ttdoc">The name and version of the standard library implementation the program is built with.</div><div class="ttdef"><b>Definition</b> <a href="#l00046">standard_library.cpp:46</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml">fcarouge::benchmark</a></div><div class="ttdoc">Benchmark implementation.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00055">benchmark.hpp:55</a></div></div>
-<div class="ttc" id="aplot_8cpp_xhtml_a8216c1645620cdb2f629cde3ac02ffef"><div class="ttname"><a href="plot_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">main</a></div><div class="ttdeci">auto main() -&gt; int</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00249">plot.cpp:249</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03_xhtml_a6f9c368bf6c8386059146dd3045115f5"><div class="ttname"><a href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02standard__library_8cpp_03.xhtml#a6f9c368bf6c8386059146dd3045115f5">fcarouge::benchmark::anonymous_namespace{standard_library.cpp}::standard_library</a></div><div class="ttdeci">auto standard_library() -&gt; std::string</div><div class="ttdoc">The name and version of the standard library implementation the program is built with.</div><div class="ttdef"><b>Definition</b> <a href="#l00047">standard_library.cpp:47</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml">fcarouge::benchmark</a></div><div class="ttdoc">Benchmark implementation.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00056">benchmark.hpp:56</a></div></div>
+<div class="ttc" id="aplot_8cpp_xhtml_a8216c1645620cdb2f629cde3ac02ffef"><div class="ttname"><a href="plot_8cpp.xhtml#a8216c1645620cdb2f629cde3ac02ffef">main</a></div><div class="ttdeci">auto main() -&gt; int</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00250">plot.cpp:250</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

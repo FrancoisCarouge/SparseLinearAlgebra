@@ -140,30 +140,30 @@ Functions</h2></td></tr>
 
 <p>The name and version of the standard library implementation the program is built with. </p>
 
-<p class="definition">Definition at line <a class="el" href="standard__library_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="standard__library_8cpp_source.xhtml">standard_library.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   46</span>                                     {</div>
-<div class="line"><span class="lineno">   47</span><span class="preprocessor">#if defined(_LIBCPP_VERSION)</span></div>
-<div class="line"><span class="lineno">   48</span>  <span class="comment">// libc++ encodes its version as the major, minor, and patch versions of</span></div>
-<div class="line"><span class="lineno">   49</span>  <span class="comment">// two decimal digits each.</span></div>
-<div class="line"><span class="lineno">   50</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> major_scale{10&#39;000};</div>
-<div class="line"><span class="lineno">   51</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> minor_scale{100};</div>
-<div class="line"><span class="lineno">   52</span> </div>
-<div class="line"><span class="lineno">   53</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libc++ {}.{}.{}&quot;</span>, _LIBCPP_VERSION / major_scale,</div>
-<div class="line"><span class="lineno">   54</span>                     _LIBCPP_VERSION % major_scale / minor_scale,</div>
-<div class="line"><span class="lineno">   55</span>                     _LIBCPP_VERSION % minor_scale);</div>
-<div class="line"><span class="lineno">   56</span><span class="preprocessor">#elif defined(_GLIBCXX_RELEASE)</span></div>
-<div class="line"><span class="lineno">   57</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libstdc++ {} ({})&quot;</span>, _GLIBCXX_RELEASE, __GLIBCXX__);</div>
-<div class="line"><span class="lineno">   58</span><span class="preprocessor">#elif defined(_MSVC_STL_VERSION)</span></div>
-<div class="line"><span class="lineno">   59</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;Microsoft STL {} ({})&quot;</span>, _MSVC_STL_VERSION,</div>
-<div class="line"><span class="lineno">   60</span>                     _MSVC_STL_UPDATE);</div>
-<div class="line"><span class="lineno">   61</span><span class="preprocessor">#else</span></div>
-<div class="line"><span class="lineno">   62</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown standard library&quot;</span>;</div>
-<div class="line"><span class="lineno">   63</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">   64</span>}</div>
+<p class="definition">Definition at line <a class="el" href="standard__library_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="standard__library_8cpp_source.xhtml">standard_library.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   47</span>                                     {</div>
+<div class="line"><span class="lineno">   48</span><span class="preprocessor">#if defined(_LIBCPP_VERSION)</span></div>
+<div class="line"><span class="lineno">   49</span>  <span class="comment">// libc++ encodes its version as the major, minor, and patch versions of</span></div>
+<div class="line"><span class="lineno">   50</span>  <span class="comment">// two decimal digits each.</span></div>
+<div class="line"><span class="lineno">   51</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> major_scale{10&#39;000};</div>
+<div class="line"><span class="lineno">   52</span>  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> minor_scale{100};</div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libc++ {}.{}.{}&quot;</span>, _LIBCPP_VERSION / major_scale,</div>
+<div class="line"><span class="lineno">   55</span>                     _LIBCPP_VERSION % major_scale / minor_scale,</div>
+<div class="line"><span class="lineno">   56</span>                     _LIBCPP_VERSION % minor_scale);</div>
+<div class="line"><span class="lineno">   57</span><span class="preprocessor">#elif defined(_GLIBCXX_RELEASE)</span></div>
+<div class="line"><span class="lineno">   58</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;libstdc++ {} ({})&quot;</span>, _GLIBCXX_RELEASE, __GLIBCXX__);</div>
+<div class="line"><span class="lineno">   59</span><span class="preprocessor">#elif defined(_MSVC_STL_VERSION)</span></div>
+<div class="line"><span class="lineno">   60</span>  <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;Microsoft STL {} ({})&quot;</span>, _MSVC_STL_VERSION,</div>
+<div class="line"><span class="lineno">   61</span>                     _MSVC_STL_UPDATE);</div>
+<div class="line"><span class="lineno">   62</span><span class="preprocessor">#else</span></div>
+<div class="line"><span class="lineno">   63</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;Unknown standard library&quot;</span>;</div>
+<div class="line"><span class="lineno">   64</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   65</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="standard__library_8cpp_source.xhtml#l00046">standard_library()</a>.</p>
+<p class="reference">References <a class="el" href="standard__library_8cpp_source.xhtml#l00047">standard_library()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="standard__library_8cpp_source.xhtml#l00046">standard_library()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="standard__library_8cpp_source.xhtml#l00047">standard_library()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>

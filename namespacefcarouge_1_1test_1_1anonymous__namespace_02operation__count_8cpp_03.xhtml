@@ -188,8 +188,8 @@ template&lt;auto Pattern&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">sparse::shape&lt;3, 3&gt;</a>,</div>
 <div class="line">                                               {{0, 2}, {1, 1}, {2, 0}}}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00138">pattern.hpp:138</a></div></div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000117">Test</a></b></dt><dd>Verifies a division by a denominator of blocks of a single unknown, a diagonal or a permuted diagonal, only divides each stored element of the numerator once: no product, no sum, no pivot. </dd></dl>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00139">pattern.hpp:139</a></div></div>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000118">Test</a></b></dt><dd>Verifies a division by a denominator of blocks of a single unknown, a diagonal or a permuted diagonal, only divides each stored element of the numerator once: no product, no sum, no pivot. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="operation__count_8cpp_source.xhtml#l00240">240</a> of file <a class="el" href="operation__count_8cpp_source.xhtml">operation_count.cpp</a>.</p>
 
@@ -218,8 +218,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The main diagonal of a square matrix. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00448">448</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00477">477</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -242,7 +243,7 @@ template&lt;std::size_t Size&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000118">Test</a></b></dt><dd>Verifies a triangular substitution computes each unknown from those before it: the counts are of the expression of each element, which includes the expressions of the unknowns it is substituted with. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000119">Test</a></b></dt><dd>Verifies a triangular substitution computes each unknown from those before it: the counts are of the expression of each element, which includes the expressions of the unknowns it is substituted with. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="operation__count_8cpp_source.xhtml#l00259">259</a> of file <a class="el" href="operation__count_8cpp_source.xhtml">operation_count.cpp</a>.</p>
 
@@ -269,7 +270,7 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sparse::pattern</a>{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">sparse::shape&lt;3, 3&gt;</a>, {{0, 0}, {0, 1}, {0, 2}}}}</div>
-<div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00183">pattern.hpp:183</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00192">pattern.hpp:192</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="operation__count_8cpp_source.xhtml#l00165">165</a> of file <a class="el" href="operation__count_8cpp_source.xhtml">operation_count.cpp</a>.</p>
 
@@ -322,7 +323,7 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    <a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">sparse::shape&lt;4, 1&gt;</a>, {{0, 0}, {1, 0}, {3, 0}}}</div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000110">Test</a></b></dt><dd>Verifies a product computes exactly its elementary products, far fewer than the dense product's for the same shape. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000111">Test</a></b></dt><dd>Verifies a product computes exactly its elementary products, far fewer than the dense product's for the same shape. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000112">Test</a></b></dt><dd>Verifies the count scales with the stored elements, not the shape: a diagonal product is linear, where a dense product is cubic in the size. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000113">Test</a></b></dt><dd>Verifies a product adds each elementary product but the first of each result element, which starts it: no addition to a zero. </dd></dl>
 <dl class="test"><dt><b><a class="el" href="test.xhtml#_test000114">Test</a></b></dt><dd>Verifies a product of more elementary products than a product expands computes exactly the same operations: a multiplication per elementary product, and an addition per elementary product but the first of each result element. </dd></dl>
@@ -382,8 +383,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The three central diagonals of a square matrix. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00452">452</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00484">484</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -410,8 +412,9 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 </div><div class="memdoc">
 
 <p>No position is stored: the zero matrix. </p>
+<dl class="section user"><dt>Complexity</dt><dd>Constant time and space, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00436">436</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00459">459</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>

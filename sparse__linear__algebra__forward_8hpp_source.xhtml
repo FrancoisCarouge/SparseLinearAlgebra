@@ -150,41 +150,41 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sparse__linear
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORWARD_HPP</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#define FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORWARD_HPP</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge_1_1sparse.xhtml">fcarouge::sparse</a> {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">struct </span><a class="code hl_struct" href="structfcarouge_1_1sparse_1_1position.xhtml">position</a>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span> &lt;std::<span class="keywordtype">size_t</span> Rows, std::<span class="keywordtype">size_t</span> Columns, std::<span class="keywordtype">size_t</span> Count&gt;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">struct </span><a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <span class="comment">// namespace fcarouge::sparse</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge.xhtml">fcarouge</a> {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Type&gt;</div>
-<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="conceptfcarouge_1_1sparsity__pattern.xhtml">   57</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptfcarouge_1_1sparsity__pattern.xhtml">sparsity_pattern</a> = <span class="keyword">requires</span>(std::remove_cv_t&lt;Type&gt; *value) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  []&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt;(</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sparse::pattern&lt;Rows, Columns, Count&gt;</a> *) {}(value);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge_1_1sparse.xhtml">fcarouge::sparse</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">struct </span><a class="code hl_struct" href="structfcarouge_1_1sparse_1_1position.xhtml">position</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">template</span> &lt;std::<span class="keywordtype">size_t</span> Rows, std::<span class="keywordtype">size_t</span> Columns, std::<span class="keywordtype">size_t</span> Count&gt;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">struct </span><a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>} <span class="comment">// namespace fcarouge::sparse</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge.xhtml">fcarouge</a> {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Type&gt;</div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="conceptfcarouge_1_1sparsity__pattern.xhtml">   58</a></span><span class="keyword">concept </span><a class="code hl_concept" href="conceptfcarouge_1_1sparsity__pattern.xhtml">sparsity_pattern</a> = <span class="keyword">requires</span>(std::remove_cv_t&lt;Type&gt; *value) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  []&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt;(</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>      <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sparse::pattern&lt;Rows, Columns, Count&gt;</a> *) {}(value);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
 </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">// The sparsity pattern is constrained by a requires-clause rather than by a</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">// constrained placeholder, `sparsity_pattern auto Pattern`: MSVC does</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">// not match the out-of-class definitions of the members of a class template</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">// with a constrained placeholder template parameter to their declarations.</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Type, auto Pattern&gt;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1sparsity__pattern.xhtml">sparsity_pattern</a>&lt;<span class="keyword">decltype</span>(Pattern)&gt;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">class</span> <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>} <span class="comment">// namespace fcarouge</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORWARD_HPP</span></div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00079">sparse_linear_algebra.hpp:80</a></div></div>
-<div class="ttc" id="aconceptfcarouge_1_1sparsity__pattern_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1sparsity__pattern.xhtml">fcarouge::sparsity_pattern</a></div><div class="ttdoc">Concept of a compile-time sparsity pattern.</div><div class="ttdef"><b>Definition</b> <a href="#l00057">sparse_linear_algebra_forward.hpp:57</a></div></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">// The sparsity pattern is constrained by a requires-clause rather than by a</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">// constrained placeholder, `sparsity_pattern auto Pattern`: MSVC does</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">// not match the out-of-class definitions of the members of a class template</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">// with a constrained placeholder template parameter to their declarations.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Type, auto Pattern&gt;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keyword">requires</span> <a class="code hl_concept" href="conceptfcarouge_1_1sparsity__pattern.xhtml">sparsity_pattern</a>&lt;<span class="keyword">decltype</span>(Pattern)&gt;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">class</span> <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>} <span class="comment">// namespace fcarouge</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORWARD_HPP</span></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00080">sparse_linear_algebra.hpp:81</a></div></div>
+<div class="ttc" id="aconceptfcarouge_1_1sparsity__pattern_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1sparsity__pattern.xhtml">fcarouge::sparsity_pattern</a></div><div class="ttdoc">Concept of a compile-time sparsity pattern.</div><div class="ttdef"><b>Definition</b> <a href="#l00058">sparse_linear_algebra_forward.hpp:58</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml">fcarouge::sparse</a></div><div class="ttdoc">Sparse linear algebra public namespace.</div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00055">benchmark.hpp:55</a></div></div>
-<div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00183">pattern.hpp:183</a></div></div>
-<div class="ttc" id="astructfcarouge_1_1sparse_1_1position_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1position.xhtml">fcarouge::sparse::position</a></div><div class="ttdoc">The row and column of a stored element.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00144">pattern.hpp:144</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00056">benchmark.hpp:56</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00192">pattern.hpp:192</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1sparse_1_1position_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1position.xhtml">fcarouge::sparse::position</a></div><div class="ttdoc">The row and column of a stored element.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00145">pattern.hpp:145</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

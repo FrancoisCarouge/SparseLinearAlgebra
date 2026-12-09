@@ -184,7 +184,7 @@ Declaration</h3>
 <div class="line">  <span class="keyword">requires</span> sparsity_pattern&lt;<span class="keyword">decltype</span>(Pattern)&gt;</div>
 <div class="line"><span class="keyword">class</span> sparse_matrix;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00055">benchmark.hpp:55</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml"><div class="ttname"><a href="namespacefcarouge.xhtml">fcarouge</a></div><div class="ttdoc">Francois Carouge&#39;s projects namespace.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00056">benchmark.hpp:56</a></div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="template-parameters"></a>
 Template Parameters</h3>
 <table class="markdownTable">
@@ -278,8 +278,8 @@ Declaration</h3>
 <div class="line">}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml">fcarouge::sparse</a></div><div class="ttdoc">Sparse linear algebra public namespace.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a48ebf459a670160993e62b05114ca003"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a48ebf459a670160993e62b05114ca003">fcarouge::sparse::pattern</a></div><div class="ttdeci">pattern(shape_t&lt; Rows, Columns &gt;) -&gt; pattern&lt; Rows, Columns, 0 &gt;</div><div class="ttdoc">Deduce the pattern without any stored position.</div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a60901167b3058282c44c4fe6d9c27da0"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0">fcarouge::sparse::absent</a></div><div class="ttdeci">constexpr std::size_t absent</div><div class="ttdoc">The index of a position a pattern does not store.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00141">pattern.hpp:141</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00138">pattern.hpp:138</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a60901167b3058282c44c4fe6d9c27da0"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0">fcarouge::sparse::absent</a></div><div class="ttdeci">constexpr std::size_t absent</div><div class="ttdoc">The index of a position a pattern does not store.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00142">pattern.hpp:142</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00139">pattern.hpp:139</a></div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="template-parameters-1"></a>
 Template Parameters</h3>
 <table class="markdownTable">
@@ -388,7 +388,7 @@ Structural Zero Literal</h2>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
 <div class="line">[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00465">sparse_linear_algebra.hpp:465</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00476">sparse_linear_algebra.hpp:476</a></div></div>
 </div><!-- fragment --><p>The value of a structural zero in a construction from every row, so that the declaration reads as the matrix. A value at a structural zero, even <span class="tt">0.</span>, does not compile, nor does <span class="tt">0_o</span> at a stored element. The literal is a zero only, <span class="tt">0_o</span> or <span class="tt">0._o</span>: <span class="tt">1_o</span> does not compile.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_o;</div>
 <div class="line"> </div>
@@ -417,38 +417,38 @@ Element Access</h2>
 <p>The rejections of the writes and of the constructions are compile errors, which a <span class="tt">requires</span> expression detects. To ask whether a position can be written, use <span class="tt">decltype(value)::structure.stores(i, j)</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="operations"></a>
 Operations</h2>
-<p>The operations below are supported, each as a function or an operator of the <span class="tt"><a class="el" href="namespacefcarouge.xhtml" title="Francois Carouge&#39;s projects namespace.">fcarouge</a></span> namespace, found by argument-dependent lookup on <span class="tt">sparse_matrix</span>. <span class="tt">K</span> is the count of stored elements, <span class="tt">R</span> and <span class="tt">C</span> the counts of rows and columns, and <span class="tt">T</span> the <a class="el" href="#pattern-algebra" title="Pattern Algebra">`product_term_count`</a>. Each result pattern is computed at compile time. The algorithms mirror the names of the C++26 standard linear algebra library, <span class="tt">std::linalg</span>, and return their results by value.</p>
+<p>The operations below are supported, each as a function or an operator of the <span class="tt"><a class="el" href="namespacefcarouge.xhtml" title="Francois Carouge&#39;s projects namespace.">fcarouge</a></span> namespace, found by argument-dependent lookup on <span class="tt">sparse_matrix</span>. Each result pattern is computed at compile time. The algorithms mirror the names of the C++26 standard linear algebra library, <span class="tt">std::linalg</span>, and return their results by value.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Operation  </th><th class="markdownTableHeadNone">Result Pattern  </th><th class="markdownTableHeadNone">Run-Time Complexity  </th></tr>
+<th class="markdownTableHeadNone">Operation  </th><th class="markdownTableHeadNone">Result Pattern  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">+</span>, binary <span class="tt">-</span>  </td><td class="markdownTableBodyNone">The union of the patterns, of the same shape.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span> of the result.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">+</span>, binary <span class="tt">-</span>  </td><td class="markdownTableBodyNone">The union of the patterns, of the same shape.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Unary <span class="tt">-</span>  </td><td class="markdownTableBodyNone">The same pattern.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span>.  </td></tr>
+<td class="markdownTableBodyNone">Unary <span class="tt">-</span>  </td><td class="markdownTableBodyNone">The same pattern.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">*</span>, of matrices and vectors  </td><td class="markdownTableBodyNone">The structural product of the patterns.  </td><td class="markdownTableBodyNone"><span class="tt">O(K + T)</span> of the result.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">*</span>, of matrices and vectors  </td><td class="markdownTableBodyNone">The structural product of the patterns.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">*</span>, <span class="tt">/</span>, by a scalar <span class="tt">Type</span> holds exactly  </td><td class="markdownTableBodyNone">The same pattern.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">*</span>, <span class="tt">/</span>, by a scalar <span class="tt">Type</span> holds exactly  </td><td class="markdownTableBodyNone">The same pattern.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">/</span>, of matrices, the quotient <span class="tt">x</span> of <span class="tt">x * rhs = lhs</span>  </td><td class="markdownTableBodyNone">The structural quotient of the patterns, by a square denominator of full structural rank.  </td><td class="markdownTableBodyNone"><span class="tt">O(K + T)</span> of the operands, the result, and the terms coupling the blocks of the denominator's block triangular form, plus <span class="tt">O(B³)</span> for each irreducible diagonal block of <span class="tt">B</span> unknowns, which is eliminated dense, with partial pivoting. A diagonal or a triangular denominator is a substitution.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">/</span>, of matrices, the quotient <span class="tt">x</span> of <span class="tt">x * rhs = lhs</span>  </td><td class="markdownTableBodyNone">The structural quotient of the patterns, by a square denominator of full structural rank.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">==</span>  </td><td class="markdownTableBodyNone">Not applicable. Compares every position of the same shape: a structural zero equals a stored zero.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span> of the union.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">==</span>  </td><td class="markdownTableBodyNone">Not applicable. Compares every position of the same shape: a structural zero equals a stored zero.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a></span>  </td><td class="markdownTableBodyNone">The transposed pattern. Returns a matrix, not a view.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a></span>  </td><td class="markdownTableBodyNone">The transposed pattern. Returns a matrix, not a view.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481">dot</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element. Vectors of the same size, of any orientation.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span>, of the elements stored by both vectors.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481">dot</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element. Vectors of the same size, of any orientation.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#a3f8b3575d0605a187dfaf21a35ce4462">matrix_frob_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element. Floating-point elements only.  </td><td class="markdownTableBodyNone"><span class="tt">O(K)</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#a3f8b3575d0605a187dfaf21a35ce4462">matrix_frob_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element. Floating-point elements only.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#af4270a9e561a8416bf66b626d0464669">matrix_one_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element, the largest absolute column sum.  </td><td class="markdownTableBodyNone"><span class="tt">O(K + C)</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#af4270a9e561a8416bf66b626d0464669">matrix_one_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element, the largest absolute column sum.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#a20cd7e84c263fac83b4a053e81a37387">matrix_inf_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element, the largest absolute row sum.  </td><td class="markdownTableBodyNone"><span class="tt">O(K + R)</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="configuration_8cpp.xhtml#a20cd7e84c263fac83b4a053e81a37387">matrix_inf_norm</a></span>  </td><td class="markdownTableBodyNone">Not applicable. Returns an element, the largest absolute row sum.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Construction from every row  </td><td class="markdownTableBodyNone">The pattern of the matrix.  </td><td class="markdownTableBodyNone"><span class="tt">O(R * C)</span>.  </td></tr>
+<td class="markdownTableBodyNone">Construction from every row  </td><td class="markdownTableBodyNone">The pattern of the matrix.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Read of an element at a run-time position  </td><td class="markdownTableBodyNone">Not applicable. Returns an element.  </td><td class="markdownTableBodyNone"><span class="tt">O(log K)</span>. <span class="tt">O(1)</span> without a structural zero.  </td></tr>
+<td class="markdownTableBodyNone">Read of an element at a run-time position  </td><td class="markdownTableBodyNone">Not applicable. Returns an element.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Access of an element at a compile-time position  </td><td class="markdownTableBodyNone">Not applicable. Returns an element.  </td><td class="markdownTableBodyNone"><span class="tt">O(1)</span>.  </td></tr>
+<td class="markdownTableBodyNone">Access of an element at a compile-time position  </td><td class="markdownTableBodyNone">Not applicable. Returns an element.  </td></tr>
 </table>
 <p>The following are not supported yet:</p>
 <ul>

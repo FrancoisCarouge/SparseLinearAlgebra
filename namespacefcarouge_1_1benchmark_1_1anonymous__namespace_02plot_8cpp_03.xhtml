@@ -178,7 +178,7 @@ Variables</h2></td></tr>
 
 <p>A library's median elapsed times, by matrix order. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00142">142</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00143">143</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
 </div>
 </div>
@@ -200,20 +200,20 @@ Variables</h2></td></tr>
 
 <p>The given text in lower case. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00154">154</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  154</span>                                             {</div>
-<div class="line"><span class="lineno">  155</span>  std::string lowered;</div>
-<div class="line"><span class="lineno">  156</span>  std::ranges::transform(</div>
-<div class="line"><span class="lineno">  157</span>      text, std::back_inserter(lowered), [](<span class="keywordtype">char</span> character) -&gt; <span class="keywordtype">char</span> {</div>
-<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(</div>
-<div class="line"><span class="lineno">  159</span>            std::tolower(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(character)));</div>
-<div class="line"><span class="lineno">  160</span>      });</div>
-<div class="line"><span class="lineno">  161</span>  <span class="keywordflow">return</span> lowered;</div>
-<div class="line"><span class="lineno">  162</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00155">155</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  155</span>                                             {</div>
+<div class="line"><span class="lineno">  156</span>  std::string lowered;</div>
+<div class="line"><span class="lineno">  157</span>  std::ranges::transform(</div>
+<div class="line"><span class="lineno">  158</span>      text, std::back_inserter(lowered), [](<span class="keywordtype">char</span> character) -&gt; <span class="keywordtype">char</span> {</div>
+<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(</div>
+<div class="line"><span class="lineno">  160</span>            std::tolower(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(character)));</div>
+<div class="line"><span class="lineno">  161</span>      });</div>
+<div class="line"><span class="lineno">  162</span>  <span class="keywordflow">return</span> lowered;</div>
+<div class="line"><span class="lineno">  163</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00154">lower()</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00155">lower()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00154">lower()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00155">lower()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -250,61 +250,61 @@ Variables</h2></td></tr>
 
 <p>Plots the median elapsed time of each library by matrix order of the given operation, into the <span class="tt">&lt;<a class="el" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml" title="A measured operation: its results file and its plot are named after it.">operation</a>&gt;.png</span> file, under its generation stamp. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00205">205</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  205</span>                                                                {</div>
-<div class="line"><span class="lineno">  206</span>  <span class="keyword">const</span> <span class="keyword">auto</span> figure{matplot::figure(<span class="keyword">true</span>)};</div>
-<div class="line"><span class="lineno">  207</span>  figure-&gt;size(1200, 800);</div>
-<div class="line"><span class="lineno">  208</span>  <span class="keyword">const</span> <span class="keyword">auto</span> axes{figure-&gt;current_axes()};</div>
-<div class="line"><span class="lineno">  209</span>  axes-&gt;position(<a class="code hl_variable" href="#a79759df34571602e18fa9441dcbed750">position</a>);</div>
-<div class="line"><span class="lineno">  210</span>  axes-&gt;hold(<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">  211</span> </div>
-<div class="line"><span class="lineno">  212</span>  std::size_t pastel{0};</div>
-<div class="line"><span class="lineno">  213</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[title, points] : <a class="code hl_function" href="#a556ce45b74b8e03dfa7b7d2076ff813a">read</a>(measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">name</a>)) {</div>
-<div class="line"><span class="lineno">  214</span>    std::vector&lt;double&gt; orders;</div>
-<div class="line"><span class="lineno">  215</span>    std::vector&lt;double&gt; times;</div>
-<div class="line"><span class="lineno">  216</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[order, time] : points) {</div>
-<div class="line"><span class="lineno">  217</span>      orders.push_back(order);</div>
-<div class="line"><span class="lineno">  218</span>      times.push_back(time);</div>
-<div class="line"><span class="lineno">  219</span>    }</div>
-<div class="line"><span class="lineno">  220</span>    <span class="keyword">const</span> <span class="keyword">auto</span> line{axes-&gt;plot(orders, times, <span class="stringliteral">&quot;-&quot;</span>)};</div>
-<div class="line"><span class="lineno">  221</span>    <span class="keywordflow">if</span> (title == <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>) {</div>
-<div class="line"><span class="lineno">  222</span>      line-&gt;display_name(std::format(<span class="stringliteral">&quot;{{/:Bold {}}}&quot;</span>, title));</div>
-<div class="line"><span class="lineno">  223</span>      line-&gt;color(matplot::to_array(<a class="code hl_variable" href="#ad05949a83c328d7907b36e57309c8e37">green</a>));</div>
-<div class="line"><span class="lineno">  224</span>      line-&gt;line_width(<a class="code hl_variable" href="#ab02668f59121819a91f4ea97b7f93e05">library_width</a>);</div>
-<div class="line"><span class="lineno">  225</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  226</span>      line-&gt;display_name(title);</div>
-<div class="line"><span class="lineno">  227</span>      line-&gt;color(matplot::to_array(<a class="code hl_variable" href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">pastels</a>.at(pastel++ % <a class="code hl_variable" href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">pastels</a>.size())));</div>
-<div class="line"><span class="lineno">  228</span>      line-&gt;line_width(<a class="code hl_variable" href="#ad5d2e912c5c3378ae605022a37c27ac4">other_width</a>);</div>
-<div class="line"><span class="lineno">  229</span>    }</div>
-<div class="line"><span class="lineno">  230</span>  }</div>
-<div class="line"><span class="lineno">  231</span> </div>
-<div class="line"><span class="lineno">  232</span>  <span class="comment">// A gnuplot escape sequence, as Matplot++ quotes the title for gnuplot.</span></div>
-<div class="line"><span class="lineno">  233</span>  axes-&gt;title(std::format(<span class="stringliteral">&quot;{}\\n{}&quot;</span>, measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#adda54045830797d28b4fc97c17ad9b11">title</a>, generation));</div>
-<div class="line"><span class="lineno">  234</span>  axes-&gt;xlabel(<span class="stringliteral">&quot;Matrix Order N&quot;</span>);</div>
-<div class="line"><span class="lineno">  235</span>  axes-&gt;ylabel(<span class="stringliteral">&quot;Median Elapsed Time (ns)&quot;</span>);</div>
-<div class="line"><span class="lineno">  236</span>  matplot::legend(axes)-&gt;location(matplot::legend::general_alignment::topleft);</div>
-<div class="line"><span class="lineno">  237</span>  axes-&gt;grid(<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">  238</span>  axes-&gt;y_axis().scale(matplot::axis_type::axis_scale::log);</div>
-<div class="line"><span class="lineno">  239</span>  axes-&gt;ylim(<a class="code hl_variable" href="#a21bc2243f47f720a9c3c669b2e77469d">time_range</a>);</div>
-<div class="line"><span class="lineno">  240</span>  axes-&gt;xlim({<a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>.front(), <a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>.back()});</div>
-<div class="line"><span class="lineno">  241</span>  axes-&gt;xticks(<a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>);</div>
-<div class="line"><span class="lineno">  242</span>  figure-&gt;save(std::format(<span class="stringliteral">&quot;{}.png&quot;</span>, measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">name</a>));</div>
-<div class="line"><span class="lineno">  243</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a21bc2243f47f720a9c3c669b2e77469d"><div class="ttname"><a href="#a21bc2243f47f720a9c3c669b2e77469d">fcarouge::benchmark::anonymous_namespace{plot.cpp}::time_range</a></div><div class="ttdeci">constexpr std::array&lt; double, 2 &gt; time_range</div><div class="ttdoc">The fixed range of the elapsed time axis of every plot, in nanoseconds, so that the plots of differen...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00098">plot.cpp:98</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a556ce45b74b8e03dfa7b7d2076ff813a"><div class="ttname"><a href="#a556ce45b74b8e03dfa7b7d2076ff813a">fcarouge::benchmark::anonymous_namespace{plot.cpp}::read</a></div><div class="ttdeci">auto read(std::string_view name) -&gt; std::vector&lt; std::pair&lt; std::string, series &gt; &gt;</div><div class="ttdoc">The fastest median elapsed time of each library, by matrix order, read from the results of the given ...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00168">plot.cpp:168</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a79759df34571602e18fa9441dcbed750"><div class="ttname"><a href="#a79759df34571602e18fa9441dcbed750">fcarouge::benchmark::anonymous_namespace{plot.cpp}::position</a></div><div class="ttdeci">constexpr std::array&lt; float, 4 &gt; position</div><div class="ttdoc">The position of the axes in the figure, left, bottom, width, and height, lowered from Matplot++&#39;s def...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00103">plot.cpp:103</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a8c3eb6f03f4b1bd7138c0f5612a0a791"><div class="ttname"><a href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">fcarouge::benchmark::anonymous_namespace{plot.cpp}::pastels</a></div><div class="ttdeci">constexpr std::array pastels</div><div class="ttdoc">The pastel tones of the other libraries, in their legend order.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00085">plot.cpp:85</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a982ebca8b62ddb2c06d40e42c2054850"><div class="ttname"><a href="#a982ebca8b62ddb2c06d40e42c2054850">fcarouge::benchmark::anonymous_namespace{plot.cpp}::ticks</a></div><div class="ttdeci">const std::vector&lt; double &gt; ticks</div><div class="ttdoc">The matrix orders of the axis ticks.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00094">plot.cpp:94</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ab02668f59121819a91f4ea97b7f93e05"><div class="ttname"><a href="#ab02668f59121819a91f4ea97b7f93e05">fcarouge::benchmark::anonymous_namespace{plot.cpp}::library_width</a></div><div class="ttdeci">constexpr float library_width</div><div class="ttdoc">The line widths of the library and of the other libraries.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00089">plot.cpp:89</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ad05949a83c328d7907b36e57309c8e37"><div class="ttname"><a href="#ad05949a83c328d7907b36e57309c8e37">fcarouge::benchmark::anonymous_namespace{plot.cpp}::green</a></div><div class="ttdeci">constexpr std::string_view green</div><div class="ttdoc">The green of the library&#39;s diagrams.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00082">plot.cpp:82</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ad5d2e912c5c3378ae605022a37c27ac4"><div class="ttname"><a href="#ad5d2e912c5c3378ae605022a37c27ac4">fcarouge::benchmark::anonymous_namespace{plot.cpp}::other_width</a></div><div class="ttdeci">constexpr float other_width</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00090">plot.cpp:90</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_af5032ee854ece41b6245058b45941fc0"><div class="ttname"><a href="#af5032ee854ece41b6245058b45941fc0">fcarouge::benchmark::anonymous_namespace{plot.cpp}::library</a></div><div class="ttdeci">constexpr std::string_view library</div><div class="ttdoc">The title of the library&#39;s results.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00079">plot.cpp:79</a></div></div>
-<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml_a2a065e666f5469674401de90861f28aa"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::name</a></div><div class="ttdeci">std::string_view name</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00066">plot.cpp:66</a></div></div>
-<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml_adda54045830797d28b4fc97c17ad9b11"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#adda54045830797d28b4fc97c17ad9b11">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::title</a></div><div class="ttdeci">std::string_view title</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00067">plot.cpp:67</a></div></div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00206">206</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  206</span>                                                                {</div>
+<div class="line"><span class="lineno">  207</span>  <span class="keyword">const</span> <span class="keyword">auto</span> figure{matplot::figure(<span class="keyword">true</span>)};</div>
+<div class="line"><span class="lineno">  208</span>  figure-&gt;size(1200, 800);</div>
+<div class="line"><span class="lineno">  209</span>  <span class="keyword">const</span> <span class="keyword">auto</span> axes{figure-&gt;current_axes()};</div>
+<div class="line"><span class="lineno">  210</span>  axes-&gt;position(<a class="code hl_variable" href="#a79759df34571602e18fa9441dcbed750">position</a>);</div>
+<div class="line"><span class="lineno">  211</span>  axes-&gt;hold(<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">  212</span> </div>
+<div class="line"><span class="lineno">  213</span>  std::size_t pastel{0};</div>
+<div class="line"><span class="lineno">  214</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[title, points] : <a class="code hl_function" href="#a556ce45b74b8e03dfa7b7d2076ff813a">read</a>(measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">name</a>)) {</div>
+<div class="line"><span class="lineno">  215</span>    std::vector&lt;double&gt; orders;</div>
+<div class="line"><span class="lineno">  216</span>    std::vector&lt;double&gt; times;</div>
+<div class="line"><span class="lineno">  217</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[order, time] : points) {</div>
+<div class="line"><span class="lineno">  218</span>      orders.push_back(order);</div>
+<div class="line"><span class="lineno">  219</span>      times.push_back(time);</div>
+<div class="line"><span class="lineno">  220</span>    }</div>
+<div class="line"><span class="lineno">  221</span>    <span class="keyword">const</span> <span class="keyword">auto</span> line{axes-&gt;plot(orders, times, <span class="stringliteral">&quot;-&quot;</span>)};</div>
+<div class="line"><span class="lineno">  222</span>    <span class="keywordflow">if</span> (title == <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>) {</div>
+<div class="line"><span class="lineno">  223</span>      line-&gt;display_name(std::format(<span class="stringliteral">&quot;{{/:Bold {}}}&quot;</span>, title));</div>
+<div class="line"><span class="lineno">  224</span>      line-&gt;color(matplot::to_array(<a class="code hl_variable" href="#ad05949a83c328d7907b36e57309c8e37">green</a>));</div>
+<div class="line"><span class="lineno">  225</span>      line-&gt;line_width(<a class="code hl_variable" href="#ab02668f59121819a91f4ea97b7f93e05">library_width</a>);</div>
+<div class="line"><span class="lineno">  226</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  227</span>      line-&gt;display_name(title);</div>
+<div class="line"><span class="lineno">  228</span>      line-&gt;color(matplot::to_array(<a class="code hl_variable" href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">pastels</a>.at(pastel++ % <a class="code hl_variable" href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">pastels</a>.size())));</div>
+<div class="line"><span class="lineno">  229</span>      line-&gt;line_width(<a class="code hl_variable" href="#ad5d2e912c5c3378ae605022a37c27ac4">other_width</a>);</div>
+<div class="line"><span class="lineno">  230</span>    }</div>
+<div class="line"><span class="lineno">  231</span>  }</div>
+<div class="line"><span class="lineno">  232</span> </div>
+<div class="line"><span class="lineno">  233</span>  <span class="comment">// A gnuplot escape sequence, as Matplot++ quotes the title for gnuplot.</span></div>
+<div class="line"><span class="lineno">  234</span>  axes-&gt;title(std::format(<span class="stringliteral">&quot;{}\\n{}&quot;</span>, measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#adda54045830797d28b4fc97c17ad9b11">title</a>, generation));</div>
+<div class="line"><span class="lineno">  235</span>  axes-&gt;xlabel(<span class="stringliteral">&quot;Matrix Order N&quot;</span>);</div>
+<div class="line"><span class="lineno">  236</span>  axes-&gt;ylabel(<span class="stringliteral">&quot;Median Elapsed Time (ns)&quot;</span>);</div>
+<div class="line"><span class="lineno">  237</span>  matplot::legend(axes)-&gt;location(matplot::legend::general_alignment::topleft);</div>
+<div class="line"><span class="lineno">  238</span>  axes-&gt;grid(<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">  239</span>  axes-&gt;y_axis().scale(matplot::axis_type::axis_scale::log);</div>
+<div class="line"><span class="lineno">  240</span>  axes-&gt;ylim(<a class="code hl_variable" href="#a21bc2243f47f720a9c3c669b2e77469d">time_range</a>);</div>
+<div class="line"><span class="lineno">  241</span>  axes-&gt;xlim({<a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>.front(), <a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>.back()});</div>
+<div class="line"><span class="lineno">  242</span>  axes-&gt;xticks(<a class="code hl_variable" href="#a982ebca8b62ddb2c06d40e42c2054850">ticks</a>);</div>
+<div class="line"><span class="lineno">  243</span>  figure-&gt;save(std::format(<span class="stringliteral">&quot;{}.png&quot;</span>, measured.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">name</a>));</div>
+<div class="line"><span class="lineno">  244</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a21bc2243f47f720a9c3c669b2e77469d"><div class="ttname"><a href="#a21bc2243f47f720a9c3c669b2e77469d">fcarouge::benchmark::anonymous_namespace{plot.cpp}::time_range</a></div><div class="ttdeci">constexpr std::array&lt; double, 2 &gt; time_range</div><div class="ttdoc">The fixed range of the elapsed time axis of every plot, in nanoseconds, so that the plots of differen...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00099">plot.cpp:99</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a556ce45b74b8e03dfa7b7d2076ff813a"><div class="ttname"><a href="#a556ce45b74b8e03dfa7b7d2076ff813a">fcarouge::benchmark::anonymous_namespace{plot.cpp}::read</a></div><div class="ttdeci">auto read(std::string_view name) -&gt; std::vector&lt; std::pair&lt; std::string, series &gt; &gt;</div><div class="ttdoc">The fastest median elapsed time of each library, by matrix order, read from the results of the given ...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00169">plot.cpp:169</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a79759df34571602e18fa9441dcbed750"><div class="ttname"><a href="#a79759df34571602e18fa9441dcbed750">fcarouge::benchmark::anonymous_namespace{plot.cpp}::position</a></div><div class="ttdeci">constexpr std::array&lt; float, 4 &gt; position</div><div class="ttdoc">The position of the axes in the figure, left, bottom, width, and height, lowered from Matplot++&#39;s def...</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00104">plot.cpp:104</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a8c3eb6f03f4b1bd7138c0f5612a0a791"><div class="ttname"><a href="#a8c3eb6f03f4b1bd7138c0f5612a0a791">fcarouge::benchmark::anonymous_namespace{plot.cpp}::pastels</a></div><div class="ttdeci">constexpr std::array pastels</div><div class="ttdoc">The pastel tones of the other libraries, in their legend order.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00086">plot.cpp:86</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a982ebca8b62ddb2c06d40e42c2054850"><div class="ttname"><a href="#a982ebca8b62ddb2c06d40e42c2054850">fcarouge::benchmark::anonymous_namespace{plot.cpp}::ticks</a></div><div class="ttdeci">const std::vector&lt; double &gt; ticks</div><div class="ttdoc">The matrix orders of the axis ticks.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00095">plot.cpp:95</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ab02668f59121819a91f4ea97b7f93e05"><div class="ttname"><a href="#ab02668f59121819a91f4ea97b7f93e05">fcarouge::benchmark::anonymous_namespace{plot.cpp}::library_width</a></div><div class="ttdeci">constexpr float library_width</div><div class="ttdoc">The line widths of the library and of the other libraries.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00090">plot.cpp:90</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ad05949a83c328d7907b36e57309c8e37"><div class="ttname"><a href="#ad05949a83c328d7907b36e57309c8e37">fcarouge::benchmark::anonymous_namespace{plot.cpp}::green</a></div><div class="ttdeci">constexpr std::string_view green</div><div class="ttdoc">The green of the library&#39;s diagrams.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00083">plot.cpp:83</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_ad5d2e912c5c3378ae605022a37c27ac4"><div class="ttname"><a href="#ad5d2e912c5c3378ae605022a37c27ac4">fcarouge::benchmark::anonymous_namespace{plot.cpp}::other_width</a></div><div class="ttdeci">constexpr float other_width</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00091">plot.cpp:91</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_af5032ee854ece41b6245058b45941fc0"><div class="ttname"><a href="#af5032ee854ece41b6245058b45941fc0">fcarouge::benchmark::anonymous_namespace{plot.cpp}::library</a></div><div class="ttdeci">constexpr std::string_view library</div><div class="ttdoc">The title of the library&#39;s results.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00080">plot.cpp:80</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml_a2a065e666f5469674401de90861f28aa"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#a2a065e666f5469674401de90861f28aa">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::name</a></div><div class="ttdeci">std::string_view name</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00067">plot.cpp:67</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml_adda54045830797d28b4fc97c17ad9b11"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml#adda54045830797d28b4fc97c17ad9b11">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::title</a></div><div class="ttdeci">std::string_view title</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00068">plot.cpp:68</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00082">green</a>, <a class="el" href="plot_8cpp_source.xhtml#l00079">library</a>, <a class="el" href="plot_8cpp_source.xhtml#l00089">library_width</a>, <a class="el" href="plot_8cpp_source.xhtml#l00066">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::name</a>, <a class="el" href="plot_8cpp_source.xhtml#l00090">other_width</a>, <a class="el" href="plot_8cpp_source.xhtml#l00085">pastels</a>, <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00103">position</a>, <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00094">ticks</a>, <a class="el" href="plot_8cpp_source.xhtml#l00098">time_range</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00067">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::title</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00083">green</a>, <a class="el" href="plot_8cpp_source.xhtml#l00080">library</a>, <a class="el" href="plot_8cpp_source.xhtml#l00090">library_width</a>, <a class="el" href="plot_8cpp_source.xhtml#l00067">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::name</a>, <a class="el" href="plot_8cpp_source.xhtml#l00091">other_width</a>, <a class="el" href="plot_8cpp_source.xhtml#l00086">pastels</a>, <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00104">position</a>, <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00095">ticks</a>, <a class="el" href="plot_8cpp_source.xhtml#l00099">time_range</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00068">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation::title</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -337,48 +337,48 @@ Variables</h2></td></tr>
 
 <p>The fastest median elapsed time of each library, by matrix order, read from the results of the given operation, of every run, in legend order: the library first, then the other libraries in case-insensitive alphabetical order. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00168">168</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  169</span>                                             {</div>
-<div class="line"><span class="lineno">  170</span>  std::map&lt;std::string, std::map&lt;double, double&gt;&gt; libraries;</div>
-<div class="line"><span class="lineno">  171</span>  std::ifstream results{std::format(<span class="stringliteral">&quot;{}.txt&quot;</span>, name)};</div>
-<div class="line"><span class="lineno">  172</span>  std::string line;</div>
-<div class="line"><span class="lineno">  173</span>  <span class="keywordflow">while</span> (std::getline(results, line)) {</div>
-<div class="line"><span class="lineno">  174</span>    std::vector&lt;std::string&gt; fields;</div>
-<div class="line"><span class="lineno">  175</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> field : line | std::views::split(<span class="charliteral">&#39;|&#39;</span>)) {</div>
-<div class="line"><span class="lineno">  176</span>      <span class="keyword">const</span> <span class="keyword">auto</span> text{<a class="code hl_function" href="#aa0f507aeec3fe73ae7631cd64ee46b98">trim</a>(std::string_view{field.begin(), field.end()})};</div>
-<div class="line"><span class="lineno">  177</span>      <span class="keywordflow">if</span> (!text.empty()) {</div>
-<div class="line"><span class="lineno">  178</span>        fields.emplace_back(text);</div>
-<div class="line"><span class="lineno">  179</span>      }</div>
-<div class="line"><span class="lineno">  180</span>    }</div>
-<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">if</span> (fields.size() &lt; 3) {</div>
-<div class="line"><span class="lineno">  182</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  183</span>    }</div>
-<div class="line"><span class="lineno">  184</span>    <span class="keyword">const</span> <span class="keyword">auto</span> order{std::stod(fields[1].substr(0, fields[1].find(<span class="charliteral">&#39;x&#39;</span>)))};</div>
-<div class="line"><span class="lineno">  185</span>    <span class="keyword">const</span> <span class="keyword">auto</span> time{std::stod(fields[2])};</div>
-<div class="line"><span class="lineno">  186</span>    <span class="keyword">auto</span> &amp;fastest{libraries[fields[0]].try_emplace(order, time).first-&gt;second};</div>
-<div class="line"><span class="lineno">  187</span>    fastest = std::min(fastest, time);</div>
-<div class="line"><span class="lineno">  188</span>  }</div>
-<div class="line"><span class="lineno">  189</span> </div>
-<div class="line"><span class="lineno">  190</span>  std::vector&lt;std::pair&lt;std::string, series&gt;&gt; ordered;</div>
-<div class="line"><span class="lineno">  191</span>  ordered.reserve(libraries.size());</div>
-<div class="line"><span class="lineno">  192</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[title, times] : libraries) {</div>
-<div class="line"><span class="lineno">  193</span>    ordered.emplace_back(title, <a class="code hl_typedef" href="#a1d8265b316d684e700ea54a663395e01">series</a>{std::from_range, times});</div>
-<div class="line"><span class="lineno">  194</span>  }</div>
-<div class="line"><span class="lineno">  195</span>  std::ranges::sort(ordered, [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><span class="lineno">  196</span>    <span class="keywordflow">return</span> std::pair{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.first != <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>, <a class="code hl_function" href="#aa3d5e9a57dd0304f89c48c18553e1eaa">lower</a>(<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.first)} &lt;</div>
-<div class="line"><span class="lineno">  197</span>           std::pair{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.first != <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>, <a class="code hl_function" href="#aa3d5e9a57dd0304f89c48c18553e1eaa">lower</a>(<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.first)};</div>
-<div class="line"><span class="lineno">  198</span>  });</div>
-<div class="line"><span class="lineno">  199</span>  <span class="keywordflow">return</span> ordered;</div>
-<div class="line"><span class="lineno">  200</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a1d8265b316d684e700ea54a663395e01"><div class="ttname"><a href="#a1d8265b316d684e700ea54a663395e01">fcarouge::benchmark::anonymous_namespace{plot.cpp}::series</a></div><div class="ttdeci">std::vector&lt; std::pair&lt; double, double &gt; &gt; series</div><div class="ttdoc">A library&#39;s median elapsed times, by matrix order.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00142">plot.cpp:142</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_aa0f507aeec3fe73ae7631cd64ee46b98"><div class="ttname"><a href="#aa0f507aeec3fe73ae7631cd64ee46b98">fcarouge::benchmark::anonymous_namespace{plot.cpp}::trim</a></div><div class="ttdeci">auto trim(std::string_view text) -&gt; std::string_view</div><div class="ttdoc">The given text without its leading and trailing spaces.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00145">plot.cpp:145</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_aa3d5e9a57dd0304f89c48c18553e1eaa"><div class="ttname"><a href="#aa3d5e9a57dd0304f89c48c18553e1eaa">fcarouge::benchmark::anonymous_namespace{plot.cpp}::lower</a></div><div class="ttdeci">auto lower(std::string_view text) -&gt; std::string</div><div class="ttdoc">The given text in lower case.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00154">plot.cpp:154</a></div></div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00169">169</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>                                             {</div>
+<div class="line"><span class="lineno">  171</span>  std::map&lt;std::string, std::map&lt;double, double&gt;&gt; libraries;</div>
+<div class="line"><span class="lineno">  172</span>  std::ifstream results{std::format(<span class="stringliteral">&quot;{}.txt&quot;</span>, name)};</div>
+<div class="line"><span class="lineno">  173</span>  std::string line;</div>
+<div class="line"><span class="lineno">  174</span>  <span class="keywordflow">while</span> (std::getline(results, line)) {</div>
+<div class="line"><span class="lineno">  175</span>    std::vector&lt;std::string&gt; fields;</div>
+<div class="line"><span class="lineno">  176</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> field : line | std::views::split(<span class="charliteral">&#39;|&#39;</span>)) {</div>
+<div class="line"><span class="lineno">  177</span>      <span class="keyword">const</span> <span class="keyword">auto</span> text{<a class="code hl_function" href="#aa0f507aeec3fe73ae7631cd64ee46b98">trim</a>(std::string_view{field.begin(), field.end()})};</div>
+<div class="line"><span class="lineno">  178</span>      <span class="keywordflow">if</span> (!text.empty()) {</div>
+<div class="line"><span class="lineno">  179</span>        fields.emplace_back(text);</div>
+<div class="line"><span class="lineno">  180</span>      }</div>
+<div class="line"><span class="lineno">  181</span>    }</div>
+<div class="line"><span class="lineno">  182</span>    <span class="keywordflow">if</span> (fields.size() &lt; 3) {</div>
+<div class="line"><span class="lineno">  183</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  184</span>    }</div>
+<div class="line"><span class="lineno">  185</span>    <span class="keyword">const</span> <span class="keyword">auto</span> order{std::stod(fields[1].substr(0, fields[1].find(<span class="charliteral">&#39;x&#39;</span>)))};</div>
+<div class="line"><span class="lineno">  186</span>    <span class="keyword">const</span> <span class="keyword">auto</span> time{std::stod(fields[2])};</div>
+<div class="line"><span class="lineno">  187</span>    <span class="keyword">auto</span> &amp;fastest{libraries[fields[0]].try_emplace(order, time).first-&gt;second};</div>
+<div class="line"><span class="lineno">  188</span>    fastest = std::min(fastest, time);</div>
+<div class="line"><span class="lineno">  189</span>  }</div>
+<div class="line"><span class="lineno">  190</span> </div>
+<div class="line"><span class="lineno">  191</span>  std::vector&lt;std::pair&lt;std::string, series&gt;&gt; ordered;</div>
+<div class="line"><span class="lineno">  192</span>  ordered.reserve(libraries.size());</div>
+<div class="line"><span class="lineno">  193</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;[title, times] : libraries) {</div>
+<div class="line"><span class="lineno">  194</span>    ordered.emplace_back(title, <a class="code hl_typedef" href="#a1d8265b316d684e700ea54a663395e01">series</a>{std::from_range, times});</div>
+<div class="line"><span class="lineno">  195</span>  }</div>
+<div class="line"><span class="lineno">  196</span>  std::ranges::sort(ordered, [](<span class="keyword">const</span> <span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><span class="lineno">  197</span>    <span class="keywordflow">return</span> std::pair{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.first != <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>, <a class="code hl_function" href="#aa3d5e9a57dd0304f89c48c18553e1eaa">lower</a>(<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">lhs</a>.first)} &lt;</div>
+<div class="line"><span class="lineno">  198</span>           std::pair{<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.first != <a class="code hl_variable" href="#af5032ee854ece41b6245058b45941fc0">library</a>, <a class="code hl_function" href="#aa3d5e9a57dd0304f89c48c18553e1eaa">lower</a>(<a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">rhs</a>.first)};</div>
+<div class="line"><span class="lineno">  199</span>  });</div>
+<div class="line"><span class="lineno">  200</span>  <span class="keywordflow">return</span> ordered;</div>
+<div class="line"><span class="lineno">  201</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_a1d8265b316d684e700ea54a663395e01"><div class="ttname"><a href="#a1d8265b316d684e700ea54a663395e01">fcarouge::benchmark::anonymous_namespace{plot.cpp}::series</a></div><div class="ttdeci">std::vector&lt; std::pair&lt; double, double &gt; &gt; series</div><div class="ttdoc">A library&#39;s median elapsed times, by matrix order.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00143">plot.cpp:143</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_aa0f507aeec3fe73ae7631cd64ee46b98"><div class="ttname"><a href="#aa0f507aeec3fe73ae7631cd64ee46b98">fcarouge::benchmark::anonymous_namespace{plot.cpp}::trim</a></div><div class="ttdeci">auto trim(std::string_view text) -&gt; std::string_view</div><div class="ttdoc">The given text without its leading and trailing spaces.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00146">plot.cpp:146</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_xhtml_aa3d5e9a57dd0304f89c48c18553e1eaa"><div class="ttname"><a href="#aa3d5e9a57dd0304f89c48c18553e1eaa">fcarouge::benchmark::anonymous_namespace{plot.cpp}::lower</a></div><div class="ttdeci">auto lower(std::string_view text) -&gt; std::string</div><div class="ttdoc">The given text in lower case.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00155">plot.cpp:155</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_xhtml_a68042103167071e0e95c059e2229c9b2"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">fcarouge::test::anonymous_namespace{arithmetic.cpp}::lhs</a></div><div class="ttdeci">constexpr diagonal_matrix lhs</div><div class="ttdef"><b>Definition</b> <a href="arithmetic_8cpp_source.xhtml#l00047">arithmetic.cpp:47</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_xhtml_acb2fdba6f65558a067e7c56052141638"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#acb2fdba6f65558a067e7c56052141638">fcarouge::test::anonymous_namespace{arithmetic.cpp}::rhs</a></div><div class="ttdeci">constexpr tridiagonal_matrix rhs</div><div class="ttdef"><b>Definition</b> <a href="arithmetic_8cpp_source.xhtml#l00048">arithmetic.cpp:48</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00079">library</a>, <a class="el" href="plot_8cpp_source.xhtml#l00154">lower()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00145">trim()</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00080">library</a>, <a class="el" href="plot_8cpp_source.xhtml#l00155">lower()</a>, <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00146">trim()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -411,42 +411,42 @@ Variables</h2></td></tr>
 
 <p>The stamp of the plots: their generation time, the commit of the code configured, the compiler and its version, configured by CMake, the standard library implementation, read from the <span class="tt">standard_library.txt</span> file, and the system of the benchmarks, configured by CMake. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00109">109</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  109</span>                          {</div>
-<div class="line"><span class="lineno">  110</span>  std::ifstream file{<span class="stringliteral">&quot;standard_library.txt&quot;</span>};</div>
-<div class="line"><span class="lineno">  111</span>  std::string standard_library{<span class="stringliteral">&quot;Unknown standard library&quot;</span>};</div>
-<div class="line"><span class="lineno">  112</span>  std::getline(file, standard_library);</div>
-<div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span>  <span class="keyword">const</span> <span class="keyword">auto</span> text{std::format(</div>
-<div class="line"><span class="lineno">  115</span>      <span class="stringliteral">&quot;Generated {:%Y-%m-%d %H:%M:%S} UTC, commit {}\n{} {}, {}, {} {} {}&quot;</span>,</div>
-<div class="line"><span class="lineno">  116</span>      std::chrono::floor&lt;std::chrono::seconds&gt;(</div>
-<div class="line"><span class="lineno">  117</span>          std::chrono::system_clock::now()),</div>
-<div class="line"><span class="lineno">  118</span>      <span class="stringliteral">&quot;${COMMIT}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_CXX_COMPILER_ID}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_CXX_COMPILER_VERSION}&quot;</span>,</div>
-<div class="line"><span class="lineno">  119</span>      standard_library, <span class="stringliteral">&quot;${CMAKE_SYSTEM_NAME}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_SYSTEM_VERSION}&quot;</span>,</div>
-<div class="line"><span class="lineno">  120</span>      <span class="stringliteral">&quot;${CMAKE_SYSTEM_PROCESSOR}&quot;</span>)};</div>
-<div class="line"><span class="lineno">  121</span> </div>
-<div class="line"><span class="lineno">  122</span>  <span class="comment">// Matplot++ quotes the title for gnuplot, whose enhanced text mode reads</span></div>
-<div class="line"><span class="lineno">  123</span>  <span class="comment">// `_`, `^`, `@`, `&amp;`, `~`, `{`, and `}` as markup, such as the subscript of</span></div>
-<div class="line"><span class="lineno">  124</span>  <span class="comment">// the `x86_64` processor: each one is escaped, and a new line is a gnuplot</span></div>
-<div class="line"><span class="lineno">  125</span>  <span class="comment">// escape sequence.</span></div>
-<div class="line"><span class="lineno">  126</span>  std::string escaped;</div>
-<div class="line"><span class="lineno">  127</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">char</span> character : text) {</div>
-<div class="line"><span class="lineno">  128</span>    <span class="keywordflow">if</span> (character == <span class="charliteral">&#39;\n&#39;</span>) {</div>
-<div class="line"><span class="lineno">  129</span>      escaped += <span class="stringliteral">&quot;\\n&quot;</span>;</div>
-<div class="line"><span class="lineno">  130</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  131</span>      <span class="keywordflow">if</span> (std::string_view{<span class="stringliteral">&quot;_^@&amp;~{}&quot;</span>}.contains(character)) {</div>
-<div class="line"><span class="lineno">  132</span>        escaped += <span class="stringliteral">&quot;\\\\&quot;</span>;</div>
-<div class="line"><span class="lineno">  133</span>      }</div>
-<div class="line"><span class="lineno">  134</span>      escaped += character;</div>
-<div class="line"><span class="lineno">  135</span>    }</div>
-<div class="line"><span class="lineno">  136</span>  }</div>
-<div class="line"><span class="lineno">  137</span> </div>
-<div class="line"><span class="lineno">  138</span>  <span class="keywordflow">return</span> escaped;</div>
-<div class="line"><span class="lineno">  139</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00110">110</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  110</span>                          {</div>
+<div class="line"><span class="lineno">  111</span>  std::ifstream file{<span class="stringliteral">&quot;standard_library.txt&quot;</span>};</div>
+<div class="line"><span class="lineno">  112</span>  std::string standard_library{<span class="stringliteral">&quot;Unknown standard library&quot;</span>};</div>
+<div class="line"><span class="lineno">  113</span>  std::getline(file, standard_library);</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>  <span class="keyword">const</span> <span class="keyword">auto</span> text{std::format(</div>
+<div class="line"><span class="lineno">  116</span>      <span class="stringliteral">&quot;Generated {:%Y-%m-%d %H:%M:%S} UTC, commit {}\n{} {}, {}, {} {} {}&quot;</span>,</div>
+<div class="line"><span class="lineno">  117</span>      std::chrono::floor&lt;std::chrono::seconds&gt;(</div>
+<div class="line"><span class="lineno">  118</span>          std::chrono::system_clock::now()),</div>
+<div class="line"><span class="lineno">  119</span>      <span class="stringliteral">&quot;${COMMIT}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_CXX_COMPILER_ID}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_CXX_COMPILER_VERSION}&quot;</span>,</div>
+<div class="line"><span class="lineno">  120</span>      standard_library, <span class="stringliteral">&quot;${CMAKE_SYSTEM_NAME}&quot;</span>, <span class="stringliteral">&quot;${CMAKE_SYSTEM_VERSION}&quot;</span>,</div>
+<div class="line"><span class="lineno">  121</span>      <span class="stringliteral">&quot;${CMAKE_SYSTEM_PROCESSOR}&quot;</span>)};</div>
+<div class="line"><span class="lineno">  122</span> </div>
+<div class="line"><span class="lineno">  123</span>  <span class="comment">// Matplot++ quotes the title for gnuplot, whose enhanced text mode reads</span></div>
+<div class="line"><span class="lineno">  124</span>  <span class="comment">// `_`, `^`, `@`, `&amp;`, `~`, `{`, and `}` as markup, such as the subscript of</span></div>
+<div class="line"><span class="lineno">  125</span>  <span class="comment">// the `x86_64` processor: each one is escaped, and a new line is a gnuplot</span></div>
+<div class="line"><span class="lineno">  126</span>  <span class="comment">// escape sequence.</span></div>
+<div class="line"><span class="lineno">  127</span>  std::string escaped;</div>
+<div class="line"><span class="lineno">  128</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">char</span> character : text) {</div>
+<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">if</span> (character == <span class="charliteral">&#39;\n&#39;</span>) {</div>
+<div class="line"><span class="lineno">  130</span>      escaped += <span class="stringliteral">&quot;\\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  131</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  132</span>      <span class="keywordflow">if</span> (std::string_view{<span class="stringliteral">&quot;_^@&amp;~{}&quot;</span>}.contains(character)) {</div>
+<div class="line"><span class="lineno">  133</span>        escaped += <span class="stringliteral">&quot;\\\\&quot;</span>;</div>
+<div class="line"><span class="lineno">  134</span>      }</div>
+<div class="line"><span class="lineno">  135</span>      escaped += character;</div>
+<div class="line"><span class="lineno">  136</span>    }</div>
+<div class="line"><span class="lineno">  137</span>  }</div>
+<div class="line"><span class="lineno">  138</span> </div>
+<div class="line"><span class="lineno">  139</span>  <span class="keywordflow">return</span> escaped;</div>
+<div class="line"><span class="lineno">  140</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00109">stamp()</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00110">stamp()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00109">stamp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00110">stamp()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -479,18 +479,18 @@ Variables</h2></td></tr>
 
 <p>The given text without its leading and trailing spaces. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00145">145</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  145</span>                                                 {</div>
-<div class="line"><span class="lineno">  146</span>  <span class="keyword">const</span> <span class="keyword">auto</span> first{text.find_first_not_of(<span class="charliteral">&#39; &#39;</span>)};</div>
-<div class="line"><span class="lineno">  147</span>  <span class="keywordflow">if</span> (first == std::string_view::npos) {</div>
-<div class="line"><span class="lineno">  148</span>    <span class="keywordflow">return</span> {};</div>
-<div class="line"><span class="lineno">  149</span>  }</div>
-<div class="line"><span class="lineno">  150</span>  <span class="keywordflow">return</span> text.substr(first, text.find_last_not_of(<span class="charliteral">&#39; &#39;</span>) - first + 1);</div>
-<div class="line"><span class="lineno">  151</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00146">146</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  146</span>                                                 {</div>
+<div class="line"><span class="lineno">  147</span>  <span class="keyword">const</span> <span class="keyword">auto</span> first{text.find_first_not_of(<span class="charliteral">&#39; &#39;</span>)};</div>
+<div class="line"><span class="lineno">  148</span>  <span class="keywordflow">if</span> (first == std::string_view::npos) {</div>
+<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">return</span> {};</div>
+<div class="line"><span class="lineno">  150</span>  }</div>
+<div class="line"><span class="lineno">  151</span>  <span class="keywordflow">return</span> text.substr(first, text.find_last_not_of(<span class="charliteral">&#39; &#39;</span>) - first + 1);</div>
+<div class="line"><span class="lineno">  152</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00145">trim()</a>.</p>
+<p class="reference">References <a class="el" href="plot_8cpp_source.xhtml#l00146">trim()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00145">trim()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00146">trim()</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -529,9 +529,9 @@ Variables</h2></td></tr>
 
 <p>The green of the library's diagrams. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00082">82</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00083">83</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -557,9 +557,9 @@ Variables</h2></td></tr>
 
 <p>The title of the library's results. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00079">79</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00080">80</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00168">read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>, and <a class="el" href="plot_8cpp_source.xhtml#l00169">read()</a>.</p>
 
 </div>
 </div>
@@ -585,9 +585,9 @@ Variables</h2></td></tr>
 
 <p>The line widths of the library and of the other libraries. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00089">89</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00090">90</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -616,11 +616,11 @@ Variables</h2></td></tr>
 <div class="line">              .title = <span class="stringliteral">&quot;Sparse Matrix-Dense Matrix Product (SpMM)&quot;</span>},</div>
 <div class="line">    operation{.name = <span class="stringliteral">&quot;spgemm&quot;</span>,</div>
 <div class="line">              .title = <span class="stringliteral">&quot;Sparse Matrix-Sparse Matrix Product (SpGEMM)&quot;</span>}}</div>
-<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation</a></div><div class="ttdoc">A measured operation: its results file and its plot are named after it.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00065">plot.cpp:65</a></div></div>
+<div class="ttc" id="astructfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation_xhtml"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml">fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation</a></div><div class="ttdoc">A measured operation: its results file and its plot are named after it.</div><div class="ttdef"><b>Definition</b> <a href="plot_8cpp_source.xhtml#l00066">plot.cpp:66</a></div></div>
 </div><!-- fragment -->
 <p>The measured operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00071">71</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00072">72</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
 </div>
 </div>
@@ -638,7 +638,7 @@ Variables</h2></td></tr>
 
 <p>The plot reads files and drives gnuplot: it opts out of the real-time verification for its lifetime. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00061">61</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00062">62</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
 </div>
 </div>
@@ -662,9 +662,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00090">90</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00091">91</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -690,9 +690,9 @@ Variables</h2></td></tr>
 
 <p>The pastel tones of the other libraries, in their legend order. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00085">85</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00086">86</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -718,9 +718,9 @@ Variables</h2></td></tr>
 
 <p>The position of the axes in the figure, left, bottom, width, and height, lowered from Matplot++'s default for the three lines of the title and its stamp. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00103">103</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00104">104</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -738,9 +738,9 @@ Variables</h2></td></tr>
 
 <p>The matrix orders of the axis ticks. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00094">94</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00095">95</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
@@ -766,9 +766,9 @@ Variables</h2></td></tr>
 
 <p>The fixed range of the elapsed time axis of every plot, in nanoseconds, so that the plots of different platforms compare side by side. </p>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00098">98</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00099">99</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00205">plot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="plot_8cpp_source.xhtml#l00206">plot()</a>.</p>
 
 </div>
 </div>
