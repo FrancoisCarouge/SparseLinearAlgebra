@@ -48,6 +48,9 @@ namespace fcarouge::sparse {
 
 //! @brief The positions stored by either pattern of the same shape: the pattern
 //! of a sum or a difference.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns, at
+//! compile time. Space linear in them.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 inline constexpr auto pattern_union{sparse_linear_algebra::internal::to_pattern<
@@ -55,6 +58,9 @@ inline constexpr auto pattern_union{sparse_linear_algebra::internal::to_pattern<
     sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, true>()>()};
 
 //! @brief The positions stored by both patterns of the same shape.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns, at
+//! compile time. Space linear in them.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 inline constexpr auto pattern_intersection{
@@ -63,6 +69,9 @@ inline constexpr auto pattern_intersection{
         sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, false>()>()};
 
 //! @brief The transposed pattern.
+//!
+//! @complexity Linear in the counts of stored elements and of columns, at
+//! compile time. Space linear in them.
 template <sparsity_pattern auto Pattern>
 inline constexpr auto pattern_transpose{
     sparse_linear_algebra::internal::to_pattern<
@@ -73,6 +82,10 @@ inline constexpr auto pattern_transpose{
 //!
 //! @details The count of the scalar multiplications, not of the stored
 //! positions of the result: several products may reach one position.
+//!
+//! @complexity Linear in the count of stored elements of `Lhs`, and in the
+//! count of rows of `Rhs` times the logarithm of its count of stored elements,
+//! at compile time. Space linear in the count of rows of `Rhs`.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 inline constexpr std::size_t product_term_count{
@@ -82,6 +95,11 @@ inline constexpr std::size_t product_term_count{
 //!
 //! @details A position is stored whenever a term reaches it, even if the values
 //! of the terms may cancel each other out at run time.
+//!
+//! @complexity Linear in the count of positions of the result's shape, and in
+//! the count of stored elements of `Lhs` times the count of 64-bit words of a
+//! row of the result, at compile time. Space of a bit per position of the
+//! result's shape and of `Rhs`.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 inline constexpr auto pattern_product{
@@ -96,6 +114,12 @@ inline constexpr auto pattern_product{
 //! pattern, and equal to it for almost every value of its stored elements. A
 //! square matrix of a pattern of a structural rank below its size is singular,
 //! whatever the values of its stored elements.
+//!
+//! @complexity In the worst case, the count of rows times the counts of stored
+//! elements and of columns, an augmenting path search per row, at compile
+//! time. In the best case, of a pattern storing its diagonal, the count of
+//! rows times the logarithm of the count of stored elements. Space linear in
+//! the counts of rows and of columns.
 template <sparsity_pattern auto Pattern>
 inline constexpr std::size_t structural_rank{
     sparse_linear_algebra::internal::maximum_matching<Pattern>().size};
@@ -109,6 +133,12 @@ inline constexpr std::size_t structural_rank{
 //! irreducible diagonal block of the denominator's block triangular form fills
 //! every row of the numerator it reaches. A position is stored even if its
 //! value cancels out at run time.
+//!
+//! @complexity In the worst case, the count of columns of `Rhs` times its
+//! counts of stored elements and of columns, for its structural rank, plus
+//! the count of rows of `Lhs` times the counts of stored elements and of
+//! columns of `Rhs`, for the reach of its blocks, at compile time. Space of a
+//! flag per position of the quotient.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            structural_rank<Rhs> == Rhs.rows)
@@ -119,6 +149,9 @@ inline constexpr auto pattern_quotient{
 
 //! @brief Whether a pattern stores every position of another, of the same
 //! shape.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns,
+//! constant for patterns of different shapes, at compile time. Constant space.
 template <sparsity_pattern auto Inner, sparsity_pattern auto Outer>
 inline constexpr bool is_subset_of{[] -> bool {
   if constexpr (Inner.rows != Outer.rows or Inner.columns != Outer.columns) {
@@ -135,6 +168,9 @@ inline constexpr bool is_subset_of{[] -> bool {
 //! structurally symmetric pattern does not make its matrix symmetric: the
 //! values of the stored elements are not constrained. A rectangular pattern is
 //! not structurally symmetric.
+//!
+//! @complexity Linear in the counts of stored elements and of columns, at
+//! compile time. Space linear in them.
 template <sparsity_pattern auto Pattern>
 inline constexpr bool is_structurally_symmetric{
     sparse_linear_algebra::internal::lists_transposed<Pattern>};
@@ -159,6 +195,10 @@ inline constexpr bool is_structurally_symmetric{
 //! decides it. The same pattern factors without fill-in when its densest rows
 //! and columns come last, and fills the whole lower triangle when they come
 //! first.
+//!
+//! @complexity Quadratic in the count of rows, of the scan of the lower
+//! triangle, the climbs of the elimination tree being linear in the count of
+//! stored elements of the factor, at compile time. Space of a bit per position.
 template <sparsity_pattern auto Pattern>
   requires(is_structurally_symmetric<Pattern> and
            is_subset_of<diagonal<Pattern.rows>, Pattern>)

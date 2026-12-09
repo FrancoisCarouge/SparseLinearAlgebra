@@ -50,6 +50,10 @@ For more information, please refer to <https://unlicense.org> */
 //! @details Formats every element, structural zeros included, so that the
 //! format does not depend on the pattern: a singleton as its element, a row
 //! vector as a list of elements, a column vector or a matrix as a list of rows.
+//!
+//! @complexity Linear in the count of positions, each read in logarithmic time
+//! in the count of stored elements of its row in the worst case, in constant
+//! time without a structural zero. Constant space beyond the output.
 template <typename Type, fcarouge::sparsity_pattern auto Pattern, typename Char>
 struct std::formatter<fcarouge::sparse_matrix<Type, Pattern>, Char> {
   //! @todo Add a pretty, multi-line, aligned format option?

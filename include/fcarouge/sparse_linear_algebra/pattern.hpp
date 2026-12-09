@@ -149,18 +149,26 @@ struct position {
   std::size_t column{0};
 
   //! @brief The origin position.
+  //!
+  //! @complexity Constant time and space.
   constexpr position() = default;
 
   //! @brief The position of the given row and column.
+  //!
+  //! @complexity Constant time and space.
   constexpr position(std::size_t row_index, std::size_t column_index)
       : row{row_index}, column{column_index} {}
 
   //! @brief Whether two positions are the same.
+  //!
+  //! @complexity Constant time and space.
   [[nodiscard]] friend constexpr auto operator==(const position &lhs,
                                                  const position &rhs)
       -> bool = default;
 
   //! @brief The row-major order.
+  //!
+  //! @complexity Constant time and space.
   [[nodiscard]] friend constexpr auto operator<(const position &lhs,
                                                 const position &rhs) -> bool {
     return lhs.row < rhs.row || (lhs.row == rhs.row && lhs.column < rhs.column);
@@ -203,6 +211,8 @@ struct pattern {
   //! @brief The pattern without any stored position.
   //!
   //! @param dimensions The shape of the matrix.
+  //!
+  //! @complexity Constant time and space.
   consteval explicit pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions)
     requires(Count == 0)
   {}
@@ -218,8 +228,9 @@ struct pattern {
   //! @tparam Size The count of the given positions, a template parameter of
   //! its own: an array of no position is not a type.
   //!
-  //! @complexity Quadratic in the count of stored elements, linear when they
-  //! are given in row-major order.
+  //! @complexity Quadratic in the count of stored elements in the worst case,
+  //! of positions given in descending order, linear in the best case, of
+  //! positions given in row-major order. Constant space beyond the pattern.
   template <std::size_t Size>
     requires(Size == Count)
   consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
@@ -257,8 +268,9 @@ struct pattern {
   //! @tparam Size The count of the given indexes, a template parameter of its
   //! own: an array of no index is not a type.
   //!
-  //! @complexity Quadratic in the count of stored elements, linear when they
-  //! are given in order.
+  //! @complexity Quadratic in the count of stored elements in the worst case,
+  //! of indexes given in descending order, linear in the best case, of indexes
+  //! given in ascending order. Constant space beyond the pattern.
   template <std::size_t Size>
     requires(Size == Count and ((Rows == 1) != (Columns == 1)))
   consteval pattern(
@@ -275,7 +287,8 @@ struct pattern {
   //! @param tag The tag of the construction from sorted positions.
   //! @param sorted The positions, in strictly ascending row-major order.
   //!
-  //! @complexity Linear in the count of stored elements.
+  //! @complexity Linear in the count of stored elements. Constant space beyond
+  //! the pattern.
   consteval pattern(
       [[maybe_unused]] shape_t<Rows, Columns> dimensions,
       [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,
@@ -295,7 +308,8 @@ struct pattern {
   //! @param dimensions The shape of the matrix.
   //! @param predicate A stateless predicate of a row and a column.
   //!
-  //! @complexity Linear in the count of positions of the matrix.
+  //! @complexity Linear in the count of positions of the matrix. Constant
+  //! space beyond the pattern.
   template <sparse_linear_algebra::internal::position_predicate Predicate>
     requires(
         sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>() ==
@@ -316,7 +330,7 @@ struct pattern {
 
   //! @brief The index of the first stored position not before the given one.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
+  //! @complexity Logarithmic in the count of stored elements. Constant space.
   [[nodiscard]] constexpr auto lower_bound(position value) const
       -> std::size_t {
     std::size_t first{0};
@@ -339,7 +353,7 @@ struct pattern {
   //! @brief The index of the stored element at the given row and column, or
   //! `absent` for a structural zero.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
+  //! @complexity Logarithmic in the count of stored elements. Constant space.
   [[nodiscard]] constexpr auto index_of(std::size_t row,
                                         std::size_t column) const
       -> std::size_t {
@@ -351,7 +365,7 @@ struct pattern {
 
   //! @brief Whether the given row and column is a stored element.
   //!
-  //! @complexity Logarithmic in the count of stored elements.
+  //! @complexity Logarithmic in the count of stored elements. Constant space.
   [[nodiscard]] constexpr auto stores(std::size_t row, std::size_t column) const
       -> bool {
     return index_of(row, column) != absent;
@@ -391,6 +405,9 @@ private:
 
 //! @brief Whether two patterns, of any sizes, store the same positions of the
 //! same shape.
+//!
+//! @complexity Linear in the count of stored elements, constant for patterns of
+//! different shapes or counts of stored elements. Constant space.
 template <std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,
           std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount>
 [[nodiscard]] constexpr auto
@@ -427,16 +444,24 @@ pattern(shape_t<Rows, Columns>, Predicate) -> pattern<
     sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>()>;
 
 //! @brief Every position is stored: a matrix without structural zeros.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Rows, std::size_t Columns>
 inline constexpr pattern dense{shape<Rows, Columns>,
                                sparse_linear_algebra::internal::every};
 
 //! @brief No position is stored: the zero matrix.
+//!
+//! @complexity Constant time and space, at compile time.
 template <std::size_t Rows, std::size_t Columns>
 inline constexpr pattern zero{shape<Rows, Columns>};
 
 //! @brief The positions of the `Lower` sub-diagonals, the main diagonal, and
 //! the `Upper` super-diagonals.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Rows, std::size_t Columns, std::size_t Lower,
           std::size_t Upper>
 inline constexpr pattern banded{
@@ -444,18 +469,30 @@ inline constexpr pattern banded{
     sparse_linear_algebra::internal::within_band<Lower, Upper>};
 
 //! @brief The main diagonal of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Size>
 inline constexpr auto diagonal{banded<Size, Size, 0, 0>};
 
 //! @brief The three central diagonals of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Size>
 inline constexpr auto tridiagonal{banded<Size, Size, 1, 1>};
 
 //! @brief The main diagonal and below of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Size>
 inline constexpr auto lower_triangular{banded<Size, Size, Size, 0>};
 
 //! @brief The main diagonal and above of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, at compile
+//! time.
 template <std::size_t Size>
 inline constexpr auto upper_triangular{banded<Size, Size, 0, Size>};
 

@@ -47,7 +47,8 @@ namespace fcarouge {
 //!
 //! @see std::linalg::matrix_one_norm
 //!
-//! @complexity Linear in the count of stored elements and of columns.
+//! @complexity Linear in the count of stored elements and of columns. Space
+//! linear in the count of columns, a sum each.
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
