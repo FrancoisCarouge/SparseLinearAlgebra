@@ -55,6 +55,7 @@ target_sources(
       "fcarouge/sparse_linear_algebra/pattern.hpp"
       "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
       "fcarouge/sparse_linear_algebra/sparse_linear_algebra.tpp"
+      "fcarouge/sparse_linear_algebra/tuple.tpp"
       "fcarouge/sparse_linear_algebra_forward.hpp")
 install(
   TARGETS slinalg

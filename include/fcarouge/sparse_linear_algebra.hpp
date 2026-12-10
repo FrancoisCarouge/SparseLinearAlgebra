@@ -60,6 +60,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <cstddef>
 #include <span>
 #include <type_traits>
+#include <utility>
 
 namespace fcarouge {
 //! @name Types
@@ -544,6 +545,7 @@ template <char... Characters>
 #include "sparse_linear_algebra/format.tpp"
 #include "sparse_linear_algebra/literals.tpp"
 #include "sparse_linear_algebra/sparse_linear_algebra.tpp"
+#include "sparse_linear_algebra/tuple.tpp"
 
 namespace fcarouge {
 //! @name Algorithms
@@ -555,6 +557,13 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type;
+
+template <std::size_t Index, typename Matrix>
+  requires(sparse_linear_algebra::internal::is_matrix<
+               std::remove_cvref_t<Matrix>> and
+           (std::remove_cvref_t<Matrix>::rank <= 1) and
+           (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
+[[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
 
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
