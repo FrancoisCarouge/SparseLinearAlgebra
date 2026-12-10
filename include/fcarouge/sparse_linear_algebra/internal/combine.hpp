@@ -62,28 +62,31 @@ template <typename Type, auto Lhs, auto Rhs>
                                      const auto &both, const auto &rhs_only)
     -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
   sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> result;
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+  const auto result_elements{result.data()};
 
   // The same patterns store the same positions at the same indexes: the
   // combination is a loop over the stored elements, which the compilers
   // vectorize, rather than a walk through a table of indexes.
   if constexpr (Lhs == Rhs) {
     for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      result.data()[i] = both(lhs.data()[i], rhs.data()[i]);
+      result_elements[i] = both(lhs_elements[i], rhs_elements[i]);
     }
   } else {
     constexpr const auto &table{union_terms<Lhs, Rhs>};
 
     for (const term &element : table.both) {
-      result.data()[element.result] =
-          both(lhs.data()[element.lhs], rhs.data()[element.rhs]);
+      result_elements[element.result] =
+          both(lhs_elements[element.lhs], rhs_elements[element.rhs]);
     }
 
     for (const term &element : table.lhs_only) {
-      result.data()[element.result] = lhs.data()[element.lhs];
+      result_elements[element.result] = lhs_elements[element.lhs];
     }
 
     for (const term &element : table.rhs_only) {
-      result.data()[element.result] = rhs_only(rhs.data()[element.rhs]);
+      result_elements[element.result] = rhs_only(rhs_elements[element.rhs]);
     }
   }
 

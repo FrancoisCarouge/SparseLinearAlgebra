@@ -67,6 +67,8 @@ template <typename Type, sparsity_pattern auto Pattern>
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
   sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
+  const auto value_elements{value.data()};
+  const auto result_elements{result.data()};
 
   // Without a structural zero, the storage is row-major: the transposition is
   // the arithmetic of the indexes, in the order of the stored elements of the
@@ -74,8 +76,8 @@ transposed(const sparse_matrix<Type, Pattern> &value)
   if constexpr (Pattern.stored == Pattern.rows * Pattern.columns) {
     for (std::size_t column{0}; column < Pattern.columns; ++column) {
       for (std::size_t row{0}; row < Pattern.rows; ++row) {
-        result.data()[(column * Pattern.rows) + row] =
-            value.data()[(row * Pattern.columns) + column];
+        result_elements[(column * Pattern.rows) + row] =
+            value_elements[(row * Pattern.columns) + column];
       }
     }
   } else {
@@ -83,7 +85,7 @@ transposed(const sparse_matrix<Type, Pattern> &value)
         sparse_linear_algebra::internal::transpose_indexes<Pattern>};
 
     for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      result.data()[i] = value.data()[indexes[i]];
+      result_elements[i] = value_elements[indexes[i]];
     }
   }
 

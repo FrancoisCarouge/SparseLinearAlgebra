@@ -69,10 +69,13 @@ namespace {
   temperatures rod{0., 0., 0., 16., 16., 0., 0., 0.};
 
   // Each stored element by its position: a cell or one of its neighbors.
-  for (std::size_t i{0}; i < stored; ++i) {
+  std::size_t i{0};
+
+  for (double &element : diffusion.data()) {
     const auto [row, column]{stencil::structure.positions.at(i)};
 
-    diffusion.data().at(i) = row == column ? 0.5 : 0.25;
+    element = row == column ? 0.5 : 0.25;
+    ++i;
   }
 
   std::println("Step 0: {}", rod);
