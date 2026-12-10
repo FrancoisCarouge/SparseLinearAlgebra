@@ -269,6 +269,8 @@ A structural zero has nothing to refer to. A read is by constant value, and a wr
 
 A row or column vector is also accessed by a single index, `at<i>()` and `operator[i]`, and constructed from every element, `{1., 0_o, 3.}`; a singleton is accessed without an index, `at<>()` and `operator[]`, and explicitly converts to its element. The same rules apply.
 
+A row or column vector, and a singleton, is also a tuple of every element, structural zeros included, decomposed by a structured binding, `auto &[x, y, z]{vector};`, or accessed by `get<i>(vector)`. The same rules apply: a binding of a structural zero is a constant zero.
+
 The rejections of the writes and of the constructions are compile errors, which a `requires` expression detects. To ask whether a position can be written, use `decltype(value)::structure.stores(i, j)`.
 
 ### Operations
