@@ -73,6 +73,13 @@ namespace fcarouge {
 //! value can be lost: a write to a structural zero does not compile. A pattern
 //! without a structural zero behaves as any dense storage.
 //!
+//! @note Each `@complexity` states the time, then the space beyond the
+//! operands and the result. Its Big-O notations count `r` rows, `c` columns,
+//! and `nnz` stored elements: of the matrix or the pattern, or of the result of
+//! an operation of two operands. `nnz(lhs)` counts the stored elements of an
+//! operand, and a product multiplies a `lhs` of `r` rows and `k` columns by a
+//! `rhs` of `k` rows and `c` columns.
+//!
 //! @tparam Type The matrix element type.
 //! @tparam Pattern The sparsity pattern of the matrix.
 template <typename Type, auto Pattern>
@@ -115,7 +122,8 @@ public:
 
   //! @brief Construct a zero matrix.
   //!
-  //! @complexity Linear in the count of stored elements. Constant space.
+  //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+  //! space, `O(1)`.
   constexpr sparse_matrix() = default;
 
   //! @brief Construct from every row, in order, each a braced list of the value
@@ -126,7 +134,8 @@ public:
   //! structural zero, even a zero, does not compile, nor does `0_o` at a stored
   //! element, nor does a value the element type would not hold exactly.
   //!
-  //! @complexity Linear in the count of positions. Constant space.
+  //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
+  //! `O(1)`.
   using sparse_linear_algebra::internal::storage<Type, Pattern>::storage;
 
   //! @brief Construct from every stored element, in row-major order.
@@ -136,7 +145,8 @@ public:
   //!
   //! @param stored The stored elements, in row-major order.
   //!
-  //! @complexity Linear in the count of stored elements. Constant space.
+  //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+  //! space, `O(1)`.
   template <std::convertible_to<Type>... Values>
     requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
              (sparse_linear_algebra::internal::is_lossless<Values, Type> and
@@ -158,7 +168,8 @@ public:
   //!
   //! @param other The matrix of a narrower, or the same, pattern.
   //!
-  //! @complexity Linear in the count of stored elements. Constant space.
+  //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+  //! space, `O(1)`.
   template <typename OtherType, auto Other>
     requires(sparsity_pattern<decltype(Other)> and
              sparse::is_subset_of<Other, Pattern> and
@@ -176,7 +187,8 @@ public:
   //!
   //! @param elements The value of every element, in order.
   //!
-  //! @complexity Linear in the count of positions. Constant space.
+  //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
+  //! `O(1)`.
   template <typename... Values>
     requires(
         sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
@@ -193,7 +205,7 @@ public:
   //!
   //! @param value The value of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <typename Value>
     requires(sparse_linear_algebra::internal::is_stored_singleton<Pattern> and
              sparse_linear_algebra::internal::is_lossless<Value, Type>)
@@ -204,7 +216,7 @@ public:
   //! @details A structural zero singleton reads as a zero of the element type.
   //! Explicit, as a matrix is not a scalar: `static_cast<Type>(value)`.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr explicit operator Type() const
     requires(rank == 0);
 
@@ -212,13 +224,13 @@ public:
   //!
   //! @details A structural zero singleton reads as a zero of the element type.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[]() const -> std::add_const_t<Type>
     requires(rank == 0);
 
   //! @brief The element of a stored singleton.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[]() -> Type &
     requires sparse_linear_algebra::internal::is_stored_singleton<Pattern>;
 
@@ -232,7 +244,8 @@ public:
   //! @param index The index of the element.
   //!
   //! @complexity Logarithmic in the count of stored elements in the worst case,
-  //! constant without a structural zero. Constant space.
+  //! `O(log nnz)`, constant without a structural zero, `O(1)`. Constant space,
+  //! `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t index) const
       -> std::add_const_t<Type>
     requires(rank == 1);
@@ -242,7 +255,7 @@ public:
   //!
   //! @param index The index of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t index) -> Type &
     requires sparse_linear_algebra::internal::is_dense_vector<Pattern>;
 
@@ -255,7 +268,7 @@ public:
   //!
   //! @param index The compile-time index of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
     requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
              Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
@@ -273,7 +286,7 @@ public:
   //!
   //! @param index The compile-time index of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
     requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
              Index < Pattern.rows * Pattern.columns)
@@ -294,7 +307,8 @@ public:
   //! @param column The column of the element.
   //!
   //! @complexity Logarithmic in the count of stored elements of the row in the
-  //! worst case, constant without a structural zero. Constant space.
+  //! worst case, `O(log c)`, constant without a structural zero, `O(1)`.
+  //! Constant space, `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t row,
                                           std::size_t column) const
       -> std::add_const_t<Type>;
@@ -305,7 +319,7 @@ public:
   //! @param row The row of the element.
   //! @param column The column of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t row, std::size_t column)
       -> Type &
     requires sparse_linear_algebra::internal::is_dense<Pattern>;
@@ -322,7 +336,7 @@ public:
   //! @param row The compile-time row of the element.
   //! @param column The compile-time column of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Row, std::size_t Column>
     requires(Pattern.stores(Row, Column))
   [[nodiscard]] constexpr auto
@@ -346,7 +360,7 @@ public:
   //! @param row The compile-time row of the element.
   //! @param column The compile-time column of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Row, std::size_t Column>
     requires(Row < Pattern.rows and Column < Pattern.columns)
   [[nodiscard]] constexpr auto
@@ -362,7 +376,7 @@ public:
   //! @tparam Row The row of the element.
   //! @tparam Column The column of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Row, std::size_t Column>
     requires(Pattern.stores(Row, Column))
   [[nodiscard]] constexpr auto at() -> Type &;
@@ -379,7 +393,7 @@ public:
   //! @tparam Row The row of the element.
   //! @tparam Column The column of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Row, std::size_t Column>
     requires(Row < Pattern.rows and Column < Pattern.columns)
   [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
@@ -392,7 +406,7 @@ public:
   //!
   //! @tparam Index The index of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
     requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
              Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
@@ -407,7 +421,7 @@ public:
   //!
   //! @tparam Index The index of the element.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
     requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
              Index < Pattern.rows * Pattern.columns)
@@ -420,7 +434,7 @@ public:
   //!
   //! @tparam Indexes No index.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t... Indexes>
     requires(sizeof...(Indexes) == 0 and
              sparse_linear_algebra::internal::is_stored_singleton<Pattern>)
@@ -433,7 +447,7 @@ public:
   //!
   //! @tparam Indexes No index.
   //!
-  //! @complexity Constant time and space.
+  //! @complexity Constant time and space, `O(1)`.
   template <std::size_t... Indexes>
     requires(sizeof...(Indexes) == 0 and
              sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
@@ -480,7 +494,7 @@ namespace literals {
 //! @details Does not participate in overload resolution unless the literal is
 //! a zero: `1_o` does not compile.
 //!
-//! @complexity Constant time and space, at compile time.
+//! @complexity Constant time and space, `O(1)`, at compile time.
 template <char... Characters>
   requires sparse_linear_algebra::internal::is_zero_literal<Characters...>
 [[nodiscard]] consteval auto operator""_o() noexcept

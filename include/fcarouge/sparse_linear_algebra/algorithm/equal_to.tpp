@@ -47,7 +47,7 @@ namespace fcarouge {
 //! zero.
 //!
 //! @complexity Linear in the count of stored elements of the union of the
-//! patterns. Constant space.
+//! patterns, `O(nnz(lhs) + nnz(rhs))`. Constant space, `O(1)`.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,

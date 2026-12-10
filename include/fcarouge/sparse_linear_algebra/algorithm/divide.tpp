@@ -452,11 +452,12 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! structural zero is never computed: see the note on non-finite values.
 //!
 //! @complexity Linear in the count of stored elements of the operands and of
-//! the result, and in the count of terms coupling the blocks, plus, for each
-//! irreducible block, cubic in its count of unknowns and linear in the count
-//! of rows of the quotient it reaches. Space of the largest irreducible block,
-//! its count of unknowns times the sum of its count of unknowns and of the
-//! count of rows of the quotient it reaches.
+//! the result, `O(nnz(lhs) + nnz(rhs) + nnz(result))`, and in the count `t` of
+//! terms coupling the blocks, `O(t)`, plus, for each irreducible block of `b`
+//! unknowns, cubic in its count of unknowns and linear in the count `q` of rows
+//! of the quotient it reaches, `O(b²(b + q))`. Space of the largest irreducible
+//! block, its count of unknowns times the sum of its count of unknowns and of
+//! the count of rows of the quotient it reaches, `O(b(b + q))`.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)
@@ -478,7 +479,8 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @note A zero divisor leaves every structural zero an exact zero: see the
 //! note on non-finite values.
 //!
-//! @complexity Linear in the count of stored elements. Constant space.
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,

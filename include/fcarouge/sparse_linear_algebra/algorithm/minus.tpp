@@ -37,7 +37,8 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge {
 //! @brief Negation, of the same pattern.
 //!
-//! @complexity Linear in the count of stored elements. Constant space.
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 operator-(const sparse_matrix<Type, Pattern> &value)

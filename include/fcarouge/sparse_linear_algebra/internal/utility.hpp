@@ -345,7 +345,8 @@ inline constexpr auto columns_table{[] {
 //! for a structural zero or a position outside the matrix: a binary search of
 //! the columns of its row, of the tables, not of the pattern.
 //!
-//! @complexity Logarithmic in the count of stored elements of the row.
+//! @complexity Logarithmic in the count of stored elements of the row,
+//! `O(log c)`.
 template <auto Pattern>
 [[nodiscard]] constexpr auto index_of(std::size_t row, std::size_t column)
     -> std::size_t {
