@@ -321,6 +321,9 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
   constexpr const auto &plan{division_plan<Lhs, Rhs>};
   const std::size_t size{range.end.size};
   const std::size_t width{range.end.width};
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+  const auto result_elements{result.data()};
 
   for (std::size_t i{0}; i < size * width; ++i) {
     buffer[i] = Type{};
@@ -330,21 +333,21 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
        i < range.end.denominator_end; ++i) {
     const auto [index, element]{plan.denominator_loads[i]};
 
-    buffer[index] = rhs.data()[element];
+    buffer[index] = rhs_elements[element];
   }
 
   for (std::size_t i{range.start.numerator_end}; i < range.end.numerator_end;
        ++i) {
     const auto [index, element]{plan.numerator_loads[i]};
 
-    buffer[index] = lhs.data()[element];
+    buffer[index] = lhs_elements[element];
   }
 
   for (std::size_t i{range.start.update_end}; i < range.end.update_end; ++i) {
     const auto [index, denominator, quotient]{plan.updates[i]};
 
     buffer[index] =
-        buffer[index] - (rhs.data()[denominator] * result.data()[quotient]);
+        buffer[index] - (rhs_elements[denominator] * result_elements[quotient]);
   }
 
   for (std::size_t pivot{0}; pivot < size; ++pivot) {
@@ -396,7 +399,7 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
   for (std::size_t i{range.start.store_end}; i < range.end.store_end; ++i) {
     const auto [index, element]{plan.stores[i]};
 
-    result.data()[element] = buffer[index];
+    result_elements[element] = buffer[index];
   }
 }
 

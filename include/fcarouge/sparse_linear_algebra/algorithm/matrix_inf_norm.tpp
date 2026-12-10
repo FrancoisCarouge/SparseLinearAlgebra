@@ -54,6 +54,7 @@ matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   constexpr const auto &bounds{
       sparse_linear_algebra::internal::row_bounds<Pattern>};
   Type result{};
+  const auto elements{value.data()};
 
   // The stored elements of a row are contiguous: each row sum accumulates in
   // turn, rather than into an array of sums indexed by the row of each
@@ -62,7 +63,7 @@ matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
     Type sum{};
 
     for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sparse_linear_algebra::internal::absolute(value.data()[i]);
+      sum += sparse_linear_algebra::internal::absolute(elements[i]);
     }
 
     result = result < sum ? sum : result;

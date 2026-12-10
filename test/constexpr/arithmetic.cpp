@@ -75,12 +75,12 @@ static_assert(product.at<2, 0>() == 0.);
 //! @test Verifies a product of more elementary products than a product expands
 //! in a constant expression.
 inline constexpr auto large_product{[] -> auto {
-  constexpr std::size_t count{std::size_t{17} * 17};
-
   sparse_matrix<double, sparse::dense<17, 17>> value;
+  std::size_t i{0};
 
-  for (std::size_t i{0}; i < count; ++i) {
-    value.data().at(i) = static_cast<double>(i % 17);
+  for (double &element : value.data()) {
+    element = static_cast<double>(i % 17);
+    ++i;
   }
 
   return value * value;

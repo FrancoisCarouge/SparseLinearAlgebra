@@ -52,10 +52,13 @@ struct differential {
       -> sparse_matrix<double, Pattern> {
     sparse_matrix<double, Pattern> result;
 
-    for (std::size_t i{0}; i < Pattern.stored; ++i) {
+    std::size_t i{0};
+
+    for (double &element : result.data()) {
       const double value{seed + static_cast<double>(i)};
 
-      result.data().at(i) = i % 2 == 0 ? value : -value;
+      element = i % 2 == 0 ? value : -value;
+      ++i;
     }
 
     return result;
@@ -140,10 +143,14 @@ struct differential {
       -> sparse_matrix<double, Pattern> {
     sparse_matrix<double, Pattern> result{fill<Pattern>(11.)};
 
-    for (std::size_t i{0}; i < Pattern.stored; ++i) {
+    std::size_t i{0};
+
+    for (double &element : result.data()) {
       if (Pattern.positions.at(i).row == Pattern.positions.at(i).column) {
-        result.data().at(i) += 1000.;
+        element += 1000.;
       }
+
+      ++i;
     }
 
     return result;

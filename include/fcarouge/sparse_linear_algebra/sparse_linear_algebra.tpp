@@ -67,9 +67,10 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
     const sparse_matrix<OtherType, Other> &other) {
   constexpr const auto &table{
       sparse_linear_algebra::internal::stored_terms<Other, Pattern, Pattern>};
+  const auto other_elements{other.data()};
 
   for (const sparse_linear_algebra::internal::term &element : table.both) {
-    values[element.result] = static_cast<Type>(other.data()[element.lhs]);
+    values[element.result] = static_cast<Type>(other_elements[element.lhs]);
   }
 }
 

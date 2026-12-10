@@ -179,6 +179,9 @@ template <auto Lhs, auto Rhs, typename Type>
   sparse_matrix<Type, result_pattern> result;
   std::array<Type, column_count<Rhs>> accumulator{};
   std::array<bool, column_count<Rhs>> started{};
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+  const auto result_elements{result.data()};
 
   for (std::size_t row{0}; row < Lhs.rows; ++row) {
     for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
@@ -188,9 +191,9 @@ template <auto Lhs, auto Rhs, typename Type>
         const std::size_t column{rhs_columns[j]};
 
         if (started[column]) {
-          accumulator[column] += lhs.data()[i] * rhs.data()[j];
+          accumulator[column] += lhs_elements[i] * rhs_elements[j];
         } else {
-          accumulator[column] = lhs.data()[i] * rhs.data()[j];
+          accumulator[column] = lhs_elements[i] * rhs_elements[j];
           started[column] = true;
         }
       }
@@ -199,7 +202,7 @@ template <auto Lhs, auto Rhs, typename Type>
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
       const std::size_t column{result_columns[k]};
 
-      result.data()[k] = accumulator[column];
+      result_elements[k] = accumulator[column];
       started[column] = false;
     }
   }
