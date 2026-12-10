@@ -80,7 +80,7 @@ inline constexpr auto large_product{[] -> auto {
   sparse_matrix<double, sparse::dense<17, 17>> value;
 
   for (std::size_t i{0}; i < count; ++i) {
-    value.values.at(i) = static_cast<double>(i % 17);
+    value.data().at(i) = static_cast<double>(i % 17);
   }
 
   return value * value;

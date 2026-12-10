@@ -330,21 +330,21 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
        i < range.end.denominator_end; ++i) {
     const auto [index, element]{plan.denominator_loads[i]};
 
-    buffer[index] = rhs.values[element];
+    buffer[index] = rhs.data()[element];
   }
 
   for (std::size_t i{range.start.numerator_end}; i < range.end.numerator_end;
        ++i) {
     const auto [index, element]{plan.numerator_loads[i]};
 
-    buffer[index] = lhs.values[element];
+    buffer[index] = lhs.data()[element];
   }
 
   for (std::size_t i{range.start.update_end}; i < range.end.update_end; ++i) {
     const auto [index, denominator, quotient]{plan.updates[i]};
 
     buffer[index] =
-        buffer[index] - (rhs.values[denominator] * result.values[quotient]);
+        buffer[index] - (rhs.data()[denominator] * result.data()[quotient]);
   }
 
   for (std::size_t pivot{0}; pivot < size; ++pivot) {
@@ -396,7 +396,7 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
   for (std::size_t i{range.start.store_end}; i < range.end.store_end; ++i) {
     const auto [index, element]{plan.stores[i]};
 
-    result.values[element] = buffer[index];
+    result.data()[element] = buffer[index];
   }
 }
 
@@ -489,7 +489,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   const Type divisor{static_cast<Type>(rhs)};
   sparse_matrix<Type, Pattern> result{lhs};
 
-  for (Type &element : result.values) {
+  for (Type &element : result.data()) {
     element = element / divisor;
   }
 

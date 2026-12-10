@@ -78,7 +78,7 @@ static_assert(sizeof(matrix_type) == 298 * sizeof(double));
 inline constexpr auto square{[] -> auto {
   sparse_matrix<double, wide> value;
 
-  for (auto &element : value.values) {
+  for (auto &element : value.data()) {
     element = 2.;
   }
 
@@ -95,7 +95,7 @@ static_assert(square[99, 99] == 8.);
 inline constexpr auto identity{[] -> auto {
   sparse_matrix<double, sparse::diagonal<size>> value;
 
-  for (auto &element : value.values) {
+  for (auto &element : value.data()) {
     element = 1.;
   }
 

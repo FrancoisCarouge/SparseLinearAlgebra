@@ -56,7 +56,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   // The same patterns store the same positions at the same indexes.
   if constexpr (Lhs == Rhs) {
     for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      if (not(lhs.values[i] == rhs.values[i])) {
+      if (not(lhs.data()[i] == rhs.data()[i])) {
         return false;
       }
     }
@@ -65,21 +65,21 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
         sparse_linear_algebra::internal::union_terms<Lhs, Rhs>};
 
     for (const sparse_linear_algebra::internal::term &element : table.both) {
-      if (not(lhs.values[element.lhs] == rhs.values[element.rhs])) {
+      if (not(lhs.data()[element.lhs] == rhs.data()[element.rhs])) {
         return false;
       }
     }
 
     for (const sparse_linear_algebra::internal::term &element :
          table.lhs_only) {
-      if (not(lhs.values[element.lhs] == Type{})) {
+      if (not(lhs.data()[element.lhs] == Type{})) {
         return false;
       }
     }
 
     for (const sparse_linear_algebra::internal::term &element :
          table.rhs_only) {
-      if (not(Type{} == rhs.values[element.rhs])) {
+      if (not(Type{} == rhs.data()[element.rhs])) {
         return false;
       }
     }

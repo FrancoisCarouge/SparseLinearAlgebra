@@ -44,6 +44,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <array>
 #include <concepts>
 #include <cstddef>
+#include <span>
 #include <type_traits>
 
 namespace fcarouge {
@@ -68,7 +69,7 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
       sparse_linear_algebra::internal::stored_terms<Other, Pattern, Pattern>};
 
   for (const sparse_linear_algebra::internal::term &element : table.both) {
-    values[element.result] = static_cast<Type>(other.values[element.lhs]);
+    values[element.result] = static_cast<Type>(other.data()[element.lhs]);
   }
 }
 
@@ -289,6 +290,22 @@ template <std::size_t... Indexes>
 constexpr auto sparse_matrix<Type, Pattern>::at() const
     -> std::add_const_t<Type> {
   return at<0, 0>();
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::data()
+    -> std::span<Type,
+                 sparse_linear_algebra::internal::position_count<Pattern>> {
+  return values;
+}
+
+template <typename Type, auto Pattern>
+  requires sparsity_pattern<decltype(Pattern)>
+constexpr auto sparse_matrix<Type, Pattern>::data() const
+    -> std::span<const Type,
+                 sparse_linear_algebra::internal::position_count<Pattern>> {
+  return values;
 }
 } // namespace fcarouge
 

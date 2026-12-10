@@ -58,6 +58,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <array>
 #include <concepts>
 #include <cstddef>
+#include <span>
 #include <type_traits>
 
 namespace fcarouge {
@@ -85,7 +86,7 @@ namespace fcarouge {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 class sparse_matrix
-    : public sparse_linear_algebra::internal::storage<Type, Pattern> {
+    : private sparse_linear_algebra::internal::storage<Type, Pattern> {
 public:
   //! @name Public Member Variables
   //! @{
@@ -107,13 +108,6 @@ public:
   //! `sparse::structural_rank` of its pattern bounds.
   static constexpr std::size_t rank{
       sparse_linear_algebra::internal::rank<rows, columns>};
-
-  //! @brief The stored elements, zero-initialized, in row-major order.
-  //!
-  //! @details A member of the storage base, whose construction from every row
-  //! the matrix inherits: a base constructor initializes only the base's own
-  //! members.
-  using sparse_linear_algebra::internal::storage<Type, Pattern>::values;
 
   //! @}
 
@@ -453,7 +447,39 @@ public:
              sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
   [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
 
+  //! @brief The stored elements, in row-major order.
+  //!
+  //! @details A view of the stored elements only: a structural zero has no
+  //! element in it. The index of a stored element is its rank among the
+  //! positions of the pattern. The view refers to the elements of the matrix,
+  //! and is valid as long as the matrix is.
+  //!
+  //! @complexity Constant time and space.
+  [[nodiscard]] constexpr auto data()
+      -> std::span<Type,
+                   sparse_linear_algebra::internal::position_count<Pattern>>;
+
+  //! @brief Read the stored elements, in row-major order.
+  //!
+  //! @details A view of the stored elements only: a structural zero has no
+  //! element in it. The index of a stored element is its rank among the
+  //! positions of the pattern. The view refers to the elements of the matrix,
+  //! and is valid as long as the matrix is.
+  //!
+  //! @complexity Constant time and space.
+  [[nodiscard]] constexpr auto data() const
+      -> std::span<const Type,
+                   sparse_linear_algebra::internal::position_count<Pattern>>;
+
   //! @}
+
+private:
+  //! @brief The stored elements, zero-initialized, in row-major order.
+  //!
+  //! @details A member of the storage base, whose construction from every row
+  //! the matrix inherits: a base constructor initializes only the base's own
+  //! members.
+  using sparse_linear_algebra::internal::storage<Type, Pattern>::values;
 };
 
 //! @brief Compile-time sparsity pattern row vector.

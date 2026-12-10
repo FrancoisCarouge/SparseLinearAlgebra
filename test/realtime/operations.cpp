@@ -96,7 +96,7 @@ namespace {
   // A product of more elementary products than a product expands.
   sparse_matrix<double, sparse::dense<17, 17>> ones;
 
-  for (double &element : ones.values) {
+  for (double &element : ones.data()) {
     element = 1.;
   }
 

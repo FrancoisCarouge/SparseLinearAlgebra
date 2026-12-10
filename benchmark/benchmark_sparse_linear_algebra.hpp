@@ -50,7 +50,7 @@ template <auto Pattern>
 void assign(sparse_matrix<double, Pattern> &matrix, const operands &data,
             side operand) {
   for (auto &&[value, position] :
-       std::views::zip(matrix.values, Pattern.positions)) {
+       std::views::zip(matrix.data(), Pattern.positions)) {
     value = operand(data, position.row, position.column);
   }
 }

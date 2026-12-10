@@ -45,7 +45,7 @@ operator-(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, Pattern> {
   sparse_matrix<Type, Pattern> result{value};
 
-  for (Type &element : result.values) {
+  for (Type &element : result.data()) {
     element = -element;
   }
 

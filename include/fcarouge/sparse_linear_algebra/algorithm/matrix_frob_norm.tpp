@@ -56,7 +56,7 @@ template <std::floating_point Type, sparsity_pattern auto Pattern>
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   Type result{};
 
-  for (const Type &element : value.values) {
+  for (const Type &element : value.data()) {
     result += element * element;
   }
 

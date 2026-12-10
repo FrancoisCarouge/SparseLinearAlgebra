@@ -31,9 +31,10 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
-#include <array>
 #include <concepts>
+#include <span>
 #include <type_traits>
+#include <utility>
 
 namespace fcarouge::test {
 namespace {
@@ -44,6 +45,11 @@ using storage = sparse_matrix<double, tridiagonal<3>>;
 
 inline constexpr sparse_matrix<double, sparse::dense<2, 2>> dense_values{
     1., 2., 3., 4.};
+
+inline constexpr sparse::pattern empty{sparse::shape<2, 2>};
+
+template <typename Matrix>
+concept exposes_storage = requires(Matrix value) { value.values; };
 
 //! @test Verifies a matrix stores only its pattern's elements: there is no
 //! index nor pointer of any kind in the object, the pattern is in the type.
@@ -66,11 +72,20 @@ static_assert(std::is_trivially_copyable_v<storage>);
 static_assert(std::is_standard_layout_v<storage>);
 static_assert(std::is_trivially_destructible_v<storage>);
 static_assert(std::is_nothrow_move_constructible_v<storage>);
-static_assert(std::same_as<decltype(storage::values), std::array<double, 7>>);
+static_assert(std::same_as<decltype(std::declval<storage &>().data()),
+                           std::span<double, 7>>);
+static_assert(std::same_as<decltype(std::declval<const storage &>().data()),
+                           std::span<const double, 7>>);
+static_assert(std::same_as<
+              decltype(std::declval<sparse_matrix<double, empty> &>().data()),
+              std::span<double, 0>>);
+
+//! @test Verifies the stored elements are private, reached through a view.
+static_assert(not exposes_storage<storage>);
 
 //! @test Verifies a matrix without structural zero is laid out as a dense
 //! matrix, in row-major order.
-static_assert(dense_values.values[1] == 2.);
+static_assert(dense_values.data()[1] == 2.);
 static_assert(dense_values[0, 1] == 2.);
 static_assert(dense_values[1, 0] == 3.);
 
