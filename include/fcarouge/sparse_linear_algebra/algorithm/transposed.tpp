@@ -45,9 +45,9 @@ namespace sparse_linear_algebra::internal {
 //! mirrored stored element.
 template <auto Pattern>
 inline constexpr auto transpose_indexes{[] {
-  std::array<std::size_t, Pattern.stored> result{};
+  std::array<std::size_t, position_count<Pattern>> result{};
 
-  for (std::size_t i{0}; i < Pattern.stored; ++i) {
+  for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
     result[transpose_places<Pattern>[i]] = i;
   }
 
@@ -74,7 +74,7 @@ transposed(const sparse_matrix<Type, Pattern> &value)
   // Without a structural zero, the storage is row-major: the transposition is
   // the arithmetic of the indexes, in the order of the stored elements of the
   // result, rather than a walk through a table of indexes.
-  if constexpr (Pattern.stored == Pattern.rows * Pattern.columns) {
+  if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
     for (std::size_t column{0}; column < Pattern.columns; ++column) {
       for (std::size_t row{0}; row < Pattern.rows; ++row) {
         result_elements[(column * Pattern.rows) + row] =
