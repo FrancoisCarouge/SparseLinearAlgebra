@@ -54,7 +54,7 @@ inline constexpr auto product_terms{
       std::array<std::size_t, result_pattern.stored + 1> next{};
       std::size_t index{0};
 
-      for (std::size_t i{0}; i < Lhs.stored; ++i) {
+      for (std::size_t i{0}; i < position_count<Lhs>; ++i) {
         const auto [row, inner]{Lhs.positions[i]};
         const std::size_t inner_end{row_bounds<Rhs>[inner + 1]};
 
