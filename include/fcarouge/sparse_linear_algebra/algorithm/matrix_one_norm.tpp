@@ -62,7 +62,7 @@ matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
     for (std::size_t row{0}; row < Pattern.rows; ++row) {
       for (std::size_t column{0}; column < Pattern.columns; ++column) {
         sums[column] += sparse_linear_algebra::internal::absolute(
-            value.values[(row * Pattern.columns) + column]);
+            value.data()[(row * Pattern.columns) + column]);
       }
     }
   } else {
@@ -71,7 +71,7 @@ matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
 
     for (std::size_t i{0}; i < Pattern.stored; ++i) {
       sums[columns[i]] +=
-          sparse_linear_algebra::internal::absolute(value.values[i]);
+          sparse_linear_algebra::internal::absolute(value.data()[i]);
     }
   }
 

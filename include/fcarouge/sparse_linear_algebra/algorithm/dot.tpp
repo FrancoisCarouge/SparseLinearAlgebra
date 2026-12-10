@@ -83,12 +83,12 @@ template <auto Lhs, auto Rhs, std::size_t Fold, typename Type,
   if constexpr (Fold == 0) {
     static_cast<void>(sum);
 
-    return (... + (lhs.values[table[first + Terms].lhs] *
-                   rhs.values[table[first + Terms].rhs]));
+    return (... + (lhs.data()[table[first + Terms].lhs] *
+                   rhs.data()[table[first + Terms].rhs]));
   } else {
     return (sum + ... +
-            (lhs.values[table[first + Terms].lhs] *
-             rhs.values[table[first + Terms].rhs]));
+            (lhs.data()[table[first + Terms].lhs] *
+             rhs.data()[table[first + Terms].rhs]));
   }
 }
 

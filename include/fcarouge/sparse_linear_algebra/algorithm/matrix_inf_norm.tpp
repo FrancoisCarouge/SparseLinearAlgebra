@@ -62,7 +62,7 @@ matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
     Type sum{};
 
     for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sparse_linear_algebra::internal::absolute(value.values[i]);
+      sum += sparse_linear_algebra::internal::absolute(value.data()[i]);
     }
 
     result = result < sum ? sum : result;

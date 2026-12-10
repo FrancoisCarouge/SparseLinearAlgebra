@@ -47,7 +47,7 @@ using dense = sparse_matrix<double, sparse::dense<size, size>>;
 inline constexpr auto lhs{[] -> band {
   band value;
 
-  for (auto &element : value.values) {
+  for (auto &element : value.data()) {
     element = 2.;
   }
 
@@ -57,7 +57,7 @@ inline constexpr auto lhs{[] -> band {
 inline constexpr auto rhs{[] -> dense {
   dense value;
 
-  for (auto &element : value.values) {
+  for (auto &element : value.data()) {
     element = 1.;
   }
 

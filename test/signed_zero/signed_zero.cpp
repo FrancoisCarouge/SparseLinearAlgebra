@@ -70,7 +70,7 @@ namespace {
     lhs[0, column] = -0.;
   }
 
-  for (double &element : rhs.values) {
+  for (double &element : rhs.data()) {
     element = 1.;
   }
 

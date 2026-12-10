@@ -68,22 +68,22 @@ template <typename Type, auto Lhs, auto Rhs>
   // vectorize, rather than a walk through a table of indexes.
   if constexpr (Lhs == Rhs) {
     for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      result.values[i] = both(lhs.values[i], rhs.values[i]);
+      result.data()[i] = both(lhs.data()[i], rhs.data()[i]);
     }
   } else {
     constexpr const auto &table{union_terms<Lhs, Rhs>};
 
     for (const term &element : table.both) {
-      result.values[element.result] =
-          both(lhs.values[element.lhs], rhs.values[element.rhs]);
+      result.data()[element.result] =
+          both(lhs.data()[element.lhs], rhs.data()[element.rhs]);
     }
 
     for (const term &element : table.lhs_only) {
-      result.values[element.result] = lhs.values[element.lhs];
+      result.data()[element.result] = lhs.data()[element.lhs];
     }
 
     for (const term &element : table.rhs_only) {
-      result.values[element.result] = rhs_only(rhs.values[element.rhs]);
+      result.data()[element.result] = rhs_only(rhs.data()[element.rhs]);
     }
   }
 

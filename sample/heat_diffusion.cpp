@@ -72,7 +72,7 @@ namespace {
   for (std::size_t i{0}; i < stored; ++i) {
     const auto [row, column]{stencil::structure.positions.at(i)};
 
-    diffusion.values.at(i) = row == column ? 0.5 : 0.25;
+    diffusion.data().at(i) = row == column ? 0.5 : 0.25;
   }
 
   std::println("Step 0: {}", rod);

@@ -94,7 +94,7 @@ namespace {
 
   band_matrix ones;
 
-  for (double &element : ones.values) {
+  for (double &element : ones.data()) {
     element = 1.;
   }
 

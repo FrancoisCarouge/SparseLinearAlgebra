@@ -124,7 +124,6 @@ class sparse_matrix;
 | `rows` | Static. The `std::size_t` count of rows. |
 | `columns` | Static. The `std::size_t` count of columns. |
 | `rank` | Static. The `std::size_t` number of dimensions: `0` for a singleton, `1` for a row or column vector, `2` otherwise. A property of the shape, not the linear algebra rank of the matrix. |
-| `values` | The `std::array` of the stored elements, zero-initialized, in row-major order. |
 
 #### Member Functions
 
@@ -145,6 +144,8 @@ class sparse_matrix;
 | `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. The generic read of a linear algebra library by compile-time position. |
 | `at<Index>()`, `operator[index]`, `operator[std::integral_constant<std::size_t, Index>]`, and their `const` | The accesses of a row or column vector by a single index, as those by a row and a column. |
 | `at<>()`, `operator[]`, and their `const` | The accesses of a singleton without an index, as those by a row and a column. |
+| `data()` | Access the stored elements, in row-major order, as a `std::span` of the count of stored elements. A structural zero has no element in it. |
+| `data() const` | Read the stored elements, in row-major order, as a `std::span` of constant elements. |
 
 ### Class Pattern
 

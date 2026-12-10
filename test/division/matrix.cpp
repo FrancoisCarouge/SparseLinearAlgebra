@@ -148,11 +148,11 @@ using literals::operator""_o;
   sparse_matrix<double, sparse::banded<size, size, 1, 0>> chain;
   sparse_matrix<double, sparse::dense<1, size>> sums;
 
-  for (double &element : chain.values) {
+  for (double &element : chain.data()) {
     element = 1.;
   }
 
-  for (double &element : sums.values) {
+  for (double &element : sums.data()) {
     element = 1.;
   }
 

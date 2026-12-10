@@ -74,8 +74,8 @@ transposed(const sparse_matrix<Type, Pattern> &value)
   if constexpr (Pattern.stored == Pattern.rows * Pattern.columns) {
     for (std::size_t column{0}; column < Pattern.columns; ++column) {
       for (std::size_t row{0}; row < Pattern.rows; ++row) {
-        result.values[(column * Pattern.rows) + row] =
-            value.values[(row * Pattern.columns) + column];
+        result.data()[(column * Pattern.rows) + row] =
+            value.data()[(row * Pattern.columns) + column];
       }
     }
   } else {
@@ -83,7 +83,7 @@ transposed(const sparse_matrix<Type, Pattern> &value)
         sparse_linear_algebra::internal::transpose_indexes<Pattern>};
 
     for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      result.values[i] = value.values[indexes[i]];
+      result.data()[i] = value.data()[indexes[i]];
     }
   }
 

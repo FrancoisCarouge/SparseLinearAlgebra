@@ -62,7 +62,7 @@ namespace {
   }(std::make_index_sequence<size - 1>{});
   band.at<size - 1, size - 1>() = 2.;
 
-  for (double &element : constant.values) {
+  for (double &element : constant.data()) {
     element = 1.;
   }
 
@@ -97,7 +97,7 @@ namespace {
 
   full_matrix full;
 
-  for (double &element : full.values) {
+  for (double &element : full.data()) {
     element = 0.5;
   }
 

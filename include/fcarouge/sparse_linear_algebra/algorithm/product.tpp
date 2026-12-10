@@ -133,12 +133,12 @@ product_fold(sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> &result,
   constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
   constexpr std::size_t first{Fold * fold_size};
 
-  ((starts[first + Terms] ? result.values[table[first + Terms].result] =
-                                lhs.values[table[first + Terms].lhs] *
-                                rhs.values[table[first + Terms].rhs]
-                          : result.values[table[first + Terms].result] +=
-                            lhs.values[table[first + Terms].lhs] *
-                            rhs.values[table[first + Terms].rhs]),
+  ((starts[first + Terms] ? result.data()[table[first + Terms].result] =
+                                lhs.data()[table[first + Terms].lhs] *
+                                rhs.data()[table[first + Terms].rhs]
+                          : result.data()[table[first + Terms].result] +=
+                            lhs.data()[table[first + Terms].lhs] *
+                            rhs.data()[table[first + Terms].rhs]),
    ...);
 }
 
@@ -188,9 +188,9 @@ template <auto Lhs, auto Rhs, typename Type>
         const std::size_t column{rhs_columns[j]};
 
         if (started[column]) {
-          accumulator[column] += lhs.values[i] * rhs.values[j];
+          accumulator[column] += lhs.data()[i] * rhs.data()[j];
         } else {
-          accumulator[column] = lhs.values[i] * rhs.values[j];
+          accumulator[column] = lhs.data()[i] * rhs.data()[j];
           started[column] = true;
         }
       }
@@ -199,7 +199,7 @@ template <auto Lhs, auto Rhs, typename Type>
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
       const std::size_t column{result_columns[k]};
 
-      result.values[k] = accumulator[column];
+      result.data()[k] = accumulator[column];
       started[column] = false;
     }
   }
@@ -271,7 +271,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   const Type factor{static_cast<Type>(rhs)};
   sparse_matrix<Type, Pattern> result{lhs};
 
-  for (Type &element : result.values) {
+  for (Type &element : result.data()) {
     element = element * factor;
   }
 
@@ -296,7 +296,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   const Type factor{static_cast<Type>(lhs)};
   sparse_matrix<Type, Pattern> result{rhs};
 
-  for (Type &element : result.values) {
+  for (Type &element : result.data()) {
     element = factor * element;
   }
 

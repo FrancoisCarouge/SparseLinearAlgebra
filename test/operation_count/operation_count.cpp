@@ -107,7 +107,7 @@ struct total {
   multiplications(const storage<Pattern> &value) -> std::size_t {
     std::size_t result{0};
 
-    for (const counted &element : value.values) {
+    for (const counted &element : value.data()) {
       result += element.multiplications;
     }
 
@@ -119,7 +119,7 @@ struct total {
       -> std::size_t {
     std::size_t result{0};
 
-    for (const counted &element : value.values) {
+    for (const counted &element : value.data()) {
       result += element.additions;
     }
 
@@ -131,7 +131,7 @@ struct total {
       -> std::size_t {
     std::size_t result{0};
 
-    for (const counted &element : value.values) {
+    for (const counted &element : value.data()) {
       result += element.divisions;
     }
 
@@ -148,7 +148,7 @@ struct operand {
     storage<Pattern> result;
     double value{1.};
 
-    for (counted &element : result.values) {
+    for (counted &element : result.data()) {
       element.value = value;
       value += 1.;
     }
@@ -260,11 +260,11 @@ inline constexpr sparse::pattern first_of_row{sparse::shape<1, 3>, {{0, 0}}};
 
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::lower_triangular<3>>())
-                  .values[0]
+                  .data()[0]
                   .divisions == 1);
 static_assert((operand::distinct<first_of_row>() /
                operand::distinct<sparse::upper_triangular<3>>())
-                  .values[1]
+                  .data()[1]
                   .multiplications == 1);
 } // namespace
 } // namespace fcarouge::test

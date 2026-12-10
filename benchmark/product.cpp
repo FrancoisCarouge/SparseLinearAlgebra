@@ -65,8 +65,8 @@ template <auto Size, auto Pattern> void bench(const char *title) {
   std::uniform_real_distribution<> distribution{0., 1.};
 
   for (std::size_t i{0}; i < Pattern.stored; ++i) {
-    lhs.values[i] = distribution(generator);
-    rhs.values[i] = distribution(generator);
+    lhs.data()[i] = distribution(generator);
+    rhs.data()[i] = distribution(generator);
   }
 
   ankerl::nanobench::Bench runner;
