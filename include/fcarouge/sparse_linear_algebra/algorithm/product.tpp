@@ -234,9 +234,10 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 //! products the patterns admit are computed.
 //!
 //! @complexity Linear in the count of stored elements of the result and of
-//! elementary products, `product_term_count`. Constant space up to 4096
-//! elementary products, expanded at compile time, linear in the count of
-//! columns of the result beyond, an accumulator each.
+//! elementary products `t`, `product_term_count`, `O(nnz(result) + t)`.
+//! Constant space up to 4096 elementary products, `O(1)`, expanded at compile
+//! time, linear in the count of columns of the result beyond, `O(c)`, an
+//! accumulator each.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
@@ -262,7 +263,8 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @note A structural zero stays an exact zero, whatever the factor: see the
 //! note on non-finite values.
 //!
-//! @complexity Linear in the count of stored elements. Constant space.
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
@@ -287,7 +289,8 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //! @note A structural zero stays an exact zero, whatever the factor: see the
 //! note on non-finite values.
 //!
-//! @complexity Linear in the count of stored elements. Constant space.
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,

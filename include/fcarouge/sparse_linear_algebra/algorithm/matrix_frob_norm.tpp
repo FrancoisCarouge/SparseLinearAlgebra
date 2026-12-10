@@ -49,7 +49,8 @@ namespace fcarouge {
 //!
 //! @see std::linalg::matrix_frob_norm
 //!
-//! @complexity Linear in the count of stored elements. Constant space.
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {

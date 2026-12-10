@@ -58,8 +58,8 @@ namespace fcarouge {
 //! stored by both terms costs one subtraction, an element stored by the left
 //! term only is copied, an element stored by the right term only is negated.
 //!
-//! @complexity Linear in the count of stored elements of the result. Constant
-//! space.
+//! @complexity Linear in the count of stored elements of the result,
+//! `O(nnz(result))`. Constant space, `O(1)`.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,

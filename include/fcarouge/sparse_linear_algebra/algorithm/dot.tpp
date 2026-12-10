@@ -126,8 +126,8 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 //!
 //! @see std::linalg::dot
 //!
-//! @complexity Linear in the count of elements stored by both vectors.
-//! Constant space.
+//! @complexity Linear in the count of elements stored by both vectors,
+//! `O(min(nnz(lhs), nnz(rhs)))`. Constant space, `O(1)`.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires((Lhs.rows == 1 or Lhs.columns == 1) and
            (Rhs.rows == 1 or Rhs.columns == 1) and
