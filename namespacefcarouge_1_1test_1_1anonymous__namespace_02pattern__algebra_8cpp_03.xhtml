@@ -248,7 +248,7 @@ Variables</h2></td></tr>
 <div class="line">    <a class="code hl_variable" href="#afc86d359c92e4aed11bb24af084e9a13">shape&lt;4, 4&gt;</a>, [](std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line">      <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> == <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> || <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> == 3 || <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> == 3;</div>
 <div class="line">    }}</div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000161">Test</a></b></dt><dd>Verifies the order of the rows and the columns decides the fill-in: an arrow pattern factors without fill-in when its dense row and column come last, and fills the whole lower triangle when they come first. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000153">Test</a></b></dt><dd>Verifies the order of the rows and the columns decides the fill-in: an arrow pattern factors without fill-in when its dense row and column come last, and fills the whole lower triangle when they come first. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8cpp_source.xhtml#l00243">243</a> of file <a class="el" href="pattern__algebra_8cpp_source.xhtml">pattern_algebra.cpp</a>.</p>
 
@@ -312,7 +312,7 @@ Variables</h2></td></tr>
 <div class="line">                                {3, 0},</div>
 <div class="line">                                {3, 2},</div>
 <div class="line">                                {3, 3}}}</div>
-</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000157">Test</a></b></dt><dd>Verifies the pattern of the Cholesky factor: the lower triangle of a diagonal, a band, or block-diagonal pattern without fill-in, of a dense pattern the lower triangle, and of a cycle the single position its elimination fills in. </dd></dl>
+</div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000152">Test</a></b></dt><dd>Verifies the pattern of the Cholesky factor: the lower triangle of a diagonal, a band, or block-diagonal pattern without fill-in, of a dense pattern the lower triangle, and of a cycle the single position its elimination fills in. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8cpp_source.xhtml#l00204">204</a> of file <a class="el" href="pattern__algebra_8cpp_source.xhtml">pattern_algebra.cpp</a>.</p>
 
@@ -341,9 +341,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The main diagonal of a square matrix. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00477">477</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00483">483</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -366,12 +366,12 @@ template&lt;std::size_t Size&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000136">Test</a></b></dt><dd>Verifies the union, and that it is commutative and idempotent. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000137">Test</a></b></dt><dd>Verifies the intersection. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000139">Test</a></b></dt><dd>Verifies the transposition, its shape, and that it is an involution that keeps the row-major order. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000141">Test</a></b></dt><dd>Verifies the structural product of well-known families. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000143">Test</a></b></dt><dd>Verifies a structural zero annihilates the product. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000144">Test</a></b></dt><dd>Verifies the product of two non-empty patterns that never meet. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000131">Test</a></b></dt><dd>Verifies the union, and that it is commutative and idempotent. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000133">Test</a></b></dt><dd>Verifies the intersection. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000135">Test</a></b></dt><dd>Verifies the transposition, its shape, and that it is an involution that keeps the row-major order. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000136">Test</a></b></dt><dd>Verifies the structural product of well-known families. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000139">Test</a></b></dt><dd>Verifies a structural zero annihilates the product. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000141">Test</a></b></dt><dd>Verifies the product of two non-empty patterns that never meet. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8cpp_source.xhtml#l00100">100</a> of file <a class="el" href="pattern__algebra_8cpp_source.xhtml">pattern_algebra.cpp</a>.</p>
 
@@ -498,9 +498,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The main diagonal and below of a square matrix. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00491">491</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00497">497</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -527,9 +527,9 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 </div><div class="memdoc">
 
 <p>The positions stored by both patterns of the same shape. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements of both patterns, at compile time. Space linear in them. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements of both patterns, <span class="tt">O(nnz(Lhs) + nnz(Rhs))</span>, at compile time. Space linear in them, <span class="tt">O(nnz(Lhs) + nnz(Rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00067">67</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00069">69</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -557,9 +557,9 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 
 <p>The structural pattern of a matrix product. </p>
 <p>A position is stored whenever a term reaches it, even if the values of the terms may cancel each other out at run time.</p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the result's shape, and in the count of stored elements of <span class="tt">Lhs</span> times the count of 64-bit words of a row of the result, at compile time. Space of a bit per position of the result's shape and of <span class="tt">Rhs</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the result's shape, and in the count of stored elements of <span class="tt">Lhs</span> times the count of 64-bit words of a row of the result, <span class="tt">O(rc + nnz(Lhs) ⌈c / 64⌉)</span>, at compile time. Space of a bit per position of the result's shape and of <span class="tt">Rhs</span>, <span class="tt">O(rc + kc)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00106">106</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00109">109</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -586,9 +586,9 @@ template&lt;sparsity_pattern auto Pattern&gt; </div>
 </div><div class="memdoc">
 
 <p>The transposed pattern. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements and of columns, at compile time. Space linear in them. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements and of columns, <span class="tt">O(nnz + c)</span>, at compile time. Space linear in them, <span class="tt">O(nnz + c)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00077">77</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00079">79</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -615,9 +615,9 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
 </div><div class="memdoc">
 
 <p>The positions stored by either pattern of the same shape: the pattern of a sum or a difference. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements of both patterns, at compile time. Space linear in them. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the counts of stored elements of both patterns, <span class="tt">O(nnz(Lhs) + nnz(Rhs))</span>, at compile time. Space linear in them, <span class="tt">O(nnz(Lhs) + nnz(Rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00057">57</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00058">58</a> of file <a class="el" href="pattern__algebra_8hpp_source.xhtml">pattern_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -640,11 +640,11 @@ template&lt;sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000145">Test</a></b></dt><dd>Verifies the product's shape. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000146">Test</a></b></dt><dd>Verifies transposition reverses the product. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000147">Test</a></b></dt><dd>Verifies the count of elementary products, not of result positions. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000148">Test</a></b></dt><dd>Verifies the subset relation. </dd></dl>
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000149">Test</a></b></dt><dd>Verifies the structural rank, of square and rectangular patterns, and of a pattern whose matching reassigns a row to reach its maximum. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000142">Test</a></b></dt><dd>Verifies the product's shape. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000143">Test</a></b></dt><dd>Verifies transposition reverses the product. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000145">Test</a></b></dt><dd>Verifies the count of elementary products, not of result positions. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000146">Test</a></b></dt><dd>Verifies the subset relation. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000148">Test</a></b></dt><dd>Verifies the structural rank, of square and rectangular patterns, and of a pattern whose matching reassigns a row to reach its maximum. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern__algebra_8cpp_source.xhtml#l00129">129</a> of file <a class="el" href="pattern__algebra_8cpp_source.xhtml">pattern_algebra.cpp</a>.</p>
 
@@ -749,9 +749,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The three central diagonals of a square matrix. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00484">484</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00490">490</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -778,9 +778,9 @@ template&lt;std::size_t Size&gt; </div>
 </div><div class="memdoc">
 
 <p>The main diagonal and above of a square matrix. </p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, at compile time. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00498">498</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00504">504</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
