@@ -1,5 +1,13 @@
 var NAVTREEINDEX2 =
 {
+"namespacefcarouge_1_1benchmark.xhtml#ab3ee5ecccf6253a5e978ddd8b0a67b0b":[12,0,0,0,38],
+"namespacefcarouge_1_1benchmark.xhtml#ac86df8b775ffab8f205befd3cf38e03e":[12,0,0,0,51],
+"namespacefcarouge_1_1benchmark.xhtml#ad679d483b7a262fccb11691aa033f21e":[12,0,0,0,24],
+"namespacefcarouge_1_1benchmark.xhtml#ad7229ba9b6509681ed3ec7392a4c105d":[12,0,0,0,45],
+"namespacefcarouge_1_1benchmark.xhtml#adf8e28b7bb35c57246d7c015011b6e49":[12,0,0,0,32],
+"namespacefcarouge_1_1benchmark.xhtml#ae27b70382d941a209681fd0f7c242c40":[12,0,0,0,42],
+"namespacefcarouge_1_1benchmark.xhtml#ae965ddc2842f0c4a848b99edcbccebc8":[12,0,0,0,25],
+"namespacefcarouge_1_1benchmark.xhtml#aeee22646d0a2d59dc777a24efed053ca":[12,0,0,0,28],
 "namespacefcarouge_1_1benchmark.xhtml#af418c2cb736806464a91fb3b0d869b1f":[12,0,0,0,23],
 "namespacefcarouge_1_1benchmark.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1":[12,0,0,0,22],
 "namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742":[12,0,0,0,27],
@@ -241,13 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02at_8cpp_03.xhtml#aac771a908ddd0b35d2e60dfef2a65499":[12,0,0,5,5,0],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02cholesky__asymmetric__fail_8cpp_03.xhtml":[12,0,0,5,6],
 "namespacefcarouge_1_1test_1_1anonymous__namespace_02cholesky__diagonal__fail_8cpp_03.xhtml":[12,0,0,5,7],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02cholesky__diagonal__fail_8cpp_03.xhtml#ab6608be624650bc86081222a41d8ce51":[12,0,0,5,7,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__assign__fail_8cpp_03.xhtml":[12,0,0,5,8],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__assign__fail_8cpp_03.xhtml#aa67e5408b7601b46a182b1d9c67e1591":[12,0,0,5,8,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__constant__index__fail_8cpp_03.xhtml":[12,0,0,5,9],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__constant__index__fail_8cpp_03.xhtml#a17147be6441ed6be125db56a337e7cdc":[12,0,0,5,9,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__constant__matrix__fail_8cpp_03.xhtml":[12,0,0,5,10],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__constant__matrix__fail_8cpp_03.xhtml#ae5111ce86ca8c04f2f648dd43d8e4c4b":[12,0,0,5,10,0],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__modifier__fail_8cpp_03.xhtml":[12,0,0,5,11],
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02class__modifier__fail_8cpp_03.xhtml#a00f04bae35f12e9c4e183bd4b6d191e3":[12,0,0,5,11,0]
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02cholesky__diagonal__fail_8cpp_03.xhtml#ab6608be624650bc86081222a41d8ce51":[12,0,0,5,7,0]
 };

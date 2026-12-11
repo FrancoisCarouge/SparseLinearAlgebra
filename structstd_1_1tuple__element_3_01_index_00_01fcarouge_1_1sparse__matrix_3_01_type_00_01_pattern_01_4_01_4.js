@@ -1,0 +1,4 @@
+var structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4 =
+[
+    [ "type", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml#a9873030fb37ef4cd4c24b4bd6ddb788f", null ]
+];

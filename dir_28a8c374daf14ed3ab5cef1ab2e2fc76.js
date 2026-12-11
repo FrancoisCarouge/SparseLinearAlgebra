@@ -6,5 +6,6 @@ var dir_28a8c374daf14ed3ab5cef1ab2e2fc76 =
     [ "literals.tpp", "literals_8tpp.xhtml", "literals_8tpp" ],
     [ "pattern.hpp", "pattern_8hpp.xhtml", "pattern_8hpp" ],
     [ "pattern_algebra.hpp", "pattern__algebra_8hpp.xhtml", "pattern__algebra_8hpp" ],
-    [ "sparse_linear_algebra.tpp", "sparse__linear__algebra_8tpp.xhtml", "sparse__linear__algebra_8tpp" ]
+    [ "sparse_linear_algebra.tpp", "sparse__linear__algebra_8tpp.xhtml", "sparse__linear__algebra_8tpp" ],
+    [ "tuple.tpp", "tuple_8tpp.xhtml", "tuple_8tpp" ]
 ];

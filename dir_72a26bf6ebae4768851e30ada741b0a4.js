@@ -12,6 +12,7 @@ var dir_72a26bf6ebae4768851e30ada741b0a4 =
     [ "minus.cpp", "freestanding_2minus_8cpp.xhtml", "freestanding_2minus_8cpp" ],
     [ "multiplication.cpp", "freestanding_2multiplication_8cpp.xhtml", "freestanding_2multiplication_8cpp" ],
     [ "scale.cpp", "freestanding_2scale_8cpp.xhtml", "freestanding_2scale_8cpp" ],
+    [ "structured_bindings.cpp", "freestanding_2structured__bindings_8cpp.xhtml", null ],
     [ "subtraction.cpp", "freestanding_2subtraction_8cpp.xhtml", "freestanding_2subtraction_8cpp" ],
     [ "transposed.cpp", "freestanding_2transposed_8cpp.xhtml", "freestanding_2transposed_8cpp" ]
 ];

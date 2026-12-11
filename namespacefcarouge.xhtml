@@ -156,6 +156,11 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a6e583c5dbfe4bc8864c530d598b4bb78" id="r_a6e583c5dbfe4bc8864c530d598b4bb78"><td class="memTemplParams" colspan="2">template&lt;std::size_t Index, typename Matrix&gt; <br />
+requires (<a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6">sparse_linear_algebra::internal::is_matrix</a>&lt; std::remove_cvref_t&lt;Matrix&gt;&gt; &amp;&amp; (std::remove_cvref_t&lt;Matrix&gt;::rank <br class="typebreak" />
+&lt;= 1) &amp;&amp; (Index &lt; std::tuple_size_v&lt;std::remove_cvref_t&lt;Matrix&gt;&gt;))</td></tr>
+<tr class="memitem:a6e583c5dbfe4bc8864c530d598b4bb78 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a6e583c5dbfe4bc8864c530d598b4bb78">get</a> (Matrix &amp;&amp;value) -&gt; decltype(auto)</td></tr>
+<tr class="memdesc:a6e583c5dbfe4bc8864c530d598b4bb78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get function argument-dependent lookup overload.  <br /></td></tr>
 <tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Algorithms</div></td></tr>
 <tr class="memitem:ae2a6bc01c911af73ac553f0e33ce3c7a" id="r_ae2a6bc01c911af73ac553f0e33ce3c7a"><td class="memTemplParams" colspan="2">template&lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; <br />
 requires ((Lhs.rows == 1 || Lhs.columns == 1) &amp;&amp; (Rhs.rows == 1 || Rhs.columns == 1) &amp;&amp; Lhs.rows * Lhs.columns == Rhs.rows <br class="typebreak" />
@@ -229,7 +234,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"><a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;</div>
 <div class="line">   Type, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335">sparse_linear_algebra::internal::vector_pattern</a>&lt;Size, 1, Indexes...&gt;&gt;</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00088">sparse_linear_algebra.hpp:89</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00089">sparse_linear_algebra.hpp:90</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a57e5ef53f0bf8e1d2cbda41f787a8335"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335">fcarouge::sparse_linear_algebra::internal::vector_pattern</a></div><div class="ttdeci">constexpr auto vector_pattern</div><div class="ttdoc">The pattern of a row or column vector storing the given indexes.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00312">utility.hpp:312</a></div></div>
 </div><!-- fragment -->
 <p>Compile-time sparsity pattern column vector. </p>
@@ -243,7 +248,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00508">508</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00509">509</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -274,7 +279,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00495">495</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00496">496</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -344,6 +349,64 @@ requires ((Lhs.rows == 1 || Lhs.columns == 1) &amp;&amp; (Rhs.rows == 1 || Rhs.c
 
 </div>
 </div>
+<a id="a6e583c5dbfe4bc8864c530d598b4bb78" name="a6e583c5dbfe4bc8864c530d598b4bb78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e583c5dbfe4bc8864c530d598b4bb78">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t Index, typename Matrix&gt; <br />
+requires (<a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a167f5b2f2c7eb993f3a9ef59e5fda0e6">sparse_linear_algebra::internal::is_matrix</a>&lt; std::remove_cvref_t&lt;Matrix&gt;&gt; &amp;&amp; (std::remove_cvref_t&lt;Matrix&gt;::rank <br class="typebreak" />
+&lt;= 1) &amp;&amp; (Index &lt; std::tuple_size_v&lt;std::remove_cvref_t&lt;Matrix&gt;&gt;))</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::get </td>
+          <td>(</td>
+          <td class="paramtype">Matrix &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> -&gt; decltype(auto)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get function argument-dependent lookup overload. </p>
+<p>Also provides support for structured bindings. The element of a row or column vector, or of a singleton, at the index, as <span class="tt">at&lt;Index&gt;()</span>.</p>
+<dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="tuple_8tpp_source.xhtml#l00073">73</a> of file <a class="el" href="tuple_8tpp_source.xhtml">tuple.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   73</span>                                                                   {</div>
+<div class="line"><span class="lineno">   74</span>  <span class="keyword">using </span><a class="code hl_typedef" href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a> = std::remove_cvref_t&lt;Matrix&gt;;</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>  <span class="keywordflow">return</span> (std::forward&lt;Matrix&gt;(value)</div>
+<div class="line"><span class="lineno">   77</span>              .<span class="keyword">template</span> at&lt;Index / matrix::columns, Index % matrix::columns&gt;());</div>
+<div class="line"><span class="lineno">   78</span>}</div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a5b1caa2d525bb850fa469bf182d296e4"><div class="ttname"><a href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a></div><div class="ttdeci">sparse_matrix&lt; float, structure &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00052">configuration.cpp:52</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="tuple_8tpp_source.xhtml#l00073">get()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="tuple_8tpp_source.xhtml#l00073">get()</a>.</p>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
+</div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a6e583c5dbfe4bc8864c530d598b4bb78_cgraph.svg" width="119" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary">
+</div>
+<div id="dynsection-3-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a6e583c5dbfe4bc8864c530d598b4bb78_icgraph.svg" width="119" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a85f4cd8428b5506d9efb9155770793c6" name="a85f4cd8428b5506d9efb9155770793c6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a85f4cd8428b5506d9efb9155770793c6">&#9670;&#160;</a></span>matrix_frob_norm()</h2>
 
@@ -390,16 +453,16 @@ template&lt;std::floating_point Type, sparsity_pattern auto Pattern&gt; </div>
 <p class="reference">References <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">matrix_frob_norm()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01262">fcarouge::sparse_linear_algebra::internal::square_root()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__frob__norm_8tpp_source.xhtml#l00056">matrix_frob_norm()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00147">matrix_frob_norm()</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
 </div>
-<div id="dynsection-2-content" class="dyncontent hidden">
+<div id="dynsection-4-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a85f4cd8428b5506d9efb9155770793c6_cgraph.svg" width="483" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary">
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary">
 </div>
-<div id="dynsection-3-content" class="dyncontent hidden">
+<div id="dynsection-5-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a85f4cd8428b5506d9efb9155770793c6_icgraph.svg" width="400" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -457,7 +520,7 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   71</span> </div>
 <div class="line"><span class="lineno">   72</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">   73</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00098">sparse_linear_algebra.hpp:98</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00099">sparse_linear_algebra.hpp:99</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_aa344d08da92cd6ea8320bfbc1081c26c"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c">fcarouge::benchmark::elements</a></div><div class="ttdeci">auto elements(const Matrix &amp;matrix) -&gt; std::vector&lt; double &gt;</div><div class="ttdoc">The elements of the matrix, in column-major order.</div><div class="ttdef"><b>Definition</b> <a href="benchmark__eigen_8hpp_source.xhtml#l00068">benchmark_eigen.hpp:68</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9af356b554c67eca0ded2fcbc40c50e2"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9af356b554c67eca0ded2fcbc40c50e2">fcarouge::sparse_linear_algebra::internal::row_bounds</a></div><div class="ttdeci">constexpr auto row_bounds</div><div class="ttdoc">For each row of a pattern, the index of its first stored element, then the count of stored elements: ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00328">utility.hpp:328</a></div></div>
@@ -465,19 +528,19 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ad5e85e15da93dcf0a935faa06a0c25c1"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ad5e85e15da93dcf0a935faa06a0c25c1">fcarouge::sparse_linear_algebra::internal::absolute</a></div><div class="ttdeci">constexpr auto absolute(const Type &amp;value) -&gt; Type</div><div class="ttdoc">The absolute value, without a hosted implementation.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01252">utility.hpp:1252</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_xhtml_ae9ff9b80da2adc1c37c8cb190f72e388"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">fcarouge::test::anonymous_namespace{duplicate_fail.cpp}::value</a></div><div class="ttdeci">constexpr sparse::pattern value</div><div class="ttdef"><b>Definition</b> <a href="duplicate__fail_8cpp_source.xhtml#l00040">duplicate_fail.cpp:40</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00328">fcarouge::sparse_linear_algebra::internal::row_bounds</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00098">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00328">fcarouge::sparse_linear_algebra::internal::row_bounds</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00143">matrix_inf_norm()</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
 </div>
-<div id="dynsection-4-content" class="dyncontent hidden">
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ac11dc26564c17d64133950b35d309793_cgraph.svg" width="452" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary">
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
 </div>
-<div id="dynsection-5-content" class="dyncontent hidden">
+<div id="dynsection-7-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ac11dc26564c17d64133950b35d309793_icgraph.svg" width="383" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -545,24 +608,24 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   82</span> </div>
 <div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">   84</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00101">sparse_linear_algebra.hpp:101</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00102">sparse_linear_algebra.hpp:102</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a548278aea9c53ee0c0f48afe0fe35fa3"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a548278aea9c53ee0c0f48afe0fe35fa3">fcarouge::sparse_linear_algebra::internal::columns_table</a></div><div class="ttdeci">constexpr auto columns_table</div><div class="ttdoc">The column of each stored element of a pattern, a table of its own.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00347">utility.hpp:347</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a57f3af2e66fea7ebfc78fe3d8796c85f"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f">fcarouge::sparse_linear_algebra::internal::is_dense</a></div><div class="ttdeci">constexpr bool is_dense</div><div class="ttdoc">Whether a pattern stores every position: a pattern without a structural zero.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00149">utility.hpp:149</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00101">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00347">fcarouge::sparse_linear_algebra::internal::columns_table</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00098">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00347">fcarouge::sparse_linear_algebra::internal::columns_table</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00139">matrix_one_norm()</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_afae91c2446b63211e03d8726884cdd8e_cgraph.svg" width="460" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-9-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_afae91c2446b63211e03d8726884cdd8e_icgraph.svg" width="396" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -616,10 +679,10 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <div class="line"><span class="lineno">  310</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00246">operator*()</a>.</p>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
 </div>
-<div id="dynsection-8-content" class="dyncontent hidden">
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a70fa717531100122923cf193008e75ee_cgraph.svg" width="100%" height="472"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -680,16 +743,16 @@ requires (Lhs.columns == Rhs.rows)</div>
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00215">fcarouge::sparse_linear_algebra::internal::product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00106">fcarouge::sparse_linear_algebra::internal::product_fold_count</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00095">fcarouge::sparse::product_term_count</a>, <a class="el" href="product_8tpp_source.xhtml#l00168">fcarouge::sparse_linear_algebra::internal::row_product()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00154">fcarouge::sparse_linear_algebra::internal::unrolled_term_limit</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00299">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00273">operator*()</a>.</p>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary">
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary">
 </div>
-<div id="dynsection-9-content" class="dyncontent hidden">
+<div id="dynsection-11-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a78d1793268d3cf7d45837806abec416e_cgraph.svg" width="100%" height="442"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-10-summary" class="dynsummary">
+<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary">
 </div>
-<div id="dynsection-10-content" class="dyncontent hidden">
+<div id="dynsection-12-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a78d1793268d3cf7d45837806abec416e_icgraph.svg" width="356" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -743,10 +806,10 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <div class="line"><span class="lineno">  284</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00246">operator*()</a>.</p>
-<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary">
+<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-13-summary" class="dynsummary">
 </div>
-<div id="dynsection-11-content" class="dyncontent hidden">
+<div id="dynsection-13-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a8d90d6afd3bd78aef5416d82bb10575b_cgraph.svg" width="100%" height="472"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -796,10 +859,10 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a621210bcd7e88cd78ca6fe883d85a5b5"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">fcarouge::sparse_linear_algebra::internal::combine</a></div><div class="ttdeci">constexpr auto combine(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, const auto &amp;both, const auto &amp;rhs_only) -&gt; sparse_matrix&lt; Type, sparse::pattern_union&lt; Lhs, Rhs &gt; &gt;</div><div class="ttdoc">Combine the elements stored by either matrix of the same shape, into the union of their patterns.</div><div class="ttdef"><b>Definition</b> <a href="combine_8hpp_source.xhtml#l00061">combine.hpp:61</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="combine_8hpp_source.xhtml#l00061">fcarouge::sparse_linear_algebra::internal::combine()</a>, <a class="el" href="add_8tpp_source.xhtml#l00050">fcarouge::sparse_linear_algebra::internal::identity</a>, and <a class="el" href="add_8tpp_source.xhtml#l00045">fcarouge::sparse_linear_algebra::internal::sum</a>.</p>
-<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary">
+<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary">
 </div>
-<div id="dynsection-12-content" class="dyncontent hidden">
+<div id="dynsection-14-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a68c163ea0d9dea578debf494d638652c_cgraph.svg" width="638" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -851,16 +914,16 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 <p class="reference">References <a class="el" href="combine_8hpp_source.xhtml#l00061">fcarouge::sparse_linear_algebra::internal::combine()</a>, <a class="el" href="subtract_8tpp_source.xhtml#l00045">fcarouge::sparse_linear_algebra::internal::difference</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00050">fcarouge::sparse_linear_algebra::internal::negation</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="minus_8tpp_source.xhtml#l00044">operator-()</a>.</p>
-<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-13-summary" class="dynsummary">
+<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-15-summary" class="dynsummary">
 </div>
-<div id="dynsection-13-content" class="dyncontent hidden">
+<div id="dynsection-15-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a749db6e109708aab0e778397d52ae464_cgraph.svg" width="632" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary">
+<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary">
 </div>
-<div id="dynsection-14-content" class="dyncontent hidden">
+<div id="dynsection-16-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a749db6e109708aab0e778397d52ae464_icgraph.svg" width="352" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -907,10 +970,10 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a03efa86c4dbfc8f041193e422e088c1a"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">fcarouge::sparse_matrix::data</a></div><div class="ttdeci">constexpr auto data() -&gt; std::span&lt; Type, sparse_linear_algebra::internal::position_count&lt; Pattern &gt; &gt;</div><div class="ttdoc">The stored elements, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00298">sparse_linear_algebra.tpp:298</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00065">operator-()</a>.</p>
-<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary">
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
 </div>
-<div id="dynsection-15-content" class="dyncontent hidden">
+<div id="dynsection-17-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a79ad2ba55a034c1167357816f3e3d450_cgraph.svg" width="100%" height="391"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -965,16 +1028,16 @@ requires (Rhs.rows == Rhs.columns &amp;&amp; Lhs.columns == Rhs.rows &amp;&amp; 
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00408">fcarouge::sparse_linear_algebra::internal::divide()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00489">operator/()</a>.</p>
-<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary">
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary">
 </div>
-<div id="dynsection-16-content" class="dyncontent hidden">
+<div id="dynsection-18-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a28ee38fc8c7ee7fb11d75ca21823843f_cgraph.svg" width="100%" height="430"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary">
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
 </div>
-<div id="dynsection-17-content" class="dyncontent hidden">
+<div id="dynsection-19-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a28ee38fc8c7ee7fb11d75ca21823843f_icgraph.svg" width="350" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1028,10 +1091,10 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <div class="line"><span class="lineno">  500</span>}</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00467">operator/()</a>.</p>
-<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-18-summary" class="dynsummary">
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary">
 </div>
-<div id="dynsection-18-content" class="dyncontent hidden">
+<div id="dynsection-20-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a565183bc14777870259eb9a3fa1fe04f_cgraph.svg" width="100%" height="430"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1113,10 +1176,10 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aec6da8ad8086d592f3d49182ea4e68b4"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aec6da8ad8086d592f3d49182ea4e68b4">fcarouge::sparse_linear_algebra::internal::union_terms</a></div><div class="ttdeci">constexpr const auto &amp; union_terms</div><div class="ttdoc">The positions of the union of two patterns, grouped by the patterns storing them.</div><div class="ttdef"><b>Definition</b> <a href="combine_8hpp_source.xhtml#l00049">combine.hpp:49</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="combine_8hpp_source.xhtml#l00049">fcarouge::sparse_linear_algebra::internal::union_terms</a>.</p>
-<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary">
+<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary">
 </div>
-<div id="dynsection-19-content" class="dyncontent hidden">
+<div id="dynsection-21-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_a76006e7573359cfe71c13a2a82838429_cgraph.svg" width="402" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1182,19 +1245,19 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_adae05f22d4f85bfc67d67e6ccb02ec47"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#adae05f22d4f85bfc67d67e6ccb02ec47">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a></div><div class="ttdeci">constexpr auto transpose_indexes</div><div class="ttdoc">For each stored element of the transposed pattern, the index of its mirrored stored element.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00047">transposed.tpp:47</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_xhtml_a8366a846291b51916af718ef0b01988a"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">fcarouge::test::anonymous_namespace{construction.cpp}::indexes</a></div><div class="ttdeci">const sparse_linear_algebra::internal::listed_index(&amp;)[1] indexes</div><div class="ttdef"><b>Definition</b> <a href="construction_8cpp_source.xhtml#l00153">construction.cpp:153</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00101">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00098">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00047">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00068">transposed()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00047">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00068">transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">fcarouge::sparse_linear_algebra::internal::plan_division()</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00068">transposed()</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00124">transposed()</a>, <a class="el" href="differential_8cpp_source.xhtml#l00086">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_additive()</a>, and <a class="el" href="differential_8cpp_source.xhtml#l00257">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_dense()</a>.</p>
-<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-20-summary" class="dynsummary">
+<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-22-summary" class="dynsummary">
 </div>
-<div id="dynsection-20-content" class="dyncontent hidden">
+<div id="dynsection-22-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad91a08ee8a52749487475f762d82fe0d_cgraph.svg" width="396" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-21-summary" class="dynsummary">
+<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-23-summary" class="dynsummary">
 </div>
-<div id="dynsection-21-content" class="dyncontent hidden">
+<div id="dynsection-23-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_ad91a08ee8a52749487475f762d82fe0d_icgraph.svg" width="100%" height="571"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

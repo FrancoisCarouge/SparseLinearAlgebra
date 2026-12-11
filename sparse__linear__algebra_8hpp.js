@@ -4,6 +4,7 @@ var sparse__linear__algebra_8hpp =
     [ "fcarouge::sparse_column_vector", "namespacefcarouge.xhtml#a147b6e476bb2677ff87fe993ccd482a4", null ],
     [ "fcarouge::sparse_row_vector", "namespacefcarouge.xhtml#acb90af1bd080923fe7e4688f50f7280d", null ],
     [ "fcarouge::dot", "namespacefcarouge.xhtml#ae2a6bc01c911af73ac553f0e33ce3c7a", null ],
+    [ "fcarouge::get", "namespacefcarouge.xhtml#a6e583c5dbfe4bc8864c530d598b4bb78", null ],
     [ "fcarouge::matrix_frob_norm", "namespacefcarouge.xhtml#a85f4cd8428b5506d9efb9155770793c6", null ],
     [ "fcarouge::matrix_inf_norm", "namespacefcarouge.xhtml#ac11dc26564c17d64133950b35d309793", null ],
     [ "fcarouge::matrix_one_norm", "namespacefcarouge.xhtml#afae91c2446b63211e03d8726884cdd8e", null ],

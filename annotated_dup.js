@@ -44,5 +44,9 @@ var annotated_dup =
         [ "counted", "structfcarouge_1_1test_1_1counted.xhtml", "structfcarouge_1_1test_1_1counted" ]
       ] ],
       [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml", "classfcarouge_1_1sparse__matrix" ]
+    ] ],
+    [ "std", null, [
+      [ "tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4" ],
+      [ "tuple_size&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ]
     ] ]
 ];

@@ -4,7 +4,7 @@ var searchData=
   ['matrix_1',['Class Sparse Matrix',['../index.xhtml#class-sparse-matrix',1,'']]],
   ['matrix_2',['matrix',['../namespacefcarouge_1_1benchmark.xhtml#a5b1caa2d525bb850fa469bf182d296e4',1,'fcarouge::benchmark::matrix'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#acb832466f78210fd5f6eed6e1af14885',1,'fcarouge::test::anonymous_namespace{result_patterns.cpp}::matrix'],['../configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4',1,'matrix:&#160;configuration.cpp']]],
   ['matrix_2ecpp_3',['matrix.cpp',['../matrix_8cpp.xhtml',1,'']]],
-  ['matrix_5ffail_2ecpp_4',['matrix_fail.cpp',['../dot_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../pattern_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['matrix_5ffail_2ecpp_4',['matrix_fail.cpp',['../dot_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../pattern_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../structured__bindings_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['matrix_5ffrob_5fnorm_5',['matrix_frob_norm',['../configuration_8cpp.xhtml#a3f8b3575d0605a187dfaf21a35ce4462',1,'matrix_frob_norm():&#160;configuration.cpp'],['../namespacefcarouge.xhtml#a85f4cd8428b5506d9efb9155770793c6',1,'fcarouge::matrix_frob_norm()']]],
   ['matrix_5ffrob_5fnorm_2ecpp_6',['matrix_frob_norm.cpp',['../freestanding_2matrix__frob__norm_8cpp.xhtml',1,'(Global Namespace)'],['../matrix__frob__norm_2matrix__frob__norm_8cpp.xhtml',1,'(Global Namespace)']]],
   ['matrix_5ffrob_5fnorm_2etpp_7',['matrix_frob_norm.tpp',['../matrix__frob__norm_8tpp.xhtml',1,'']]],

@@ -56,6 +56,7 @@ var menudata={children:[
 {text:"c",url:"namespacemembers_func.xhtml#index_c"},
 {text:"d",url:"namespacemembers_func.xhtml#index_d"},
 {text:"e",url:"namespacemembers_func.xhtml#index_e"},
+{text:"g",url:"namespacemembers_func.xhtml#index_g"},
 {text:"i",url:"namespacemembers_func.xhtml#index_i"},
 {text:"l",url:"namespacemembers_func.xhtml#index_l"},
 {text:"m",url:"namespacemembers_func.xhtml#index_m"},
@@ -98,7 +99,8 @@ var menudata={children:[
 {text:"q",url:"namespacemembers_type.xhtml#index_q"},
 {text:"r",url:"namespacemembers_type.xhtml#index_r"},
 {text:"s",url:"namespacemembers_type.xhtml#index_s"},
-{text:"t",url:"namespacemembers_type.xhtml#index_t"}]}]}]},
+{text:"t",url:"namespacemembers_type.xhtml#index_t"},
+{text:"z",url:"namespacemembers_type.xhtml#index_z"}]}]}]},
 {text:"Concepts",url:"concepts.xhtml"},
 {text:"Classes",url:"annotated.xhtml",children:[
 {text:"Class List",url:"annotated.xhtml"},

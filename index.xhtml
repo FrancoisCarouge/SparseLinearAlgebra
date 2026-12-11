@@ -388,7 +388,7 @@ Structural Zero Literal</h2>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
 <div class="line">[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00516">sparse_linear_algebra.hpp:516</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00560">sparse_linear_algebra.hpp:560</a></div></div>
 </div><!-- fragment --><p>The value of a structural zero in a construction from every row, so that the declaration reads as the matrix. A value at a structural zero, even <span class="tt">0.</span>, does not compile, nor does <span class="tt">0_o</span> at a stored element. The literal is a zero only, <span class="tt">0_o</span> or <span class="tt">0._o</span>: <span class="tt">1_o</span> does not compile.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_o;</div>
 <div class="line"> </div>
@@ -414,6 +414,7 @@ Element Access</h2>
 <td class="markdownTableBodyNone">Conversion from a matrix of a narrower pattern  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, zero.  </td></tr>
 </table>
 <p>A row or column vector is also accessed by a single index, <span class="tt">at&lt;i&gt;()</span> and <span class="tt">operator[i]</span>, and constructed from every element, <span class="tt">{1., 0_o, 3.}</span>; a singleton is accessed without an index, <span class="tt">at&lt;&gt;()</span> and <span class="tt">operator[]</span>, and explicitly converts to its element. The same rules apply.</p>
+<p>A row or column vector, and a singleton, is also a tuple of every element, structural zeros included, decomposed by a structured binding, <span class="tt">auto &amp;[x, y, z]{vector};</span>, or accessed by <span class="tt">get&lt;i&gt;(vector)</span>. The same rules apply: a binding of a structural zero is a constant zero.</p>
 <p>The rejections of the writes and of the constructions are compile errors, which a <span class="tt">requires</span> expression detects. To ask whether a position can be written, use <span class="tt">decltype(value)::structure.stores(i, j)</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="operations"></a>
 Operations</h2>

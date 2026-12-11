@@ -1,7 +1,7 @@
 var searchData=
 [
   ['matrix_2ecpp_0',['matrix.cpp',['../matrix_8cpp.xhtml',1,'']]],
-  ['matrix_5ffail_2ecpp_1',['matrix_fail.cpp',['../dot_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../pattern_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['matrix_5ffail_2ecpp_1',['matrix_fail.cpp',['../dot_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../pattern_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)'],['../structured__bindings_2matrix__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['matrix_5ffrob_5fnorm_2ecpp_2',['matrix_frob_norm.cpp',['../freestanding_2matrix__frob__norm_8cpp.xhtml',1,'(Global Namespace)'],['../matrix__frob__norm_2matrix__frob__norm_8cpp.xhtml',1,'(Global Namespace)']]],
   ['matrix_5ffrob_5fnorm_2etpp_3',['matrix_frob_norm.tpp',['../matrix__frob__norm_8tpp.xhtml',1,'']]],
   ['matrix_5finf_5fnorm_2ecpp_4',['matrix_inf_norm.cpp',['../freestanding_2matrix__inf__norm_8cpp.xhtml',1,'(Global Namespace)'],['../matrix__inf__norm_2matrix__inf__norm_8cpp.xhtml',1,'(Global Namespace)']]],
