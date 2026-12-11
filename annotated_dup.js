@@ -35,6 +35,9 @@ var annotated_dup =
         [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern" ]
         ] ],
+        [ "anonymous_namespace{position_count.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{result_patterns.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern" ]
         ] ],

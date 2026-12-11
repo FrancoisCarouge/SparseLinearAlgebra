@@ -218,8 +218,6 @@ Member Variables</h3>
 <td class="markdownTableBodyNone"><span class="tt">columns</span>  </td><td class="markdownTableBodyNone">Static. The <span class="tt">std::size_t</span> count of columns.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">rank</span>  </td><td class="markdownTableBodyNone">Static. The <span class="tt">std::size_t</span> number of dimensions: <span class="tt">0</span> for a singleton, <span class="tt">1</span> for a row or column vector, <span class="tt">2</span> otherwise. A property of the shape, not the linear algebra rank of the matrix.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">values</span>  </td><td class="markdownTableBodyNone">The <span class="tt">std::array</span> of the stored elements, zero-initialized, in row-major order.  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="member-functions"></a>
 Member Functions</h3>
@@ -256,6 +254,8 @@ Member Functions</h3>
 <td class="markdownTableBodyNone"><span class="tt">at&lt;Index&gt;()</span>, <span class="tt">operator[index]</span>, <span class="tt">operator[std::integral_constant&lt;std::size_t, Index&gt;]</span>, and their <span class="tt">const</span>  </td><td class="markdownTableBodyNone">The accesses of a row or column vector by a single index, as those by a row and a column.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">at&lt;&gt;()</span>, <span class="tt">operator[]</span>, and their <span class="tt">const</span>  </td><td class="markdownTableBodyNone">The accesses of a singleton without an index, as those by a row and a column.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">data()</span> and its <span class="tt">const</span>  </td><td class="markdownTableBodyNone">Access the stored elements, in row-major order, as a <span class="tt">std::span</span> of the count of stored elements, of constant elements for a constant matrix. A structural zero has no element in it.  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="class-pattern"></a>
 Class Pattern</h2>
@@ -388,7 +388,7 @@ Structural Zero Literal</h2>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
 <div class="line">[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00490">sparse_linear_algebra.hpp:490</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00516">sparse_linear_algebra.hpp:516</a></div></div>
 </div><!-- fragment --><p>The value of a structural zero in a construction from every row, so that the declaration reads as the matrix. A value at a structural zero, even <span class="tt">0.</span>, does not compile, nor does <span class="tt">0_o</span> at a stored element. The literal is a zero only, <span class="tt">0_o</span> or <span class="tt">0._o</span>: <span class="tt">1_o</span> does not compile.</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>literals::operator<span class="stringliteral">&quot;&quot;</span>_o;</div>
 <div class="line"> </div>

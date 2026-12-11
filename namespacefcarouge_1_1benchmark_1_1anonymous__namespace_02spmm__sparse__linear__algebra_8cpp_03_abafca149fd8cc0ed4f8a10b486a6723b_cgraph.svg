@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="484" data-view-height="454" data-section-id="dynsection-0">
+<svg id="graph" class="graph" data-view-width="499" data-view-height="454" data-section-id="dynsection-0">
 <g id="viewport">
 <title>fcarouge::benchmark::anonymous_namespace{spmm_sparse_linear_algebra::cpp}::bench</title>
 <!-- Node1 -->
@@ -63,9 +63,9 @@
 </g>
 </g>
 <!-- Node1&#45;&gt;Node1 -->
-<g id="edge3_Node000001_Node000001" class="edge">
+<g id="edge5_Node000001_Node000001" class="edge">
 <title>Node1&#45;&gt;Node1</title>
-<g id="a_edge3_Node000001_Node000001"><a xlink:title=" ">
+<g id="a_edge5_Node000001_Node000001"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M49.18,-223.44C49.18,-233.33 60.33,-241.25 82.62,-241.25 96.56,-241.25 106.14,-238.16 111.37,-233.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="114.33,-235.34 115.43,-224.81 108,-232.36 114.33,-235.34"/>
 </a>
@@ -90,133 +90,133 @@
 </a>
 </g>
 </g>
-<!-- Node3 -->
-<g id="Node000003" class="node">
-<title>Node3</title>
-<g id="a_Node000003"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742" target="_top" xlink:title="The operands of a tridiagonal matrix of the given order and a dense right&#45;hand side of the given coun...">
-<polygon fill="white" stroke="#666666" points="320.75,-357.5 201.25,-357.5 201.25,-324 320.75,-324 320.75,-357.5"/>
-<text xml:space="preserve" text-anchor="start" x="209.25" y="-344" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="261" y="-331.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dense_operands</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node3 -->
-<g id="edge4_Node000001_Node000003" class="edge">
-<title>Node1&#45;&gt;Node3</title>
-<g id="a_edge4_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M106.91,-223.54C128.95,-250.17 164.1,-288.89 201.25,-314.75 202.82,-315.85 204.45,-316.91 206.12,-317.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="204.24,-320.91 214.67,-322.78 207.69,-314.81 204.24,-320.91"/>
-</a>
-</g>
-</g>
-<!-- Node5 -->
-<g id="Node000005" class="node">
-<title>Node5</title>
-<g id="a_Node000005"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c" target="_top" xlink:title="The elements of the matrix, in column&#45;major order.">
+<!-- Node4 -->
+<g id="Node000004" class="node">
+<title>Node4</title>
+<g id="a_Node000004"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742" target="_top" xlink:title="The operands of a tridiagonal matrix of the given order and a dense right&#45;hand side of the given coun...">
 <polygon fill="white" stroke="#666666" points="320.75,-287.5 201.25,-287.5 201.25,-254 320.75,-254 320.75,-287.5"/>
 <text xml:space="preserve" text-anchor="start" x="209.25" y="-274" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="261" y="-261.25" font-family="Helvetica,sans-Serif" font-size="10.00">::elements</text>
+<text xml:space="preserve" text-anchor="middle" x="261" y="-261.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dense_operands</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node5 -->
-<g id="edge8_Node000001_Node000005" class="edge">
-<title>Node1&#45;&gt;Node5</title>
-<g id="a_edge8_Node000001_Node000005"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node4 -->
+<g id="edge6_Node000001_Node000004" class="edge">
+<title>Node1&#45;&gt;Node4</title>
+<g id="a_edge6_Node000001_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M152.32,-223.74C171.56,-232.14 192.09,-241.1 210.02,-248.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="208.57,-252.12 219.14,-252.91 211.37,-245.7 208.57,-252.12"/>
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a463d9a722ea15edc1ce22576b929ddbf" target="_top" xlink:title="The element of the left&#45;hand side at the given position.">
-<polygon fill="white" stroke="#666666" points="476.25,-219.5 356.75,-219.5 356.75,-186 476.25,-186 476.25,-219.5"/>
-<text xml:space="preserve" text-anchor="start" x="364.75" y="-206" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="416.5" y="-193.25" font-family="Helvetica,sans-Serif" font-size="10.00">::left</text>
+<!-- Node6 -->
+<g id="Node000006" class="node">
+<title>Node6</title>
+<g id="a_Node000006"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c" target="_top" xlink:title="The elements of the matrix, in column&#45;major order.">
+<polygon fill="white" stroke="#666666" points="320.75,-357.5 201.25,-357.5 201.25,-324 320.75,-324 320.75,-357.5"/>
+<text xml:space="preserve" text-anchor="start" x="209.25" y="-344" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="261" y="-331.25" font-family="Helvetica,sans-Serif" font-size="10.00">::elements</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node7 -->
-<g id="edge12_Node000001_Node000007" class="edge">
-<title>Node1&#45;&gt;Node7</title>
-<g id="a_edge12_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M165.47,-203.97C177.46,-205.12 189.66,-206.11 201.25,-206.75 254.28,-209.67 267.65,-207.87 320.75,-206.75 328.58,-206.58 336.78,-206.34 344.93,-206.06"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="345,-209.56 354.86,-205.69 344.74,-202.56 345,-209.56"/>
+<!-- Node1&#45;&gt;Node6 -->
+<g id="edge10_Node000001_Node000006" class="edge">
+<title>Node1&#45;&gt;Node6</title>
+<g id="a_edge10_Node000001_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M106.91,-223.54C128.95,-250.17 164.1,-288.89 201.25,-314.75 202.82,-315.85 204.45,-316.91 206.12,-317.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="204.24,-320.91 214.67,-322.78 207.69,-314.81 204.24,-320.91"/>
 </a>
 </g>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="442.88,-150.12 390.12,-150.12 390.12,-129.38 442.88,-129.38 442.88,-150.12"/>
-<text xml:space="preserve" text-anchor="middle" x="416.5" y="-136.62" font-family="Helvetica,sans-Serif" font-size="10.00">product</text>
+<g id="a_Node000008"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a463d9a722ea15edc1ce22576b929ddbf" target="_top" xlink:title="The element of the left&#45;hand side at the given position.">
+<polygon fill="white" stroke="#666666" points="483.75,-217.5 364.25,-217.5 364.25,-184 483.75,-184 483.75,-217.5"/>
+<text xml:space="preserve" text-anchor="start" x="372.25" y="-204" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-191.25" font-family="Helvetica,sans-Serif" font-size="10.00">::left</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node8 -->
-<g id="edge14_Node000001_Node000008" class="edge">
+<g id="edge15_Node000001_Node000008" class="edge">
 <title>Node1&#45;&gt;Node8</title>
-<g id="a_edge14_Node000001_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M132.73,-163.82C153.15,-153.03 177.58,-142.18 201.25,-136.75 262.06,-122.79 335.16,-128.41 378.34,-133.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="377.81,-137.41 388.19,-135.29 378.75,-130.47 377.81,-137.41"/>
+<g id="a_edge15_Node000001_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M165.47,-203.97C177.46,-205.12 189.66,-206.11 201.25,-206.75 254.28,-209.67 267.66,-208.31 320.75,-206.75 331,-206.45 341.81,-205.98 352.42,-205.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="352.51,-208.93 362.31,-204.9 352.13,-201.94 352.51,-208.93"/>
 </a>
 </g>
 </g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a3b945c5dfe0022e269e2f2361a8c5adf" target="_top" xlink:title="Appends the measurement of the operands of the given order to the results of the operation,...">
-<polygon fill="white" stroke="#666666" points="320.75,-33.5 201.25,-33.5 201.25,0 320.75,0 320.75,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="209.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="261" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::record</text>
+<g id="a_Node000009"><a xlink:href="configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="450.38,-148.12 397.62,-148.12 397.62,-127.38 450.38,-127.38 450.38,-148.12"/>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-134.62" font-family="Helvetica,sans-Serif" font-size="10.00">product</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node9 -->
-<g id="edge16_Node000001_Node000009" class="edge">
+<g id="edge17_Node000001_Node000009" class="edge">
 <title>Node1&#45;&gt;Node9</title>
-<g id="a_edge16_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M108.97,-163.99C132.11,-137.36 167.72,-97.71 201.25,-65.75 210.05,-57.37 220.06,-48.71 229.3,-41.06"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="231.5,-43.78 237.03,-34.74 227.07,-38.36 231.5,-43.78"/>
+<g id="a_edge17_Node000001_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M132.73,-163.82C153.15,-153.03 177.58,-142.18 201.25,-136.75 264.84,-122.15 341.41,-127.32 385.91,-132.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="385.45,-135.95 395.81,-133.7 386.31,-129 385.45,-135.95"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a3a749e0d2e18e86ddadadb9fc9ad7c09" target="_top" xlink:title="The element of the right&#45;hand side at the given position.">
-<polygon fill="white" stroke="#666666" points="476.25,-93.5 356.75,-93.5 356.75,-60 476.25,-60 476.25,-93.5"/>
-<text xml:space="preserve" text-anchor="start" x="364.75" y="-80" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="416.5" y="-67.25" font-family="Helvetica,sans-Serif" font-size="10.00">::right</text>
+<g id="a_Node000010"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a3b945c5dfe0022e269e2f2361a8c5adf" target="_top" xlink:title="Appends the measurement of the operands of the given order to the results of the operation,...">
+<polygon fill="white" stroke="#666666" points="320.75,-33.5 201.25,-33.5 201.25,0 320.75,0 320.75,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="209.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="261" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::record</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node10 -->
-<g id="edge18_Node000001_Node000010" class="edge">
+<g id="edge19_Node000001_Node000010" class="edge">
 <title>Node1&#45;&gt;Node10</title>
-<g id="a_edge18_Node000001_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M126.31,-163.82C147.91,-149.87 175.06,-134.1 201.25,-123.75 247.58,-105.44 302.5,-93.57 345.14,-86.34"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="345.47,-89.83 354.77,-84.76 344.33,-82.93 345.47,-89.83"/>
+<g id="a_edge19_Node000001_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M108.97,-163.99C132.11,-137.36 167.72,-97.71 201.25,-65.75 210.05,-57.37 220.06,-48.71 229.3,-41.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="231.5,-43.78 237.03,-34.74 227.07,-38.36 231.5,-43.78"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#aff851d6d495d184aa6d32c94e8dac93f" target="_top" xlink:title="Verifies the given product, in column&#45;major order, against the product of the operands by definition.">
+<g id="a_Node000011"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a3a749e0d2e18e86ddadadb9fc9ad7c09" target="_top" xlink:title="The element of the right&#45;hand side at the given position.">
+<polygon fill="white" stroke="#666666" points="483.75,-91.5 364.25,-91.5 364.25,-58 483.75,-58 483.75,-91.5"/>
+<text xml:space="preserve" text-anchor="start" x="372.25" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">::right</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge21_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge21_Node000001_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M125.42,-163.87C147.14,-149.58 174.65,-133.32 201.25,-122.75 250.08,-103.35 308.23,-91.14 352.73,-83.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="353.19,-87.36 362.53,-82.34 352.1,-80.44 353.19,-87.36"/>
+</a>
+</g>
+</g>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#aff851d6d495d184aa6d32c94e8dac93f" target="_top" xlink:title="Verifies the given product, in column&#45;major order, against the product of the operands by definition.">
 <polygon fill="white" stroke="#666666" points="320.75,-179.5 201.25,-179.5 201.25,-146 320.75,-146 320.75,-179.5"/>
 <text xml:space="preserve" text-anchor="start" x="209.25" y="-166" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
 <text xml:space="preserve" text-anchor="middle" x="261" y="-153.25" font-family="Helvetica,sans-Serif" font-size="10.00">::verify</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node11 -->
-<g id="edge20_Node000001_Node000011" class="edge">
-<title>Node1&#45;&gt;Node11</title>
-<g id="a_edge20_Node000001_Node000011"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node12 -->
+<g id="edge23_Node000001_Node000012" class="edge">
+<title>Node1&#45;&gt;Node12</title>
+<g id="a_edge23_Node000001_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M165.62,-179.34C173.59,-177.94 181.64,-176.52 189.49,-175.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="190.09,-178.59 199.33,-173.41 188.88,-171.7 190.09,-178.59"/>
 </a>
@@ -226,36 +226,36 @@
 <g id="edge2_Node000002_Node000002" class="edge">
 <title>Node2&#45;&gt;Node2</title>
 <g id="a_edge2_Node000002_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M233.05,-427.91C228.3,-437.12 237.61,-445.5 261,-445.5 274.15,-445.5 282.86,-442.85 287.11,-438.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.5,-439.85 288.7,-429.41 283.59,-438.69 290.5,-439.85"/>
+<path fill="none" stroke="#63b8ff" d="M231.7,-427.91C226.72,-437.12 236.49,-445.5 261,-445.5 274.79,-445.5 283.91,-442.85 288.37,-438.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.75,-439.86 290.04,-429.4 284.86,-438.65 291.75,-439.86"/>
+</a>
+</g>
+</g>
+<!-- Node3 -->
+<g id="Node000003" class="node">
+<title>Node3</title>
+<g id="a_Node000003"><a xlink:href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a" target="_top" xlink:title="The stored elements, in row&#45;major order.">
+<polygon fill="white" stroke="#666666" points="491.25,-427.5 356.75,-427.5 356.75,-394 491.25,-394 491.25,-427.5"/>
+<text xml:space="preserve" text-anchor="start" x="364.75" y="-414" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::sparse_matrix</text>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-401.25" font-family="Helvetica,sans-Serif" font-size="10.00">::data</text>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node3 -->
+<g id="edge3_Node000002_Node000003" class="edge">
+<title>Node2&#45;&gt;Node3</title>
+<g id="a_edge3_Node000002_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M321.04,-410.75C328.84,-410.75 336.94,-410.75 345.01,-410.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="344.84,-414.25 354.84,-410.75 344.84,-407.25 344.84,-414.25"/>
 </a>
 </g>
 </g>
 <!-- Node3&#45;&gt;Node3 -->
-<g id="edge5_Node000003_Node000003" class="edge">
+<g id="edge4_Node000003_Node000003" class="edge">
 <title>Node3&#45;&gt;Node3</title>
-<g id="a_edge5_Node000003_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M233.05,-357.91C228.3,-367.12 237.61,-375.5 261,-375.5 274.15,-375.5 282.86,-372.85 287.11,-368.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.5,-369.85 288.7,-359.41 283.59,-368.69 290.5,-369.85"/>
-</a>
-</g>
-</g>
-<!-- Node4 -->
-<g id="Node000004" class="node">
-<title>Node4</title>
-<g id="a_Node000004"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a0ba20a856c1e42e6190a2472ac27b23b" target="_top" xlink:title="The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,...">
-<polygon fill="white" stroke="#666666" points="476.25,-359.5 356.75,-359.5 356.75,-326 476.25,-326 476.25,-359.5"/>
-<text xml:space="preserve" text-anchor="start" x="364.75" y="-346" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="416.5" y="-333.25" font-family="Helvetica,sans-Serif" font-size="10.00">::tridiagonal</text>
-</a>
-</g>
-</g>
-<!-- Node3&#45;&gt;Node4 -->
-<g id="edge6_Node000003_Node000004" class="edge">
-<title>Node3&#45;&gt;Node4</title>
-<g id="a_edge6_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M320.91,-341.52C328.84,-341.62 337.04,-341.73 345.14,-341.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="344.94,-345.33 354.98,-341.96 345.03,-338.33 344.94,-345.33"/>
+<g id="a_edge4_Node000003_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M394.7,-427.91C389.72,-437.12 399.49,-445.5 424,-445.5 437.79,-445.5 446.91,-442.85 451.37,-438.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454.75,-439.86 453.04,-429.4 447.86,-438.65 454.75,-439.86"/>
 </a>
 </g>
 </g>
@@ -263,45 +263,73 @@
 <g id="edge7_Node000004_Node000004" class="edge">
 <title>Node4&#45;&gt;Node4</title>
 <g id="a_edge7_Node000004_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M388.55,-359.91C383.8,-369.12 393.11,-377.5 416.5,-377.5 429.65,-377.5 438.36,-374.85 442.61,-370.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="446,-371.85 444.2,-361.41 439.09,-370.69 446,-371.85"/>
+<path fill="none" stroke="#63b8ff" d="M231.7,-287.91C226.72,-297.12 236.49,-305.5 261,-305.5 274.79,-305.5 283.91,-302.85 288.37,-298.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.75,-299.86 290.04,-289.4 284.86,-298.65 291.75,-299.86"/>
+</a>
+</g>
+</g>
+<!-- Node5 -->
+<g id="Node000005" class="node">
+<title>Node5</title>
+<g id="a_Node000005"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a0ba20a856c1e42e6190a2472ac27b23b" target="_top" xlink:title="The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,...">
+<polygon fill="white" stroke="#666666" points="483.75,-287.5 364.25,-287.5 364.25,-254 483.75,-254 483.75,-287.5"/>
+<text xml:space="preserve" text-anchor="start" x="372.25" y="-274" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-261.25" font-family="Helvetica,sans-Serif" font-size="10.00">::tridiagonal</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node5 -->
+<g id="edge8_Node000004_Node000005" class="edge">
+<title>Node4&#45;&gt;Node5</title>
+<g id="a_edge8_Node000004_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M321.04,-270.75C331.32,-270.75 342.1,-270.75 352.65,-270.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="352.46,-274.25 362.46,-270.75 352.46,-267.25 352.46,-274.25"/>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node5 -->
-<g id="edge11_Node000005_Node000005" class="edge">
+<g id="edge9_Node000005_Node000005" class="edge">
 <title>Node5&#45;&gt;Node5</title>
-<g id="a_edge11_Node000005_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M233.05,-287.91C228.3,-297.12 237.61,-305.5 261,-305.5 274.15,-305.5 282.86,-302.85 287.11,-298.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.5,-299.85 288.7,-289.41 283.59,-298.69 290.5,-299.85"/>
+<g id="a_edge9_Node000005_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M394.7,-287.91C389.72,-297.12 399.49,-305.5 424,-305.5 437.79,-305.5 446.91,-302.85 451.37,-298.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454.75,-299.86 453.04,-289.4 447.86,-298.65 454.75,-299.86"/>
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a7fbbd4df266551eeff01bdaa5e23cdc6" target="_top" xlink:title="The dense right&#45;hand side operand as a CHOLMOD dense matrix.">
-<polygon fill="white" stroke="#666666" points="476.25,-289.5 356.75,-289.5 356.75,-256 476.25,-256 476.25,-289.5"/>
-<text xml:space="preserve" text-anchor="start" x="364.75" y="-276" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
-<text xml:space="preserve" text-anchor="middle" x="416.5" y="-263.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dense</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node6 -->
-<g id="edge9_Node000005_Node000006" class="edge">
-<title>Node5&#45;&gt;Node6</title>
-<g id="a_edge9_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M320.91,-271.52C328.84,-271.62 337.04,-271.73 345.14,-271.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="344.94,-275.33 354.98,-271.96 345.03,-268.33 344.94,-275.33"/>
+<!-- Node6&#45;&gt;Node3 -->
+<g id="edge11_Node000006_Node000003" class="edge">
+<title>Node6&#45;&gt;Node3</title>
+<g id="a_edge11_Node000006_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M297.76,-357.98C315.41,-366.32 337.07,-376.33 356.75,-384.75 360.32,-386.28 364.02,-387.82 367.75,-389.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="366.32,-392.56 376.9,-393.07 368.95,-386.07 366.32,-392.56"/>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node6 -->
-<g id="edge10_Node000006_Node000006" class="edge">
+<g id="edge14_Node000006_Node000006" class="edge">
 <title>Node6&#45;&gt;Node6</title>
-<g id="a_edge10_Node000006_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M388.55,-289.91C383.8,-299.12 393.11,-307.5 416.5,-307.5 429.65,-307.5 438.36,-304.85 442.61,-300.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="446,-301.85 444.2,-291.41 439.09,-300.69 446,-301.85"/>
+<g id="a_edge14_Node000006_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M231.7,-357.91C226.72,-367.12 236.49,-375.5 261,-375.5 274.79,-375.5 283.91,-372.85 288.37,-368.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.75,-369.86 290.04,-359.4 284.86,-368.65 291.75,-369.86"/>
+</a>
+</g>
+</g>
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="namespacefcarouge_1_1benchmark.xhtml#a7fbbd4df266551eeff01bdaa5e23cdc6" target="_top" xlink:title="The dense right&#45;hand side operand as a CHOLMOD dense matrix.">
+<polygon fill="white" stroke="#666666" points="483.75,-357.5 364.25,-357.5 364.25,-324 483.75,-324 483.75,-357.5"/>
+<text xml:space="preserve" text-anchor="start" x="372.25" y="-344" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::benchmark</text>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-331.25" font-family="Helvetica,sans-Serif" font-size="10.00">::dense</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node7 -->
+<g id="edge12_Node000006_Node000007" class="edge">
+<title>Node6&#45;&gt;Node7</title>
+<g id="a_edge12_Node000006_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M321.04,-340.75C331.32,-340.75 342.1,-340.75 352.65,-340.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="352.46,-344.25 362.46,-340.75 352.46,-337.25 352.46,-344.25"/>
 </a>
 </g>
 </g>
@@ -309,71 +337,80 @@
 <g id="edge13_Node000007_Node000007" class="edge">
 <title>Node7&#45;&gt;Node7</title>
 <g id="a_edge13_Node000007_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M388.55,-219.91C383.8,-229.12 393.11,-237.5 416.5,-237.5 429.65,-237.5 438.36,-234.85 442.61,-230.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="446,-231.85 444.2,-221.41 439.09,-230.69 446,-231.85"/>
+<path fill="none" stroke="#63b8ff" d="M394.7,-357.91C389.72,-367.12 399.49,-375.5 424,-375.5 437.79,-375.5 446.91,-372.85 451.37,-368.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454.75,-369.86 453.04,-359.4 447.86,-368.65 454.75,-369.86"/>
 </a>
 </g>
 </g>
 <!-- Node8&#45;&gt;Node8 -->
-<g id="edge15_Node000008_Node000008" class="edge">
+<g id="edge16_Node000008_Node000008" class="edge">
 <title>Node8&#45;&gt;Node8</title>
-<g id="a_edge15_Node000008_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M391.44,-150.52C381.42,-159.18 389.77,-168.12 416.5,-168.12 431.12,-168.12 440.24,-165.45 443.86,-161.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="447.33,-161.08 441.86,-152 440.47,-162.51 447.33,-161.08"/>
+<g id="a_edge16_Node000008_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M394.7,-217.91C389.72,-227.12 399.49,-235.5 424,-235.5 437.79,-235.5 446.91,-232.85 451.37,-228.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454.75,-229.86 453.04,-219.4 447.86,-228.65 454.75,-229.86"/>
 </a>
 </g>
 </g>
 <!-- Node9&#45;&gt;Node9 -->
-<g id="edge17_Node000009_Node000009" class="edge">
+<g id="edge18_Node000009_Node000009" class="edge">
 <title>Node9&#45;&gt;Node9</title>
-<g id="a_edge17_Node000009_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M233.05,-33.91C228.3,-43.12 237.61,-51.5 261,-51.5 274.15,-51.5 282.86,-48.85 287.11,-44.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.5,-45.85 288.7,-35.41 283.59,-44.69 290.5,-45.85"/>
+<g id="a_edge18_Node000009_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M397.74,-148.52C387.23,-157.18 395.98,-166.12 424,-166.12 439.32,-166.12 448.88,-163.45 452.68,-159.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="456.14,-159.03 450.59,-150 449.3,-160.52 456.14,-159.03"/>
 </a>
 </g>
 </g>
 <!-- Node10&#45;&gt;Node10 -->
-<g id="edge19_Node000010_Node000010" class="edge">
+<g id="edge20_Node000010_Node000010" class="edge">
 <title>Node10&#45;&gt;Node10</title>
-<g id="a_edge19_Node000010_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M388.55,-93.91C383.8,-103.12 393.11,-111.5 416.5,-111.5 429.65,-111.5 438.36,-108.85 442.61,-104.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="446,-105.85 444.2,-95.41 439.09,-104.69 446,-105.85"/>
-</a>
-</g>
-</g>
-<!-- Node11&#45;&gt;Node7 -->
-<g id="edge21_Node000011_Node000007" class="edge">
-<title>Node11&#45;&gt;Node7</title>
-<g id="a_edge21_Node000011_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M320.91,-178.1C328.93,-180.19 337.23,-182.35 345.42,-184.49"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="344.47,-187.86 355.03,-186.99 346.24,-181.08 344.47,-187.86"/>
-</a>
-</g>
-</g>
-<!-- Node11&#45;&gt;Node8 -->
-<g id="edge22_Node000011_Node000008" class="edge">
-<title>Node11&#45;&gt;Node8</title>
-<g id="a_edge22_Node000011_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M320.91,-153.92C340.28,-151.02 361.26,-147.88 378.52,-145.29"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="378.95,-148.77 388.32,-143.82 377.91,-141.84 378.95,-148.77"/>
-</a>
-</g>
-</g>
-<!-- Node11&#45;&gt;Node10 -->
-<g id="edge23_Node000011_Node000010" class="edge">
-<title>Node11&#45;&gt;Node10</title>
-<g id="a_edge23_Node000011_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M292.69,-145.55C316.33,-132.31 349.21,-113.89 375,-99.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="376.53,-102.6 383.54,-94.66 373.1,-96.49 376.53,-102.6"/>
+<g id="a_edge20_Node000010_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M231.7,-33.91C226.72,-43.12 236.49,-51.5 261,-51.5 274.79,-51.5 283.91,-48.85 288.37,-44.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.75,-45.86 290.04,-35.4 284.86,-44.65 291.75,-45.86"/>
 </a>
 </g>
 </g>
 <!-- Node11&#45;&gt;Node11 -->
-<g id="edge24_Node000011_Node000011" class="edge">
+<g id="edge22_Node000011_Node000011" class="edge">
 <title>Node11&#45;&gt;Node11</title>
-<g id="a_edge24_Node000011_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M233.05,-179.91C228.3,-189.12 237.61,-197.5 261,-197.5 274.15,-197.5 282.86,-194.85 287.11,-190.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.5,-191.85 288.7,-181.41 283.59,-190.69 290.5,-191.85"/>
+<g id="a_edge22_Node000011_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M394.7,-91.91C389.72,-101.12 399.49,-109.5 424,-109.5 437.79,-109.5 446.91,-106.85 451.37,-102.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454.75,-103.86 453.04,-93.4 447.86,-102.65 454.75,-103.86"/>
+</a>
+</g>
+</g>
+<!-- Node12&#45;&gt;Node8 -->
+<g id="edge24_Node000012_Node000008" class="edge">
+<title>Node12&#45;&gt;Node8</title>
+<g id="a_edge24_Node000012_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M321.04,-176.68C331.43,-179.14 342.33,-181.71 352.99,-184.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="351.96,-187.58 362.5,-186.47 353.57,-180.77 351.96,-187.58"/>
+</a>
+</g>
+</g>
+<!-- Node12&#45;&gt;Node9 -->
+<g id="edge25_Node000012_Node000009" class="edge">
+<title>Node12&#45;&gt;Node9</title>
+<g id="a_edge25_Node000012_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M321.04,-153.58C342.74,-150.21 366.68,-146.49 385.91,-143.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="386.38,-146.98 395.72,-141.99 385.3,-140.06 386.38,-146.98"/>
+</a>
+</g>
+</g>
+<!-- Node12&#45;&gt;Node11 -->
+<g id="edge26_Node000012_Node000011" class="edge">
+<title>Node12&#45;&gt;Node11</title>
+<g id="a_edge26_Node000012_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M293.42,-145.57C318.58,-131.82 354.07,-112.42 381.55,-97.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="383.23,-100.48 390.33,-92.61 379.87,-94.33 383.23,-100.48"/>
+</a>
+</g>
+</g>
+<!-- Node12&#45;&gt;Node12 -->
+<g id="edge27_Node000012_Node000012" class="edge">
+<title>Node12&#45;&gt;Node12</title>
+<g id="a_edge27_Node000012_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M231.7,-179.91C226.72,-189.12 236.49,-197.5 261,-197.5 274.79,-197.5 283.91,-194.85 288.37,-190.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.75,-191.86 290.04,-181.4 284.86,-190.65 291.75,-191.86"/>
 </a>
 </g>
 </g>

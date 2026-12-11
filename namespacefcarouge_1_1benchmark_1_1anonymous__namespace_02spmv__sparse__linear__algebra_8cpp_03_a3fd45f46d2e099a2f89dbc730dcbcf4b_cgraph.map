@@ -1,37 +1,41 @@
 <map id="fcarouge::benchmark::anonymous_namespace{spmv_sparse_linear_algebra::cpp}::bench" name="fcarouge::benchmark::anonymous_namespace{spmv_sparse_linear_algebra::cpp}::bench">
 <area shape="rect" id="Node000001" title="Sparse matrix&#45;vector product of a tridiagonal matrix and a dense vector of the given order,..." alt="" coords="5,302,221,380"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="66,301,69,291,79,282,93,277,113,275,137,278,153,287,148,289,135,283,113,280,94,282,81,287,74,294,71,302"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="66,301,69,291,79,282,93,277,113,275,137,278,153,287,148,289,135,283,113,280,94,282,81,287,74,294,71,302"/>
 <area shape="rect" id="Node000002" href="$namespacefcarouge_1_1benchmark.xhtml#ae965ddc2842f0c4a848b99edcbccebc8" title="Assigns the stored elements of the matrix from the given operand." alt="" coords="269,29,428,74"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,300,149,252,179,195,219,136,267,84,275,81,271,85,270,88,223,140,184,197,153,254,132,302"/>
-<area shape="rect" id="Node000003" href="$namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742" title="The operands of a tridiagonal matrix of the given order and a dense right&#45;hand side of the given coun..." alt="" coords="269,123,428,167"/>
-<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="143,300,197,238,231,206,267,178,277,173,273,177,270,182,234,210,201,242,147,303"/>
-<area shape="rect" id="Node000005" href="$namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c" title="The elements of the matrix, in column&#45;major order." alt="" coords="269,216,428,261"/>
-<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="203,299,283,265,279,269,206,303"/>
-<area shape="rect" id="Node000007" href="$namespacefcarouge_1_1benchmark.xhtml#a463d9a722ea15edc1ce22576b929ddbf" title="The element of the left&#45;hand side at the given position." alt="" coords="476,307,635,351"/>
-<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="220,325,269,321,348,319,428,321,463,324,458,325,428,326,348,324,269,326,222,330"/>
-<area shape="rect" id="Node000008" href="$configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482" title=" " alt="" coords="520,399,591,427"/>
-<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="178,378,223,399,269,414,332,424,395,426,507,420,502,422,396,431,331,429,268,420,221,404,179,384"/>
-<area shape="rect" id="Node000009" href="$namespacefcarouge_1_1benchmark.xhtml#a3b945c5dfe0022e269e2f2361a8c5adf" title="Appends the measurement of the operands of the given order to the results of the operation,..." alt="" coords="269,555,428,599"/>
-<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="148,378,205,442,271,510,308,545,303,544,267,514,201,445,147,383"/>
-<area shape="rect" id="Node000010" href="$namespacefcarouge_1_1benchmark.xhtml#a3a749e0d2e18e86ddadadb9fc9ad7c09" title="The element of the right&#45;hand side at the given position." alt="" coords="476,475,635,519"/>
-<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="170,378,218,407,270,432,367,462,464,484,458,485,366,468,268,437,216,412,170,384"/>
-<area shape="rect" id="Node000011" href="$namespacefcarouge_1_1benchmark.xhtml#aff851d6d495d184aa6d32c94e8dac93f" title="Verifies the given product, in column&#45;major order, against the product of the operands by definition." alt="" coords="269,360,428,405"/>
-<area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="220,357,256,365,251,367,222,363"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="308,28,307,19,314,10,328,5,348,3,371,5,386,13,381,15,369,10,348,8,329,10,317,15,312,21,314,29"/>
-<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="308,122,307,113,314,104,328,98,348,96,371,99,386,107,381,108,369,104,348,101,329,103,317,108,312,114,314,123"/>
-<area shape="rect" id="Node000004" href="$namespacefcarouge_1_1benchmark.xhtml#a0ba20a856c1e42e6190a2472ac27b23b" title="The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,..." alt="" coords="476,120,635,165"/>
-<area shape="poly" id="edge6_Node000003_Node000004" title=" " alt="" coords="427,142,463,142,458,145,429,146"/>
-<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="516,119,515,110,521,101,535,95,556,93,578,96,593,104,588,105,577,101,556,99,536,101,525,105,520,111,521,120"/>
-<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="308,215,307,206,314,197,328,191,348,189,371,192,386,200,381,201,369,197,348,195,329,197,317,201,312,207,314,216"/>
-<area shape="rect" id="Node000006" href="$namespacefcarouge_1_1benchmark.xhtml#a7fbbd4df266551eeff01bdaa5e23cdc6" title="The dense right&#45;hand side operand as a CHOLMOD dense matrix." alt="" coords="476,213,635,258"/>
-<area shape="poly" id="edge9_Node000005_Node000006" title=" " alt="" coords="427,235,463,236,458,238,429,240"/>
-<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="516,212,515,203,521,194,535,189,556,187,578,189,593,198,588,198,577,194,556,192,536,194,525,199,520,205,521,214"/>
-<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="516,305,515,297,521,288,535,282,556,280,578,283,593,291,588,292,577,288,556,285,536,287,525,292,520,298,521,307"/>
-<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="520,398,514,390,519,381,533,375,556,373,580,375,595,384,589,384,579,380,556,378,534,380,522,385,519,390,525,399"/>
-<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="309,553,307,545,314,536,328,530,348,528,371,531,386,540,381,539,369,536,348,533,329,535,317,540,312,546,313,556"/>
-<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="516,473,515,465,521,456,535,450,556,448,578,451,593,460,588,459,577,456,556,453,536,455,525,460,520,466,521,476"/>
-<area shape="poly" id="edge21_Node000011_Node000007" title=" " alt="" coords="427,359,463,352,458,354,429,364"/>
-<area shape="poly" id="edge22_Node000011_Node000008" title=" " alt="" coords="428,391,508,405,502,406,428,397"/>
-<area shape="poly" id="edge23_Node000011_Node000010" title=" " alt="" coords="391,403,503,466,498,467,390,408"/>
-<area shape="poly" id="edge24_Node000011_Node000011" title=" " alt="" coords="309,358,307,350,314,341,328,335,348,333,371,336,386,345,380,345,369,341,348,339,329,341,317,345,312,351,314,360"/>
+<area shape="rect" id="Node000004" href="$namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742" title="The operands of a tridiagonal matrix of the given order and a dense right&#45;hand side of the given coun..." alt="" coords="269,216,428,261"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="203,299,283,265,279,269,206,303"/>
+<area shape="rect" id="Node000006" href="$namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c" title="The elements of the matrix, in column&#45;major order." alt="" coords="269,123,428,167"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="143,300,197,238,231,206,267,178,277,173,273,177,270,182,234,210,201,242,147,303"/>
+<area shape="rect" id="Node000008" href="$namespacefcarouge_1_1benchmark.xhtml#a463d9a722ea15edc1ce22576b929ddbf" title="The element of the left&#45;hand side at the given position." alt="" coords="486,309,645,354"/>
+<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="220,325,269,321,348,319,428,321,473,325,468,326,428,326,348,324,269,326,222,330"/>
+<area shape="rect" id="Node000009" href="$configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482" title=" " alt="" coords="530,402,601,430"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="178,378,223,399,269,414,335,425,401,427,517,422,512,424,401,433,334,430,268,420,221,404,179,384"/>
+<area shape="rect" id="Node000010" href="$namespacefcarouge_1_1benchmark.xhtml#a3b945c5dfe0022e269e2f2361a8c5adf" title="Appends the measurement of the operands of the given order to the results of the operation,..." alt="" coords="269,555,428,599"/>
+<area shape="poly" id="edge19_Node000001_Node000010" title=" " alt="" coords="148,378,205,442,271,510,308,545,303,544,267,514,201,445,147,383"/>
+<area shape="rect" id="Node000011" href="$namespacefcarouge_1_1benchmark.xhtml#a3a749e0d2e18e86ddadadb9fc9ad7c09" title="The element of the right&#45;hand side at the given position." alt="" coords="486,477,645,522"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="169,378,218,408,270,433,320,451,372,465,473,487,468,488,371,470,318,456,268,438,215,412,169,384"/>
+<area shape="rect" id="Node000012" href="$namespacefcarouge_1_1benchmark.xhtml#aff851d6d495d184aa6d32c94e8dac93f" title="Verifies the given product, in column&#45;major order, against the product of the operands by definition." alt="" coords="269,360,428,405"/>
+<area shape="poly" id="edge23_Node000001_Node000012" title=" " alt="" coords="220,357,256,365,251,367,222,363"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="307,28,305,19,312,10,327,5,348,3,372,5,387,13,382,15,371,10,348,8,328,10,316,15,311,21,312,29"/>
+<area shape="rect" id="Node000003" href="$classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a" title="The stored elements, in row&#45;major order." alt="" coords="476,29,655,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="427,49,463,50,458,53,429,54"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="524,28,523,19,530,10,544,5,566,3,589,5,605,14,600,15,588,10,566,8,545,10,533,15,528,21,529,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="307,215,305,206,312,197,327,191,348,189,372,192,387,200,382,201,371,197,348,195,328,197,316,201,311,207,312,216"/>
+<area shape="rect" id="Node000005" href="$namespacefcarouge_1_1benchmark.xhtml#a0ba20a856c1e42e6190a2472ac27b23b" title="The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,..." alt="" coords="486,216,645,261"/>
+<area shape="poly" id="edge8_Node000004_Node000005" title=" " alt="" coords="428,236,473,237,468,239,429,241"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="524,214,523,206,530,197,544,191,566,189,589,192,605,201,600,201,588,197,566,195,545,197,533,201,528,207,529,216"/>
+<area shape="poly" id="edge11_Node000006_Node000003" title=" " alt="" coords="396,120,475,84,493,79,488,82,477,89,399,124"/>
+<area shape="poly" id="edge14_Node000006_Node000006" title=" " alt="" coords="307,122,305,113,312,104,327,98,348,96,372,99,387,107,382,108,371,104,348,101,328,103,316,108,311,114,312,123"/>
+<area shape="rect" id="Node000007" href="$namespacefcarouge_1_1benchmark.xhtml#a7fbbd4df266551eeff01bdaa5e23cdc6" title="The dense right&#45;hand side operand as a CHOLMOD dense matrix." alt="" coords="486,123,645,167"/>
+<area shape="poly" id="edge12_Node000006_Node000007" title=" " alt="" coords="427,143,473,144,468,146,429,147"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="524,121,523,113,530,104,544,98,566,96,589,99,605,107,600,108,588,104,566,101,545,103,533,108,528,114,529,123"/>
+<area shape="poly" id="edge16_Node000008_Node000008" title=" " alt="" coords="524,308,523,299,530,290,544,285,566,283,589,285,605,294,599,294,588,290,566,288,545,290,533,295,528,301,529,310"/>
+<area shape="poly" id="edge18_Node000009_Node000009" title=" " alt="" coords="528,401,522,393,527,383,542,377,566,375,591,378,607,387,601,386,590,383,566,380,543,382,531,387,528,393,533,402"/>
+<area shape="poly" id="edge20_Node000010_Node000010" title=" " alt="" coords="307,553,305,545,312,536,327,530,348,528,372,531,387,540,382,539,371,536,348,533,328,535,316,540,311,546,311,556"/>
+<area shape="poly" id="edge22_Node000011_Node000011" title=" " alt="" coords="524,475,523,467,530,458,544,453,566,451,589,453,605,462,600,462,588,458,566,456,545,458,533,463,528,469,529,478"/>
+<area shape="poly" id="edge24_Node000012_Node000008" title=" " alt="" coords="427,361,473,353,469,355,429,366"/>
+<area shape="poly" id="edge25_Node000012_Node000009" title=" " alt="" coords="428,392,517,407,512,409,429,397"/>
+<area shape="poly" id="edge26_Node000012_Node000011" title=" " alt="" coords="392,403,512,469,506,470,391,408"/>
+<area shape="poly" id="edge27_Node000012_Node000012" title=" " alt="" coords="307,359,305,350,312,341,327,335,348,333,372,336,387,345,382,345,371,341,348,339,328,341,316,345,311,351,312,360"/>
 </map>

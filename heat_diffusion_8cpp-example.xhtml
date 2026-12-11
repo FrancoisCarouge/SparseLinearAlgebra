@@ -178,10 +178,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('heat_diffusion
 <div class="line">  temperatures rod{0., 0., 0., 16., 16., 0., 0., 0.};</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Each stored element by its position: a cell or one of its neighbors.</span></div>
-<div class="line">  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; stored; ++i) {</div>
+<div class="line">  std::size_t i{0};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keywordtype">double</span> &amp;element : diffusion.data()) {</div>
 <div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [<a id="_a3" name="_a3"></a><a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, <a id="_a4" name="_a4"></a><a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>]{stencil::structure.positions.at(i)};</div>
 <div class="line"> </div>
-<div class="line">    diffusion.values.at(i) = <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> == <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> ? 0.5 : 0.25;</div>
+<div class="line">    element = <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> == <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> ? 0.5 : 0.25;</div>
+<div class="line">    ++i;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line">  std::println(<span class="stringliteral">&quot;Step 0: {}&quot;</span>, rod);</div>

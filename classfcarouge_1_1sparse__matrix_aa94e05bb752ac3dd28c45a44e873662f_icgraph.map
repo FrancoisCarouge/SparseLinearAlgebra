@@ -1,60 +1,42 @@
 <map id="fcarouge::sparse_matrix::sparse_matrix" name="fcarouge::sparse_matrix::sparse_matrix">
-<area shape="rect" id="Node000001" title="Construct a zero matrix." alt="" coords="1547,720,1727,764"/>
-<area shape="rect" id="Node000002" href="$classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e" title="The stored element at the given compile&#45;time position." alt="" coords="1299,468,1499,496"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1615,705,1567,629,1534,585,1498,545,1464,519,1430,499,1431,494,1467,514,1501,541,1538,582,1571,626,1620,707"/>
-<area shape="rect" id="Node000014" href="$classfcarouge_1_1sparse__matrix.xhtml#af927de4a90d0566f88c5899dbef3478d" title="Read the element of a singleton, by value." alt="" coords="1061,194,1240,239"/>
-<area shape="poly" id="edge24_Node000001_Node000014" title=" " alt="" coords="1624,703,1606,649,1580,578,1543,504,1497,434,1440,370,1387,328,1328,294,1250,254,1226,242,1225,237,1252,249,1330,289,1390,324,1443,366,1501,431,1548,501,1584,576,1611,647,1628,706"/>
-<area shape="rect" id="Node000015" href="$classfcarouge_1_1sparse__matrix.xhtml#afdebf6677da0903b218fcf2d754d0004" title="Read the element of a singleton, by constant value." alt="" coords="1061,570,1240,615"/>
-<area shape="poly" id="edge27_Node000001_Node000015" title=" " alt="" coords="1609,707,1562,657,1532,633,1498,614,1434,593,1366,583,1300,581,1241,584,1240,578,1300,576,1367,578,1435,588,1500,609,1535,628,1566,653,1614,708"/>
-<area shape="rect" id="Node000016" href="$classfcarouge_1_1sparse__matrix.xhtml#a380511860205ad9b5cc05a18afbef0e8" title="Read the element of a row or column vector at the given compile&#45;time index, by constant value." alt="" coords="1061,640,1240,684"/>
-<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="1602,708,1556,671,1528,654,1499,641,1431,626,1361,624,1293,630,1234,642,1233,636,1293,625,1360,619,1431,621,1500,635,1531,649,1559,667,1607,709"/>
-<area shape="rect" id="Node000019" href="$classfcarouge_1_1sparse__matrix.xhtml#ac6428452d3c8a14970e0b42549b3c07f" title="Assign the element of a stored singleton." alt="" coords="1310,650,1489,695"/>
-<area shape="poly" id="edge25_Node000001_Node000019" title=" " alt="" coords="1541,715,1478,698,1479,693,1546,715"/>
-<area shape="rect" id="Node000020" href="$classfcarouge_1_1sparse__matrix.xhtml#ab69a0eb471ab52bf99700bc8abaf6a92" title="The element of a stored singleton." alt="" coords="1310,720,1489,764"/>
-<area shape="poly" id="edge26_Node000001_Node000020" title=" " alt="" coords="1529,742,1489,745,1489,739,1534,742"/>
-<area shape="rect" id="Node000021" href="$classfcarouge_1_1sparse__matrix.xhtml#ad95f958f1da0e938b8ab6ba50fd8a2ab" title="The element of a row or column vector at the given index, without a structural zero." alt="" coords="1310,789,1489,834"/>
-<area shape="poly" id="edge29_Node000001_Node000021" title=" " alt="" coords="1546,769,1479,791,1478,786,1541,770"/>
-<area shape="rect" id="Node000022" href="$classfcarouge_1_1sparse__matrix.xhtml#abb5f3ab6d854e70040b0d780c0e38e75" title="The element at the given position, of a pattern without a structural zero: every position is addressa..." alt="" coords="1310,858,1489,903"/>
-<area shape="poly" id="edge30_Node000001_Node000022" title=" " alt="" coords="1602,774,1555,814,1501,848,1475,860,1473,855,1498,844,1552,809,1597,776"/>
-<area shape="rect" id="Node000023" href="$classfcarouge_1_1sparse__matrix.xhtml#aac0c5e141b46c85735832bea5b79b104" title="Read the element at the given position, by constant value." alt="" coords="1310,928,1489,972"/>
-<area shape="poly" id="edge31_Node000001_Node000023" title=" " alt="" coords="1618,776,1570,849,1538,886,1501,918,1480,930,1478,925,1498,913,1534,882,1566,846,1614,779"/>
-<area shape="rect" id="Node000024" href="$classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6" title="Convert from a matrix whose stored positions are all stored by this pattern, and whose elements the e..." alt="" coords="1310,997,1489,1042"/>
-<area shape="poly" id="edge32_Node000001_Node000024" title=" " alt="" coords="1626,778,1609,827,1582,882,1546,938,1501,987,1483,999,1481,994,1498,983,1542,935,1577,880,1604,825,1622,781"/>
-<area shape="rect" id="Node000025" href="$classfcarouge_1_1sparse__matrix.xhtml#a801dc6ff37b33686856ad9cd74c05758" title="Construct from every stored element, in row&#45;major order." alt="" coords="1310,1066,1489,1111"/>
-<area shape="poly" id="edge33_Node000001_Node000025" title=" " alt="" coords="1631,778,1618,840,1593,914,1555,990,1530,1025,1501,1056,1484,1068,1482,1063,1498,1052,1526,1021,1550,987,1588,912,1612,839,1627,782"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1438,453,1426,449,1399,447,1374,449,1361,454,1357,459,1363,468,1358,467,1352,459,1357,450,1373,444,1399,442,1427,444,1444,453"/>
-<area shape="rect" id="Node000003" href="$classfcarouge_1_1sparse__matrix.xhtml#a92b2469aaf98d692f416885aff9e905a" title="Read the element of a row or column vector at the given compile&#45;time index, by constant value." alt="" coords="1051,519,1251,546"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1311,500,1223,521,1221,516,1316,499"/>
-<area shape="rect" id="Node000004" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a34ebea5c1d02a095bab5b88053d79a43" title="A matrix of the pattern filled with distinct, signed, integral values of exact products and sums." alt="" coords="1053,263,1248,325"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="1373,456,1319,403,1249,346,1222,328,1222,323,1253,341,1323,399,1378,457"/>
-<area shape="rect" id="Node000005" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a6b172554ebd161da58d4cb74fec801f7" title="An invertible denominator of the pattern: its stored diagonal elements dominate." alt="" coords="790,348,985,427"/>
-<area shape="poly" id="edge17_Node000002_Node000005" title=" " alt="" coords="1369,458,1317,421,1284,403,1250,390,1183,376,1113,370,1046,371,986,375,985,370,1046,365,1113,365,1184,370,1252,385,1287,398,1320,417,1374,458"/>
-<area shape="poly" id="edge18_Node000002_Node000014" title=" " alt="" coords="1377,455,1297,331,1276,289,1267,271,1249,253,1233,242,1233,237,1253,249,1271,268,1281,286,1301,329,1383,456"/>
-<area shape="poly" id="edge19_Node000002_Node000015" title=" " alt="" coords="1362,503,1252,560,1222,572,1220,567,1250,556,1357,505"/>
-<area shape="poly" id="edge20_Node000002_Node000016" title=" " alt="" coords="1380,506,1326,569,1291,601,1252,630,1230,641,1228,637,1250,625,1288,597,1322,566,1376,509"/>
-<area shape="rect" id="Node000017" href="$classfcarouge_1_1sparse__matrix.xhtml#ad90d66567f08c110c88161741f01d611" title="Read the element at the given compile&#45;time position, by constant value." alt="" coords="1061,400,1240,444"/>
-<area shape="poly" id="edge21_Node000002_Node000017" title=" " alt="" coords="1322,464,1241,446,1241,441,1327,464"/>
-<area shape="rect" id="Node000018" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2c8752f54da127f1fd470b6133ec4fc9" title="The quotient x of x * rhs = lhs by a textbook Gauss&#45;Jordan elimination with partial pivoting of the d..." alt="" coords="790,451,985,513"/>
-<area shape="poly" id="edge22_Node000002_Node000018" title=" " alt="" coords="1281,483,986,485,985,479,1286,481"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="1045,332,987,355,984,350,1050,329"/>
-<area shape="rect" id="Node000006" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2378b1e922e7d68d52acff1e5db78025" title="The division by a matrix, against the dense solution, and its pattern storing every position the dens..." alt="" coords="517,348,712,427"/>
-<area shape="poly" id="edge16_Node000004_Node000006" title=" " alt="" coords="1035,301,910,315,773,338,714,354,711,349,772,333,909,310,1040,299"/>
-<area shape="rect" id="Node000009" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a6a9ded8fbc6ad35aa67140390b0c7e8f" title="The sum, the difference, the transposition, and the negation." alt="" coords="790,108,985,187"/>
-<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="1053,255,1049,253,1034,240,1024,227,1015,214,1001,201,984,190,983,184,1004,197,1019,211,1029,224,1038,236,1052,249,1058,255"/>
-<area shape="rect" id="Node000012" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a5bccbff4083456f9a35d533e1d0054db" title="A matrix computes the same as a matrix without structural zeros." alt="" coords="772,211,1003,273"/>
-<area shape="poly" id="edge12_Node000004_Node000012" title=" " alt="" coords="1035,272,1004,267,1002,262,1040,271"/>
-<area shape="rect" id="Node000013" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a0b3a30cef7d2ab378aa52b0e5f7bcdca" title="The product, and its pattern exactly storing the reached positions." alt="" coords="790,5,985,84"/>
-<area shape="poly" id="edge14_Node000004_Node000013" title=" " alt="" coords="1049,252,1049,253,1034,233,1027,212,1024,174,1021,136,1014,117,1001,97,986,83,986,77,1005,94,1019,114,1026,134,1029,173,1032,211,1039,230,1053,250,1054,253"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="772,388,713,390,712,385,777,386"/>
-<area shape="rect" id="Node000007" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a841d4fa220aece009797041a8c83eadd" title=" " alt="" coords="262,348,457,427"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="499,389,459,390,456,385,504,386"/>
-<area shape="rect" id="Node000008" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml#ad7f7c5c6bacb71a7124762ad0f21fdf7" title=" " alt="" coords="5,348,214,427"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="244,389,216,390,213,385,248,386"/>
-<area shape="rect" id="Node000010" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2a326e1d7786baec6b90f24bbf67b6fa" title=" " alt="" coords="505,116,724,178"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="772,149,726,150,724,145,777,146"/>
-<area shape="rect" id="Node000011" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a816315332213ea201c80d783cf4f3a92" title=" " alt="" coords="262,108,457,187"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="487,149,459,150,456,145,491,146"/>
-<area shape="poly" id="edge13_Node000012_Node000010" title=" " alt="" coords="780,206,706,181,705,176,785,205"/>
-<area shape="poly" id="edge15_Node000013_Node000010" title=" " alt="" coords="773,88,700,118,697,114,777,85"/>
-<area shape="poly" id="edge23_Node000018_Node000006" title=" " alt="" coords="780,446,713,424,712,419,785,445"/>
+<area shape="rect" id="Node000001" title="Construct a zero matrix." alt="" coords="1245,417,1424,462"/>
+<area shape="rect" id="Node000002" href="$classfcarouge_1_1sparse__matrix.xhtml#ad649e914fcdd6692336385bd4908d50e" title="The stored element at the given compile&#45;time position." alt="" coords="997,179,1197,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1317,402,1298,363,1271,315,1237,268,1195,227,1165,210,1165,205,1199,223,1241,264,1276,312,1303,360,1322,404"/>
+<area shape="rect" id="Node000004" href="$classfcarouge_1_1sparse__matrix.xhtml#af927de4a90d0566f88c5899dbef3478d" title="Read the element of a singleton, by value." alt="" coords="759,5,938,50"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="1324,401,1309,346,1283,277,1246,206,1223,174,1195,146,1167,123,1136,104,1069,74,1001,53,939,40,938,35,1002,48,1071,69,1138,99,1170,119,1199,142,1227,171,1251,204,1288,275,1314,344,1328,403"/>
+<area shape="rect" id="Node000005" href="$classfcarouge_1_1sparse__matrix.xhtml#afdebf6677da0903b218fcf2d754d0004" title="Read the element of a singleton, by constant value." alt="" coords="759,212,938,257"/>
+<area shape="poly" id="edge15_Node000001_Node000005" title=" " alt="" coords="1305,404,1258,354,1229,329,1196,307,1132,280,1064,261,998,248,939,241,938,236,999,243,1066,255,1134,275,1198,303,1232,324,1262,351,1311,406"/>
+<area shape="rect" id="Node000006" href="$classfcarouge_1_1sparse__matrix.xhtml#a380511860205ad9b5cc05a18afbef0e8" title="Read the element of a row or column vector at the given compile&#45;time index, by constant value." alt="" coords="759,281,938,326"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="1295,406,1250,375,1196,346,1131,326,1063,314,997,307,939,305,938,299,998,302,1064,309,1132,321,1198,341,1253,370,1300,407"/>
+<area shape="rect" id="Node000007" href="$classfcarouge_1_1sparse__matrix.xhtml#ad90d66567f08c110c88161741f01d611" title="Read the element at the given compile&#45;time position, by constant value." alt="" coords="759,351,938,395"/>
+<area shape="poly" id="edge17_Node000001_Node000007" title=" " alt="" coords="1284,409,1243,389,1196,373,1130,362,1062,358,997,359,939,363,938,358,997,354,1062,352,1131,356,1198,368,1245,385,1290,409"/>
+<area shape="rect" id="Node000012" href="$classfcarouge_1_1sparse__matrix.xhtml#ac6428452d3c8a14970e0b42549b3c07f" title="Assign the element of a stored singleton." alt="" coords="1007,383,1186,427"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="1227,425,1187,421,1187,415,1232,424"/>
+<area shape="rect" id="Node000013" href="$classfcarouge_1_1sparse__matrix.xhtml#ab69a0eb471ab52bf99700bc8abaf6a92" title="The element of a stored singleton." alt="" coords="1007,452,1186,497"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="1227,456,1187,464,1186,459,1232,454"/>
+<area shape="rect" id="Node000014" href="$classfcarouge_1_1sparse__matrix.xhtml#ad95f958f1da0e938b8ab6ba50fd8a2ab" title="The element of a row or column vector at the given index, without a structural zero." alt="" coords="1007,521,1186,566"/>
+<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="1281,469,1198,511,1168,523,1166,518,1196,507,1276,470"/>
+<area shape="rect" id="Node000015" href="$classfcarouge_1_1sparse__matrix.xhtml#abb5f3ab6d854e70040b0d780c0e38e75" title="The element at the given position, of a pattern without a structural zero: every position is addressa..." alt="" coords="1007,591,1186,635"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="1309,473,1261,529,1231,557,1198,581,1176,593,1174,588,1196,576,1228,553,1257,526,1305,476"/>
+<area shape="rect" id="Node000016" href="$classfcarouge_1_1sparse__matrix.xhtml#aac0c5e141b46c85735832bea5b79b104" title="Read the element at the given position, by constant value." alt="" coords="1007,660,1186,705"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="1320,475,1301,517,1274,564,1240,610,1199,650,1179,662,1177,657,1195,646,1236,606,1270,561,1297,515,1316,478"/>
+<area shape="rect" id="Node000017" href="$classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6" title="Convert from a matrix whose stored positions are all stored by this pattern, and whose elements the e..." alt="" coords="1007,729,1186,774"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="1327,476,1311,532,1285,596,1248,662,1225,692,1199,719,1181,731,1179,726,1195,715,1221,689,1244,659,1280,594,1306,530,1323,479"/>
+<area shape="rect" id="Node000018" href="$classfcarouge_1_1sparse__matrix.xhtml#a801dc6ff37b33686856ad9cd74c05758" title="Construct from every stored element, in row&#45;major order." alt="" coords="1007,799,1186,843"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="1331,475,1319,544,1295,627,1278,670,1256,713,1230,753,1199,788,1182,801,1180,796,1195,784,1226,750,1252,710,1273,668,1290,625,1314,542,1327,479"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1136,164,1123,160,1097,158,1072,160,1058,165,1055,170,1061,179,1056,178,1050,170,1055,161,1071,155,1097,153,1125,155,1141,164"/>
+<area shape="rect" id="Node000003" href="$classfcarouge_1_1sparse__matrix.xhtml#a92b2469aaf98d692f416885aff9e905a" title="Read the element of a row or column vector at the given compile&#45;time index, by constant value." alt="" coords="748,74,949,102"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1057,171,1007,144,948,117,912,105,911,99,950,112,1009,140,1062,171"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="1070,167,1017,117,984,89,947,65,925,53,925,48,950,60,987,85,1021,113,1076,168"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="992,211,940,222,938,217,997,209"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="1055,216,950,271,920,283,918,278,948,267,1060,213"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="1078,217,1024,280,989,312,950,341,928,352,925,348,947,336,985,308,1020,277,1073,221"/>
+<area shape="rect" id="Node000008" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2c8752f54da127f1fd470b6133ec4fc9" title="The quotient x of x * rhs = lhs by a textbook Gauss&#45;Jordan elimination with partial pivoting of the d..." alt="" coords="751,126,946,188"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="979,177,947,174,946,169,984,176"/>
+<area shape="rect" id="Node000009" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2378b1e922e7d68d52acff1e5db78025" title="The division by a matrix, against the dense solution, and its pattern storing every position the dens..." alt="" coords="505,118,700,196"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="733,158,702,159,700,155,738,156"/>
+<area shape="rect" id="Node000010" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a841d4fa220aece009797041a8c83eadd" title=" " alt="" coords="262,118,457,196"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="487,158,459,159,456,155,492,156"/>
+<area shape="rect" id="Node000011" href="$structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml#ad7f7c5c6bacb71a7124762ad0f21fdf7" title=" " alt="" coords="5,118,214,196"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="244,159,216,159,213,155,248,155"/>
 </map>

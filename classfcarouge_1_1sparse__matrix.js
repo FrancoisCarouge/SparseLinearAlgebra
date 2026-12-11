@@ -10,6 +10,8 @@ var classfcarouge_1_1sparse__matrix =
     [ "at", "classfcarouge_1_1sparse__matrix.xhtml#aa48930e1d3d998efbfee05a060af5360", null ],
     [ "at", "classfcarouge_1_1sparse__matrix.xhtml#a92b2469aaf98d692f416885aff9e905a", null ],
     [ "at", "classfcarouge_1_1sparse__matrix.xhtml#a45da9d6d3e91c34a24eef4df63c515f6", null ],
+    [ "data", "classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a", null ],
+    [ "data", "classfcarouge_1_1sparse__matrix.xhtml#aaec2c3d22c58d599f8b0081290263a3f", null ],
     [ "operator Type", "classfcarouge_1_1sparse__matrix.xhtml#af927de4a90d0566f88c5899dbef3478d", null ],
     [ "operator=", "classfcarouge_1_1sparse__matrix.xhtml#ac6428452d3c8a14970e0b42549b3c07f", null ],
     [ "operator[]", "classfcarouge_1_1sparse__matrix.xhtml#ab69a0eb471ab52bf99700bc8abaf6a92", null ],

@@ -11,6 +11,7 @@ var hierarchy =
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", null ],
+    [ "fcarouge::test::anonymous_namespace{position_count.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::sparse::position", "structfcarouge_1_1sparse_1_1position.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", null ],

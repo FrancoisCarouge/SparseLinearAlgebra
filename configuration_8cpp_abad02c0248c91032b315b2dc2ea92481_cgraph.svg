@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="507" data-view-height="72" data-section-id="dynsection-5">
+<svg id="graph" class="graph" data-view-width="678" data-view-height="72" data-section-id="dynsection-5">
 <g id="viewport">
 <title>dot</title>
 <!-- Node1 -->
@@ -116,9 +116,9 @@
 </g>
 </g>
 <!-- Node3&#45;&gt;Node3 -->
-<g id="edge7_Node000003_Node000003" class="edge">
+<g id="edge9_Node000003_Node000003" class="edge">
 <title>Node3&#45;&gt;Node3</title>
-<g id="a_edge7_Node000003_Node000003"><a xlink:title=" ">
+<g id="a_edge9_Node000003_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M224.5,-46.38C222.69,-56.05 231.44,-64.25 250.76,-64.25 261.92,-64.25 269.55,-61.51 273.66,-57.33"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="276.99,-58.41 276.56,-47.82 270.29,-56.36 276.99,-58.41"/>
 </a>
@@ -144,11 +144,39 @@
 </g>
 </g>
 <!-- Node4&#45;&gt;Node4 -->
-<g id="edge6_Node000004_Node000004" class="edge">
+<g id="edge8_Node000004_Node000004" class="edge">
 <title>Node4&#45;&gt;Node4</title>
-<g id="a_edge6_Node000004_Node000004"><a xlink:title=" ">
+<g id="a_edge8_Node000004_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M393.99,-40.29C388.65,-49.49 399.12,-57.88 425.38,-57.88 440.15,-57.88 449.93,-55.22 454.7,-51.26"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="458.08,-52.25 456.49,-41.78 451.2,-50.95 458.08,-52.25"/>
+</a>
+</g>
+</g>
+<!-- Node5 -->
+<g id="Node000005" class="node">
+<title>Node5</title>
+<g id="a_Node000005"><a xlink:href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a" target="_top" xlink:title="The stored elements, in row&#45;major order.">
+<polygon fill="white" stroke="#666666" points="669.51,-39.88 535.01,-39.88 535.01,-6.38 669.51,-6.38 669.51,-39.88"/>
+<text xml:space="preserve" text-anchor="start" x="543.01" y="-26.38" font-family="Helvetica,sans-Serif" font-size="10.00">fcarouge::sparse_matrix</text>
+<text xml:space="preserve" text-anchor="middle" x="602.26" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">::data</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node5 -->
+<g id="edge6_Node000004_Node000005" class="edge">
+<title>Node4&#45;&gt;Node5</title>
+<g id="a_edge6_Node000004_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M499.28,-23.12C507.15,-23.12 515.18,-23.12 523.11,-23.12"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="523.11,-26.63 533.11,-23.13 523.11,-19.63 523.11,-26.63"/>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node5 -->
+<g id="edge7_Node000005_Node000005" class="edge">
+<title>Node5&#45;&gt;Node5</title>
+<g id="a_edge7_Node000005_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M570.46,-40.29C565.06,-49.49 575.65,-57.88 602.26,-57.88 617.22,-57.88 627.12,-55.22 631.95,-51.26"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="635.33,-52.26 633.77,-41.78 628.45,-50.94 635.33,-52.26"/>
 </a>
 </g>
 </g>

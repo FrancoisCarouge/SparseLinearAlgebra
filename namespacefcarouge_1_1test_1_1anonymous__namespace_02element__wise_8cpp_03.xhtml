@@ -235,7 +235,7 @@ Variables</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line">{[] -&gt; <a class="code hl_typedef" href="#a0bb2476a30c442e0b114fe24e63655cb">band</a> {</div>
 <div class="line">  <a class="code hl_typedef" href="#a0bb2476a30c442e0b114fe24e63655cb">band</a> value;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;element : value.values) {</div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;element : value.data()) {</div>
 <div class="line">    element = 2.;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
@@ -269,7 +269,7 @@ Variables</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line">{[] -&gt; <a class="code hl_typedef" href="#a3122188055972f96c77bc1961dc660a9">dense</a> {</div>
 <div class="line">  <a class="code hl_typedef" href="#a3122188055972f96c77bc1961dc660a9">dense</a> value;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;element : value.values) {</div>
+<div class="line">  <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;element : value.data()) {</div>
 <div class="line">    element = 1.;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
@@ -300,7 +300,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000121">Test</a></b></dt><dd>Verifies the element-wise operations of a banded and a dense matrix of the supported scale in constant evaluation, within the compilers' default constant evaluation limits. </dd></dl>
+<dl class="test"><dt><b><a class="el" href="test.xhtml#_test000131">Test</a></b></dt><dd>Verifies the element-wise operations of a banded and a dense matrix of the supported scale in constant evaluation, within the compilers' default constant evaluation limits. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="element__wise_8cpp_source.xhtml#l00042">42</a> of file <a class="el" href="element__wise_8cpp_source.xhtml">element_wise.cpp</a>.</p>
 
