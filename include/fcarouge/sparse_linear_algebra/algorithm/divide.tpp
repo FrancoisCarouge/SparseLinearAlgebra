@@ -460,7 +460,12 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! unknowns, cubic in its count of unknowns and linear in the count `q` of rows
 //! of the quotient it reaches, `O(b²(b + q))`. Space of the largest irreducible
 //! block, its count of unknowns times the sum of its count of unknowns and of
-//! the count of rows of the quotient it reaches, `O(b(b + q))`.
+//! the count of rows of the quotient it reaches, `O(b(b + q))`. At compile
+//! time, that of its pattern, `sparse::pattern_quotient`, and linear in the
+//! counts of stored elements of the operands and of the result, and of terms
+//! coupling the blocks, `O(nnz(lhs) + nnz(rhs) + nnz(result) + t)`: a division
+//! by a 32 x 32 lower triangular matrix exceeds Clang's default limit of
+//! constant evaluation steps.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)

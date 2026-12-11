@@ -80,7 +80,10 @@ namespace fcarouge {
 //! and `nnz` stored elements: of the matrix or the pattern, or of the result of
 //! an operation of two operands. `nnz(lhs)` counts the stored elements of an
 //! operand, and a product multiplies a `lhs` of `r` rows and `k` columns by a
-//! `rhs` of `k` rows and `c` columns.
+//! `rhs` of `k` rows and `c` columns. A last sentence states the cost at
+//! compile time when it grows with the sizes, as measured on Clang: in steps of
+//! the largest constant evaluation, which `-fconstexpr-steps` limits, and in
+//! template instantiations or nested expressions.
 //!
 //! @tparam Type The matrix element type.
 //! @tparam Pattern The sparsity pattern of the matrix.
@@ -130,7 +133,7 @@ public:
   //! element, nor does a value the element type would not hold exactly.
   //!
   //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, a template instantiation per row, `O(r)`.
   using sparse_linear_algebra::internal::storage<Type, Pattern>::storage;
 
   //! @brief Construct from every stored element, in row-major order.
@@ -141,7 +144,9 @@ public:
   //! @param stored The stored elements, in row-major order.
   //!
   //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
-  //! space, `O(1)`.
+  //! space, `O(1)`. At compile time, an expression nested per stored element,
+  //! `O(nnz)`: Clang's default expression nesting limit, `-fbracket-depth`,
+  //! admits at most 2048 of them.
   template <std::convertible_to<Type>... Values>
     requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
              (sparse_linear_algebra::internal::is_lossless<Values, Type> and
@@ -164,7 +169,8 @@ public:
   //! @param other The matrix of a narrower, or the same, pattern.
   //!
   //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
-  //! space, `O(1)`.
+  //! space, `O(1)`. At compile time, linear in the counts of stored elements of
+  //! both patterns, `O(nnz(other) + nnz)`.
   template <typename OtherType, auto Other>
     requires(sparsity_pattern<decltype(Other)> and
              sparse::is_subset_of<Other, Pattern> and
@@ -183,7 +189,9 @@ public:
   //! @param elements The value of every element, in order.
   //!
   //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
-  //! `O(1)`.
+  //! `O(1)`. At compile time, an expression nested per element, `O(rc)`:
+  //! Clang's default expression nesting limit, `-fbracket-depth`, admits at
+  //! most 2048 of them.
   template <typename... Values>
     requires(
         sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
