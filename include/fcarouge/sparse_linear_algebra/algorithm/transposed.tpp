@@ -62,7 +62,8 @@ inline constexpr auto transpose_indexes{[] {
 //! @see std::linalg::transposed
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
-//! space, `O(1)`.
+//! space, `O(1)`. At compile time, that of its pattern,
+//! `sparse::pattern_transpose`, `O(nnz + c)`.
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)

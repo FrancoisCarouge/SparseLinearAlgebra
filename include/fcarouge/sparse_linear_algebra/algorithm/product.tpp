@@ -240,7 +240,10 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 //! elementary products `t`, `product_term_count`, `O(nnz(result) + t)`.
 //! Constant space up to 4096 elementary products, `O(1)`, expanded at compile
 //! time, linear in the count of columns of the result beyond, `O(c)`, an
-//! accumulator each.
+//! accumulator each. At compile time, slightly more than linear in the count of
+//! elementary products, `O(t log t)`, up to 4096 of them, about 800000 steps,
+//! near Clang's default limit of 1048576, and that of its pattern,
+//! `sparse::pattern_product`, `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
