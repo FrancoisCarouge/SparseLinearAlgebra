@@ -34,8 +34,8 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @file
 //!
-//! @brief The tuple protocol of the row and column vectors and of the
-//! singletons, in support of structured bindings.
+//! @brief The tuple protocol definitions, declared and documented in
+//! `sparse_linear_algebra.hpp`.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -44,15 +44,6 @@ For more information, please refer to <https://unlicense.org> */
 #include <type_traits>
 #include <utility>
 
-//! @brief Tuple size specialization in support of structured bindings.
-//!
-//! @details Specialization for row and column vectors, and singletons. The
-//! tuple size is the count of every element, structural zeros included: the
-//! vector as it reads. A matrix of two dimensions is not a tuple.
-//!
-//! @note The specialization matches the `sparse_matrix` template arguments
-//! rather than a constrained arbitrary type: every type's `std::tuple_size`
-//! selection would otherwise evaluate the constraint.
 template <typename Type, auto Pattern>
   requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
            1)
@@ -63,12 +54,6 @@ struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>
               fcarouge::sparse_linear_algebra::internal::column_count<
                   Pattern>> {};
 
-//! @brief Tuple element specialization in support of structured bindings.
-//!
-//! @details Specialization for row and column vectors, and singletons. The
-//! tuple element is the element type at a stored element, and the constant
-//! element type at a structural zero: a binding to a structural zero reads it,
-//! as a zero of the element type, and a write to it does not compile.
 template <std::size_t Index, typename Type, auto Pattern>
   requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
                1 and
@@ -80,21 +65,6 @@ struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>> {
 };
 
 namespace fcarouge {
-//! @brief The element of a row or column vector, or of a singleton, at the
-//! given compile-time index: the tuple protocol's access, found by
-//! argument-dependent lookup.
-//!
-//! @details Also provides support for structured bindings. As the element
-//! access at the index: a reference to a stored element of a modifiable
-//! matrix, and a read by constant value otherwise, of a structural zero as a
-//! zero of the element type.
-//!
-//! @tparam Index The index of the element. A singleton's is zero.
-//! @tparam Matrix The row or column vector, or singleton, type.
-//!
-//! @param value The row or column vector, or singleton.
-//!
-//! @complexity Constant time and space, `O(1)`.
 template <std::size_t Index, typename Matrix>
   requires(sparse_linear_algebra::internal::is_matrix<
                std::remove_cvref_t<Matrix>> and

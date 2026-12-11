@@ -510,6 +510,49 @@ using sparse_column_vector = sparse_matrix<
     Type, sparse_linear_algebra::internal::vector_pattern<Size, 1, Indexes...>>;
 
 //! @}
+} // namespace fcarouge
+
+//! @name Adapters
+//! @{
+
+//! @brief Tuple size specialization in support of structured bindings.
+//!
+//! @details The count of every element of a row or column vector, or of a
+//! singleton, structural zeros included. A matrix of two dimensions is not a
+//! tuple.
+//!
+//! @note Matches the `sparse_matrix` template arguments: a constrained
+//! arbitrary type would evaluate the constraint in every type's selection.
+template <typename Type, auto Pattern>
+  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
+           1)
+struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>;
+
+//! @brief Tuple element specialization in support of structured bindings.
+//!
+//! @details The element type at a stored element, and the constant element
+//! type at a structural zero.
+template <std::size_t Index, typename Type, auto Pattern>
+  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
+               1 and
+           (Index < Pattern.rows * Pattern.columns))
+struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>>;
+
+namespace fcarouge {
+//! @brief Get function argument-dependent lookup overload.
+//!
+//! @details Also provides support for structured bindings. The element of a
+//! row or column vector, or of a singleton, at the index, as `at<Index>()`.
+//!
+//! @complexity Constant time and space, `O(1)`.
+template <std::size_t Index, typename Matrix>
+  requires(sparse_linear_algebra::internal::is_matrix<
+               std::remove_cvref_t<Matrix>> and
+           (std::remove_cvref_t<Matrix>::rank <= 1) and
+           (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
+[[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
+
+//! @}
 
 //! @name Literals
 //! @{
@@ -557,13 +600,6 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type;
-
-template <std::size_t Index, typename Matrix>
-  requires(sparse_linear_algebra::internal::is_matrix<
-               std::remove_cvref_t<Matrix>> and
-           (std::remove_cvref_t<Matrix>::rank <= 1) and
-           (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
-[[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
 
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
