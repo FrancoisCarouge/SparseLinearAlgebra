@@ -234,7 +234,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"><a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;</div>
 <div class="line">   Type, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335">sparse_linear_algebra::internal::vector_pattern</a>&lt;Size, 1, Indexes...&gt;&gt;</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00089">sparse_linear_algebra.hpp:90</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00092">sparse_linear_algebra.hpp:93</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a57e5ef53f0bf8e1d2cbda41f787a8335"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335">fcarouge::sparse_linear_algebra::internal::vector_pattern</a></div><div class="ttdeci">constexpr auto vector_pattern</div><div class="ttdoc">The pattern of a row or column vector storing the given indexes.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00312">utility.hpp:312</a></div></div>
 </div><!-- fragment -->
 <p>Compile-time sparsity pattern column vector. </p>
@@ -248,7 +248,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00509">509</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00517">517</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -279,7 +279,7 @@ template&lt;typename Type, std::size_t Size, std::size_t... Indexes&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00496">496</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00504">504</a> of file <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">sparse_linear_algebra.hpp</a>.</p>
 
 </div>
 </div>
@@ -319,21 +319,21 @@ requires ((Lhs.rows == 1 || Lhs.columns == 1) &amp;&amp; (Rhs.rows == 1 || Rhs.c
 <p>The sum of the products of the elements stored by both vectors, from the first, or a positive zero without any, as the IEEE 754 reduction operations of no term (§9.4).</p>
 <dl class="section note"><dt>Note</dt><dd>Unlike <span class="tt">std::linalg::dot</span>, which adds the products to its initial value <span class="tt">T{}</span>, as the reference BLAS adds them to a zero, the sum starts at its first product: a sum of negative zero products is a negative zero, where <span class="tt">std::linalg::dot</span> is a positive zero, unless it is given a negative zero initial value.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd>std::linalg::dot</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements stored by both vectors, <span class="tt">O(min(nnz(lhs), nnz(rhs)))</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of elements stored by both vectors, <span class="tt">O(min(nnz(lhs), nnz(rhs)))</span>. Constant space, <span class="tt">O(1)</span>. At compile time, linear in the counts of stored elements of both vectors, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00135">135</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  136</span>                                                                              {</div>
-<div class="line"><span class="lineno">  137</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371">sparse_linear_algebra::internal::dot_product</a>(</div>
-<div class="line"><span class="lineno">  138</span>      lhs, rhs,</div>
-<div class="line"><span class="lineno">  139</span>      std::make_index_sequence&lt;</div>
-<div class="line"><span class="lineno">  140</span>          <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a14784f856c2099387bbb9291b23693ae">sparse_linear_algebra::internal::dot_fold_count&lt;Lhs, Rhs&gt;</a>&gt;{});</div>
-<div class="line"><span class="lineno">  141</span>}</div>
+<p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00137">137</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  138</span>                                                                              {</div>
+<div class="line"><span class="lineno">  139</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371">sparse_linear_algebra::internal::dot_product</a>(</div>
+<div class="line"><span class="lineno">  140</span>      lhs, rhs,</div>
+<div class="line"><span class="lineno">  141</span>      std::make_index_sequence&lt;</div>
+<div class="line"><span class="lineno">  142</span>          <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a14784f856c2099387bbb9291b23693ae">sparse_linear_algebra::internal::dot_fold_count&lt;Lhs, Rhs&gt;</a>&gt;{});</div>
+<div class="line"><span class="lineno">  143</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a14784f856c2099387bbb9291b23693ae"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a14784f856c2099387bbb9291b23693ae">fcarouge::sparse_linear_algebra::internal::dot_fold_count</a></div><div class="ttdeci">constexpr std::size_t dot_fold_count</div><div class="ttdoc">The count of fold expressions expanding the elementary products of a dot product.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00053">dot.tpp:53</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a98744a66b47c2bb28445161a9fcc4371"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371">fcarouge::sparse_linear_algebra::internal::dot_product</a></div><div class="ttdeci">constexpr auto dot_product(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; Type</div><div class="ttdoc">A dot product, the sum of all its elementary products from the first, or a positive zero without any.</div><div class="ttdef"><b>Definition</b> <a href="dot_8tpp_source.xhtml#l00098">dot.tpp:98</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00135">dot()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00053">fcarouge::sparse_linear_algebra::internal::dot_fold_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">fcarouge::sparse_linear_algebra::internal::dot_product()</a>.</p>
+<p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00137">dot()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00053">fcarouge::sparse_linear_algebra::internal::dot_fold_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">fcarouge::sparse_linear_algebra::internal::dot_product()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="configuration_8cpp_source.xhtml#l00131">dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00135">dot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="configuration_8cpp_source.xhtml#l00131">dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00137">dot()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -520,7 +520,7 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   71</span> </div>
 <div class="line"><span class="lineno">   72</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">   73</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00099">sparse_linear_algebra.hpp:99</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00102">sparse_linear_algebra.hpp:102</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_aa344d08da92cd6ea8320bfbc1081c26c"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml#aa344d08da92cd6ea8320bfbc1081c26c">fcarouge::benchmark::elements</a></div><div class="ttdeci">auto elements(const Matrix &amp;matrix) -&gt; std::vector&lt; double &gt;</div><div class="ttdoc">The elements of the matrix, in column-major order.</div><div class="ttdef"><b>Definition</b> <a href="benchmark__eigen_8hpp_source.xhtml#l00068">benchmark_eigen.hpp:68</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9af356b554c67eca0ded2fcbc40c50e2"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9af356b554c67eca0ded2fcbc40c50e2">fcarouge::sparse_linear_algebra::internal::row_bounds</a></div><div class="ttdeci">constexpr auto row_bounds</div><div class="ttdoc">For each row of a pattern, the index of its first stored element, then the count of stored elements: ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00328">utility.hpp:328</a></div></div>
@@ -528,7 +528,7 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_ad5e85e15da93dcf0a935faa06a0c25c1"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ad5e85e15da93dcf0a935faa06a0c25c1">fcarouge::sparse_linear_algebra::internal::absolute</a></div><div class="ttdeci">constexpr auto absolute(const Type &amp;value) -&gt; Type</div><div class="ttdoc">The absolute value, without a hosted implementation.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01252">utility.hpp:1252</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_xhtml_ae9ff9b80da2adc1c37c8cb190f72e388"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388">fcarouge::test::anonymous_namespace{duplicate_fail.cpp}::value</a></div><div class="ttdeci">constexpr sparse::pattern value</div><div class="ttdef"><b>Definition</b> <a href="duplicate__fail_8cpp_source.xhtml#l00040">duplicate_fail.cpp:40</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00328">fcarouge::sparse_linear_algebra::internal::row_bounds</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00328">fcarouge::sparse_linear_algebra::internal::row_bounds</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__inf__norm_8tpp_source.xhtml#l00053">matrix_inf_norm()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00143">matrix_inf_norm()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -608,12 +608,12 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   82</span> </div>
 <div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">   84</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00102">sparse_linear_algebra.hpp:102</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00105">sparse_linear_algebra.hpp:105</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a548278aea9c53ee0c0f48afe0fe35fa3"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a548278aea9c53ee0c0f48afe0fe35fa3">fcarouge::sparse_linear_algebra::internal::columns_table</a></div><div class="ttdeci">constexpr auto columns_table</div><div class="ttdoc">The column of each stored element of a pattern, a table of its own.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00347">utility.hpp:347</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a57f3af2e66fea7ebfc78fe3d8796c85f"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f">fcarouge::sparse_linear_algebra::internal::is_dense</a></div><div class="ttdeci">constexpr bool is_dense</div><div class="ttdoc">Whether a pattern stores every position: a pattern without a structural zero.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00149">utility.hpp:149</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00347">fcarouge::sparse_linear_algebra::internal::columns_table</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01252">fcarouge::sparse_linear_algebra::internal::absolute()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00105">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00347">fcarouge::sparse_linear_algebra::internal::columns_table</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">matrix_one_norm()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00139">matrix_one_norm()</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -666,19 +666,19 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <dl class="section note"><dt>Note</dt><dd>A structural zero stays an exact zero, whatever the factor: see the note on non-finite values.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00299">299</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  301</span>                                    {</div>
-<div class="line"><span class="lineno">  302</span>  <span class="keyword">const</span> Type factor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(lhs)};</div>
-<div class="line"><span class="lineno">  303</span>  sparse_matrix&lt;Type, Pattern&gt; result{rhs};</div>
-<div class="line"><span class="lineno">  304</span> </div>
-<div class="line"><span class="lineno">  305</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
-<div class="line"><span class="lineno">  306</span>    element = factor * element;</div>
-<div class="line"><span class="lineno">  307</span>  }</div>
-<div class="line"><span class="lineno">  308</span> </div>
-<div class="line"><span class="lineno">  309</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  310</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00302">302</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  304</span>                                    {</div>
+<div class="line"><span class="lineno">  305</span>  <span class="keyword">const</span> Type factor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(lhs)};</div>
+<div class="line"><span class="lineno">  306</span>  sparse_matrix&lt;Type, Pattern&gt; result{rhs};</div>
+<div class="line"><span class="lineno">  307</span> </div>
+<div class="line"><span class="lineno">  308</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
+<div class="line"><span class="lineno">  309</span>    element = factor * element;</div>
+<div class="line"><span class="lineno">  310</span>  }</div>
+<div class="line"><span class="lineno">  311</span> </div>
+<div class="line"><span class="lineno">  312</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  313</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00246">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00249">operator*()</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -720,20 +720,20 @@ requires (Lhs.columns == Rhs.rows)</div>
 
 <p>Matrix multiplication, of matrices and vectors of compatible shapes, of any patterns. </p>
 <p>The result stores the structural product of the factors' patterns: a position reached by at least one elementary product. Only the elementary products the patterns admit are computed.</p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result and of elementary products <span class="tt">t</span>, <span class="tt">product_term_count</span>, <span class="tt">O(nnz(result) + t)</span>. Constant space up to 4096 elementary products, <span class="tt">O(1)</span>, expanded at compile time, linear in the count of columns of the result beyond, <span class="tt">O(c)</span>, an accumulator each. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result and of elementary products <span class="tt">t</span>, <span class="tt">product_term_count</span>, <span class="tt">O(nnz(result) + t)</span>. Constant space up to 4096 elementary products, <span class="tt">O(1)</span>, expanded at compile time, linear in the count of columns of the result beyond, <span class="tt">O(c)</span>, an accumulator each. At compile time, slightly more than linear in the count of elementary products, <span class="tt">O(t log t)</span>, up to 4096 of them, about 800000 steps, near Clang's default limit of 1048576, and that of its pattern, <span class="tt"><a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808" title="The structural pattern of a matrix product.">sparse::pattern_product</a></span>, <span class="tt">O(rc + nnz(lhs) ⌈c / 64⌉)</span>, beyond. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00246">246</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  248</span>                                                            {</div>
-<div class="line"><span class="lineno">  249</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e">sparse::product_term_count&lt;Lhs, Rhs&gt;</a> &lt;=</div>
-<div class="line"><span class="lineno">  250</span>                <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a92764c97516df80a7a6acb2e8cdbe442">sparse_linear_algebra::internal::unrolled_term_limit</a>) {</div>
-<div class="line"><span class="lineno">  251</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a4874e78c5cb3383a399ee4a66cf03aa8">sparse_linear_algebra::internal::product</a>(</div>
-<div class="line"><span class="lineno">  252</span>        lhs, rhs,</div>
-<div class="line"><span class="lineno">  253</span>        std::make_index_sequence&lt;</div>
-<div class="line"><span class="lineno">  254</span>            <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a35caa9462c0379023cc902ac29420336">sparse_linear_algebra::internal::product_fold_count&lt;Lhs, Rhs&gt;</a>&gt;{});</div>
-<div class="line"><span class="lineno">  255</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  256</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6a13db8ca763e55e71f3000e8b0a571e">sparse_linear_algebra::internal::row_product</a>(lhs, rhs);</div>
-<div class="line"><span class="lineno">  257</span>  }</div>
-<div class="line"><span class="lineno">  258</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00249">249</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  251</span>                                                            {</div>
+<div class="line"><span class="lineno">  252</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#ae265894a6b75da2c60b4e84d92a53b8e">sparse::product_term_count&lt;Lhs, Rhs&gt;</a> &lt;=</div>
+<div class="line"><span class="lineno">  253</span>                <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a92764c97516df80a7a6acb2e8cdbe442">sparse_linear_algebra::internal::unrolled_term_limit</a>) {</div>
+<div class="line"><span class="lineno">  254</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a4874e78c5cb3383a399ee4a66cf03aa8">sparse_linear_algebra::internal::product</a>(</div>
+<div class="line"><span class="lineno">  255</span>        lhs, rhs,</div>
+<div class="line"><span class="lineno">  256</span>        std::make_index_sequence&lt;</div>
+<div class="line"><span class="lineno">  257</span>            <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a35caa9462c0379023cc902ac29420336">sparse_linear_algebra::internal::product_fold_count&lt;Lhs, Rhs&gt;</a>&gt;{});</div>
+<div class="line"><span class="lineno">  258</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  259</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6a13db8ca763e55e71f3000e8b0a571e">sparse_linear_algebra::internal::row_product</a>(lhs, rhs);</div>
+<div class="line"><span class="lineno">  260</span>  }</div>
+<div class="line"><span class="lineno">  261</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a35caa9462c0379023cc902ac29420336"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a35caa9462c0379023cc902ac29420336">fcarouge::sparse_linear_algebra::internal::product_fold_count</a></div><div class="ttdeci">constexpr std::size_t product_fold_count</div><div class="ttdoc">The count of fold expressions expanding the elementary products of a matrix product.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00106">product.tpp:106</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a4874e78c5cb3383a399ee4a66cf03aa8"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a4874e78c5cb3383a399ee4a66cf03aa8">fcarouge::sparse_linear_algebra::internal::product</a></div><div class="ttdeci">constexpr auto product(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; sparse_matrix&lt; Type, sparse::pattern_product&lt; Lhs, Rhs &gt; &gt;</div><div class="ttdoc">A matrix product, of all its elementary products.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00215">product.tpp:215</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a6a13db8ca763e55e71f3000e8b0a571e"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6a13db8ca763e55e71f3000e8b0a571e">fcarouge::sparse_linear_algebra::internal::row_product</a></div><div class="ttdeci">constexpr auto row_product(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs) -&gt; sparse_matrix&lt; Type, sparse::pattern_product&lt; Lhs, Rhs &gt; &gt;</div><div class="ttdoc">A matrix product, of all its elementary products, accumulated a row of the result at a time.</div><div class="ttdef"><b>Definition</b> <a href="product_8tpp_source.xhtml#l00168">product.tpp:168</a></div></div>
@@ -742,7 +742,7 @@ requires (Lhs.columns == Rhs.rows)</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00215">fcarouge::sparse_linear_algebra::internal::product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00106">fcarouge::sparse_linear_algebra::internal::product_fold_count</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00095">fcarouge::sparse::product_term_count</a>, <a class="el" href="product_8tpp_source.xhtml#l00168">fcarouge::sparse_linear_algebra::internal::row_product()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00154">fcarouge::sparse_linear_algebra::internal::unrolled_term_limit</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00299">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00273">operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00302">operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00276">operator*()</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -793,19 +793,19 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <dl class="section note"><dt>Note</dt><dd>A structural zero stays an exact zero, whatever the factor: see the note on non-finite values.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00273">273</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  275</span>                                    {</div>
-<div class="line"><span class="lineno">  276</span>  <span class="keyword">const</span> Type factor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(rhs)};</div>
-<div class="line"><span class="lineno">  277</span>  sparse_matrix&lt;Type, Pattern&gt; result{lhs};</div>
-<div class="line"><span class="lineno">  278</span> </div>
-<div class="line"><span class="lineno">  279</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
-<div class="line"><span class="lineno">  280</span>    element = element * factor;</div>
-<div class="line"><span class="lineno">  281</span>  }</div>
-<div class="line"><span class="lineno">  282</span> </div>
-<div class="line"><span class="lineno">  283</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  284</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00276">276</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  278</span>                                    {</div>
+<div class="line"><span class="lineno">  279</span>  <span class="keyword">const</span> Type factor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(rhs)};</div>
+<div class="line"><span class="lineno">  280</span>  sparse_matrix&lt;Type, Pattern&gt; result{lhs};</div>
+<div class="line"><span class="lineno">  281</span> </div>
+<div class="line"><span class="lineno">  282</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
+<div class="line"><span class="lineno">  283</span>    element = element * factor;</div>
+<div class="line"><span class="lineno">  284</span>  }</div>
+<div class="line"><span class="lineno">  285</span> </div>
+<div class="line"><span class="lineno">  286</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  287</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00246">operator*()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00249">operator*()</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -847,14 +847,14 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 
 <p>Addition of two matrices of the same shape, of any patterns. </p>
 <p>The result stores the union of the terms' patterns. An element stored by both terms costs one addition, an element stored by one term only is copied.</p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result, <span class="tt">O(nnz(result))</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result, <span class="tt">O(nnz(result))</span>. Constant space, <span class="tt">O(1)</span>. At compile time, linear in the counts of stored elements of both terms, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00064">64</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   66</span>                                                          {</div>
-<div class="line"><span class="lineno">   67</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">sparse_linear_algebra::internal::combine</a>(</div>
-<div class="line"><span class="lineno">   68</span>      lhs, rhs, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab29c044c7041cca53f5b6dbf705a5e03">sparse_linear_algebra::internal::sum&lt;Type&gt;</a>,</div>
-<div class="line"><span class="lineno">   69</span>      <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a138b455fcfbbbd8f2656304038c95732">sparse_linear_algebra::internal::identity&lt;Type&gt;</a>);</div>
-<div class="line"><span class="lineno">   70</span>}</div>
+<p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00065">65</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>                                                          {</div>
+<div class="line"><span class="lineno">   68</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">sparse_linear_algebra::internal::combine</a>(</div>
+<div class="line"><span class="lineno">   69</span>      lhs, rhs, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab29c044c7041cca53f5b6dbf705a5e03">sparse_linear_algebra::internal::sum&lt;Type&gt;</a>,</div>
+<div class="line"><span class="lineno">   70</span>      <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a138b455fcfbbbd8f2656304038c95732">sparse_linear_algebra::internal::identity&lt;Type&gt;</a>);</div>
+<div class="line"><span class="lineno">   71</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a138b455fcfbbbd8f2656304038c95732"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a138b455fcfbbbd8f2656304038c95732">fcarouge::sparse_linear_algebra::internal::identity</a></div><div class="ttdeci">constexpr auto identity</div><div class="ttdoc">The element stored by the right term only, copied.</div><div class="ttdef"><b>Definition</b> <a href="add_8tpp_source.xhtml#l00050">add.tpp:50</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a621210bcd7e88cd78ca6fe883d85a5b5"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">fcarouge::sparse_linear_algebra::internal::combine</a></div><div class="ttdeci">constexpr auto combine(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, const auto &amp;both, const auto &amp;rhs_only) -&gt; sparse_matrix&lt; Type, sparse::pattern_union&lt; Lhs, Rhs &gt; &gt;</div><div class="ttdoc">Combine the elements stored by either matrix of the same shape, into the union of their patterns.</div><div class="ttdef"><b>Definition</b> <a href="combine_8hpp_source.xhtml#l00061">combine.hpp:61</a></div></div>
 </div><!-- fragment -->
@@ -900,14 +900,14 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 
 <p>Subtraction of two matrices of the same shape, of any patterns. </p>
 <p>The result stores the union of the terms' patterns. An element stored by both terms costs one subtraction, an element stored by the left term only is copied, an element stored by the right term only is negated.</p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result, <span class="tt">O(nnz(result))</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the result, <span class="tt">O(nnz(result))</span>. Constant space, <span class="tt">O(1)</span>. At compile time, linear in the counts of stored elements of both terms, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00065">65</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   67</span>                                                          {</div>
-<div class="line"><span class="lineno">   68</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">sparse_linear_algebra::internal::combine</a>(</div>
-<div class="line"><span class="lineno">   69</span>      lhs, rhs, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#abaf16f4fbfb6ea5cec56b2838be74d3d">sparse_linear_algebra::internal::difference&lt;Type&gt;</a>,</div>
-<div class="line"><span class="lineno">   70</span>      <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a80a9c999679ea896e70af624be78df2d">sparse_linear_algebra::internal::negation&lt;Type&gt;</a>);</div>
-<div class="line"><span class="lineno">   71</span>}</div>
+<p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00066">66</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   68</span>                                                          {</div>
+<div class="line"><span class="lineno">   69</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a621210bcd7e88cd78ca6fe883d85a5b5">sparse_linear_algebra::internal::combine</a>(</div>
+<div class="line"><span class="lineno">   70</span>      lhs, rhs, <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#abaf16f4fbfb6ea5cec56b2838be74d3d">sparse_linear_algebra::internal::difference&lt;Type&gt;</a>,</div>
+<div class="line"><span class="lineno">   71</span>      <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a80a9c999679ea896e70af624be78df2d">sparse_linear_algebra::internal::negation&lt;Type&gt;</a>);</div>
+<div class="line"><span class="lineno">   72</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a80a9c999679ea896e70af624be78df2d"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a80a9c999679ea896e70af624be78df2d">fcarouge::sparse_linear_algebra::internal::negation</a></div><div class="ttdeci">constexpr auto negation</div><div class="ttdoc">The element stored by the right term only, negated.</div><div class="ttdef"><b>Definition</b> <a href="subtract_8tpp_source.xhtml#l00050">subtract.tpp:50</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_abaf16f4fbfb6ea5cec56b2838be74d3d"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#abaf16f4fbfb6ea5cec56b2838be74d3d">fcarouge::sparse_linear_algebra::internal::difference</a></div><div class="ttdeci">constexpr auto difference</div><div class="ttdoc">The difference of the elements stored by both terms.</div><div class="ttdef"><b>Definition</b> <a href="subtract_8tpp_source.xhtml#l00045">subtract.tpp:45</a></div></div>
 </div><!-- fragment -->
@@ -969,7 +969,7 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   53</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a03efa86c4dbfc8f041193e422e088c1a"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">fcarouge::sparse_matrix::data</a></div><div class="ttdeci">constexpr auto data() -&gt; std::span&lt; Type, sparse_linear_algebra::internal::position_count&lt; Pattern &gt; &gt;</div><div class="ttdoc">The stored elements, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00298">sparse_linear_algebra.tpp:298</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00065">operator-()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00066">operator-()</a>.</p>
 <div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-17-summary" class="dynsummary">
 </div>
@@ -1013,21 +1013,21 @@ requires (Rhs.rows == Rhs.columns &amp;&amp; Lhs.columns == Rhs.rows &amp;&amp; 
 <p>The system is solved block by block of the block triangular form of the denominator: an irreducible diagonal block by a Gaussian elimination with partial pivoting, after the subtraction of the terms of the blocks solved before. A block of a single unknown, every block of a diagonal or of a triangular denominator, is a division: the solution is a substitution, without pivoting. A denominator of a structural rank below its size is singular whatever its values, and is rejected. The result stores the structural quotient of the patterns, <span class="tt">pattern_quotient</span>.</p>
 <dl class="section warning"><dt>Warning</dt><dd>The denominator must be invertible: a singular denominator divides by a zero pivot.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Within an irreducible block of more than one unknown, the elimination is dense: a structural zero of the block takes part in the elimination as a zero, and a non-finite stored element may propagate through it. Elsewhere, a structural zero is never computed: see the note on non-finite values.</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the operands and of the result, <span class="tt">O(nnz(lhs) + nnz(rhs) + nnz(result))</span>, and in the count <span class="tt">t</span> of terms coupling the blocks, <span class="tt">O(t)</span>, plus, for each irreducible block of <span class="tt">b</span> unknowns, cubic in its count of unknowns and linear in the count <span class="tt">q</span> of rows of the quotient it reaches, <span class="tt">O(b²(b + q))</span>. Space of the largest irreducible block, its count of unknowns times the sum of its count of unknowns and of the count of rows of the quotient it reaches, <span class="tt">O(b(b + q))</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the operands and of the result, <span class="tt">O(nnz(lhs) + nnz(rhs) + nnz(result))</span>, and in the count <span class="tt">t</span> of terms coupling the blocks, <span class="tt">O(t)</span>, plus, for each irreducible block of <span class="tt">b</span> unknowns, cubic in its count of unknowns and linear in the count <span class="tt">q</span> of rows of the quotient it reaches, <span class="tt">O(b²(b + q))</span>. Space of the largest irreducible block, its count of unknowns times the sum of its count of unknowns and of the count of rows of the quotient it reaches, <span class="tt">O(b(b + q))</span>. At compile time, that of its pattern, <span class="tt"><a class="el" href="namespacefcarouge_1_1sparse.xhtml#a51dcae7ae15de5fe60e3532356e5328d" title="The structural pattern of a matrix division, the quotient x of x * rhs = lhs, by a square denominator...">sparse::pattern_quotient</a></span>, and linear in the counts of stored elements of the operands and of the result, and of terms coupling the blocks, <span class="tt">O(nnz(lhs) + nnz(rhs) + nnz(result) + t)</span>: a division by a 32 x 32 lower triangular matrix exceeds Clang's default limit of constant evaluation steps. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00467">467</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  469</span>                                                             {</div>
-<div class="line"><span class="lineno">  470</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aecf1b3f5159e8e7edd6e1763d65069e5">sparse_linear_algebra::internal::divide</a>(</div>
-<div class="line"><span class="lineno">  471</span>      lhs, rhs,</div>
-<div class="line"><span class="lineno">  472</span>      std::make_index_sequence&lt;<a class="code hl_namespace" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml">sparse_linear_algebra::internal</a>::</div>
-<div class="line"><span class="lineno">  473</span>                                   division_constant_count&lt;Lhs, Rhs&gt;&gt;{});</div>
-<div class="line"><span class="lineno">  474</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00472">472</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  474</span>                                                             {</div>
+<div class="line"><span class="lineno">  475</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aecf1b3f5159e8e7edd6e1763d65069e5">sparse_linear_algebra::internal::divide</a>(</div>
+<div class="line"><span class="lineno">  476</span>      lhs, rhs,</div>
+<div class="line"><span class="lineno">  477</span>      std::make_index_sequence&lt;<a class="code hl_namespace" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml">sparse_linear_algebra::internal</a>::</div>
+<div class="line"><span class="lineno">  478</span>                                   division_constant_count&lt;Lhs, Rhs&gt;&gt;{});</div>
+<div class="line"><span class="lineno">  479</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml">fcarouge::sparse_linear_algebra::internal</a></div><div class="ttdoc">Internal implementation details.</div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aecf1b3f5159e8e7edd6e1763d65069e5"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aecf1b3f5159e8e7edd6e1763d65069e5">fcarouge::sparse_linear_algebra::internal::divide</a></div><div class="ttdeci">constexpr auto divide(const sparse_matrix&lt; Type, Lhs &gt; &amp;lhs, const sparse_matrix&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Blocks... &gt; blocks) -&gt; sparse_matrix&lt; Type, sparse::pattern_quotient&lt; Lhs, Rhs &gt; &gt;</div><div class="ttdoc">Solve a division block by block.</div><div class="ttdef"><b>Definition</b> <a href="divide_8tpp_source.xhtml#l00408">divide.tpp:408</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00408">fcarouge::sparse_linear_algebra::internal::divide()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00489">operator/()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00494">operator/()</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>
@@ -1078,19 +1078,19 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <dl class="section note"><dt>Note</dt><dd>A zero divisor leaves every structural zero an exact zero: see the note on non-finite values.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00489">489</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  491</span>                                    {</div>
-<div class="line"><span class="lineno">  492</span>  <span class="keyword">const</span> Type divisor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(rhs)};</div>
-<div class="line"><span class="lineno">  493</span>  sparse_matrix&lt;Type, Pattern&gt; result{lhs};</div>
-<div class="line"><span class="lineno">  494</span> </div>
-<div class="line"><span class="lineno">  495</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
-<div class="line"><span class="lineno">  496</span>    element = element / divisor;</div>
-<div class="line"><span class="lineno">  497</span>  }</div>
-<div class="line"><span class="lineno">  498</span> </div>
-<div class="line"><span class="lineno">  499</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  500</span>}</div>
+<p class="definition">Definition at line <a class="el" href="divide_8tpp_source.xhtml#l00494">494</a> of file <a class="el" href="divide_8tpp_source.xhtml">divide.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  496</span>                                    {</div>
+<div class="line"><span class="lineno">  497</span>  <span class="keyword">const</span> Type divisor{<span class="keyword">static_cast&lt;</span>Type<span class="keyword">&gt;</span>(rhs)};</div>
+<div class="line"><span class="lineno">  498</span>  sparse_matrix&lt;Type, Pattern&gt; result{lhs};</div>
+<div class="line"><span class="lineno">  499</span> </div>
+<div class="line"><span class="lineno">  500</span>  <span class="keywordflow">for</span> (Type &amp;element : result.data()) {</div>
+<div class="line"><span class="lineno">  501</span>    element = element / divisor;</div>
+<div class="line"><span class="lineno">  502</span>  }</div>
+<div class="line"><span class="lineno">  503</span> </div>
+<div class="line"><span class="lineno">  504</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  505</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00467">operator/()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00472">operator/()</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -1132,47 +1132,47 @@ requires (Lhs.rows == Rhs.rows &amp;&amp; Lhs.columns == Rhs.columns)</div>
 
 <p>Element-wise equality of two matrices of the same shape, of any patterns. </p>
 <p>Compares values, not patterns: a structural zero equals a stored zero.</p>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the union of the patterns, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements of the union of the patterns, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. Constant space, <span class="tt">O(1)</span>. At compile time, linear in the counts of stored elements of both operands, <span class="tt">O(nnz(lhs) + nnz(rhs))</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="equal__to_8tpp_source.xhtml#l00053">53</a> of file <a class="el" href="equal__to_8tpp_source.xhtml">equal_to.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   55</span>            {</div>
-<div class="line"><span class="lineno">   56</span>  <span class="keyword">const</span> <span class="keyword">auto</span> lhs_elements{lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
-<div class="line"><span class="lineno">   57</span>  <span class="keyword">const</span> <span class="keyword">auto</span> rhs_elements{rhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
-<div class="line"><span class="lineno">   58</span> </div>
-<div class="line"><span class="lineno">   59</span>  <span class="comment">// The same patterns store the same positions at the same indexes.</span></div>
-<div class="line"><span class="lineno">   60</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (Lhs == Rhs) {</div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</div>
-<div class="line"><span class="lineno">   62</span>      <span class="keywordflow">if</span> (not(lhs_elements[i] == rhs_elements[i])) {</div>
-<div class="line"><span class="lineno">   63</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   64</span>      }</div>
-<div class="line"><span class="lineno">   65</span>    }</div>
-<div class="line"><span class="lineno">   66</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   67</span>    <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{</div>
-<div class="line"><span class="lineno">   68</span>        <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aec6da8ad8086d592f3d49182ea4e68b4">sparse_linear_algebra::internal::union_terms&lt;Lhs, Rhs&gt;</a>};</div>
-<div class="line"><span class="lineno">   69</span> </div>
-<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element : table.both) {</div>
-<div class="line"><span class="lineno">   71</span>      <span class="keywordflow">if</span> (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {</div>
-<div class="line"><span class="lineno">   72</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   73</span>      }</div>
-<div class="line"><span class="lineno">   74</span>    }</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element :</div>
-<div class="line"><span class="lineno">   77</span>         table.lhs_only) {</div>
-<div class="line"><span class="lineno">   78</span>      <span class="keywordflow">if</span> (not(lhs_elements[element.lhs] == Type{})) {</div>
-<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   80</span>      }</div>
-<div class="line"><span class="lineno">   81</span>    }</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element :</div>
-<div class="line"><span class="lineno">   84</span>         table.rhs_only) {</div>
-<div class="line"><span class="lineno">   85</span>      <span class="keywordflow">if</span> (not(Type{} == rhs_elements[element.rhs])) {</div>
-<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   87</span>      }</div>
-<div class="line"><span class="lineno">   88</span>    }</div>
-<div class="line"><span class="lineno">   89</span>  }</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   92</span>}</div>
+<p class="definition">Definition at line <a class="el" href="equal__to_8tpp_source.xhtml#l00055">55</a> of file <a class="el" href="equal__to_8tpp_source.xhtml">equal_to.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   57</span>            {</div>
+<div class="line"><span class="lineno">   58</span>  <span class="keyword">const</span> <span class="keyword">auto</span> lhs_elements{lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
+<div class="line"><span class="lineno">   59</span>  <span class="keyword">const</span> <span class="keyword">auto</span> rhs_elements{rhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>  <span class="comment">// The same patterns store the same positions at the same indexes.</span></div>
+<div class="line"><span class="lineno">   62</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (Lhs == Rhs) {</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</div>
+<div class="line"><span class="lineno">   64</span>      <span class="keywordflow">if</span> (not(lhs_elements[i] == rhs_elements[i])) {</div>
+<div class="line"><span class="lineno">   65</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   66</span>      }</div>
+<div class="line"><span class="lineno">   67</span>    }</div>
+<div class="line"><span class="lineno">   68</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   69</span>    <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;table{</div>
+<div class="line"><span class="lineno">   70</span>        <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aec6da8ad8086d592f3d49182ea4e68b4">sparse_linear_algebra::internal::union_terms&lt;Lhs, Rhs&gt;</a>};</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element : table.both) {</div>
+<div class="line"><span class="lineno">   73</span>      <span class="keywordflow">if</span> (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {</div>
+<div class="line"><span class="lineno">   74</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   75</span>      }</div>
+<div class="line"><span class="lineno">   76</span>    }</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element :</div>
+<div class="line"><span class="lineno">   79</span>         table.lhs_only) {</div>
+<div class="line"><span class="lineno">   80</span>      <span class="keywordflow">if</span> (not(lhs_elements[element.lhs] == Type{})) {</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   82</span>      }</div>
+<div class="line"><span class="lineno">   83</span>    }</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> sparse_linear_algebra::internal::term &amp;element :</div>
+<div class="line"><span class="lineno">   86</span>         table.rhs_only) {</div>
+<div class="line"><span class="lineno">   87</span>      <span class="keywordflow">if</span> (not(Type{} == rhs_elements[element.rhs])) {</div>
+<div class="line"><span class="lineno">   88</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   89</span>      }</div>
+<div class="line"><span class="lineno">   90</span>    }</div>
+<div class="line"><span class="lineno">   91</span>  }</div>
+<div class="line"><span class="lineno">   92</span> </div>
+<div class="line"><span class="lineno">   93</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   94</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aec6da8ad8086d592f3d49182ea4e68b4"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aec6da8ad8086d592f3d49182ea4e68b4">fcarouge::sparse_linear_algebra::internal::union_terms</a></div><div class="ttdeci">constexpr const auto &amp; union_terms</div><div class="ttdoc">The positions of the union of two patterns, grouped by the patterns storing them.</div><div class="ttdef"><b>Definition</b> <a href="combine_8hpp_source.xhtml#l00049">combine.hpp:49</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="combine_8hpp_source.xhtml#l00049">fcarouge::sparse_linear_algebra::internal::union_terms</a>.</p>
@@ -1213,41 +1213,41 @@ template&lt;typename Type, sparsity_pattern auto Pattern&gt; </div>
 <p>The transposed matrix, of the transposed pattern. </p>
 <p>Returns a matrix, by value, rather than a view.</p>
 <dl class="section see"><dt>See also</dt><dd>std::linalg::transposed</dd></dl>
-<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space, <span class="tt">O(1)</span>. At compile time, that of its pattern, <span class="tt"><a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1de7628cd60f9cbae47157d68cae07ee" title="The transposed pattern.">sparse::pattern_transpose</a></span>, <span class="tt">O(nnz + c)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00068">68</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   69</span>                                                             {</div>
-<div class="line"><span class="lineno">   70</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_transpose&lt;Pattern&gt;</a>&gt; result;</div>
-<div class="line"><span class="lineno">   71</span>  <span class="keyword">const</span> <span class="keyword">auto</span> value_elements{value.data()};</div>
-<div class="line"><span class="lineno">   72</span>  <span class="keyword">const</span> <span class="keyword">auto</span> result_elements{result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
-<div class="line"><span class="lineno">   73</span> </div>
-<div class="line"><span class="lineno">   74</span>  <span class="comment">// Without a structural zero, the storage is row-major: the transposition is</span></div>
-<div class="line"><span class="lineno">   75</span>  <span class="comment">// the arithmetic of the indexes, in the order of the stored elements of the</span></div>
-<div class="line"><span class="lineno">   76</span>  <span class="comment">// result, rather than a walk through a table of indexes.</span></div>
-<div class="line"><span class="lineno">   77</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f">sparse_linear_algebra::internal::is_dense&lt;Pattern&gt;</a>) {</div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{0}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> &lt; Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">columns</a>; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) {</div>
-<div class="line"><span class="lineno">   79</span>      <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>{0}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> &lt; Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">rows</a>; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>) {</div>
-<div class="line"><span class="lineno">   80</span>        result_elements[(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> * Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">rows</a>) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>] =</div>
-<div class="line"><span class="lineno">   81</span>            value_elements[(<a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> * Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">columns</a>) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>];</div>
-<div class="line"><span class="lineno">   82</span>      }</div>
-<div class="line"><span class="lineno">   83</span>    }</div>
-<div class="line"><span class="lineno">   84</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   85</span>    <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">indexes</a>{</div>
-<div class="line"><span class="lineno">   86</span>        <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#adae05f22d4f85bfc67d67e6ccb02ec47">sparse_linear_algebra::internal::transpose_indexes&lt;Pattern&gt;</a>};</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
-<div class="line"><span class="lineno">   89</span>      result_elements[i] = value_elements[<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">indexes</a>[i]];</div>
-<div class="line"><span class="lineno">   90</span>    }</div>
-<div class="line"><span class="lineno">   91</span>  }</div>
-<div class="line"><span class="lineno">   92</span> </div>
-<div class="line"><span class="lineno">   93</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">   94</span>}</div>
+<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00069">69</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   70</span>                                                             {</div>
+<div class="line"><span class="lineno">   71</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_transpose&lt;Pattern&gt;</a>&gt; result;</div>
+<div class="line"><span class="lineno">   72</span>  <span class="keyword">const</span> <span class="keyword">auto</span> value_elements{value.data()};</div>
+<div class="line"><span class="lineno">   73</span>  <span class="keyword">const</span> <span class="keyword">auto</span> result_elements{result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>  <span class="comment">// Without a structural zero, the storage is row-major: the transposition is</span></div>
+<div class="line"><span class="lineno">   76</span>  <span class="comment">// the arithmetic of the indexes, in the order of the stored elements of the</span></div>
+<div class="line"><span class="lineno">   77</span>  <span class="comment">// result, rather than a walk through a table of indexes.</span></div>
+<div class="line"><span class="lineno">   78</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f">sparse_linear_algebra::internal::is_dense&lt;Pattern&gt;</a>) {</div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>{0}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> &lt; Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">columns</a>; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) {</div>
+<div class="line"><span class="lineno">   80</span>      <span class="keywordflow">for</span> (std::size_t <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>{0}; <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> &lt; Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">rows</a>; ++<a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>) {</div>
+<div class="line"><span class="lineno">   81</span>        result_elements[(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a> * Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">rows</a>) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>] =</div>
+<div class="line"><span class="lineno">   82</span>            value_elements[(<a class="code hl_typedef" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a> * Pattern.<a class="code hl_variable" href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">columns</a>) + <a class="code hl_typedef" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>];</div>
+<div class="line"><span class="lineno">   83</span>      }</div>
+<div class="line"><span class="lineno">   84</span>    }</div>
+<div class="line"><span class="lineno">   85</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   86</span>    <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">indexes</a>{</div>
+<div class="line"><span class="lineno">   87</span>        <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#adae05f22d4f85bfc67d67e6ccb02ec47">sparse_linear_algebra::internal::transpose_indexes&lt;Pattern&gt;</a>};</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
+<div class="line"><span class="lineno">   90</span>      result_elements[i] = value_elements[<a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">indexes</a>[i]];</div>
+<div class="line"><span class="lineno">   91</span>    }</div>
+<div class="line"><span class="lineno">   92</span>  }</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">   95</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_adae05f22d4f85bfc67d67e6ccb02ec47"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#adae05f22d4f85bfc67d67e6ccb02ec47">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a></div><div class="ttdeci">constexpr auto transpose_indexes</div><div class="ttdoc">For each stored element of the transposed pattern, the index of its mirrored stored element.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00047">transposed.tpp:47</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_xhtml_a8366a846291b51916af718ef0b01988a"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a8366a846291b51916af718ef0b01988a">fcarouge::test::anonymous_namespace{construction.cpp}::indexes</a></div><div class="ttdeci">const sparse_linear_algebra::internal::listed_index(&amp;)[1] indexes</div><div class="ttdef"><b>Definition</b> <a href="construction_8cpp_source.xhtml#l00153">construction.cpp:153</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00099">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00047">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00068">transposed()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00105">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00149">fcarouge::sparse_linear_algebra::internal::is_dense</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::rows</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00047">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00069">transposed()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">fcarouge::sparse_linear_algebra::internal::plan_division()</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00068">transposed()</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00124">transposed()</a>, <a class="el" href="differential_8cpp_source.xhtml#l00086">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_additive()</a>, and <a class="el" href="differential_8cpp_source.xhtml#l00257">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_dense()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">fcarouge::sparse_linear_algebra::internal::plan_division()</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00069">transposed()</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00124">transposed()</a>, <a class="el" href="differential_8cpp_source.xhtml#l00086">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_additive()</a>, and <a class="el" href="differential_8cpp_source.xhtml#l00257">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_dense()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>

@@ -741,7 +741,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno"> 1215</span> </div>
 <div class="line"><span class="lineno"> 1216</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno"> 1217</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00099">sparse_linear_algebra.hpp:99</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_ad7765d44429797e8aba9a6651dd2f32c"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#ad7765d44429797e8aba9a6651dd2f32c">fcarouge::sparse_matrix::rows</a></div><div class="ttdeci">static constexpr std::size_t rows</div><div class="ttdoc">The count of rows.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00102">sparse_linear_algebra.hpp:102</a></div></div>
 <div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00142">fcarouge::sparse::absent</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01187">cholesky_columns()</a>.</p>
@@ -999,13 +999,13 @@ template&lt;typename Type, auto Lhs, auto Rhs&gt; </div>
 <div class="line"><span class="lineno">   93</span> </div>
 <div class="line"><span class="lineno">   94</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">   95</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00089">sparse_linear_algebra.hpp:90</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00092">sparse_linear_algebra.hpp:93</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a03efa86c4dbfc8f041193e422e088c1a"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">fcarouge::sparse_matrix::data</a></div><div class="ttdeci">constexpr auto data() -&gt; std::span&lt; Type, sparse_linear_algebra::internal::position_count&lt; Pattern &gt; &gt;</div><div class="ttdoc">The stored elements, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00298">sparse_linear_algebra.tpp:298</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_aec6da8ad8086d592f3d49182ea4e68b4"><div class="ttname"><a href="#aec6da8ad8086d592f3d49182ea4e68b4">fcarouge::sparse_linear_algebra::internal::union_terms</a></div><div class="ttdeci">constexpr const auto &amp; union_terms</div><div class="ttdoc">The positions of the union of two patterns, grouped by the patterns storing them.</div><div class="ttdef"><b>Definition</b> <a href="combine_8hpp_source.xhtml#l00049">combine.hpp:49</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="combine_8hpp_source.xhtml#l00061">combine()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="combine_8hpp_source.xhtml#l00049">union_terms</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00061">combine()</a>, <a class="el" href="add_8tpp_source.xhtml#l00064">fcarouge::operator+()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00065">fcarouge::operator-()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00061">combine()</a>, <a class="el" href="add_8tpp_source.xhtml#l00065">fcarouge::operator+()</a>, and <a class="el" href="subtract_8tpp_source.xhtml#l00066">fcarouge::operator-()</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -1150,7 +1150,7 @@ template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Blocks&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="divide_8tpp_source.xhtml#l00408">divide()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00317">divide_block()</a>, <a class="el" href="divide_8tpp_source.xhtml#l00282">division_block_count</a>, <a class="el" href="divide_8tpp_source.xhtml#l00278">division_constant_blocks</a>, <a class="el" href="divide_8tpp_source.xhtml#l00249">division_count</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00259">division_plan</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00408">divide()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00467">fcarouge::operator/()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00408">divide()</a>, and <a class="el" href="divide_8tpp_source.xhtml#l00472">fcarouge::operator/()</a>.</p>
 <div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary">
 </div>
@@ -1459,7 +1459,7 @@ template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, <a class="el" href="dot_8tpp_source.xhtml#l00059">dot_fold_term_count</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00135">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00137">fcarouge::dot()</a>, and <a class="el" href="dot_8tpp_source.xhtml#l00098">dot_product()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -1742,10 +1742,10 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">  939</span> </div>
 <div class="line"><span class="lineno">  940</span>  <span class="keywordflow">return</span> result;</div>
 <div class="line"><span class="lineno">  941</span>}</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00102">sparse_linear_algebra.hpp:102</a></div></div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdoc">The count of columns.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00105">sparse_linear_algebra.hpp:105</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a5394438da5772db9bf12772eda56aaba"><div class="ttname"><a href="#a5394438da5772db9bf12772eda56aaba">fcarouge::sparse_linear_algebra::internal::augment</a></div><div class="ttdeci">consteval auto augment(std::size_t start, matching&lt; Pattern.columns &gt; &amp;matched) -&gt; bool</div><div class="ttdoc">Match a row to a column, by an augmenting path: a breadth-first search of the columns reachable from ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00863">utility.hpp:863</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00142">fcarouge::sparse::absent</a>, <a class="el" href="utility_8hpp_source.xhtml#l00863">augment()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00918">maximum_matching()</a>.</p>
+<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00142">fcarouge::sparse::absent</a>, <a class="el" href="utility_8hpp_source.xhtml#l00863">augment()</a>, <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00105">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00918">maximum_matching()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00918">maximum_matching()</a>.</p>
 <div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1938,9 +1938,9 @@ template&lt;auto Lhs, auto Rhs, typename Tables&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a7851858e5ca3e63cf777631cdcf9f0c1"><div class="ttname"><a href="#a7851858e5ca3e63cf777631cdcf9f0c1">fcarouge::sparse_linear_algebra::internal::transpose_positions</a></div><div class="ttdeci">consteval auto transpose_positions()</div><div class="ttdoc">The positions of a transposed pattern, in ascending order.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00527">utility.hpp:527</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9499df9582503d9e3410b496afc451f4"><div class="ttname"><a href="#a9499df9582503d9e3410b496afc451f4">fcarouge::sparse_linear_algebra::internal::block_triangular_form</a></div><div class="ttdeci">constexpr auto block_triangular_form</div><div class="ttdoc">The block triangular form of the division by a square matrix of the pattern, of full structural rank.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01095">utility.hpp:1095</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_acf4b5c478bb1b1121931c610348de9c6"><div class="ttname"><a href="#acf4b5c478bb1b1121931c610348de9c6">fcarouge::sparse_linear_algebra::internal::quotient_reach</a></div><div class="ttdeci">constexpr auto quotient_reach</div><div class="ttdoc">The rows of the quotient x of x * rhs = lhs storing each of its columns, the unknowns.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01122">utility.hpp:1122</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div><div class="ttdoc">The transposed matrix, of the transposed pattern.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00068">transposed.tpp:68</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div><div class="ttdoc">The transposed matrix, of the transposed pattern.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00069">transposed.tpp:69</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01095">block_triangular_form</a>, <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>, <a class="el" href="utility_8hpp_source.xhtml#l00449">to_pattern()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00068">fcarouge::transposed()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01095">block_triangular_form</a>, <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>, <a class="el" href="utility_8hpp_source.xhtml#l00449">to_pattern()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -2047,7 +2047,7 @@ template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="product_8tpp_source.xhtml#l00215">product()</a>, <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00112">product_fold_term_count</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00246">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00215">product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00249">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00215">product()</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
@@ -2186,7 +2186,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <div class="line"><span class="lineno">  668</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a76ec8ecdb7ea2f1fbf96030d4289ef4a"><div class="ttname"><a href="#a76ec8ecdb7ea2f1fbf96030d4289ef4a">fcarouge::sparse_linear_algebra::internal::reached_columns</a></div><div class="ttdeci">consteval auto reached_columns()</div><div class="ttdoc">For each row of a matrix product, the set of its columns reached by at least one term,...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00615">utility.hpp:615</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00655">product_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00615">reached_columns()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00105">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l00655">product_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00615">reached_columns()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00655">product_positions()</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -2247,7 +2247,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 <div class="line"><span class="lineno"> 1175</span>  <span class="keywordflow">return</span> list;</div>
 <div class="line"><span class="lineno"> 1176</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00102">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8hpp_source.xhtml#l00105">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::columns</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -2416,7 +2416,7 @@ template&lt;auto Lhs, auto Rhs, typename Type&gt; </div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00347">columns_table</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="pattern__algebra_8hpp_source.xhtml#l00109">fcarouge::sparse::pattern_product</a>, <a class="el" href="utility_8hpp_source.xhtml#l00328">row_bounds</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00246">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00249">fcarouge::operator*()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00168">row_product()</a>.</p>
 <div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-48-summary" class="dynsummary">
 </div>
@@ -3155,7 +3155,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00045">45</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00065">fcarouge::operator-()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00066">fcarouge::operator-()</a>.</p>
 
 </div>
 </div>
@@ -3359,7 +3359,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="dot_8tpp_source.xhtml#l00053">53</a> of file <a class="el" href="dot_8tpp_source.xhtml">dot.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00135">fcarouge::dot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00137">fcarouge::dot()</a>.</p>
 
 </div>
 </div>
@@ -3601,7 +3601,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00064">fcarouge::operator+()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="add_8tpp_source.xhtml#l00065">fcarouge::operator+()</a>.</p>
 
 </div>
 </div>
@@ -3633,7 +3633,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00149">149</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">fcarouge::matrix_one_norm()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00198">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00184">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6">fcarouge::sparse_matrix&lt; float, structure &gt;::sparse_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00068">fcarouge::transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">fcarouge::matrix_one_norm()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00198">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00184">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6">fcarouge::sparse_matrix&lt; float, structure &gt;::sparse_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -4029,7 +4029,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="subtract_8tpp_source.xhtml#l00050">50</a> of file <a class="el" href="subtract_8tpp_source.xhtml">subtract.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00065">fcarouge::operator-()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="subtract_8tpp_source.xhtml#l00066">fcarouge::operator-()</a>.</p>
 
 </div>
 </div>
@@ -4129,7 +4129,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00106">106</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00246">fcarouge::operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00249">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>
@@ -4661,7 +4661,7 @@ template&lt;typename Type&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="add_8tpp_source.xhtml#l00045">45</a> of file <a class="el" href="add_8tpp_source.xhtml">add.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00064">fcarouge::operator+()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="add_8tpp_source.xhtml#l00065">fcarouge::operator+()</a>.</p>
 
 </div>
 </div>
@@ -4740,7 +4740,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00068">fcarouge::transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -4824,7 +4824,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="combine_8hpp_source.xhtml#l00049">49</a> of file <a class="el" href="combine_8hpp_source.xhtml">combine.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00061">combine()</a>, and <a class="el" href="equal__to_8tpp_source.xhtml#l00053">fcarouge::operator==()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="combine_8hpp_source.xhtml#l00061">combine()</a>, and <a class="el" href="equal__to_8tpp_source.xhtml#l00055">fcarouge::operator==()</a>.</p>
 
 </div>
 </div>
@@ -4853,7 +4853,7 @@ template&lt;auto Lhs, auto Rhs&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="product_8tpp_source.xhtml#l00154">154</a> of file <a class="el" href="product_8tpp_source.xhtml">product.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00246">fcarouge::operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00249">fcarouge::operator*()</a>.</p>
 
 </div>
 </div>
