@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('transposed_8tp
 <code>#include &quot;<a class="el" href="sparse__linear__algebra__forward_8hpp_source.xhtml">fcarouge/sparse_linear_algebra_forward.hpp</a>&quot;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div><div class="textblock"><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for transposed.tpp:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -151,6 +152,9 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a44ba4e911fcae66ca2e35530e96f7ddc" id="r_a44ba4e911fcae66ca2e35530e96f7ddc"><td class="memTemplParams" colspan="2">template&lt;auto Pattern, typename Type, std::size_t... Elements&gt; </td></tr>
+<tr class="memitem:a44ba4e911fcae66ca2e35530e96f7ddc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a44ba4e911fcae66ca2e35530e96f7ddc">fcarouge::sparse_linear_algebra::internal::transpose_fold</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Pattern &gt; &amp;value, std::index_sequence&lt; Elements... &gt; elements) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1de7628cd60f9cbae47157d68cae07ee">sparse::pattern_transpose</a>&lt; Pattern &gt; &gt;</td></tr>
+<tr class="memdesc:a44ba4e911fcae66ca2e35530e96f7ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The transposed matrix, each copy of a stored element an expression of compile-time indexes, in a single fold expression.  <br /></td></tr>
 <tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Algorithms</div></td></tr>
 <tr class="memitem:ad91a08ee8a52749487475f762d82fe0d" id="r_ad91a08ee8a52749487475f762d82fe0d"><td class="memTemplParams" colspan="2">template&lt;typename Type, sparsity_pattern auto Pattern&gt; </td></tr>
 <tr class="memitem:ad91a08ee8a52749487475f762d82fe0d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Pattern &gt; &amp;value) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1de7628cd60f9cbae47157d68cae07ee">sparse::pattern_transpose</a>&lt; Pattern &gt; &gt;</td></tr>

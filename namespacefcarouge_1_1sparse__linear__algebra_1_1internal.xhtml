@@ -200,6 +200,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a4874e78c5cb3383a399ee4a66cf03aa8" id="r_a4874e78c5cb3383a399ee4a66cf03aa8"><td class="memTemplParams" colspan="2">template&lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt; </td></tr>
 <tr class="memitem:a4874e78c5cb3383a399ee4a66cf03aa8 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4874e78c5cb3383a399ee4a66cf03aa8">product</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, std::index_sequence&lt; Folds... &gt; folds) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a22a974884952de8722771dca7f79a808">sparse::pattern_product</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
 <tr class="memdesc:a4874e78c5cb3383a399ee4a66cf03aa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">A matrix product, of all its elementary products.  <br /></td></tr>
+<tr class="memitem:a44ba4e911fcae66ca2e35530e96f7ddc" id="r_a44ba4e911fcae66ca2e35530e96f7ddc"><td class="memTemplParams" colspan="2">template&lt;auto Pattern, typename Type, std::size_t... Elements&gt; </td></tr>
+<tr class="memitem:a44ba4e911fcae66ca2e35530e96f7ddc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a44ba4e911fcae66ca2e35530e96f7ddc">transpose_fold</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Pattern &gt; &amp;value, std::index_sequence&lt; Elements... &gt; elements) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1de7628cd60f9cbae47157d68cae07ee">sparse::pattern_transpose</a>&lt; Pattern &gt; &gt;</td></tr>
+<tr class="memdesc:a44ba4e911fcae66ca2e35530e96f7ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The transposed matrix, each copy of a stored element an expression of compile-time indexes, in a single fold expression.  <br /></td></tr>
 <tr class="memitem:a621210bcd7e88cd78ca6fe883d85a5b5" id="r_a621210bcd7e88cd78ca6fe883d85a5b5"><td class="memTemplParams" colspan="2">template&lt;typename Type, auto Lhs, auto Rhs&gt; </td></tr>
 <tr class="memitem:a621210bcd7e88cd78ca6fe883d85a5b5 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a621210bcd7e88cd78ca6fe883d85a5b5">combine</a> (const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Lhs &gt; &amp;lhs, const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Rhs &gt; &amp;rhs, const auto &amp;both, const auto &amp;rhs_only) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#ab8975278c1d8ae0036b49bea78bbe8b5">sparse::pattern_union</a>&lt; Lhs, Rhs &gt; &gt;</td></tr>
 <tr class="memdesc:a621210bcd7e88cd78ca6fe883d85a5b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combine the elements stored by either matrix of the same shape, into the union of their patterns.  <br /></td></tr>
@@ -1938,16 +1941,16 @@ template&lt;auto Lhs, auto Rhs, typename Tables&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a7851858e5ca3e63cf777631cdcf9f0c1"><div class="ttname"><a href="#a7851858e5ca3e63cf777631cdcf9f0c1">fcarouge::sparse_linear_algebra::internal::transpose_positions</a></div><div class="ttdeci">consteval auto transpose_positions()</div><div class="ttdoc">The positions of a transposed pattern, in ascending order.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00527">utility.hpp:527</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a9499df9582503d9e3410b496afc451f4"><div class="ttname"><a href="#a9499df9582503d9e3410b496afc451f4">fcarouge::sparse_linear_algebra::internal::block_triangular_form</a></div><div class="ttdeci">constexpr auto block_triangular_form</div><div class="ttdoc">The block triangular form of the division by a square matrix of the pattern, of full structural rank.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01095">utility.hpp:1095</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_acf4b5c478bb1b1121931c610348de9c6"><div class="ttname"><a href="#acf4b5c478bb1b1121931c610348de9c6">fcarouge::sparse_linear_algebra::internal::quotient_reach</a></div><div class="ttdeci">constexpr auto quotient_reach</div><div class="ttdoc">The rows of the quotient x of x * rhs = lhs storing each of its columns, the unknowns.</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l01122">utility.hpp:1122</a></div></div>
-<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div><div class="ttdoc">The transposed matrix, of the transposed pattern.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00069">transposed.tpp:69</a></div></div>
+<div class="ttc" id="anamespacefcarouge_xhtml_ad91a08ee8a52749487475f762d82fe0d"><div class="ttname"><a href="namespacefcarouge.xhtml#ad91a08ee8a52749487475f762d82fe0d">fcarouge::transposed</a></div><div class="ttdeci">constexpr auto transposed(const sparse_matrix&lt; Type, Pattern &gt; &amp;value) -&gt; sparse_matrix&lt; Type, sparse::pattern_transpose&lt; Pattern &gt; &gt;</div><div class="ttdoc">The transposed matrix, of the transposed pattern.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00094">transposed.tpp:94</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01095">block_triangular_form</a>, <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>, <a class="el" href="utility_8hpp_source.xhtml#l00449">to_pattern()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
+<p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01095">block_triangular_form</a>, <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01163">quotient_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01122">quotient_reach</a>, <a class="el" href="utility_8hpp_source.xhtml#l00449">to_pattern()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
 <div id="dynsection-34-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a165b87cfdd2e0dc9e5823e0041463d71_cgraph.svg" width="667" height="400"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a165b87cfdd2e0dc9e5823e0041463d71_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-35-summary" class="dynsummary">
@@ -2632,6 +2635,71 @@ template&lt;std::size_t Rows, std::size_t Columns, auto List&gt; </div>
 
 </div>
 </div>
+<a id="a44ba4e911fcae66ca2e35530e96f7ddc" name="a44ba4e911fcae66ca2e35530e96f7ddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44ba4e911fcae66ca2e35530e96f7ddc">&#9670;&#160;</a></span>transpose_fold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;auto Pattern, typename Type, std::size_t... Elements&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::sparse_linear_algebra::internal::transpose_fold </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, Pattern &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::index_sequence&lt; Elements... &gt;</td>          <td class="paramname"><span class="paramname"><em>elements</em></span>&#160;) -&gt; <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; Type, <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a1de7628cd60f9cbae47157d68cae07ee">sparse::pattern_transpose</a>&lt; Pattern &gt; &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The transposed matrix, each copy of a stored element an expression of compile-time indexes, in a single fold expression. </p>
+<p>A loop over the stored elements, through their views, is neither unrolled by GCC at <span class="tt">-O2</span>, nor is the zero-initialization of its result removed: a small transposition is then several times slower. The expanded copies are folded into a few register moves by every compiler. </p>
+
+<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00067">67</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   69</span>                                                             {</div>
+<div class="line"><span class="lineno">   70</span>  <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(elements);</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>  <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keyword">auto</span> &amp;indexes{<a class="code hl_variable" href="#adae05f22d4f85bfc67d67e6ccb02ec47">transpose_indexes&lt;Pattern&gt;</a>};</div>
+<div class="line"><span class="lineno">   73</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;Type, sparse::pattern_transpose&lt;Pattern&gt;</a>&gt; result;</div>
+<div class="line"><span class="lineno">   74</span>  <span class="keyword">const</span> <span class="keyword">auto</span> value_elements{value.data()};</div>
+<div class="line"><span class="lineno">   75</span>  <span class="keyword">const</span> <span class="keyword">auto</span> result_elements{result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a">data</a>()};</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>  ((result_elements[Elements] = value_elements[indexes[Elements]]), ...);</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">   80</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_adae05f22d4f85bfc67d67e6ccb02ec47"><div class="ttname"><a href="#adae05f22d4f85bfc67d67e6ccb02ec47">fcarouge::sparse_linear_algebra::internal::transpose_indexes</a></div><div class="ttdeci">constexpr auto transpose_indexes</div><div class="ttdoc">For each stored element of the transposed pattern, the index of its mirrored stored element.</div><div class="ttdef"><b>Definition</b> <a href="transposed_8tpp_source.xhtml#l00048">transposed.tpp:48</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="transposed_8tpp_source.xhtml#l00067">transpose_fold()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00048">transpose_indexes</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00067">transpose_fold()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
+<div id="dynsection-56" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-56-summary" class="dynsummary">
+</div>
+<div id="dynsection-56-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a44ba4e911fcae66ca2e35530e96f7ddc_cgraph.svg" width="478" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-57" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-57-summary" class="dynsummary">
+</div>
+<div id="dynsection-57-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a44ba4e911fcae66ca2e35530e96f7ddc_icgraph.svg" width="100%" height="571"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a7851858e5ca3e63cf777631cdcf9f0c1" name="a7851858e5ca3e63cf777631cdcf9f0c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7851858e5ca3e63cf777631cdcf9f0c1">&#9670;&#160;</a></span>transpose_positions()</h2>
 
@@ -2677,16 +2745,16 @@ template&lt;auto Pattern&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00143">position_count</a>, <a class="el" href="utility_8hpp_source.xhtml#l00505">transpose_places</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="divide_8tpp_source.xhtml#l00179">plan_division()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>.</p>
-<div id="dynsection-56" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-56-summary" class="dynsummary">
+<div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-58-summary" class="dynsummary">
 </div>
-<div id="dynsection-56-content" class="dyncontent hidden">
+<div id="dynsection-58-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a7851858e5ca3e63cf777631cdcf9f0c1_cgraph.svg" width="219" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-57" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-57-summary" class="dynsummary">
+<div id="dynsection-59" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-59-summary" class="dynsummary">
 </div>
-<div id="dynsection-57-content" class="dyncontent hidden">
+<div id="dynsection-59-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_a7851858e5ca3e63cf777631cdcf9f0c1_icgraph.svg" width="440" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2728,16 +2796,16 @@ template&lt;auto Pattern&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l00804">vector_index()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00804">vector_index()</a>.</p>
-<div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-58-summary" class="dynsummary">
+<div id="dynsection-60" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-60-summary" class="dynsummary">
 </div>
-<div id="dynsection-58-content" class="dyncontent hidden">
+<div id="dynsection-60-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_add959a0d276cf42c6de4e7edbeba502b_cgraph.svg" width="239" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-59" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-59-summary" class="dynsummary">
+<div id="dynsection-61" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-61-summary" class="dynsummary">
 </div>
-<div id="dynsection-59-content" class="dyncontent hidden">
+<div id="dynsection-61-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_add959a0d276cf42c6de4e7edbeba502b_icgraph.svg" width="239" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2830,16 +2898,16 @@ template&lt;auto Transposed&gt; </div>
 <p class="reference">References <a class="el" href="utility_8hpp_source.xhtml#l01000">close_component()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00987">enter_component()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l01046">visit_component()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l01046">visit_component()</a>.</p>
-<div id="dynsection-60" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-60-summary" class="dynsummary">
+<div id="dynsection-62" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-62-summary" class="dynsummary">
 </div>
-<div id="dynsection-60-content" class="dyncontent hidden">
+<div id="dynsection-62-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aaae3deadb671fb5d27d448c3ed1e29f4_cgraph.svg" width="410" height="206"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-61" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-61-summary" class="dynsummary">
+<div id="dynsection-63" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-63-summary" class="dynsummary">
 </div>
-<div id="dynsection-61-content" class="dyncontent hidden">
+<div id="dynsection-63-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacefcarouge_1_1sparse__linear__algebra_1_1internal_aaae3deadb671fb5d27d448c3ed1e29f4_icgraph.svg" width="184" height="96"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -3540,7 +3608,7 @@ template&lt;std::size_t Count&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00715">715</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, and <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dot_8tpp_source.xhtml#l00071">dot_fold()</a>, <a class="el" href="product_8tpp_source.xhtml#l00126">product_fold()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -3633,7 +3701,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00149">149</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">fcarouge::matrix_one_norm()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00198">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00184">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6">fcarouge::sparse_matrix&lt; float, structure &gt;::sparse_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix__one__norm_8tpp_source.xhtml#l00054">fcarouge::matrix_one_norm()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00198">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00184">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml#a7834478430865bf5aca5244ab46b4ba6">fcarouge::sparse_matrix&lt; float, structure &gt;::sparse_matrix()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -4097,7 +4165,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="utility_8hpp_source.xhtml#l00143">143</a> of file <a class="el" href="utility_8hpp_source.xhtml">utility.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00306">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00369">index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00468">merge_positions()</a>, and <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00298">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00306">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00369">index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00468">merge_positions()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00527">transpose_positions()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>
@@ -4738,9 +4806,9 @@ template&lt;auto Pattern&gt; </div>
 </div><!-- fragment -->
 <p>For each stored element of the transposed pattern, the index of its mirrored stored element. </p>
 
-<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00047">47</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transposed_8tpp_source.xhtml#l00048">48</a> of file <a class="el" href="transposed_8tpp_source.xhtml">transposed.tpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00069">fcarouge::transposed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transposed_8tpp_source.xhtml#l00067">transpose_fold()</a>, and <a class="el" href="transposed_8tpp_source.xhtml#l00094">fcarouge::transposed()</a>.</p>
 
 </div>
 </div>

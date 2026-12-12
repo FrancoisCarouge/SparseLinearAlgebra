@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"structfcarouge_1_1sparse_1_1position.xhtml#a23637c3b2cbe9e54945a6ab5203349bd":[12,0,0,3,1,3],
 "structfcarouge_1_1sparse_1_1position.xhtml#a23637c3b2cbe9e54945a6ab5203349bd":[14,0,0,1,1,3],
 "structfcarouge_1_1sparse_1_1position.xhtml#a2f137f965485309957277d8c4b34eeb8":[12,0,0,3,1,5],
 "structfcarouge_1_1sparse_1_1position.xhtml#a2f137f965485309957277d8c4b34eeb8":[14,0,0,1,1,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a8b1bf39b65494984c57787f8b6172f35":[12,0,0,5,56,0,9],
 "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a8b1bf39b65494984c57787f8b6172f35":[14,0,0,2,7,0,9],
 "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42":[12,0,0,5,56,0,14],
-"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42":[14,0,0,2,7,0,14],
-"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a9f09dfa4f6cdbf5fef0d1442be3cc61d":[12,0,0,5,56,0,12]
+"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42":[14,0,0,2,7,0,14]
 };

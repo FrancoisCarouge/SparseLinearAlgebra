@@ -30,6 +30,7 @@ var namespacefcarouge_1_1sparse__linear__algebra =
       [ "square_root", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a1a233ab1fff31506d10bc21d0b9591cd", null ],
       [ "store_given", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a1ef27b2f10a7918a5943a6b05047dbbe", null ],
       [ "to_pattern", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a1097908a93a1910a5b93197def52dfe8", null ],
+      [ "transpose_fold", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a44ba4e911fcae66ca2e35530e96f7ddc", null ],
       [ "transpose_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a7851858e5ca3e63cf777631cdcf9f0c1", null ],
       [ "vector_index", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#add959a0d276cf42c6de4e7edbeba502b", null ],
       [ "visit_component", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aaae3deadb671fb5d27d448c3ed1e29f4", null ],
