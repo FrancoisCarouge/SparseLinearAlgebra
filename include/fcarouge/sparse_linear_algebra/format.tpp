@@ -46,17 +46,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <cstddef>
 #include <format>
 
-//! @brief Specialization of the standard formatter for the sparse matrix.
-//!
-//! @details Formats every element, structural zeros included, so that the
-//! format does not depend on the pattern: a singleton as its element, a row
-//! vector as a list of elements, a column vector or a matrix as a list of rows.
-//!
-//! @complexity Linear in the count of positions, each read in logarithmic time
-//! in the count of stored elements of its row in the worst case, `O(rc log c)`,
-//! in constant time without a structural zero, `O(rc)`. Constant space beyond
-//! the output, `O(1)`.
-template <typename Type, fcarouge::sparsity_pattern auto Pattern, typename Char>
+template <typename Type, auto Pattern, typename Char>
 struct std::formatter<fcarouge::sparse_matrix<Type, Pattern>, Char> {
   //! @todo Add a pretty, multi-line, aligned format option?
   //! @todo Add a debug, showing the stored elements, format option?

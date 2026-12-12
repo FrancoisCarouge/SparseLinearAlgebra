@@ -37,7 +37,6 @@ For more information, please refer to <https://unlicense.org> */
 //! @brief The element-wise combination of two matrices of the same shape.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
-#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>

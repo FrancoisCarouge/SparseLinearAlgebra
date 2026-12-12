@@ -50,17 +50,506 @@ For more information, please refer to <https://unlicense.org> */
 //! a dense computation, a non-finite operand does not propagate through it, for
 //! example `0 * infinity` is never computed, and is not a not-a-number value.
 
-#include "sparse_linear_algebra/internal/utility.hpp"
-#include "sparse_linear_algebra/pattern.hpp"
-#include "sparse_linear_algebra/pattern_algebra.hpp"
+#include "sparse_linear_algebra/internal/pattern.hpp"
 #include "sparse_linear_algebra_forward.hpp"
 
 #include <array>
 #include <concepts>
 #include <cstddef>
+#include <limits>
 #include <span>
 #include <type_traits>
 #include <utility>
+
+#if __STDC_HOSTED__
+#include <format>
+#endif
+
+namespace fcarouge::sparse {
+//! @name Patterns
+//! @{
+
+//! @brief The shape of a matrix, the tag type of `shape`.
+//!
+//! @tparam Rows The count of rows of the matrix.
+//! @tparam Columns The count of columns of the matrix.
+template <std::size_t Rows, std::size_t Columns> struct shape_t {
+  //! @brief Construct the tag.
+  explicit shape_t() = default;
+};
+
+//! @brief The shape of a matrix, the first argument of the construction of a
+//! pattern, from which its counts of rows and columns are deduced.
+template <std::size_t Rows, std::size_t Columns>
+inline constexpr shape_t<Rows, Columns> shape{};
+
+//! @brief The index of a position a pattern does not store.
+inline constexpr std::size_t absent{std::numeric_limits<std::size_t>::max()};
+
+//! @brief The row and column of a stored element.
+struct position {
+  //! @brief The row of the element.
+  std::size_t row{0};
+
+  //! @brief The column of the element.
+  std::size_t column{0};
+
+  //! @brief The origin position.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  constexpr position() = default;
+
+  //! @brief The position of the given row and column.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  constexpr position(std::size_t row_index, std::size_t column_index)
+      : row{row_index}, column{column_index} {}
+
+  //! @brief Whether two positions are the same.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  [[nodiscard]] friend constexpr auto operator==(const position &lhs,
+                                                 const position &rhs)
+      -> bool = default;
+
+  //! @brief The row-major order.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  [[nodiscard]] friend constexpr auto operator<(const position &lhs,
+                                                const position &rhs) -> bool {
+    return lhs.row < rhs.row || (lhs.row == rhs.row && lhs.column < rhs.column);
+  }
+};
+
+//! @brief The positions of the stored elements of a matrix.
+//!
+//! @details A structural type, usable as a template argument, of strictly
+//! ascending row-major positions: two equal patterns are one and the same type
+//! of matrix, and a stored element's index is its rank among the positions.
+//! Its constructors establish that order, from listed positions or from a
+//! predicate, and the class template arguments are deduced from them:
+//! `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}`.
+//!
+//! @tparam Rows The count of rows of the matrix.
+//! @tparam Columns The count of columns of the matrix.
+//! @tparam Count The count of stored elements of the matrix.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+struct pattern {
+  //! @brief The count of rows of the matrix.
+  std::size_t rows{Rows};
+
+  //! @brief The count of columns of the matrix.
+  std::size_t columns{Columns};
+
+  //! @brief The count of stored elements of the matrix: its values in memory.
+  std::size_t stored{Count};
+
+  //! @brief The count of structural constants of the matrix: its positions
+  //! reading no stored element, its structural zeros.
+  std::size_t constants{(Rows * Columns) - Count};
+
+  //! @brief The stored positions, in row-major order.
+  //!
+  //! @details One unused position when none is stored: not every standard
+  //! library's empty array is a structural type.
+  std::array<position, (Count > 0 ? Count : 1)> positions{};
+
+  //! @brief The pattern without any stored position.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  consteval explicit pattern(shape_t<Rows, Columns> dimensions)
+    requires(Count == 0);
+
+  //! @brief The pattern of the given positions, in any order.
+  //!
+  //! @details A position out of the matrix, or a duplicate position, does not
+  //! compile.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param listed The stored positions, in any order.
+  //!
+  //! @tparam Size The count of the given positions, a template parameter of
+  //! its own: an array of no position is not a type.
+  //!
+  //! @complexity Quadratic in the count of stored elements in the worst case,
+  //! `O(nnz²)`, of positions given in descending order, linear in the best
+  //! case, `O(nnz)`, of positions given in row-major order. Constant space
+  //! beyond the pattern, `O(1)`.
+  template <std::size_t Size>
+    requires(Size == Count)
+  consteval pattern(shape_t<Rows, Columns> dimensions,
+                    const position (&listed)[Size]);
+
+  //! @brief The pattern of a row or column vector of the given indexes, in any
+  //! order: each index is a position of a single index, its column in a row,
+  //! its row in a column.
+  //!
+  //! @details Only for a vector, as the access by a single index is. An index
+  //! out of the vector, or a duplicate index, does not compile.
+  //!
+  //! @param dimensions The shape of the vector: one row or one column.
+  //! @param indexes The stored indexes, in any order.
+  //!
+  //! @tparam Size The count of the given indexes, a template parameter of its
+  //! own: an array of no index is not a type.
+  //!
+  //! @complexity Quadratic in the count of stored elements in the worst case,
+  //! `O(nnz²)`, of indexes given in descending order, linear in the best case,
+  //! `O(nnz)`, of indexes given in ascending order. Constant space beyond the
+  //! pattern, `O(1)`.
+  template <std::size_t Size>
+    requires(Size == Count and ((Rows == 1) != (Columns == 1)))
+  consteval pattern(
+      shape_t<Rows, Columns> dimensions,
+      const sparse_linear_algebra::internal::listed_index (&indexes)[Size]);
+
+  //! @brief The pattern of positions already in strictly ascending row-major
+  //! order.
+  //!
+  //! @details The construction of the pattern algebra's results: not verified.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param tag The tag of the construction from sorted positions.
+  //! @param sorted The positions, in strictly ascending row-major order.
+  //!
+  //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+  //! space beyond the pattern, `O(1)`.
+  consteval pattern(shape_t<Rows, Columns> dimensions,
+                    sparse_linear_algebra::internal::sorted_positions_t tag,
+                    const std::array<position, Count> &sorted)
+    requires(Count > 0);
+
+  //! @brief The pattern of the positions satisfying a predicate.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param predicate A stateless predicate of a row and a column.
+  //!
+  //! @complexity Linear in the count of positions of the matrix, `O(rc)`.
+  //! Constant space beyond the pattern, `O(1)`.
+  template <sparse_linear_algebra::internal::position_predicate Predicate>
+    requires(
+        sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>() ==
+        Count)
+  consteval pattern(shape_t<Rows, Columns> dimensions,
+                    const Predicate &predicate);
+
+  //! @brief The index of the first stored position not before the given one.
+  //!
+  //! @complexity Logarithmic in the count of stored elements, `O(log nnz)`.
+  //! Constant space, `O(1)`.
+  [[nodiscard]] constexpr auto lower_bound(position value) const -> std::size_t;
+
+  //! @brief The index of the stored element at the given row and column, or
+  //! `absent` for a structural zero.
+  //!
+  //! @complexity Logarithmic in the count of stored elements, `O(log nnz)`.
+  //! Constant space, `O(1)`.
+  [[nodiscard]] constexpr auto index_of(std::size_t row,
+                                        std::size_t column) const
+      -> std::size_t;
+
+  //! @brief Whether the given row and column is a stored element.
+  //!
+  //! @complexity Logarithmic in the count of stored elements, `O(log nnz)`.
+  //! Constant space, `O(1)`.
+  [[nodiscard]] constexpr auto stores(std::size_t row, std::size_t column) const
+      -> bool;
+
+private:
+  //! @brief The pattern of the positions of the listed indexes of a vector:
+  //! the pattern of the positions listed in their stead.
+  //!
+  //! @param dimensions The shape of the vector: one row or one column.
+  //! @param indexes The stored indexes, in any order.
+  //! @param sequence The sequence of the indexes' order.
+  //!
+  //! @tparam Size The count of the given indexes.
+  //! @tparam Order The order of each index.
+  template <std::size_t Size, std::size_t... Order>
+  consteval pattern(
+      shape_t<Rows, Columns> dimensions,
+      const sparse_linear_algebra::internal::listed_index (&indexes)[Size],
+      std::index_sequence<Order...> sequence);
+
+  //! @brief The position of a listed index of a vector: its column in a row,
+  //! its row in a column.
+  //!
+  //! @param listed The listed index.
+  [[nodiscard]] static consteval auto
+  as_position(const sparse_linear_algebra::internal::listed_index &listed)
+      -> position;
+};
+
+//! @brief Whether two patterns, of any sizes, store the same positions of the
+//! same shape.
+//!
+//! @complexity Linear in the count of stored elements, `O(nnz)`, constant for
+//! patterns of different shapes or counts of stored elements, `O(1)`. Constant
+//! space, `O(1)`.
+template <std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,
+          std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount>
+[[nodiscard]] constexpr auto
+operator==(const pattern<LhsRows, LhsColumns, LhsCount> &lhs,
+           const pattern<RhsRows, RhsColumns, RhsCount> &rhs) -> bool;
+
+//! @brief Deduce the pattern without any stored position.
+template <std::size_t Rows, std::size_t Columns>
+pattern(shape_t<Rows, Columns>) -> pattern<Rows, Columns, 0>;
+
+//! @brief Deduce the pattern of the given positions.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+pattern(shape_t<Rows, Columns>, const position (&)[Count])
+    -> pattern<Rows, Columns, Count>;
+
+//! @brief Deduce the pattern of the given indexes of a vector.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+pattern(shape_t<Rows, Columns>,
+        const sparse_linear_algebra::internal::listed_index (&)[Count])
+    -> pattern<Rows, Columns, Count>;
+
+//! @brief Deduce the pattern of the positions satisfying a predicate.
+template <std::size_t Rows, std::size_t Columns,
+          sparse_linear_algebra::internal::position_predicate Predicate>
+pattern(shape_t<Rows, Columns>, Predicate) -> pattern<
+    Rows, Columns,
+    sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>()>;
+
+//! @brief Every position is stored: a matrix without structural zeros.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Rows, std::size_t Columns>
+inline constexpr pattern dense{shape<Rows, Columns>,
+                               sparse_linear_algebra::internal::every};
+
+//! @brief No position is stored: the zero matrix.
+//!
+//! @complexity Constant time and space, `O(1)`, at compile time.
+template <std::size_t Rows, std::size_t Columns>
+inline constexpr pattern zero{shape<Rows, Columns>};
+
+//! @brief The positions of the `Lower` sub-diagonals, the main diagonal, and
+//! the `Upper` super-diagonals.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Rows, std::size_t Columns, std::size_t Lower,
+          std::size_t Upper>
+inline constexpr pattern banded{
+    shape<Rows, Columns>,
+    sparse_linear_algebra::internal::within_band<Lower, Upper>};
+
+//! @brief The main diagonal of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Size>
+inline constexpr auto diagonal{banded<Size, Size, 0, 0>};
+
+//! @brief The three central diagonals of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Size>
+inline constexpr auto tridiagonal{banded<Size, Size, 1, 1>};
+
+//! @brief The main diagonal and below of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Size>
+inline constexpr auto lower_triangular{banded<Size, Size, Size, 0>};
+
+//! @brief The main diagonal and above of a square matrix.
+//!
+//! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
+//! compile time.
+template <std::size_t Size>
+inline constexpr auto upper_triangular{banded<Size, Size, 0, Size>};
+
+//! @}
+} // namespace fcarouge::sparse
+
+// The computations of the patterns and of the operations name the positions
+// and the patterns, defined above.
+#include "sparse_linear_algebra/internal/utility.hpp"
+
+namespace fcarouge::sparse {
+//! @name Pattern Algebra
+//! @{
+
+//! @brief The positions stored by either pattern of the same shape: the pattern
+//! of a sum or a difference.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns,
+//! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
+//! `O(nnz(Lhs) + nnz(Rhs))`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
+inline constexpr auto pattern_union{sparse_linear_algebra::internal::to_pattern<
+    Lhs.rows, Lhs.columns,
+    sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, true>()>()};
+
+//! @brief The positions stored by both patterns of the same shape.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns,
+//! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
+//! `O(nnz(Lhs) + nnz(Rhs))`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
+inline constexpr auto pattern_intersection{
+    sparse_linear_algebra::internal::to_pattern<
+        Lhs.rows, Lhs.columns,
+        sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, false>()>()};
+
+//! @brief The transposed pattern.
+//!
+//! @complexity Linear in the counts of stored elements and of columns,
+//! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
+template <sparsity_pattern auto Pattern>
+inline constexpr auto pattern_transpose{
+    sparse_linear_algebra::internal::to_pattern<
+        Pattern.columns, Pattern.rows,
+        sparse_linear_algebra::internal::transpose_positions<Pattern>()>()};
+
+//! @brief The count of elementary products of a matrix product.
+//!
+//! @details The count of the scalar multiplications, not of the stored
+//! positions of the result: several products may reach one position.
+//!
+//! @complexity Linear in the count of stored elements of `Lhs`, and in the
+//! count of rows of `Rhs` times the logarithm of its count of stored elements,
+//! `O(nnz(Lhs) + k log nnz(Rhs))`, at compile time. Space linear in the count
+//! of rows of `Rhs`, `O(k)`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.columns == Rhs.rows)
+inline constexpr std::size_t product_term_count{
+    sparse_linear_algebra::internal::term_count<Lhs, Rhs>};
+
+//! @brief The structural pattern of a matrix product.
+//!
+//! @details A position is stored whenever a term reaches it, even if the values
+//! of the terms may cancel each other out at run time.
+//!
+//! @complexity Linear in the count of positions of the result's shape, and in
+//! the count of stored elements of `Lhs` times the count of 64-bit words of a
+//! row of the result, `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a
+//! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.columns == Rhs.rows)
+inline constexpr auto pattern_product{
+    sparse_linear_algebra::internal::to_pattern<
+        Lhs.rows, Rhs.columns,
+        sparse_linear_algebra::internal::product_positions<Lhs, Rhs>()>()};
+
+//! @brief The structural rank of a pattern: the largest count of its positions
+//! no two of which share a row or a column.
+//!
+//! @details The rank of a matrix is at most the structural rank of its
+//! pattern, and equal to it for almost every value of its stored elements. A
+//! square matrix of a pattern of a structural rank below its size is singular,
+//! whatever the values of its stored elements.
+//!
+//! @complexity In the worst case, the count of rows times the counts of stored
+//! elements and of columns, `O(r(nnz + c))`, an augmenting path search per row,
+//! at compile time. In the best case, of a pattern storing its diagonal, the
+//! count of rows times the logarithm of the count of stored elements,
+//! `O(r log nnz)`. Space linear in the counts of rows and of columns,
+//! `O(r + c)`.
+template <sparsity_pattern auto Pattern>
+inline constexpr std::size_t structural_rank{
+    sparse_linear_algebra::internal::maximum_matching<Pattern>().size};
+
+//! @brief The structural pattern of a matrix division, the quotient `x` of
+//! `x * rhs = lhs`, by a square denominator of full structural rank.
+//!
+//! @details A position is stored whenever the solution reaches it from a stored
+//! element of the numerator: a diagonal denominator keeps the numerator's
+//! pattern, a triangular one closes it along its substitution, and an
+//! irreducible diagonal block of the denominator's block triangular form fills
+//! every row of the numerator it reaches. A position is stored even if its
+//! value cancels out at run time.
+//!
+//! @complexity In the worst case, the count of columns of `Rhs` times its
+//! counts of stored elements and of columns, `O(c(nnz(Rhs) + c))`, for its
+//! structural rank, plus the count of rows of `Lhs` times the counts of stored
+//! elements and of columns of `Rhs`, `O(r(nnz(Rhs) + c))`, for the reach of its
+//! blocks, at compile time. Space of a flag per position of the quotient,
+//! `O(rc)`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
+           structural_rank<Rhs> == Rhs.rows)
+inline constexpr auto pattern_quotient{
+    sparse_linear_algebra::internal::to_pattern<
+        Lhs.rows, Rhs.columns,
+        sparse_linear_algebra::internal::quotient_positions<Lhs, Rhs>()>()};
+
+//! @brief Whether a pattern stores every position of another, of the same
+//! shape.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns,
+//! `O(nnz(Inner) + nnz(Outer))`, constant for patterns of different shapes,
+//! `O(1)`, at compile time. Constant space, `O(1)`.
+template <sparsity_pattern auto Inner, sparsity_pattern auto Outer>
+inline constexpr bool is_subset_of{[] -> bool {
+  if constexpr (Inner.rows != Outer.rows or Inner.columns != Outer.columns) {
+    return false;
+  } else {
+    return sparse_linear_algebra::internal::lists_positions<Outer, Inner>;
+  }
+}()};
+
+//! @brief Whether a pattern is square and stores the transposed position of
+//! each of its positions.
+//!
+//! @details A symmetric matrix has a structurally symmetric pattern, but a
+//! structurally symmetric pattern does not make its matrix symmetric: the
+//! values of the stored elements are not constrained. A rectangular pattern is
+//! not structurally symmetric.
+//!
+//! @complexity Linear in the counts of stored elements and of columns,
+//! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
+template <sparsity_pattern auto Pattern>
+inline constexpr bool is_structurally_symmetric{
+    sparse_linear_algebra::internal::lists_transposed<Pattern>};
+
+//! @brief The structural pattern of the Cholesky factor `L` of a symmetric
+//! positive definite matrix `A = L * transposed(L)`, from the pattern of `A`.
+//!
+//! @details The factor is lower triangular. It stores the diagonal, the
+//! positions of the lower triangle of the pattern, and the positions the
+//! elimination fills in. The factor `L` of `A = L * D * transposed(L)`, of a
+//! diagonal `D`, has the same pattern. A position is stored even if its value
+//! cancels out at run time. The factorization of a positive definite matrix
+//! does not pivot: unlike that of a division, the pattern of the factor does
+//! not depend on the values of the matrix.
+//!
+//! The pattern is structurally symmetric and stores its diagonal: a positive
+//! definite matrix is symmetric and has a positive diagonal, which a structural
+//! zero can never hold.
+//!
+//! @note The rows and the columns keep the order of the pattern: no
+//! permutation reduces the fill-in, so the order of the rows and the columns
+//! decides it. The same pattern factors without fill-in when its densest rows
+//! and columns come last, and fills the whole lower triangle when they come
+//! first.
+//!
+//! @complexity Quadratic in the count of rows, `O(r²)`, of the scan of the
+//! lower triangle, the climbs of the elimination tree being linear in the count
+//! of stored elements of the factor, `O(nnz(L))`, at compile time. Space of a
+//! bit per position, `O(r²)`.
+template <sparsity_pattern auto Pattern>
+  requires(is_structurally_symmetric<Pattern> and
+           is_subset_of<diagonal<Pattern.rows>, Pattern>)
+inline constexpr auto pattern_cholesky{
+    sparse_linear_algebra::internal::to_pattern<
+        Pattern.rows, Pattern.columns,
+        sparse_linear_algebra::internal::cholesky_positions<Pattern>()>()};
+
+//! @}
+} // namespace fcarouge::sparse
 
 namespace fcarouge {
 //! @name Types
@@ -546,6 +1035,24 @@ template <std::size_t Index, typename Type, auto Pattern>
            (Index < Pattern.rows * Pattern.columns))
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>>;
 
+#if __STDC_HOSTED__
+//! @brief Specialization of the standard formatter for the sparse matrix.
+//!
+//! @details Formats every element, structural zeros included, so that the
+//! format does not depend on the pattern: a singleton as its element, a row
+//! vector as a list of elements, a column vector or a matrix as a list of rows.
+//!
+//! @note Matches the `sparse_matrix` template arguments, as the tuple size
+//! does. Requires a hosted implementation.
+//!
+//! @complexity Linear in the count of positions, each read in logarithmic time
+//! in the count of stored elements of its row in the worst case, `O(rc log c)`,
+//! in constant time without a structural zero, `O(rc)`. Constant space beyond
+//! the output, `O(1)`.
+template <typename Type, auto Pattern, typename Char>
+struct std::formatter<fcarouge::sparse_matrix<Type, Pattern>, Char>;
+#endif // __STDC_HOSTED__
+
 namespace fcarouge {
 //! @brief Get function argument-dependent lookup overload.
 //!
@@ -595,6 +1102,7 @@ template <char... Characters>
 #include "sparse_linear_algebra/algorithm/transposed.tpp"
 #include "sparse_linear_algebra/format.tpp"
 #include "sparse_linear_algebra/literals.tpp"
+#include "sparse_linear_algebra/pattern.tpp"
 #include "sparse_linear_algebra/sparse_linear_algebra.tpp"
 #include "sparse_linear_algebra/tuple.tpp"
 
