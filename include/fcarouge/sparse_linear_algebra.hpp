@@ -509,10 +509,22 @@ using sparse_column_vector =
     sparse_matrix<Type, sla::vector_pattern<Size, 1, Indexes...>>;
 
 //! @}
-} // namespace fcarouge
 
 //! @name Adapters
 //! @{
+
+//! @brief Get function argument-dependent lookup overload.
+//!
+//! @details Also provides support for structured bindings. The element of a
+//! row or column vector, or of a singleton, at the index, as `at<Index>()`.
+//!
+//! @complexity Constant time and space, `O(1)`.
+template <std::size_t Index, typename Matrix>
+  requires(sla::is_matrix<std::remove_cvref_t<Matrix>> and
+           (std::remove_cvref_t<Matrix>::rank <= 1) and
+           (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
+[[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
+} // namespace fcarouge
 
 //! @brief Common type specialization of two matrices of the same shape.
 //!
@@ -549,18 +561,6 @@ template <std::size_t Index, typename Type, auto Pattern>
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>>;
 
 namespace fcarouge {
-//! @brief Get function argument-dependent lookup overload.
-//!
-//! @details Also provides support for structured bindings. The element of a
-//! row or column vector, or of a singleton, at the index, as `at<Index>()`.
-//!
-//! @complexity Constant time and space, `O(1)`.
-template <std::size_t Index, typename Matrix>
-  requires(sla::is_matrix<std::remove_cvref_t<Matrix>> and
-           (std::remove_cvref_t<Matrix>::rank <= 1) and
-           (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
-[[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
-
 //! @}
 
 //! @name Literals
