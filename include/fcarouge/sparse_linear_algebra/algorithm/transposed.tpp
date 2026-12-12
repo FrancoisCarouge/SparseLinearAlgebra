@@ -38,6 +38,7 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <array>
 #include <cstddef>
+#include <utility>
 
 namespace fcarouge {
 namespace sparse_linear_algebra::internal {
@@ -53,6 +54,30 @@ inline constexpr auto transpose_indexes{[] {
 
   return result;
 }()};
+
+//! @brief The transposed matrix, each copy of a stored element an expression of
+//! compile-time indexes, in a single fold expression.
+//!
+//! @details A loop over the stored elements, through their views, is neither
+//! unrolled by GCC at `-O2`, nor is the zero-initialization of its result
+//! removed: a small transposition is then several times slower. The expanded
+//! copies are folded into a few register moves by every compiler.
+template <auto Pattern, typename Type, std::size_t... Elements>
+[[nodiscard]] constexpr auto
+transpose_fold(const sparse_matrix<Type, Pattern> &value,
+               std::index_sequence<Elements...> elements)
+    -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
+  static_cast<void>(elements);
+
+  constexpr const auto &indexes{transpose_indexes<Pattern>};
+  sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
+  const auto value_elements{value.data()};
+  const auto result_elements{result.data()};
+
+  ((result_elements[Elements] = value_elements[indexes[Elements]]), ...);
+
+  return result;
+}
 } // namespace sparse_linear_algebra::internal
 
 //! @brief The transposed matrix, of the transposed pattern.
@@ -68,30 +93,39 @@ template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
-  sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
-  const auto value_elements{value.data()};
-  const auto result_elements{result.data()};
+  // A small transposition expands its copies at compile time, in a single fold
+  // expression, within Clang's expression nesting limit; a larger one loops.
+  if constexpr (sparse_linear_algebra::internal::position_count<Pattern> <=
+                sparse_linear_algebra::internal::fold_size) {
+    return sparse_linear_algebra::internal::transpose_fold<Pattern>(
+        value, std::make_index_sequence<
+                   sparse_linear_algebra::internal::position_count<Pattern>>{});
+  } else {
+    sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
+    const auto value_elements{value.data()};
+    const auto result_elements{result.data()};
 
-  // Without a structural zero, the storage is row-major: the transposition is
-  // the arithmetic of the indexes, in the order of the stored elements of the
-  // result, rather than a walk through a table of indexes.
-  if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
-    for (std::size_t column{0}; column < Pattern.columns; ++column) {
-      for (std::size_t row{0}; row < Pattern.rows; ++row) {
-        result_elements[(column * Pattern.rows) + row] =
-            value_elements[(row * Pattern.columns) + column];
+    // Without a structural zero, the storage is row-major: the transposition
+    // is the arithmetic of the indexes, in the order of the stored elements of
+    // the result, rather than a walk through a table of indexes.
+    if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
+      for (std::size_t column{0}; column < Pattern.columns; ++column) {
+        for (std::size_t row{0}; row < Pattern.rows; ++row) {
+          result_elements[(column * Pattern.rows) + row] =
+              value_elements[(row * Pattern.columns) + column];
+        }
+      }
+    } else {
+      constexpr const auto &indexes{
+          sparse_linear_algebra::internal::transpose_indexes<Pattern>};
+
+      for (std::size_t i{0}; i < Pattern.stored; ++i) {
+        result_elements[i] = value_elements[indexes[i]];
       }
     }
-  } else {
-    constexpr const auto &indexes{
-        sparse_linear_algebra::internal::transpose_indexes<Pattern>};
 
-    for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      result_elements[i] = value_elements[indexes[i]];
-    }
+    return result;
   }
-
-  return result;
 }
 } // namespace fcarouge
 
