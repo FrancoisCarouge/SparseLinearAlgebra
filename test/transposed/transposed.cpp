@@ -91,6 +91,39 @@ namespace {
   assert((column.at<1, 0>() == 7.));
   assert((column.at<2, 0>() == 0.));
 
+  // Beyond the stored elements a transposition expands at compile time, it
+  // loops: without a structural zero, and with one.
+  sparse_matrix<double, sparse::dense<17, 16>> tall;
+  sparse_matrix<double, sparse::lower_triangular<23>> triangle;
+  double next{0.};
+
+  for (double &element : tall.data()) {
+    element = next;
+    next += 1.;
+  }
+
+  next = 0.;
+
+  for (double &element : triangle.data()) {
+    element = next;
+    next += 1.;
+  }
+
+  const auto wide_mirror{transposed(tall)};
+  const auto triangle_mirror{transposed(triangle)};
+
+  static_assert(decltype(wide_mirror)::structure.rows == 16 and
+                decltype(wide_mirror)::structure.columns == 17);
+  assert((wide_mirror.at<0, 1>() == 16.));
+  assert((wide_mirror.at<1, 0>() == 1.));
+  assert((wide_mirror.at<15, 16>() == 271.));
+  assert((transposed(wide_mirror) == tall));
+  assert((triangle_mirror.at<0, 1>() == 1.));
+  assert((triangle_mirror.at<1, 2>() == 4.));
+  assert((triangle_mirror.at<22, 22>() == 275.));
+  assert((triangle_mirror.at<1, 0>() == 0.));
+  assert((transposed(triangle_mirror) == triangle));
+
   return 0;
 }()};
 } // namespace
