@@ -36,8 +36,11 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @brief The internal implementation details: the pattern computations the
 //! operations derive their results and their arithmetic terms with.
+//!
+//! @details Included by `sparse_linear_algebra.hpp` after the positions and the
+//! patterns it names, and before the pattern algebra built from it.
 
-#include "fcarouge/sparse_linear_algebra/pattern.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/pattern.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <array>
