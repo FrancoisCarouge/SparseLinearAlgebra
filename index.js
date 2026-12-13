@@ -27,6 +27,7 @@ var index =
       [ "Element Access", "index.xhtml#element-access", null ],
       [ "Operations", "index.xhtml#operations", null ],
       [ "Concepts", "index.xhtml#concepts", null ],
+      [ "Adapters", "index.xhtml#adapters", null ],
       [ "Format", "index.xhtml#format", null ]
     ] ],
     [ "More", "index.xhtml#more", [

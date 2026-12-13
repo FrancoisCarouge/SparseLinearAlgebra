@@ -90,7 +90,7 @@ var NAVTREE =
       [ "Class Index", "classes.xhtml", null ],
       [ "Class Hierarchy", "hierarchy.xhtml", "hierarchy" ],
       [ "Class Members", "functions.xhtml", [
-        [ "All", "functions.xhtml", null ],
+        [ "All", "functions.xhtml", "functions_dup" ],
         [ "Functions", "functions_func.xhtml", null ],
         [ "Variables", "functions_vars.xhtml", null ],
         [ "Typedefs", "functions_type.xhtml", null ],
@@ -113,12 +113,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "add_8tpp.xhtml",
-"dir_e3c4639ef0b98059888daf7ffa18fa5e.xhtml",
-"namespacefcarouge_1_1benchmark.xhtml#ab3ee5ecccf6253a5e978ddd8b0a67b0b",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02cholesky__diagonal__fail_8cpp_03.xhtml#ab6608be624650bc86081222a41d8ce51",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction_8cpp_03.xhtml#ad0c8ea584d19bdb9d646543796f5b7c5",
-"structfcarouge_1_1sparse_1_1position.xhtml#a23637c3b2cbe9e54945a6ab5203349bd",
-"structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml#a9f09dfa4f6cdbf5fef0d1442be3cc61d"
+"dir_7f3a6c91f339432c06d7f9ff2ee1de32.xhtml",
+"namespacefcarouge.xhtml#a78d1793268d3cf7d45837806abec416e",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02addition_8cpp_03.xhtml",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#afc86d359c92e4aed11bb24af084e9a13",
+"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a8039de52c45b45a2ff5c55af1b126eba",
+"structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a768a81076207ea58466fec528bf2f500"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -21,9 +21,10 @@ var searchData=
   ['memory_2ecpp_18',['memory.cpp',['../memory_8cpp.xhtml',1,'']]],
   ['merge_20checklist_19',['Pull Request Merge Checklist',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist',1,'']]],
   ['merge_5fpositions_20',['merge_positions',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a226b2f8eabf880917ed494bc82f5fdb7',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['minus_2ecpp_21',['minus.cpp',['../freestanding_2minus_8cpp.xhtml',1,'(Global Namespace)'],['../minus_2minus_8cpp.xhtml',1,'(Global Namespace)']]],
-  ['minus_2etpp_22',['minus.tpp',['../minus_8tpp.xhtml',1,'']]],
-  ['more_23',['More',['../index.xhtml#more',1,'']]],
-  ['multiplication_2ecpp_24',['multiplication.cpp',['../freestanding_2multiplication_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2multiplication_8cpp.xhtml',1,'(Global Namespace)']]],
-  ['multiplications_25',['multiplications',['../structfcarouge_1_1test_1_1counted.xhtml#ad7a159ee3fe7db775120f755469f1175',1,'fcarouge::test::counted::multiplications'],['../structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a768a81076207ea58466fec528bf2f500',1,'fcarouge::test::anonymous_namespace{operation_count.cpp}::total::multiplications()']]]
+  ['milliseconds_21',['milliseconds',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03.xhtml#a1aa026468254ad1c60e0a822cf03b5e7',1,'fcarouge::test::anonymous_namespace{common_type.cpp}']]],
+  ['minus_2ecpp_22',['minus.cpp',['../freestanding_2minus_8cpp.xhtml',1,'(Global Namespace)'],['../minus_2minus_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['minus_2etpp_23',['minus.tpp',['../minus_8tpp.xhtml',1,'']]],
+  ['more_24',['More',['../index.xhtml#more',1,'']]],
+  ['multiplication_2ecpp_25',['multiplication.cpp',['../freestanding_2multiplication_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2multiplication_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['multiplications_26',['multiplications',['../structfcarouge_1_1test_1_1counted.xhtml#ad7a159ee3fe7db775120f755469f1175',1,'fcarouge::test::counted::multiplications'],['../structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a768a81076207ea58466fec528bf2f500',1,'fcarouge::test::anonymous_namespace{operation_count.cpp}::total::multiplications()']]]
 ];

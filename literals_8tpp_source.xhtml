@@ -155,19 +155,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('literals_8tpp_
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a> {</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">template</span> &lt;<span class="keywordtype">char</span>... Characters&gt;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">requires</span> <a class="code hl_variable" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6">sparse_linear_algebra::internal::is_zero_literal</a>&lt;Characters...&gt;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">requires</span> sla::is_zero_literal&lt;Characters...&gt;</div>
 <div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1literals.xhtml#ad1446341e5ce603e4bad40eef1faf689">   44</a></span>[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    -&gt; <a class="code hl_namespace" href="namespacefcarouge_1_1sparse__linear__algebra.xhtml">sparse_linear_algebra</a>::internal::structural_zero {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacefcarouge_1_1literals.xhtml#a5b8df34bf605f3a99a6bea5983eb1450">   44</a></span>[[nodiscard]] <span class="keyword">consteval</span> <span class="keyword">auto</span> <span class="keyword">operator</span><span class="stringliteral">&quot;&quot;</span>_o() noexcept -&gt; sla::structural_zero {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>} <span class="comment">// namespace fcarouge::literals</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00568">sparse_linear_algebra.hpp:568</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_1_1internal_xhtml_a62ae2e88187b445423e25870823e64b6"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6">fcarouge::sparse_linear_algebra::internal::is_zero_literal</a></div><div class="ttdeci">constexpr bool is_zero_literal</div><div class="ttdoc">Whether the characters of a literal spell a zero: zero digits, at least one, and at most one decimal ...</div><div class="ttdef"><b>Definition</b> <a href="utility_8hpp_source.xhtml#l00172">utility.hpp:172</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse__linear__algebra_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1sparse__linear__algebra.xhtml">fcarouge::sparse_linear_algebra</a></div><div class="ttdoc">Sparse linear algebra library namespace.</div></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>} <span class="comment">// namespace fcarouge::literals</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP</span></div>
+<div class="ttc" id="anamespacefcarouge_1_1literals_xhtml"><div class="ttname"><a href="namespacefcarouge_1_1literals.xhtml">fcarouge::literals</a></div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00569">sparse_linear_algebra.hpp:569</a></div></div>
 <div class="ttc" id="autility_8hpp_xhtml"><div class="ttname"><a href="utility_8hpp.xhtml">utility.hpp</a></div><div class="ttdoc">The internal implementation details: the pattern computations the operations derive their results and...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

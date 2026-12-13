@@ -35,6 +35,11 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{class_run_time_index_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02class__run__time__index__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02class__run__time__index__fail_8cpp_03.xhtml#a0d9fb3a7a7ba3a8cf0d61923dcb10fa0", null ]
     ] ],
+    [ "anonymous_namespace{common_type.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03" ],
+    [ "anonymous_namespace{common_with.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__with_8cpp_03.xhtml", [
+      [ "select", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__with_8cpp_03.xhtml#a3a9ef2757d6208d6fa1e567fe93bb67b", null ],
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__with_8cpp_03.xhtml#a46e355b0ae277497d2eef53f55486b40", null ]
+    ] ],
     [ "anonymous_namespace{concept.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02concept_8cpp_03.xhtml", null ],
     [ "anonymous_namespace{constant_index_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constant__index__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constant__index__fail_8cpp_03.xhtml#ac718b6faf5c48387220033a7d33d4bbf", null ]

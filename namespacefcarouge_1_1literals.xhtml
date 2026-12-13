@@ -119,20 +119,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad1446341e5ce603e4bad40eef1faf689" id="r_ad1446341e5ce603e4bad40eef1faf689"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
-requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6">sparse_linear_algebra::internal::is_zero_literal</a>&lt;Characters...&gt;</td></tr>
-<tr class="memitem:ad1446341e5ce603e4bad40eef1faf689 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ad1446341e5ce603e4bad40eef1faf689">operator&quot;&quot;_o</a> () noexcept -&gt; sparse_linear_algebra::internal::structural_zero</td></tr>
-<tr class="memdesc:ad1446341e5ce603e4bad40eef1faf689"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
+<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450" id="r_a5b8df34bf605f3a99a6bea5983eb1450"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
+requires sla::is_zero_literal&lt;Characters...&gt;</td></tr>
+<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#a5b8df34bf605f3a99a6bea5983eb1450">operator&quot;&quot;_o</a> () noexcept -&gt; sla::structural_zero</td></tr>
+<tr class="memdesc:a5b8df34bf605f3a99a6bea5983eb1450"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ad1446341e5ce603e4bad40eef1faf689" name="ad1446341e5ce603e4bad40eef1faf689"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1446341e5ce603e4bad40eef1faf689">&#9670;&#160;</a></span>operator&quot;&quot;_o()</h2>
+<a id="a5b8df34bf605f3a99a6bea5983eb1450" name="a5b8df34bf605f3a99a6bea5983eb1450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b8df34bf605f3a99a6bea5983eb1450">&#9670;&#160;</a></span>operator&quot;&quot;_o()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;char... Characters&gt; <br />
-requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6">sparse_linear_algebra::internal::is_zero_literal</a>&lt;Characters...&gt;</div>
+requires sla::is_zero_literal&lt;Characters...&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -141,7 +141,7 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
           <td class="memname">auto fcarouge::literals::operator&quot;&quot;_o </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> -&gt; sparse_linear_algebra::internal::structural_zero</td>
+          <td> -&gt; sla::structural_zero</td>
         </tr>
       </table>
   </td>
@@ -156,9 +156,9 @@ requires <a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1int
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>, at compile time. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="literals_8tpp_source.xhtml#l00044">44</a> of file <a class="el" href="literals_8tpp_source.xhtml">literals.tpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   45</span>                                                    {</div>
-<div class="line"><span class="lineno">   46</span>  <span class="keywordflow">return</span> {};</div>
-<div class="line"><span class="lineno">   47</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   44</span>                                                                           {</div>
+<div class="line"><span class="lineno">   45</span>  <span class="keywordflow">return</span> {};</div>
+<div class="line"><span class="lineno">   46</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

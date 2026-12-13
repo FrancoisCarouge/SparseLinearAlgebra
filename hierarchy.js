@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "std::common_type&lt; fcarouge::sparse_matrix&lt; LhsType, Lhs &gt;, fcarouge::sparse_matrix&lt; RhsType, Rhs &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60.xhtml", null ],
     [ "fcarouge::test::counted", "structfcarouge_1_1test_1_1counted.xhtml", null ],
     [ "fcarouge::benchmark::csr_matrix", "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{differential.cpp}::differential", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml", null ],
@@ -12,6 +13,7 @@ var hierarchy =
     [ "fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1sparse_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{access.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", null ],
+    [ "fcarouge::test::anonymous_namespace{common_type.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{position_count.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", null ],
@@ -28,8 +30,9 @@ var hierarchy =
       [ "fcarouge::sparse_matrix< float, sparse::pattern_product< structure, structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< float, sparse::pattern_quotient< structure, structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< float, sparse::pattern_transpose< structure > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
-      [ "fcarouge::sparse_matrix< Type, sparse_linear_algebra::internal::vector_pattern< 1, Size, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
-      [ "fcarouge::sparse_matrix< Type, sparse_linear_algebra::internal::vector_pattern< Size, 1, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< Type, sla::vector_pattern< 1, Size, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< Type, sla::vector_pattern< Size, 1, Indexes... > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< std::common_type_t< LhsType, RhsType >, fcarouge::sparse::pattern_union< Lhs, Rhs > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, sparse::diagonal< 2 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, column_pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, row_pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
@@ -37,6 +40,10 @@ var hierarchy =
       [ "fcarouge::sparse_matrix< double, sparse::zero< 1, 1 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< complex, sparse::diagonal< 2 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< complex, sparse::dense< 2, 2 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< float, upper_right >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< double, lower_left >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< std::int16_t, center >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
+      [ "fcarouge::sparse_matrix< double, corners_and_center >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, diagonal< 3 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, tridiagonal< 3 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< double, sparse::tridiagonal< 3 > >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
@@ -54,5 +61,6 @@ var hierarchy =
       [ "fcarouge::sparse_matrix< Type, Pattern >", "classfcarouge_1_1sparse__matrix.xhtml", null ]
     ] ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::total", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml", null ],
-    [ "std::tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ]
+    [ "std::tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ],
+    [ "fcarouge::test::anonymous_namespace{common_type.cpp}::unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1unrelated.xhtml", null ]
 ];

@@ -13,6 +13,11 @@ var concepts =
           [ "run_time_writable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1run__time__writable.xhtml", null ],
           [ "writable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1writable__at.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{common_type.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03.xhtml", [
+          [ "has_common_type", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1has__common__type.xhtml", null ],
+          [ "common_as", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1common__as.xhtml", null ],
+          [ "uncommon", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1uncommon.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{convertible.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml", [
           [ "from_rows", "conceptfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1from__rows.xhtml", null ],
           [ "from_integer_rows", "conceptfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1from__integer__rows.xhtml", null ],

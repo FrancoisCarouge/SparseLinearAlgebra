@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['data_0',['data',['../classfcarouge_1_1sparse__matrix.xhtml#a03efa86c4dbfc8f041193e422e088c1a',1,'fcarouge::sparse_matrix::data() -&gt; std::span&lt; Type, sparse_linear_algebra::internal::position_count&lt; Pattern &gt; &gt;'],['../classfcarouge_1_1sparse__matrix.xhtml#aaec2c3d22c58d599f8b0081290263a3f',1,'fcarouge::sparse_matrix::data() const -&gt; std::span&lt; const Type, sparse_linear_algebra::internal::position_count&lt; Pattern &gt; &gt;']]],
+  ['data_0',['data',['../classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06',1,'fcarouge::sparse_matrix::data() -&gt; std::span&lt; Type, sla::position_count&lt; Pattern &gt; &gt;'],['../classfcarouge_1_1sparse__matrix.xhtml#a2651588f95a59fc37231fd91cd0170ab',1,'fcarouge::sparse_matrix::data() const -&gt; std::span&lt; const Type, sla::position_count&lt; Pattern &gt; &gt;']]],
   ['dense_1',['dense',['../namespacefcarouge_1_1benchmark.xhtml#a7fbbd4df266551eeff01bdaa5e23cdc6',1,'fcarouge::benchmark']]],
   ['dense_5foperands_2',['dense_operands',['../namespacefcarouge_1_1benchmark.xhtml#afe7d078ea6ca1904683d9c847adc0742',1,'fcarouge::benchmark']]],
   ['distinct_3',['distinct',['../structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml#aff3821205fb09c4e405b954bff7297f8',1,'fcarouge::test::anonymous_namespace{operation_count.cpp}::operand']]],

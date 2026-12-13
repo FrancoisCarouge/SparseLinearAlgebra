@@ -129,9 +129,9 @@ Public Types</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;std::size_t Index, typename Type, auto Pattern&gt;<br />
-requires (<a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ae0e07eda266bacbcb0fe08f55bc43472">fcarouge::sparse_linear_algebra::internal::pattern_rank</a>&lt;Pattern&gt; &lt;= 1 &amp;&amp; (Index &lt; Pattern.rows * Pattern.columns))<br />
+requires (<a class="el" href="namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ae0e07eda266bacbcb0fe08f55bc43472">fcarouge::sla::pattern_rank</a>&lt;Pattern&gt; &lt;= 1 &amp;&amp; (Index &lt; Pattern.rows * Pattern.columns))<br />
 struct std::tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;</div>
-<p class="definition">Definition at line <a class="el" href="tuple_8tpp_source.xhtml#l00061">61</a> of file <a class="el" href="tuple_8tpp_source.xhtml">tuple.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8tpp_source.xhtml#l00057">57</a> of file <a class="el" href="tuple_8tpp_source.xhtml">tuple.tpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a9873030fb37ef4cd4c24b4bd6ddb788f" name="a9873030fb37ef4cd4c24b4bd6ddb788f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9873030fb37ef4cd4c24b4bd6ddb788f">&#9670;&#160;</a></span>type</h2>
@@ -150,7 +150,7 @@ template&lt;std::size_t Index, typename Type, auto Pattern&gt; </div>
 <div class="line">                                                Index % Pattern.columns),</div>
 <div class="line">                                 Type, std::add_const_t&lt;Type&gt;&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8tpp_source.xhtml#l00062">62</a> of file <a class="el" href="tuple_8tpp_source.xhtml">tuple.tpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8tpp_source.xhtml#l00058">58</a> of file <a class="el" href="tuple_8tpp_source.xhtml">tuple.tpp</a>.</p>
 
 </div>
 </div>

@@ -11,8 +11,9 @@ var searchData=
   ['fcarouge_5fsparse_5flinear_5falgebra_5falgorithm_5fproduct_5ftpp_8',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP',['../product_8tpp.xhtml#ad00a09c78200be29a0e1a7510bb71689',1,'product.tpp']]],
   ['fcarouge_5fsparse_5flinear_5falgebra_5falgorithm_5fsubtract_5ftpp_9',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP',['../subtract_8tpp.xhtml#a29723d55f59d98486990b846cc306205',1,'subtract.tpp']]],
   ['fcarouge_5fsparse_5flinear_5falgebra_5falgorithm_5ftransposed_5ftpp_10',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP',['../transposed_8tpp.xhtml#a7db5630c950ab03d8488677c384b0689',1,'transposed.tpp']]],
-  ['fcarouge_5fsparse_5flinear_5falgebra_5fformat_5ftpp_11',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORMAT_TPP',['../format_8tpp.xhtml#a358646e6330049f98a662b254301e7fc',1,'format.tpp']]],
-  ['fcarouge_5fsparse_5flinear_5falgebra_5fliterals_5ftpp_12',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP',['../literals_8tpp.xhtml#a3c5de2d8984130ac2b159c3f3151c57a',1,'literals.tpp']]],
-  ['fcarouge_5fsparse_5flinear_5falgebra_5fsparse_5flinear_5falgebra_5ftpp_13',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_SPARSE_LINEAR_ALGEBRA_TPP',['../sparse__linear__algebra_8tpp.xhtml#a15ad79020817df31df2ceb8e7a6aa86c',1,'sparse_linear_algebra.tpp']]],
-  ['fcarouge_5fsparse_5flinear_5falgebra_5ftuple_5ftpp_14',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_TUPLE_TPP',['../tuple_8tpp.xhtml#ab5bcf73bccf95be3b9881a9d3eee2596',1,'tuple.tpp']]]
+  ['fcarouge_5fsparse_5flinear_5falgebra_5fcommon_5ftype_5ftpp_11',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_COMMON_TYPE_TPP',['../common__type_8tpp.xhtml#a6d27da06637f32b5bd5a4d1c46653027',1,'common_type.tpp']]],
+  ['fcarouge_5fsparse_5flinear_5falgebra_5fformat_5ftpp_12',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_FORMAT_TPP',['../format_8tpp.xhtml#a358646e6330049f98a662b254301e7fc',1,'format.tpp']]],
+  ['fcarouge_5fsparse_5flinear_5falgebra_5fliterals_5ftpp_13',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP',['../literals_8tpp.xhtml#a3c5de2d8984130ac2b159c3f3151c57a',1,'literals.tpp']]],
+  ['fcarouge_5fsparse_5flinear_5falgebra_5fsparse_5flinear_5falgebra_5ftpp_14',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_SPARSE_LINEAR_ALGEBRA_TPP',['../sparse__linear__algebra_8tpp.xhtml#a15ad79020817df31df2ceb8e7a6aa86c',1,'sparse_linear_algebra.tpp']]],
+  ['fcarouge_5fsparse_5flinear_5falgebra_5ftuple_5ftpp_15',['FCAROUGE_SPARSE_LINEAR_ALGEBRA_TUPLE_TPP',['../tuple_8tpp.xhtml#ab5bcf73bccf95be3b9881a9d3eee2596',1,'tuple.tpp']]]
 ];

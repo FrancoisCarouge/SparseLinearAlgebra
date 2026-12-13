@@ -1,6 +1,7 @@
 var dir_72a26bf6ebae4768851e30ada741b0a4 =
 [
     [ "addition.cpp", "freestanding_2addition_8cpp.xhtml", "freestanding_2addition_8cpp" ],
+    [ "common_type.cpp", "freestanding_2common__type_8cpp.xhtml", null ],
     [ "constructor.cpp", "freestanding_2constructor_8cpp.xhtml", "freestanding_2constructor_8cpp" ],
     [ "division.cpp", "division_8cpp.xhtml", "division_8cpp" ],
     [ "dot.cpp", "freestanding_2dot_8cpp.xhtml", null ],

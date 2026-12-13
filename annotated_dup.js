@@ -21,6 +21,10 @@ var annotated_dup =
         [ "anonymous_namespace{arithmetic.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern" ]
         ] ],
+        [ "anonymous_namespace{common_type.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern" ],
+          [ "unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1unrelated.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{construction.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern" ],
           [ "position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position" ]
@@ -46,6 +50,7 @@ var annotated_dup =
       [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml", "classfcarouge_1_1sparse__matrix" ]
     ] ],
     [ "std", null, [
+      [ "common_type&lt; fcarouge::sparse_matrix&lt; LhsType, Lhs &gt;, fcarouge::sparse_matrix&lt; RhsType, Rhs &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60.xhtml", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60" ],
       [ "tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4" ],
       [ "tuple_size&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ]
     ] ]
