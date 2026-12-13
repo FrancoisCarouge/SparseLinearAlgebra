@@ -59,20 +59,18 @@ matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   // Without a structural zero, the storage is row-major: the column of each
   // stored element is the arithmetic of its index, which the compilers
   // vectorize, rather than a read of its position.
-  if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
+  if constexpr (sla::is_dense<Pattern>) {
     for (std::size_t row{0}; row < Pattern.rows; ++row) {
       for (std::size_t column{0}; column < Pattern.columns; ++column) {
-        sums[column] += sparse_linear_algebra::internal::absolute(
-            elements[(row * Pattern.columns) + column]);
+        sums[column] +=
+            sla::absolute(elements[(row * Pattern.columns) + column]);
       }
     }
   } else {
-    constexpr const auto &columns{
-        sparse_linear_algebra::internal::columns_table<Pattern>};
+    constexpr const auto &columns{sla::columns_table<Pattern>};
 
     for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      sums[columns[i]] +=
-          sparse_linear_algebra::internal::absolute(elements[i]);
+      sums[columns[i]] += sla::absolute(elements[i]);
     }
   }
 

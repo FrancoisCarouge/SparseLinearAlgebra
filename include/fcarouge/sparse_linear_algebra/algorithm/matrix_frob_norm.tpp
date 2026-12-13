@@ -60,7 +60,7 @@ matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
     result += element * element;
   }
 
-  return sparse_linear_algebra::internal::square_root(result);
+  return sla::square_root(result);
 }
 } // namespace fcarouge
 

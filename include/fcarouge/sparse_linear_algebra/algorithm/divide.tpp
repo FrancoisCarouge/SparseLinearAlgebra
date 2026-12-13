@@ -354,10 +354,8 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
     std::size_t largest{pivot};
 
     for (std::size_t row{pivot + 1}; row < size; ++row) {
-      if (sparse_linear_algebra::internal::absolute(
-              buffer[(largest * width) + pivot]) <
-          sparse_linear_algebra::internal::absolute(
-              buffer[(row * width) + pivot])) {
+      if (sla::absolute(buffer[(largest * width) + pivot]) <
+          sla::absolute(buffer[(row * width) + pivot])) {
         largest = row;
       }
     }
@@ -472,10 +470,9 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
-  return sparse_linear_algebra::internal::divide(
+  return sla::divide(
       lhs, rhs,
-      std::make_index_sequence<sparse_linear_algebra::internal::
-                                   division_constant_count<Lhs, Rhs>>{});
+      std::make_index_sequence<sla::division_constant_count<Lhs, Rhs>>{});
 }
 
 //! @brief Scaling by the inverse of a scalar divisor, of the same pattern.
@@ -490,7 +487,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern> {

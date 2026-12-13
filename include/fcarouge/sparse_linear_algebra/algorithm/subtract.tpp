@@ -66,9 +66,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
-  return sparse_linear_algebra::internal::combine(
-      lhs, rhs, sparse_linear_algebra::internal::difference<Type>,
-      sparse_linear_algebra::internal::negation<Type>);
+  return sla::combine(lhs, rhs, sla::difference<Type>, sla::negation<Type>);
 }
 } // namespace fcarouge
 

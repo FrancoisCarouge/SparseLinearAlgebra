@@ -45,18 +45,14 @@ For more information, please refer to <https://unlicense.org> */
 #include <utility>
 
 template <typename Type, auto Pattern>
-  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
-           1)
+  requires(fcarouge::sla::pattern_rank<Pattern> <= 1)
 struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>
-    : std::integral_constant<
-          std::size_t,
-          fcarouge::sparse_linear_algebra::internal::row_count<Pattern> *
-              fcarouge::sparse_linear_algebra::internal::column_count<
-                  Pattern>> {};
+    : std::integral_constant<std::size_t,
+                             fcarouge::sla::row_count<Pattern> *
+                                 fcarouge::sla::column_count<Pattern>> {};
 
 template <std::size_t Index, typename Type, auto Pattern>
-  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
-               1 and
+  requires(fcarouge::sla::pattern_rank<Pattern> <= 1 and
            (Index < Pattern.rows * Pattern.columns))
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>> {
   using type = std::conditional_t<Pattern.stores(Index / Pattern.columns,
@@ -66,8 +62,7 @@ struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>> {
 
 namespace fcarouge {
 template <std::size_t Index, typename Matrix>
-  requires(sparse_linear_algebra::internal::is_matrix<
-               std::remove_cvref_t<Matrix>> and
+  requires(sla::is_matrix<std::remove_cvref_t<Matrix>> and
            (std::remove_cvref_t<Matrix>::rank <= 1) and
            (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
 [[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto) {

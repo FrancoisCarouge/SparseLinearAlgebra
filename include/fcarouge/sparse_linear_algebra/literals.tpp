@@ -40,9 +40,8 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::literals {
 template <char... Characters>
-  requires sparse_linear_algebra::internal::is_zero_literal<Characters...>
-[[nodiscard]] consteval auto operator""_o() noexcept
-    -> sparse_linear_algebra::internal::structural_zero {
+  requires sla::is_zero_literal<Characters...>
+[[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero {
   return {};
 }
 } // namespace fcarouge::literals

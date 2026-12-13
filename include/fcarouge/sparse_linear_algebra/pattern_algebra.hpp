@@ -55,9 +55,9 @@ namespace fcarouge::sparse {
 //! `O(nnz(Lhs) + nnz(Rhs))`.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
-inline constexpr auto pattern_union{sparse_linear_algebra::internal::to_pattern<
-    Lhs.rows, Lhs.columns,
-    sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, true>()>()};
+inline constexpr auto pattern_union{
+    sla::to_pattern<Lhs.rows, Lhs.columns,
+                    sla::merge_positions<Lhs, Rhs, true>()>()};
 
 //! @brief The positions stored by both patterns of the same shape.
 //!
@@ -67,9 +67,8 @@ inline constexpr auto pattern_union{sparse_linear_algebra::internal::to_pattern<
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 inline constexpr auto pattern_intersection{
-    sparse_linear_algebra::internal::to_pattern<
-        Lhs.rows, Lhs.columns,
-        sparse_linear_algebra::internal::merge_positions<Lhs, Rhs, false>()>()};
+    sla::to_pattern<Lhs.rows, Lhs.columns,
+                    sla::merge_positions<Lhs, Rhs, false>()>()};
 
 //! @brief The transposed pattern.
 //!
@@ -77,9 +76,8 @@ inline constexpr auto pattern_intersection{
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
 template <sparsity_pattern auto Pattern>
 inline constexpr auto pattern_transpose{
-    sparse_linear_algebra::internal::to_pattern<
-        Pattern.columns, Pattern.rows,
-        sparse_linear_algebra::internal::transpose_positions<Pattern>()>()};
+    sla::to_pattern<Pattern.columns, Pattern.rows,
+                    sla::transpose_positions<Pattern>()>()};
 
 //! @brief The count of elementary products of a matrix product.
 //!
@@ -92,8 +90,7 @@ inline constexpr auto pattern_transpose{
 //! of rows of `Rhs`, `O(k)`.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
-inline constexpr std::size_t product_term_count{
-    sparse_linear_algebra::internal::term_count<Lhs, Rhs>};
+inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 
 //! @brief The structural pattern of a matrix product.
 //!
@@ -107,9 +104,8 @@ inline constexpr std::size_t product_term_count{
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 inline constexpr auto pattern_product{
-    sparse_linear_algebra::internal::to_pattern<
-        Lhs.rows, Rhs.columns,
-        sparse_linear_algebra::internal::product_positions<Lhs, Rhs>()>()};
+    sla::to_pattern<Lhs.rows, Rhs.columns,
+                    sla::product_positions<Lhs, Rhs>()>()};
 
 //! @brief The structural rank of a pattern: the largest count of its positions
 //! no two of which share a row or a column.
@@ -127,7 +123,7 @@ inline constexpr auto pattern_product{
 //! `O(r + c)`.
 template <sparsity_pattern auto Pattern>
 inline constexpr std::size_t structural_rank{
-    sparse_linear_algebra::internal::maximum_matching<Pattern>().size};
+    sla::maximum_matching<Pattern>().size};
 
 //! @brief The structural pattern of a matrix division, the quotient `x` of
 //! `x * rhs = lhs`, by a square denominator of full structural rank.
@@ -149,9 +145,8 @@ template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            structural_rank<Rhs> == Rhs.rows)
 inline constexpr auto pattern_quotient{
-    sparse_linear_algebra::internal::to_pattern<
-        Lhs.rows, Rhs.columns,
-        sparse_linear_algebra::internal::quotient_positions<Lhs, Rhs>()>()};
+    sla::to_pattern<Lhs.rows, Rhs.columns,
+                    sla::quotient_positions<Lhs, Rhs>()>()};
 
 //! @brief Whether a pattern stores every position of another, of the same
 //! shape.
@@ -164,7 +159,7 @@ inline constexpr bool is_subset_of{[] -> bool {
   if constexpr (Inner.rows != Outer.rows or Inner.columns != Outer.columns) {
     return false;
   } else {
-    return sparse_linear_algebra::internal::lists_positions<Outer, Inner>;
+    return sla::lists_positions<Outer, Inner>;
   }
 }()};
 
@@ -179,8 +174,7 @@ inline constexpr bool is_subset_of{[] -> bool {
 //! @complexity Linear in the counts of stored elements and of columns,
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
 template <sparsity_pattern auto Pattern>
-inline constexpr bool is_structurally_symmetric{
-    sparse_linear_algebra::internal::lists_transposed<Pattern>};
+inline constexpr bool is_structurally_symmetric{sla::lists_transposed<Pattern>};
 
 //! @brief The structural pattern of the Cholesky factor `L` of a symmetric
 //! positive definite matrix `A = L * transposed(L)`, from the pattern of `A`.
@@ -211,9 +205,8 @@ template <sparsity_pattern auto Pattern>
   requires(is_structurally_symmetric<Pattern> and
            is_subset_of<diagonal<Pattern.rows>, Pattern>)
 inline constexpr auto pattern_cholesky{
-    sparse_linear_algebra::internal::to_pattern<
-        Pattern.rows, Pattern.columns,
-        sparse_linear_algebra::internal::cholesky_positions<Pattern>()>()};
+    sla::to_pattern<Pattern.rows, Pattern.columns,
+                    sla::cholesky_positions<Pattern>()>()};
 
 //! @}
 } // namespace fcarouge::sparse

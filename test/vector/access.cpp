@@ -122,22 +122,17 @@ static_assert(not run_time_readable<singleton>);
 //! @test Verifies the construction of a vector from every element: a value at
 //! each stored element, the `0_o` literal at each structural zero, and the
 //! construction from its stored elements.
-static_assert(std::constructible_from<
-              column, double, sparse_linear_algebra::internal::structural_zero,
-              double>);
-static_assert(std::constructible_from<
-              row, sparse_linear_algebra::internal::structural_zero, float,
-              sparse_linear_algebra::internal::structural_zero>);
+static_assert(
+    std::constructible_from<column, double, sla::structural_zero, double>);
+static_assert(std::constructible_from<row, sla::structural_zero, float,
+                                      sla::structural_zero>);
 static_assert(std::constructible_from<column, double, double>);
 static_assert(not std::constructible_from<column, double, double, double>);
-static_assert(not std::constructible_from<
-              column, sparse_linear_algebra::internal::structural_zero,
-              sparse_linear_algebra::internal::structural_zero, double>);
-static_assert(not std::constructible_from<
-              row, sparse_linear_algebra::internal::structural_zero, double>);
+static_assert(not std::constructible_from<column, sla::structural_zero,
+                                          sla::structural_zero, double>);
+static_assert(not std::constructible_from<row, sla::structural_zero, double>);
 static_assert(
-    not std::constructible_from<
-        row, sparse_linear_algebra::internal::structural_zero, double, double>);
+    not std::constructible_from<row, sla::structural_zero, double, double>);
 static_assert(not std::convertible_to<double, sparse_row_vector<double, 2, 1>>);
 
 //! @test Verifies the construction from every element is a constant

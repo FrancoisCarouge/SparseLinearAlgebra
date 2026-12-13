@@ -89,8 +89,7 @@ namespace fcarouge {
 //! @tparam Pattern The sparsity pattern of the matrix.
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
-class sparse_matrix
-    : private sparse_linear_algebra::internal::storage<Type, Pattern> {
+class sparse_matrix : private sla::storage<Type, Pattern> {
 public:
   //! @name Public Member Variables
   //! @{
@@ -110,8 +109,7 @@ public:
   //! @details A property of the shape alone, whatever the pattern stores: not
   //! the rank of the matrix in the linear algebra sense, which the
   //! `sparse::structural_rank` of its pattern bounds.
-  static constexpr std::size_t rank{
-      sparse_linear_algebra::internal::rank<rows, columns>};
+  static constexpr std::size_t rank{sla::rank<rows, columns>};
 
   //! @}
 
@@ -134,7 +132,7 @@ public:
   //!
   //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
   //! `O(1)`. At compile time, a template instantiation per row, `O(r)`.
-  using sparse_linear_algebra::internal::storage<Type, Pattern>::storage;
+  using sla::storage<Type, Pattern>::storage;
 
   //! @brief Construct from every stored element, in row-major order.
   //!
@@ -149,8 +147,7 @@ public:
   //! admits at most 2048 of them.
   template <std::convertible_to<Type>... Values>
     requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
-             (sparse_linear_algebra::internal::is_lossless<Values, Type> and
-              ...))
+             (sla::is_lossless<Values, Type> and ...))
   constexpr explicit sparse_matrix(const Values &...stored);
 
   //! @brief Convert from a matrix whose stored positions are all stored by
@@ -174,7 +171,7 @@ public:
   template <typename OtherType, auto Other>
     requires(sparsity_pattern<decltype(Other)> and
              sparse::is_subset_of<Other, Pattern> and
-             sparse_linear_algebra::internal::is_lossless<OtherType, Type>)
+             sla::is_lossless<OtherType, Type>)
   constexpr explicit(false)
       sparse_matrix(const sparse_matrix<OtherType, Other> &other);
 
@@ -193,11 +190,9 @@ public:
   //! Clang's default expression nesting limit, `-fbracket-depth`, admits at
   //! most 2048 of them.
   template <typename... Values>
-    requires(
-        sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
-        not sparse_linear_algebra::internal::is_dense<Pattern> and
-        sizeof...(Values) == Pattern.rows * Pattern.columns and
-        sparse_linear_algebra::internal::are_given<Type, Pattern, Values...>)
+    requires(sla::pattern_rank<Pattern> == 1 and not sla::is_dense<Pattern> and
+             sizeof...(Values) == Pattern.rows * Pattern.columns and
+             sla::are_given<Type, Pattern, Values...>)
   constexpr explicit sparse_matrix(const Values &...elements);
 
   //! @brief Assign the element of a stored singleton.
@@ -210,8 +205,8 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <typename Value>
-    requires(sparse_linear_algebra::internal::is_stored_singleton<Pattern> and
-             sparse_linear_algebra::internal::is_lossless<Value, Type>)
+    requires(sla::is_stored_singleton<Pattern> and
+             sla::is_lossless<Value, Type>)
   constexpr auto operator=(const Value &value) -> sparse_matrix &;
 
   //! @brief Read the element of a singleton, by value.
@@ -235,7 +230,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[]() -> Type &
-    requires sparse_linear_algebra::internal::is_stored_singleton<Pattern>;
+    requires sla::is_stored_singleton<Pattern>;
 
   //! @brief Read the element of a row or column vector at the given index, by
   //! constant value.
@@ -260,7 +255,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t index) -> Type &
-    requires sparse_linear_algebra::internal::is_dense_vector<Pattern>;
+    requires sla::is_dense_vector<Pattern>;
 
   //! @brief The stored element of a row or column vector at the given
   //! compile-time index.
@@ -273,7 +268,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
-    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+    requires(sla::pattern_rank<Pattern> == 1 and
              Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
   [[nodiscard]] constexpr auto
   operator[](std::integral_constant<std::size_t, Index> index) -> Type &;
@@ -291,7 +286,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
-    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+    requires(sla::pattern_rank<Pattern> == 1 and
              Index < Pattern.rows * Pattern.columns)
   [[nodiscard]] constexpr auto
   operator[](std::integral_constant<std::size_t, Index> index) const
@@ -325,7 +320,7 @@ public:
   //! @complexity Constant time and space, `O(1)`.
   [[nodiscard]] constexpr auto operator[](std::size_t row, std::size_t column)
       -> Type &
-    requires sparse_linear_algebra::internal::is_dense<Pattern>;
+    requires sla::is_dense<Pattern>;
 
   //! @brief The stored element at the given compile-time position.
   //!
@@ -411,7 +406,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
-    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+    requires(sla::pattern_rank<Pattern> == 1 and
              Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
   [[nodiscard]] constexpr auto at() -> Type &;
 
@@ -426,7 +421,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t Index>
-    requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+    requires(sla::pattern_rank<Pattern> == 1 and
              Index < Pattern.rows * Pattern.columns)
   [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
 
@@ -439,8 +434,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t... Indexes>
-    requires(sizeof...(Indexes) == 0 and
-             sparse_linear_algebra::internal::is_stored_singleton<Pattern>)
+    requires(sizeof...(Indexes) == 0 and sla::is_stored_singleton<Pattern>)
   [[nodiscard]] constexpr auto at() -> Type &;
 
   //! @brief Read the element of a singleton, without an index, by constant
@@ -452,8 +446,7 @@ public:
   //!
   //! @complexity Constant time and space, `O(1)`.
   template <std::size_t... Indexes>
-    requires(sizeof...(Indexes) == 0 and
-             sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
+    requires(sizeof...(Indexes) == 0 and sla::pattern_rank<Pattern> == 0)
   [[nodiscard]] constexpr auto at() const -> std::add_const_t<Type>;
 
   //! @brief The stored elements, in row-major order.
@@ -465,8 +458,7 @@ public:
   //!
   //! @complexity Constant time and space.
   [[nodiscard]] constexpr auto data()
-      -> std::span<Type,
-                   sparse_linear_algebra::internal::position_count<Pattern>>;
+      -> std::span<Type, sla::position_count<Pattern>>;
 
   //! @brief Read the stored elements, in row-major order.
   //!
@@ -477,8 +469,7 @@ public:
   //!
   //! @complexity Constant time and space.
   [[nodiscard]] constexpr auto data() const
-      -> std::span<const Type,
-                   sparse_linear_algebra::internal::position_count<Pattern>>;
+      -> std::span<const Type, sla::position_count<Pattern>>;
 
   //! @}
 
@@ -488,7 +479,7 @@ private:
   //! @details A member of the storage base, whose construction from every row
   //! the matrix inherits: a base constructor initializes only the base's own
   //! members.
-  using sparse_linear_algebra::internal::storage<Type, Pattern>::values;
+  using sla::storage<Type, Pattern>::values;
 };
 
 //! @brief Compile-time sparsity pattern row vector.
@@ -501,8 +492,8 @@ private:
 //! @tparam Size The count of elements.
 //! @tparam Indexes The indexes of the stored elements.
 template <typename Type, std::size_t Size, std::size_t... Indexes>
-using sparse_row_vector = sparse_matrix<
-    Type, sparse_linear_algebra::internal::vector_pattern<1, Size, Indexes...>>;
+using sparse_row_vector =
+    sparse_matrix<Type, sla::vector_pattern<1, Size, Indexes...>>;
 
 //! @brief Compile-time sparsity pattern column vector.
 //!
@@ -514,14 +505,27 @@ using sparse_row_vector = sparse_matrix<
 //! @tparam Size The count of elements.
 //! @tparam Indexes The indexes of the stored elements.
 template <typename Type, std::size_t Size, std::size_t... Indexes>
-using sparse_column_vector = sparse_matrix<
-    Type, sparse_linear_algebra::internal::vector_pattern<Size, 1, Indexes...>>;
+using sparse_column_vector =
+    sparse_matrix<Type, sla::vector_pattern<Size, 1, Indexes...>>;
 
 //! @}
 } // namespace fcarouge
 
 //! @name Adapters
 //! @{
+
+//! @brief Common type specialization of two matrices of the same shape.
+//!
+//! @details The standard common type of the element types, over the union of
+//! the patterns. None if a conversion to it could lose a value.
+//!
+//! @complexity Linear in the counts of stored elements of both patterns,
+//! `O(nnz(Lhs) + nnz(Rhs))`, at compile time.
+template <typename LhsType, auto Lhs, typename RhsType, auto Rhs>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
+           fcarouge::sla::lossless_common_with<LhsType, RhsType>)
+struct std::common_type<fcarouge::sparse_matrix<LhsType, Lhs>,
+                        fcarouge::sparse_matrix<RhsType, Rhs>>;
 
 //! @brief Tuple size specialization in support of structured bindings.
 //!
@@ -532,8 +536,7 @@ using sparse_column_vector = sparse_matrix<
 //! @note Matches the `sparse_matrix` template arguments: a constrained
 //! arbitrary type would evaluate the constraint in every type's selection.
 template <typename Type, auto Pattern>
-  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
-           1)
+  requires(fcarouge::sla::pattern_rank<Pattern> <= 1)
 struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>;
 
 //! @brief Tuple element specialization in support of structured bindings.
@@ -541,8 +544,7 @@ struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>;
 //! @details The element type at a stored element, and the constant element
 //! type at a structural zero.
 template <std::size_t Index, typename Type, auto Pattern>
-  requires(fcarouge::sparse_linear_algebra::internal::pattern_rank<Pattern> <=
-               1 and
+  requires(fcarouge::sla::pattern_rank<Pattern> <= 1 and
            (Index < Pattern.rows * Pattern.columns))
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>>;
 
@@ -554,8 +556,7 @@ namespace fcarouge {
 //!
 //! @complexity Constant time and space, `O(1)`.
 template <std::size_t Index, typename Matrix>
-  requires(sparse_linear_algebra::internal::is_matrix<
-               std::remove_cvref_t<Matrix>> and
+  requires(sla::is_matrix<std::remove_cvref_t<Matrix>> and
            (std::remove_cvref_t<Matrix>::rank <= 1) and
            (Index < std::tuple_size_v<std::remove_cvref_t<Matrix>>))
 [[nodiscard]] constexpr auto get(Matrix &&value) -> decltype(auto);
@@ -574,9 +575,8 @@ namespace literals {
 //!
 //! @complexity Constant time and space, `O(1)`, at compile time.
 template <char... Characters>
-  requires sparse_linear_algebra::internal::is_zero_literal<Characters...>
-[[nodiscard]] consteval auto operator""_o() noexcept
-    -> sparse_linear_algebra::internal::structural_zero;
+  requires sla::is_zero_literal<Characters...>
+[[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero;
 } // namespace literals
 
 //! @}
@@ -593,6 +593,7 @@ template <char... Characters>
 #include "sparse_linear_algebra/algorithm/product.tpp"
 #include "sparse_linear_algebra/algorithm/subtract.tpp"
 #include "sparse_linear_algebra/algorithm/transposed.tpp"
+#include "sparse_linear_algebra/common_type.tpp"
 #include "sparse_linear_algebra/format.tpp"
 #include "sparse_linear_algebra/literals.tpp"
 #include "sparse_linear_algebra/sparse_linear_algebra.tpp"
@@ -651,13 +652,13 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
     -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>>;
 
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
     -> sparse_matrix<Type, Pattern>;
@@ -670,7 +671,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>>;
 
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
