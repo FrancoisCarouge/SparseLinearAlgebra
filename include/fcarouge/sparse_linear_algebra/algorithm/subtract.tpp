@@ -33,6 +33,10 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_SUBTRACT_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
+#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
+#include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 namespace fcarouge::sparse_linear_algebra::internal {
 //! @brief The difference of the elements stored by both terms.
@@ -44,11 +48,6 @@ namespace fcarouge::sparse_linear_algebra::internal {
 template <typename Type>
 inline constexpr auto difference{
     [](const Type &left, const Type &right) -> Type { return left - right; }};
-
-//! @brief The element stored by the right term only, negated.
-template <typename Type>
-inline constexpr auto negation{
-    [](const Type &right) -> Type { return -right; }};
 } // namespace fcarouge::sparse_linear_algebra::internal
 
 namespace fcarouge {
@@ -65,8 +64,9 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
-  return sla::combine(lhs, rhs, sla::difference<Type>, sla::negation<Type>);
+    -> sparse_matrix<Type, sparse::pattern_difference<Lhs, Rhs, Type>> {
+  return sla::combine<sparse::pattern_difference<Lhs, Rhs, Type>>(
+      lhs, rhs, sla::difference<Type>, sla::negation<Type>);
 }
 
 //! @brief Subtraction assignment of a matrix of the same shape, whose stored
@@ -79,13 +79,19 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! does not store does not compile, as the element would be lost. The terms may
 //! be the same matrix.
 //!
+//! A constant of the assigned matrix cannot change either: a difference of
+//! another value at its position does not compile.
+//!
 //! @return The assigned matrix.
 //!
-//! @complexity Linear in the count of stored elements of the right term,
-//! `O(nnz(rhs))`. Constant space, `O(1)`. At compile time, linear in the counts
-//! of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
+//! @complexity Linear in the count of stored elements and constants of the
+//! right term, `O(nnz(rhs))`. Constant space, `O(1)`. At compile time, linear
+//! in the counts of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires sparse::is_subset_of<Rhs, Lhs>
+  requires(
+      sparse::is_subset_of<Rhs, Lhs> and
+      (not sla::has_constants(Lhs) or
+       sla::keeps_constants<sparse::pattern_difference<Lhs, Rhs, Type>, Lhs>))
 constexpr auto operator-=(sparse_matrix<Type, Lhs> &lhs,
                           const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, Lhs> & {

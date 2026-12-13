@@ -37,18 +37,20 @@ For more information, please refer to <https://unlicense.org> */
 //! @brief The pattern algebra: the compile-time computations the operations
 //! derive the patterns of their results with.
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
+#include <type_traits>
 
 namespace fcarouge::sparse {
 //! @name Pattern Algebra
 //! @{
 
-//! @brief The positions stored by either pattern of the same shape: the pattern
-//! of a sum or a difference.
+//! @brief The positions listed by either pattern of the same shape, each a
+//! stored element: the pattern of a sum or a difference without a constant.
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
@@ -59,7 +61,8 @@ inline constexpr auto pattern_union{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, true>()>()};
 
-//! @brief The positions stored by both patterns of the same shape.
+//! @brief The positions listed by both patterns of the same shape, each a
+//! stored element.
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
@@ -70,14 +73,103 @@ inline constexpr auto pattern_intersection{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, false>()>()};
 
-//! @brief The transposed pattern.
+//! @brief The transposed pattern, its constants included.
 //!
 //! @complexity Linear in the counts of stored elements and of columns,
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
 template <sparsity_pattern auto Pattern>
-inline constexpr auto pattern_transpose{
-    sla::to_pattern<Pattern.columns, Pattern.rows,
-                    sla::transpose_positions<Pattern>()>()};
+inline constexpr auto pattern_transpose{[] {
+  constexpr auto result{sla::to_pattern<Pattern.columns, Pattern.rows,
+                                        sla::transpose_positions<Pattern>()>()};
+
+  if constexpr (sla::has_constants(Pattern)) {
+    return pattern<Pattern.columns, Pattern.rows, sla::position_count<Pattern>,
+                   true>{shape<Pattern.columns, Pattern.rows>,
+                         sla::sorted_positions, result.positions,
+                         sla::transpose_constants<Pattern>};
+  } else {
+    return result;
+  }
+}()};
+
+//! @brief The pattern of the sum of two matrices of the same shape: the union
+//! of the patterns, a constant where no operand stores an element.
+//!
+//! @details The sum of two constants is the constant the element type rounds it
+//! to, which is why the pattern of constants depends on it: without an element
+//! type, the sum of patterns with constants does not compile. A sum of zero is
+//! a constant of zero, not a structural zero.
+//!
+//! @tparam Type The element type of the matrices, needed with a constant only.
+//!
+//! @complexity Linear in the counts of listed positions of both patterns,
+//! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
+//! `O(nnz(Lhs) + nnz(Rhs))`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
+           sla::is_foldable<Type>(Lhs, Rhs))
+inline constexpr auto pattern_sum{[] {
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    return sla::fold_constants<
+        pattern_union<sla::stored_pattern<Lhs>, sla::stored_pattern<Rhs>>>([] {
+      return sla::constants_beside<Type, Lhs, Rhs>() +
+             sla::constants_beside<Type, Rhs, Lhs>();
+    });
+  } else {
+    return pattern_union<Lhs, Rhs>;
+  }
+}()};
+
+//! @brief The pattern of the difference of two matrices of the same shape: as
+//! that of their sum, `pattern_sum`.
+//!
+//! @tparam Type The element type of the matrices, needed with a constant only.
+//!
+//! @complexity Linear in the counts of listed positions of both patterns,
+//! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
+//! `O(nnz(Lhs) + nnz(Rhs))`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
+           sla::is_foldable<Type>(Lhs, Rhs))
+inline constexpr auto pattern_difference{[] {
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    return sla::fold_constants<
+        pattern_union<sla::stored_pattern<Lhs>, sla::stored_pattern<Rhs>>>([] {
+      return sla::constants_beside<Type, Lhs, Rhs>() -
+             sla::constants_beside<Type, Rhs, Lhs>();
+    });
+  } else {
+    return pattern_union<Lhs, Rhs>;
+  }
+}()};
+
+//! @brief The pattern of a negated matrix: the same, its constants negated.
+//!
+//! @tparam Type The element type of the matrix, needed with a constant only:
+//! the negation of a zero is a negative zero, or a zero of an integer type.
+//!
+//! @complexity Linear in the count of listed positions, `O(nnz)`, at compile
+//! time. Space linear in it, `O(nnz)`.
+template <sparsity_pattern auto Pattern, typename Type = void>
+  requires(sla::is_foldable<Type>(Pattern))
+inline constexpr auto pattern_negation{[] {
+  if constexpr (sla::has_constants(Pattern)) {
+    return sla::fold_constants<sla::stored_pattern<Pattern>>(
+        [] { return -sla::constants_of<Type, Pattern>(); });
+  } else {
+    return Pattern;
+  }
+}()};
+
+//! @brief The pattern of a matrix scaled, or divided, by a run-time scalar: the
+//! same positions, its constants becoming stored elements.
+//!
+//! @complexity Linear in the count of listed positions, `O(nnz)`, at compile
+//! time. Space linear in it, `O(nnz)`.
+template <sparsity_pattern auto Pattern>
+inline constexpr auto pattern_scaled{sla::listed_pattern<Pattern>};
 
 //! @brief The count of elementary products of a matrix product.
 //!
@@ -95,17 +187,35 @@ inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 //! @brief The structural pattern of a matrix product.
 //!
 //! @details A position is stored whenever a term reaches it, even if the values
-//! of the terms may cancel each other out at run time.
+//! of the terms may cancel each other out at run time. A position whose terms
+//! are all products of constants is a constant, the value the element type
+//! rounds it to: without an element type, the product of patterns with
+//! constants does not compile. Constants that cancel each other out are a
+//! constant of zero, not a structural zero.
+//!
+//! @tparam Type The element type of the matrices, needed with a constant only.
 //!
 //! @complexity Linear in the count of positions of the result's shape, and in
 //! the count of stored elements of `Lhs` times the count of 64-bit words of a
 //! row of the result, `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a
-//! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires(Lhs.columns == Rhs.rows)
-inline constexpr auto pattern_product{
-    sla::to_pattern<Lhs.rows, Rhs.columns,
-                    sla::product_positions<Lhs, Rhs>()>()};
+//! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`. With a
+//! constant, linear in the count of elementary products too.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(Lhs.columns == Rhs.rows and sla::is_foldable<Type>(Lhs, Rhs))
+inline constexpr auto pattern_product{[] {
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    return sla::fold_constants<sla::reached_product<Lhs, Rhs>>(
+        [] { return sla::product_of_constants<Type, Lhs, Rhs>(); });
+  } else if constexpr (not std::is_void_v<Type>) {
+    // Without a constant, the pattern of any element type is the same: it is
+    // not computed again for each.
+    return pattern_product<Lhs, Rhs>;
+  } else {
+    return sla::to_pattern<Lhs.rows, Rhs.columns,
+                           sla::product_positions<Lhs, Rhs>()>();
+  }
+}()};
 
 //! @brief The structural rank of a pattern: the largest count of its positions
 //! no two of which share a row or a column.
@@ -133,7 +243,7 @@ inline constexpr std::size_t structural_rank{
 //! pattern, a triangular one closes it along its substitution, and an
 //! irreducible diagonal block of the denominator's block triangular form fills
 //! every row of the numerator it reaches. A position is stored even if its
-//! value cancels out at run time.
+//! value cancels out at run time, or if it is computed from constants only.
 //!
 //! @complexity In the worst case, the count of columns of `Rhs` times its
 //! counts of stored elements and of columns, `O(c(nnz(Rhs) + c))`, for its
@@ -210,5 +320,18 @@ inline constexpr auto pattern_cholesky{
 
 //! @}
 } // namespace fcarouge::sparse
+
+namespace fcarouge::sparse_linear_algebra::internal {
+//! @brief The pattern two matrices convert to: theirs when it is the same, and
+//! otherwise the union of their positions, each a stored element.
+template <auto Lhs, auto Rhs>
+inline constexpr auto common_pattern{[] {
+  if constexpr (Lhs == Rhs) {
+    return Lhs;
+  } else {
+    return sparse::pattern_union<Lhs, Rhs>;
+  }
+}()};
+} // namespace fcarouge::sparse_linear_algebra::internal
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_PATTERN_ALGEBRA_HPP

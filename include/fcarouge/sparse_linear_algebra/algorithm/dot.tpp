@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -137,7 +138,9 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type {
   return sla::dot_product(
-      lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+      sla::listed(lhs), sla::listed(rhs),
+      std::make_index_sequence<sla::dot_fold_count<
+          sla::listed_pattern<Lhs>, sla::listed_pattern<Rhs>>>{});
 }
 } // namespace fcarouge
 
