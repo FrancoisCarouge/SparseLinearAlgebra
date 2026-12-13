@@ -177,16 +177,17 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450" id="r_a5b8df34bf605f3a99a6bea5983eb1450"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
+requires sla::is_zero_literal&lt;Characters...&gt;</td></tr>
+<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1literals.xhtml#a5b8df34bf605f3a99a6bea5983eb1450">fcarouge::literals::operator&quot;&quot;_o</a> () noexcept -&gt; sla::structural_zero</td></tr>
+<tr class="memdesc:a5b8df34bf605f3a99a6bea5983eb1450"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
+<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Adapters</div></td></tr>
 <tr class="memitem:a6793a45775982bf46b4f60afb0d0a008" id="r_a6793a45775982bf46b4f60afb0d0a008"><td class="memTemplParams" colspan="2">template&lt;std::size_t Index, typename Matrix&gt; <br />
 requires (sla::is_matrix&lt;std::remove_cvref_t&lt;Matrix&gt;&gt; &amp;&amp; (std::remove_cvref_t&lt;Matrix&gt;::rank &lt;= 1) &amp;&amp; (Index &lt; std::tuple_size_v<br class="typebreak" />
 &lt;std::remove_cvref_t&lt;Matrix&gt;&gt;))</td></tr>
 <tr class="memitem:a6793a45775982bf46b4f60afb0d0a008 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge.xhtml#a6793a45775982bf46b4f60afb0d0a008">fcarouge::get</a> (Matrix &amp;&amp;value) -&gt; decltype(auto)</td></tr>
 <tr class="memdesc:a6793a45775982bf46b4f60afb0d0a008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get function argument-dependent lookup overload.  <br /></td></tr>
-<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450" id="r_a5b8df34bf605f3a99a6bea5983eb1450"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
-requires sla::is_zero_literal&lt;Characters...&gt;</td></tr>
-<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1literals.xhtml#a5b8df34bf605f3a99a6bea5983eb1450">fcarouge::literals::operator&quot;&quot;_o</a> () noexcept -&gt; sla::structural_zero</td></tr>
-<tr class="memdesc:a5b8df34bf605f3a99a6bea5983eb1450"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
-<tr id="func-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Algorithms</div></td></tr>
+<tr id="func-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Algorithms</div></td></tr>
 <tr class="memitem:ae2a6bc01c911af73ac553f0e33ce3c7a" id="r_ae2a6bc01c911af73ac553f0e33ce3c7a"><td class="memTemplParams" colspan="2">template&lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt; <br />
 requires ((Lhs.rows == 1 || Lhs.columns == 1) &amp;&amp; (Rhs.rows == 1 || Rhs.columns == 1) &amp;&amp; Lhs.rows * Lhs.columns == Rhs.rows <br class="typebreak" />
 * Rhs.columns)</td></tr>
