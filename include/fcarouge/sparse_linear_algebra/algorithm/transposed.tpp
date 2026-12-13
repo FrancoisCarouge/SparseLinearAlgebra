@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -95,7 +96,10 @@ transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
   // A small transposition expands its copies at compile time, in a single fold
   // expression, within Clang's expression nesting limit; a larger one loops.
-  if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
+  if constexpr (sla::has_constants(Pattern)) {
+    return sla::narrow<sparse::pattern_transpose<Pattern>>(
+        transposed(sla::listed(value)));
+  } else if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
     return sla::transpose_fold<Pattern>(
         value, std::make_index_sequence<sla::position_count<Pattern>>{});
   } else {

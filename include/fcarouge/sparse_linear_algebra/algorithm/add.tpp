@@ -33,6 +33,10 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_ADD_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
+#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
+#include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 namespace fcarouge::sparse_linear_algebra::internal {
 //! @brief The sum of the elements stored by both terms.
@@ -64,8 +68,13 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator+(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
-  return sla::combine(lhs, rhs, sla::sum<Type>, sla::identity<Type>);
+    -> sparse_matrix<Type, sparse::pattern_sum<Lhs, Rhs, Type>> {
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    return sla::combine_listed<sparse::pattern_sum<Lhs, Rhs, Type>>(
+        lhs, rhs, sla::sum<Type>, sla::identity<Type>);
+  } else {
+    return sla::combine(lhs, rhs, sla::sum<Type>, sla::identity<Type>);
+  }
 }
 } // namespace fcarouge
 

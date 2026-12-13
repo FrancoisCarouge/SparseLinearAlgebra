@@ -32,12 +32,15 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_PRODUCT_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <array>
 #include <cstddef>
+#include <span>
 #include <type_traits>
 #include <utility>
 
@@ -227,6 +230,81 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 
   return result;
 }
+
+//! @brief Accumulate an elementary product of listed positions, unless its
+//! result is a constant.
+//!
+//! @details The constants are read in the expression: the compiler simplifies
+//! what keeps the value, a product by one, by two, or by a negative one.
+//!
+//! @tparam Rank The index of the stored element of the result, or `absent`.
+//! @tparam Starts Whether the term is the first of its result.
+//! @tparam Lhs The position of the left-hand side to read.
+//! @tparam Rhs The position of the right-hand side to read.
+template <std::size_t Rank, bool Starts, operand Lhs, operand Rhs,
+          typename Type, std::size_t ResultSize, std::size_t LhsSize,
+          std::size_t RhsSize>
+constexpr void accumulate_term(const std::span<Type, ResultSize> &result,
+                               const std::span<const Type, LhsSize> &lhs,
+                               const std::span<const Type, RhsSize> &rhs) {
+  if constexpr (Rank == sparse::absent) {
+    static_cast<void>(result);
+    static_cast<void>(lhs);
+    static_cast<void>(rhs);
+  } else if constexpr (Starts) {
+    result[Rank] = read_operand<Lhs>(lhs) * read_operand<Rhs>(rhs);
+  } else {
+    result[Rank] += read_operand<Lhs>(lhs) * read_operand<Rhs>(rhs);
+  }
+}
+
+//! @brief Accumulate a run of elementary products of factors with constants.
+template <std::size_t Fold, auto Lhs, auto Rhs, auto Result, typename Type,
+          std::size_t... Terms>
+constexpr void listed_product_fold(sparse_matrix<Type, Result> &result,
+                                   const sparse_matrix<Type, Lhs> &lhs,
+                                   const sparse_matrix<Type, Rhs> &rhs,
+                                   std::index_sequence<Terms...> terms) {
+  static_cast<void>(terms);
+
+  constexpr const auto &table{
+      product_terms<listed_pattern<Lhs>, listed_pattern<Rhs>>};
+  constexpr const auto &starts{
+      product_term_starts<listed_pattern<Lhs>, listed_pattern<Rhs>>};
+  constexpr const auto &ranks{stored_ranks<Result>};
+  constexpr const auto &lhs_operands{operands<Lhs>};
+  constexpr const auto &rhs_operands{operands<Rhs>};
+  constexpr std::size_t first{Fold * fold_size};
+  const auto result_elements{result.data()};
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+
+  (accumulate_term<ranks[table[first + Terms].result], starts[first + Terms],
+                   lhs_operands[table[first + Terms].lhs],
+                   rhs_operands[table[first + Terms].rhs]>(
+       result_elements, lhs_elements, rhs_elements),
+   ...);
+}
+
+//! @brief A matrix product of factors with constants, of all its elementary
+//! products, in the order of the product of the same factors stored.
+template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
+[[nodiscard]] constexpr auto listed_product(const sparse_matrix<Type, Lhs> &lhs,
+                                            const sparse_matrix<Type, Rhs> &rhs,
+                                            std::index_sequence<Folds...> folds)
+    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs, Type>> {
+  static_cast<void>(folds);
+
+  sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs, Type>> result;
+
+  (listed_product_fold<Folds>(
+       result, lhs, rhs,
+       std::make_index_sequence<product_fold_term_count<
+           listed_pattern<Lhs>, listed_pattern<Rhs>, Folds>>{}),
+   ...);
+
+  return result;
+}
 } // namespace sparse_linear_algebra::internal
 
 //! @brief Matrix multiplication, of matrices and vectors of compatible shapes,
@@ -248,9 +326,23 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
-  if constexpr (sparse::product_term_count<Lhs, Rhs> <=
-                sla::unrolled_term_limit) {
+    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs, Type>> {
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    constexpr auto lhs_listed{sla::listed_pattern<Lhs>};
+    constexpr auto rhs_listed{sla::listed_pattern<Rhs>};
+
+    if constexpr (sparse::product_term_count<lhs_listed, rhs_listed> <=
+                  sla::unrolled_term_limit) {
+      return sla::listed_product(
+          lhs, rhs,
+          std::make_index_sequence<
+              sla::product_fold_count<lhs_listed, rhs_listed>>{});
+    } else {
+      return sla::narrow<sparse::pattern_product<Lhs, Rhs, Type>>(
+          sla::listed(lhs) * sla::listed(rhs));
+    }
+  } else if constexpr (sparse::product_term_count<Lhs, Rhs> <=
+                       sla::unrolled_term_limit) {
     return sla::product(
         lhs, rhs,
         std::make_index_sequence<sla::product_fold_count<Lhs, Rhs>>{});
@@ -274,15 +366,22 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
-    -> sparse_matrix<Type, Pattern> {
+    -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
   const Type factor{static_cast<Type>(rhs)};
-  sparse_matrix<Type, Pattern> result{lhs};
 
-  for (Type &element : result.data()) {
-    element = element * factor;
+  if constexpr (sla::has_constants(Pattern)) {
+    return sla::map_listed<sparse::pattern_scaled<Pattern>>(
+        lhs,
+        [&factor](const Type &element) -> Type { return element * factor; });
+  } else {
+    sparse_matrix<Type, Pattern> result{lhs};
+
+    for (Type &element : result.data()) {
+      element = element * factor;
+    }
+
+    return result;
   }
-
-  return result;
 }
 
 //! @brief Scaling by a scalar factor, on the left, of the same pattern.
@@ -300,15 +399,22 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
-    -> sparse_matrix<Type, Pattern> {
+    -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
   const Type factor{static_cast<Type>(lhs)};
-  sparse_matrix<Type, Pattern> result{rhs};
 
-  for (Type &element : result.data()) {
-    element = factor * element;
+  if constexpr (sla::has_constants(Pattern)) {
+    return sla::map_listed<sparse::pattern_scaled<Pattern>>(
+        rhs,
+        [&factor](const Type &element) -> Type { return factor * element; });
+  } else {
+    sparse_matrix<Type, Pattern> result{rhs};
+
+    for (Type &element : result.data()) {
+      element = factor * element;
+    }
+
+    return result;
   }
-
-  return result;
 }
 } // namespace fcarouge
 
