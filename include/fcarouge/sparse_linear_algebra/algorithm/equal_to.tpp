@@ -33,18 +33,54 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_EQUAL_TO_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
+#include <utility>
+
+namespace fcarouge::sparse_linear_algebra::internal {
+//! @brief The value of a listed position, or a zero for a structural zero,
+//! `absent`.
+template <std::size_t Index, typename Type, auto Pattern>
+[[nodiscard]] constexpr auto
+compared_element(const sparse_matrix<Type, Pattern> &value) -> Type {
+  if constexpr (Index == sparse::absent) {
+    static_cast<void>(value);
+
+    return Type{};
+  } else {
+    return listed_element<Index>(value);
+  }
+}
+
+//! @brief Whether two matrices, either of constants, are equal at each position
+//! listed by either.
+template <typename Type, auto Lhs, auto Rhs, std::size_t... Elements>
+[[nodiscard]] constexpr auto
+equal_fold(const sparse_matrix<Type, Lhs> &lhs,
+           const sparse_matrix<Type, Rhs> &rhs,
+           std::index_sequence<Elements...> elements) -> bool {
+  static_cast<void>(elements);
+
+  constexpr const auto &lhs_indexes{
+      projection<Lhs, sparse::pattern_union<Lhs, Rhs>>};
+  constexpr const auto &rhs_indexes{
+      projection<Rhs, sparse::pattern_union<Lhs, Rhs>>};
+
+  return (... and (compared_element<lhs_indexes[Elements]>(lhs) ==
+                   compared_element<rhs_indexes[Elements]>(rhs)));
+}
+} // namespace fcarouge::sparse_linear_algebra::internal
 
 namespace fcarouge {
 //! @brief Element-wise equality of two matrices of the same shape, of any
 //! patterns.
 //!
 //! @details Compares values, not patterns: a structural zero equals a stored
-//! zero.
+//! zero, and a constant the same stored value.
 //!
 //! @complexity Linear in the count of stored elements of the union of the
 //! patterns, `O(nnz(lhs) + nnz(rhs))`. Constant space, `O(1)`. At compile time,
@@ -55,39 +91,50 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool {
-  const auto lhs_elements{lhs.data()};
-  const auto rhs_elements{rhs.data()};
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    constexpr std::size_t count{
+        sla::position_count<sparse::pattern_union<Lhs, Rhs>>};
 
-  // The same patterns store the same positions at the same indexes.
-  if constexpr (Lhs == Rhs) {
-    for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      if (not(lhs_elements[i] == rhs_elements[i])) {
-        return false;
-      }
+    if constexpr (count <= sla::fold_size) {
+      return sla::equal_fold(lhs, rhs, std::make_index_sequence<count>{});
+    } else {
+      return sla::listed(lhs) == sla::listed(rhs);
     }
   } else {
-    constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
+    const auto lhs_elements{lhs.data()};
+    const auto rhs_elements{rhs.data()};
 
-    for (const sla::term &element : table.both) {
-      if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
-        return false;
+    // The same patterns store the same positions at the same indexes.
+    if constexpr (Lhs == Rhs) {
+      for (std::size_t i{0}; i < Lhs.stored; ++i) {
+        if (not(lhs_elements[i] == rhs_elements[i])) {
+          return false;
+        }
+      }
+    } else {
+      constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
+
+      for (const sla::term &element : table.both) {
+        if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.lhs_only) {
+        if (not(lhs_elements[element.lhs] == Type{})) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.rhs_only) {
+        if (not(Type{} == rhs_elements[element.rhs])) {
+          return false;
+        }
       }
     }
 
-    for (const sla::term &element : table.lhs_only) {
-      if (not(lhs_elements[element.lhs] == Type{})) {
-        return false;
-      }
-    }
-
-    for (const sla::term &element : table.rhs_only) {
-      if (not(Type{} == rhs_elements[element.rhs])) {
-        return false;
-      }
-    }
+    return true;
   }
-
-  return true;
 }
 } // namespace fcarouge
 

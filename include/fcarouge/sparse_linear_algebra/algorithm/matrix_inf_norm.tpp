@@ -32,10 +32,12 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
+#include <utility>
 
 namespace fcarouge {
 //! @brief The infinity norm of a matrix: its largest absolute row sum.
@@ -51,24 +53,38 @@ namespace fcarouge {
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  constexpr const auto &bounds{sla::row_bounds<Pattern>};
-  Type result{};
-  const auto elements{value.data()};
+  if constexpr (sla::has_constants(Pattern) and
+                sla::position_count<Pattern> <= sla::fold_size) {
+    Type result{};
 
-  // The stored elements of a row are contiguous: each row sum accumulates in
-  // turn, rather than into an array of sums indexed by the row of each
-  // position.
-  for (std::size_t row{0}; row < Pattern.rows; ++row) {
-    Type sum{};
-
-    for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sla::absolute(elements[i]);
+    for (const Type &sum : sla::absolute_sums<true>(
+             value, std::make_index_sequence<sla::position_count<Pattern>>{})) {
+      result = result < sum ? sum : result;
     }
 
-    result = result < sum ? sum : result;
-  }
+    return result;
+  } else if constexpr (sla::has_constants(Pattern)) {
+    return matrix_inf_norm(sla::listed(value));
+  } else {
+    constexpr const auto &bounds{sla::row_bounds<Pattern>};
+    Type result{};
+    const auto elements{value.data()};
 
-  return result;
+    // The stored elements of a row are contiguous: each row sum accumulates in
+    // turn, rather than into an array of sums indexed by the row of each
+    // position.
+    for (std::size_t row{0}; row < Pattern.rows; ++row) {
+      Type sum{};
+
+      for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
+        sum += sla::absolute(elements[i]);
+      }
+
+      result = result < sum ? sum : result;
+    }
+
+    return result;
+  }
 }
 } // namespace fcarouge
 

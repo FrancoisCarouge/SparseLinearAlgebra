@@ -4,6 +4,12 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 
 ## [Unreleased]
 
+### Added
+
+- Constants: the `_c` literal, `1_c` or `0.5_c`, lists a value known at compile time in a pattern. It takes no memory, and a result of constants only is a constant, computed in the element type.
+- A pattern counts its stored elements, constants, and structural zeros apart: `stored`, `constants`, and `zeros`, which add up to `rows * columns`. Its `constant_values` tell which listed position is a constant, and its value.
+- The `identity` named pattern, and the `pattern_sum`, `pattern_difference`, `pattern_negation`, and `pattern_scaled` pattern algebra. `pattern_product` takes the element type of patterns with constants.
+
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.

@@ -32,10 +32,12 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <concepts>
+#include <utility>
 
 namespace fcarouge {
 //! @brief The Frobenius norm of a matrix.
@@ -54,13 +56,21 @@ namespace fcarouge {
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  Type result{};
+  if constexpr (sla::has_constants(Pattern) and
+                sla::position_count<Pattern> <= sla::fold_size) {
+    return sla::square_root(sla::sum_of_squares(
+        value, std::make_index_sequence<sla::position_count<Pattern>>{}));
+  } else if constexpr (sla::has_constants(Pattern)) {
+    return matrix_frob_norm(sla::listed(value));
+  } else {
+    Type result{};
 
-  for (const Type &element : value.data()) {
-    result += element * element;
+    for (const Type &element : value.data()) {
+      result += element * element;
+    }
+
+    return sla::square_root(result);
   }
-
-  return sla::square_root(result);
 }
 } // namespace fcarouge
 

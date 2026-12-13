@@ -49,7 +49,11 @@ FetchContent_MakeAvailable(nanobench)
 
 target_link_libraries(nanobench PRIVATE sparse_linear_algebra_options)
 
+bench("constant" "4")
+
 if(BUILD_BENCHMARKING)
+  bench("constant" "6")
+  bench("constant" "8")
   bench("product" "2")
   bench("product" "4")
   bench("product" "8")

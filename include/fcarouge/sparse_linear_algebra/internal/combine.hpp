@@ -36,11 +36,13 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @brief The element-wise combination of two matrices of the same shape.
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
+#include <utility>
 
 namespace fcarouge::sparse_linear_algebra::internal {
 //! @brief The positions of the union of two patterns, grouped by the patterns
@@ -92,6 +94,118 @@ template <typename Type, auto Lhs, auto Rhs>
   }
 
   return result;
+}
+
+//! @brief The negation of an element: of the one stored by the right term only
+//! of a difference, or of a negated matrix.
+template <typename Type>
+inline constexpr auto negation{
+    [](const Type &right) -> Type { return -right; }};
+
+//! @brief The element of a position of the result, from the listed positions of
+//! the terms: their stored elements, or their constants, as literal values.
+template <std::size_t Lhs, std::size_t Rhs, typename Type>
+[[nodiscard]] constexpr auto combine_element(const auto &lhs, const auto &rhs,
+                                             const auto &both,
+                                             const auto &rhs_only) -> Type {
+  if constexpr (Rhs == sparse::absent) {
+    static_cast<void>(rhs);
+    static_cast<void>(both);
+    static_cast<void>(rhs_only);
+
+    return listed_element<Lhs>(lhs);
+  } else if constexpr (Lhs == sparse::absent) {
+    static_cast<void>(lhs);
+    static_cast<void>(both);
+
+    return rhs_only(listed_element<Rhs>(rhs));
+  } else {
+    static_cast<void>(rhs_only);
+
+    return both(listed_element<Lhs>(lhs), listed_element<Rhs>(rhs));
+  }
+}
+
+//! @brief Combine two matrices of constants into the stored elements of the
+//! result, in a single fold expression.
+template <auto Result, typename Type, auto Lhs, auto Rhs,
+          std::size_t... Elements>
+[[nodiscard]] constexpr auto
+combine_fold(const sparse_matrix<Type, Lhs> &lhs,
+             const sparse_matrix<Type, Rhs> &rhs, const auto &both,
+             const auto &rhs_only, std::index_sequence<Elements...> elements)
+    -> sparse_matrix<Type, Result> {
+  static_cast<void>(lhs);
+  static_cast<void>(rhs);
+  static_cast<void>(both);
+  static_cast<void>(rhs_only);
+  static_cast<void>(elements);
+
+  sparse_matrix<Type, Result> result;
+
+  ((result.data()[Elements] =
+        combine_element<projection<Lhs, stored_pattern<Result>>[Elements],
+                        projection<Rhs, stored_pattern<Result>>[Elements],
+                        Type>(lhs, rhs, both, rhs_only)),
+   ...);
+
+  return result;
+}
+
+//! @brief Combine two matrices of the same shape, either of constants, into the
+//! pattern of the result: as `combine` does the same matrices stored.
+template <auto Result, typename Type, auto Lhs, auto Rhs>
+[[nodiscard]] constexpr auto combine_listed(const sparse_matrix<Type, Lhs> &lhs,
+                                            const sparse_matrix<Type, Rhs> &rhs,
+                                            const auto &both,
+                                            const auto &rhs_only)
+    -> sparse_matrix<Type, Result> {
+  if constexpr (Result.stored <= fold_size) {
+    return combine_fold<Result>(lhs, rhs, both, rhs_only,
+                                std::make_index_sequence<Result.stored>{});
+  } else {
+    return narrow<Result>(combine(listed(lhs), listed(rhs), both, rhs_only));
+  }
+}
+
+//! @brief Apply an operation to the listed positions of a matrix of constants,
+//! in a single fold expression.
+template <auto Result, typename Type, auto Pattern, std::size_t... Elements>
+[[nodiscard]] constexpr auto map_fold(const sparse_matrix<Type, Pattern> &value,
+                                      const auto &operation,
+                                      std::index_sequence<Elements...> elements)
+    -> sparse_matrix<Type, Result> {
+  static_cast<void>(value);
+  static_cast<void>(operation);
+  static_cast<void>(elements);
+
+  sparse_matrix<Type, Result> result;
+
+  ((result.data()[Elements] =
+        operation(listed_element<stored_indexes<Result>[Elements]>(value))),
+   ...);
+
+  return result;
+}
+
+//! @brief Apply an operation to each stored element of the result, from the
+//! same listed position of a matrix of constants.
+template <auto Result, typename Type, auto Pattern>
+[[nodiscard]] constexpr auto
+map_listed(const sparse_matrix<Type, Pattern> &value, const auto &operation)
+    -> sparse_matrix<Type, Result> {
+  if constexpr (Result.stored <= fold_size) {
+    return map_fold<Result>(value, operation,
+                            std::make_index_sequence<Result.stored>{});
+  } else {
+    sparse_matrix<Type, Result> result{narrow<Result>(listed(value))};
+
+    for (Type &element : result.data()) {
+      element = operation(element);
+    }
+
+    return result;
+  }
 }
 } // namespace fcarouge::sparse_linear_algebra::internal
 

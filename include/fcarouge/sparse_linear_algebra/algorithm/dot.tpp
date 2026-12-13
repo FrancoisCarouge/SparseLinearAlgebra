@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DOT_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -110,6 +111,21 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 
   return result;
 }
+
+//! @brief A dot product of vectors, either of constants, of at least one
+//! elementary product, in a single fold expression.
+template <auto Lhs, auto Rhs, typename Type, std::size_t... Terms>
+[[nodiscard]] constexpr auto listed_dot(const sparse_matrix<Type, Lhs> &lhs,
+                                        const sparse_matrix<Type, Rhs> &rhs,
+                                        std::index_sequence<Terms...> terms)
+    -> Type {
+  static_cast<void>(terms);
+
+  constexpr const auto &table{dot_terms<Lhs, Rhs>};
+
+  return (... + (listed_element<table[Terms].lhs>(lhs) *
+                 listed_element<table[Terms].rhs>(rhs)));
+}
 } // namespace sparse_linear_algebra::internal
 
 //! @brief The dot product of two vectors of the same size, of any orientation.
@@ -136,8 +152,18 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type {
-  return sla::dot_product(
-      lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  if constexpr (sla::has_constants(Lhs) or sla::has_constants(Rhs)) {
+    constexpr std::size_t count{sla::dot_term_count<Lhs, Rhs>};
+
+    if constexpr (count > 0 and count <= sla::fold_size) {
+      return sla::listed_dot(lhs, rhs, std::make_index_sequence<count>{});
+    } else {
+      return dot(sla::listed(lhs), sla::listed(rhs));
+    }
+  } else {
+    return sla::dot_product(
+        lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  }
 }
 } // namespace fcarouge
 
