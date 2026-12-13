@@ -48,6 +48,7 @@ target_sources(
       "fcarouge/sparse_linear_algebra/algorithm/product.tpp"
       "fcarouge/sparse_linear_algebra/algorithm/subtract.tpp"
       "fcarouge/sparse_linear_algebra/algorithm/transposed.tpp"
+      "fcarouge/sparse_linear_algebra/common_type.tpp"
       "fcarouge/sparse_linear_algebra/format.tpp"
       "fcarouge/sparse_linear_algebra/internal/combine.hpp"
       "fcarouge/sparse_linear_algebra/internal/utility.hpp"

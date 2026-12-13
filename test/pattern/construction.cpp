@@ -150,7 +150,7 @@ static_assert(std::same_as<sparse_matrix<double, row_indexes>,
 
 //! @test Verifies a single index only constructs a vector pattern: neither a
 //! matrix of two dimensions nor a singleton, whose positions take two.
-using indexes = const sparse_linear_algebra::internal::listed_index (&)[1];
+using indexes = const sla::listed_index (&)[1];
 
 static_assert(
     std::is_constructible_v<pattern<1, 4, 1>, sparse::shape_t<1, 4>, indexes>);

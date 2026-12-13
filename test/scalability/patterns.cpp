@@ -125,7 +125,7 @@ static_assert(sparse::pattern_cholesky<full> == sparse::lower_triangular<size>);
 //! dense quotient, at the scale of its verified limit.
 inline constexpr std::size_t irreducible{48};
 
-static_assert(sparse_linear_algebra::internal::division_plan<
+static_assert(sla::division_plan<
                   sparse::diagonal<irreducible>,
                   sparse::tridiagonal<irreducible>>.filled.stores ==
               irreducible * irreducible);

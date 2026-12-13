@@ -250,13 +250,12 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
   if constexpr (sparse::product_term_count<Lhs, Rhs> <=
-                sparse_linear_algebra::internal::unrolled_term_limit) {
-    return sparse_linear_algebra::internal::product(
+                sla::unrolled_term_limit) {
+    return sla::product(
         lhs, rhs,
-        std::make_index_sequence<
-            sparse_linear_algebra::internal::product_fold_count<Lhs, Rhs>>{});
+        std::make_index_sequence<sla::product_fold_count<Lhs, Rhs>>{});
   } else {
-    return sparse_linear_algebra::internal::row_product(lhs, rhs);
+    return sla::row_product(lhs, rhs);
   }
 }
 
@@ -272,7 +271,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern> {
@@ -298,7 +297,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sparse_linear_algebra::internal::is_lossless<Scalar, Type>
+  requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
     -> sparse_matrix<Type, Pattern> {

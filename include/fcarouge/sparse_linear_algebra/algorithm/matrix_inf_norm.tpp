@@ -51,8 +51,7 @@ namespace fcarouge {
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  constexpr const auto &bounds{
-      sparse_linear_algebra::internal::row_bounds<Pattern>};
+  constexpr const auto &bounds{sla::row_bounds<Pattern>};
   Type result{};
   const auto elements{value.data()};
 
@@ -63,7 +62,7 @@ matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
     Type sum{};
 
     for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sparse_linear_algebra::internal::absolute(elements[i]);
+      sum += sla::absolute(elements[i]);
     }
 
     result = result < sum ? sum : result;

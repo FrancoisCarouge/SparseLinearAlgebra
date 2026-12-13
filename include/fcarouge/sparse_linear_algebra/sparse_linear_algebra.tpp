@@ -52,7 +52,7 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::convertible_to<Type>... Values>
   requires(sizeof...(Values) == Pattern.stored and Pattern.stored > 0 and
-           (sparse_linear_algebra::internal::is_lossless<Values, Type> and ...))
+           (sla::is_lossless<Values, Type> and ...))
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(const Values &...stored) {
   values = std::array<Type, Pattern.stored>{static_cast<Type>(stored)...};
 }
@@ -62,14 +62,13 @@ template <typename Type, auto Pattern>
 template <typename OtherType, auto Other>
   requires(sparsity_pattern<decltype(Other)> and
            sparse::is_subset_of<Other, Pattern> and
-           sparse_linear_algebra::internal::is_lossless<OtherType, Type>)
+           sla::is_lossless<OtherType, Type>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
     const sparse_matrix<OtherType, Other> &other) {
-  constexpr const auto &table{
-      sparse_linear_algebra::internal::stored_terms<Other, Pattern, Pattern>};
+  constexpr const auto &table{sla::stored_terms<Other, Pattern, Pattern>};
   const auto other_elements{other.data()};
 
-  for (const sparse_linear_algebra::internal::term &element : table.both) {
+  for (const sla::term &element : table.both) {
     values[element.result] = static_cast<Type>(other_elements[element.lhs]);
   }
 }
@@ -77,22 +76,20 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <typename... Values>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
-           not sparse_linear_algebra::internal::is_dense<Pattern> and
+  requires(sla::pattern_rank<Pattern> == 1 and not sla::is_dense<Pattern> and
            sizeof...(Values) == Pattern.rows * Pattern.columns and
-           sparse_linear_algebra::internal::are_given<Type, Pattern, Values...>)
+           sla::are_given<Type, Pattern, Values...>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
     const Values &...elements) {
   std::size_t index{0};
 
-  (sparse_linear_algebra::internal::store_given(values, index, elements), ...);
+  (sla::store_given(values, index, elements), ...);
 }
 
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <typename Value>
-  requires(sparse_linear_algebra::internal::is_stored_singleton<Pattern> and
-           sparse_linear_algebra::internal::is_lossless<Value, Type>)
+  requires(sla::is_stored_singleton<Pattern> and sla::is_lossless<Value, Type>)
 constexpr auto sparse_matrix<Type, Pattern>::operator=(const Value &value)
     -> sparse_matrix & {
   values[0] = static_cast<Type>(value);
@@ -120,7 +117,7 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[]() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::operator[]() -> Type &
-  requires sparse_linear_algebra::internal::is_stored_singleton<Pattern>
+  requires sla::is_stored_singleton<Pattern>
 {
   return values[0];
 }
@@ -144,7 +141,7 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t index)
     -> Type &
-  requires sparse_linear_algebra::internal::is_dense_vector<Pattern>
+  requires sla::is_dense_vector<Pattern>
 {
   return values[index];
 }
@@ -152,7 +149,7 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t index)
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t Index>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+  requires(sla::pattern_rank<Pattern> == 1 and
            Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
 constexpr auto sparse_matrix<Type, Pattern>::operator[](
     std::integral_constant<std::size_t, Index> index) -> Type & {
@@ -164,7 +161,7 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[](
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t Index>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+  requires(sla::pattern_rank<Pattern> == 1 and
            Index < Pattern.rows * Pattern.columns)
 constexpr auto sparse_matrix<Type, Pattern>::operator[](
     std::integral_constant<std::size_t, Index> index) const
@@ -183,11 +180,10 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::operator[](
     std::size_t row, std::size_t column) const -> std::add_const_t<Type> {
-  if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
+  if constexpr (sla::is_dense<Pattern>) {
     return values[(row * Pattern.columns) + column];
   } else {
-    const std::size_t index{
-        sparse_linear_algebra::internal::index_of<Pattern>(row, column)};
+    const std::size_t index{sla::index_of<Pattern>(row, column)};
 
     return index == sparse::absent ? Type{} : values[index];
   }
@@ -198,7 +194,7 @@ template <typename Type, auto Pattern>
 constexpr auto sparse_matrix<Type, Pattern>::operator[](std::size_t row,
                                                         std::size_t column)
     -> Type &
-  requires sparse_linear_algebra::internal::is_dense<Pattern>
+  requires sla::is_dense<Pattern>
 {
   return values[(row * Pattern.columns) + column];
 }
@@ -258,7 +254,7 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t Index>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+  requires(sla::pattern_rank<Pattern> == 1 and
            Pattern.stores(Index / Pattern.columns, Index % Pattern.columns))
 constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
   return at<Index / Pattern.columns, Index % Pattern.columns>();
@@ -267,7 +263,7 @@ constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t Index>
-  requires(sparse_linear_algebra::internal::pattern_rank<Pattern> == 1 and
+  requires(sla::pattern_rank<Pattern> == 1 and
            Index < Pattern.rows * Pattern.columns)
 constexpr auto sparse_matrix<Type, Pattern>::at() const
     -> std::add_const_t<Type> {
@@ -277,8 +273,7 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t... Indexes>
-  requires(sizeof...(Indexes) == 0 and
-           sparse_linear_algebra::internal::is_stored_singleton<Pattern>)
+  requires(sizeof...(Indexes) == 0 and sla::is_stored_singleton<Pattern>)
 constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
   return values[0];
 }
@@ -286,8 +281,7 @@ constexpr auto sparse_matrix<Type, Pattern>::at() -> Type & {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <std::size_t... Indexes>
-  requires(sizeof...(Indexes) == 0 and
-           sparse_linear_algebra::internal::pattern_rank<Pattern> == 0)
+  requires(sizeof...(Indexes) == 0 and sla::pattern_rank<Pattern> == 0)
 constexpr auto sparse_matrix<Type, Pattern>::at() const
     -> std::add_const_t<Type> {
   return at<0, 0>();
@@ -296,16 +290,14 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::data()
-    -> std::span<Type,
-                 sparse_linear_algebra::internal::position_count<Pattern>> {
+    -> std::span<Type, sla::position_count<Pattern>> {
   return values;
 }
 
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::data() const
-    -> std::span<const Type,
-                 sparse_linear_algebra::internal::position_count<Pattern>> {
+    -> std::span<const Type, sla::position_count<Pattern>> {
   return values;
 }
 } // namespace fcarouge

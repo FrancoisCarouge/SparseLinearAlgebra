@@ -95,11 +95,9 @@ transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
   // A small transposition expands its copies at compile time, in a single fold
   // expression, within Clang's expression nesting limit; a larger one loops.
-  if constexpr (sparse_linear_algebra::internal::position_count<Pattern> <=
-                sparse_linear_algebra::internal::fold_size) {
-    return sparse_linear_algebra::internal::transpose_fold<Pattern>(
-        value, std::make_index_sequence<
-                   sparse_linear_algebra::internal::position_count<Pattern>>{});
+  if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
+    return sla::transpose_fold<Pattern>(
+        value, std::make_index_sequence<sla::position_count<Pattern>>{});
   } else {
     sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
     const auto value_elements{value.data()};
@@ -108,7 +106,7 @@ transposed(const sparse_matrix<Type, Pattern> &value)
     // Without a structural zero, the storage is row-major: the transposition
     // is the arithmetic of the indexes, in the order of the stored elements of
     // the result, rather than a walk through a table of indexes.
-    if constexpr (sparse_linear_algebra::internal::is_dense<Pattern>) {
+    if constexpr (sla::is_dense<Pattern>) {
       for (std::size_t column{0}; column < Pattern.columns; ++column) {
         for (std::size_t row{0}; row < Pattern.rows; ++row) {
           result_elements[(column * Pattern.rows) + row] =
@@ -116,8 +114,7 @@ transposed(const sparse_matrix<Type, Pattern> &value)
         }
       }
     } else {
-      constexpr const auto &indexes{
-          sparse_linear_algebra::internal::transpose_indexes<Pattern>};
+      constexpr const auto &indexes{sla::transpose_indexes<Pattern>};
 
       for (std::size_t i{0}; i < Pattern.stored; ++i) {
         result_elements[i] = value_elements[indexes[i]];

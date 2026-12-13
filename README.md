@@ -78,7 +78,7 @@ The library is header-only and has no dependency. A single-header amalgamation, 
 
 ### Public API
 
-![The public API of Sparse Linear Algebra: the sparse_matrix class template, its member variables, construction, and element access, the sparse::pattern it is built on with its vocabulary and predefined patterns, the concept, the operations and the pattern algebra computing their result patterns, the structural zero literal, and the standard formatter.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/api.svg)
+![The public API of Sparse Linear Algebra: the sparse_matrix class template, its member variables, construction, and element access, the sparse::pattern it is built on with its vocabulary and predefined patterns, the concept, the operations and the pattern algebra computing their result patterns, the structural zero literal, and the adapters to the standard library: the formatter, the common type, and the tuple protocol.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/api.svg)
 
 Every public class, function, type, and constant of the library at a glance, detailed in the reference below.
 
@@ -303,6 +303,14 @@ The following are not supported yet:
 | Concept | Definition |
 | --- | --- |
 | `sparsity_pattern` | Concept of a compile-time sparsity pattern. |
+
+### Adapters
+
+| Adapter | Definition |
+| --- | --- |
+| `std::common_type` | The common element type over the union of the patterns, if lossless. |
+| `std::formatter` | See [Format](#format). |
+| `std::tuple_size`, `std::tuple_element`, `get` | The tuple protocol of the vectors and singletons. See [Element Access](#element-access). |
 
 ### Format
 

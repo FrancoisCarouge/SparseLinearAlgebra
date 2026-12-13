@@ -66,24 +66,21 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
       }
     }
   } else {
-    constexpr const auto &table{
-        sparse_linear_algebra::internal::union_terms<Lhs, Rhs>};
+    constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
 
-    for (const sparse_linear_algebra::internal::term &element : table.both) {
+    for (const sla::term &element : table.both) {
       if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
         return false;
       }
     }
 
-    for (const sparse_linear_algebra::internal::term &element :
-         table.lhs_only) {
+    for (const sla::term &element : table.lhs_only) {
       if (not(lhs_elements[element.lhs] == Type{})) {
         return false;
       }
     }
 
-    for (const sparse_linear_algebra::internal::term &element :
-         table.rhs_only) {
+    for (const sla::term &element : table.rhs_only) {
       if (not(Type{} == rhs_elements[element.rhs])) {
         return false;
       }

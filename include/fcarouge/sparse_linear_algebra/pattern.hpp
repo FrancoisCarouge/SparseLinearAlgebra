@@ -120,6 +120,8 @@ template <std::size_t Rows, std::size_t Columns, position_predicate Predicate>
 }
 } // namespace sparse_linear_algebra::internal
 
+namespace sla = sparse_linear_algebra::internal;
+
 namespace sparse {
 //! @name Patterns
 //! @{
@@ -242,7 +244,7 @@ struct pattern {
       std::size_t j{i};
 
       if (value.row >= Rows || value.column >= Columns) {
-        sparse_linear_algebra::internal::position_out_of_range_or_duplicate();
+        sla::position_out_of_range_or_duplicate();
       }
 
       for (; j > 0 && value < positions[j - 1]; --j) {
@@ -250,7 +252,7 @@ struct pattern {
       }
 
       if (j > 0 && value == positions[j - 1]) {
-        sparse_linear_algebra::internal::position_out_of_range_or_duplicate();
+        sla::position_out_of_range_or_duplicate();
       }
 
       positions[j] = value;
@@ -276,9 +278,8 @@ struct pattern {
   //! pattern, `O(1)`.
   template <std::size_t Size>
     requires(Size == Count and ((Rows == 1) != (Columns == 1)))
-  consteval pattern(
-      shape_t<Rows, Columns> dimensions,
-      const sparse_linear_algebra::internal::listed_index (&indexes)[Size])
+  consteval pattern(shape_t<Rows, Columns> dimensions,
+                    const sla::listed_index (&indexes)[Size])
       : pattern{dimensions, indexes, std::make_index_sequence<Size>{}} {}
 
   //! @brief The pattern of positions already in strictly ascending row-major
@@ -292,10 +293,9 @@ struct pattern {
   //!
   //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
   //! space beyond the pattern, `O(1)`.
-  consteval pattern(
-      [[maybe_unused]] shape_t<Rows, Columns> dimensions,
-      [[maybe_unused]] sparse_linear_algebra::internal::sorted_positions_t tag,
-      const std::array<position, Count> &sorted)
+  consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
+                    [[maybe_unused]] sla::sorted_positions_t tag,
+                    const std::array<position, Count> &sorted)
     requires(Count > 0)
   {
     // Each position is a new value, of its fields: GCC keeps the
@@ -313,10 +313,8 @@ struct pattern {
   //!
   //! @complexity Linear in the count of positions of the matrix, `O(rc)`.
   //! Constant space beyond the pattern, `O(1)`.
-  template <sparse_linear_algebra::internal::position_predicate Predicate>
-    requires(
-        sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>() ==
-        Count)
+  template <sla::position_predicate Predicate>
+    requires(sla::count_of<Rows, Columns, Predicate>() == Count)
   consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
                     const Predicate &predicate) {
     std::size_t index{0};
@@ -388,10 +386,9 @@ private:
   //! @tparam Size The count of the given indexes.
   //! @tparam Order The order of each index.
   template <std::size_t Size, std::size_t... Order>
-  consteval pattern(
-      shape_t<Rows, Columns> dimensions,
-      const sparse_linear_algebra::internal::listed_index (&indexes)[Size],
-      [[maybe_unused]] std::index_sequence<Order...> sequence)
+  consteval pattern(shape_t<Rows, Columns> dimensions,
+                    const sla::listed_index (&indexes)[Size],
+                    [[maybe_unused]] std::index_sequence<Order...> sequence)
       : pattern{dimensions, {as_position(indexes[Order])...}} {}
 
   //! @brief The position of a listed index of a vector: its column in a row,
@@ -399,8 +396,7 @@ private:
   //!
   //! @param listed The listed index.
   [[nodiscard]] static consteval auto
-  as_position(const sparse_linear_algebra::internal::listed_index &listed)
-      -> position {
+  as_position(const sla::listed_index &listed) -> position {
     if constexpr (Columns == 1) {
       return {listed.value, 0};
     } else {
@@ -439,24 +435,21 @@ pattern(shape_t<Rows, Columns>, const position (&)[Count])
 
 //! @brief Deduce the pattern of the given indexes of a vector.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
-pattern(shape_t<Rows, Columns>,
-        const sparse_linear_algebra::internal::listed_index (&)[Count])
+pattern(shape_t<Rows, Columns>, const sla::listed_index (&)[Count])
     -> pattern<Rows, Columns, Count>;
 
 //! @brief Deduce the pattern of the positions satisfying a predicate.
 template <std::size_t Rows, std::size_t Columns,
-          sparse_linear_algebra::internal::position_predicate Predicate>
-pattern(shape_t<Rows, Columns>, Predicate) -> pattern<
-    Rows, Columns,
-    sparse_linear_algebra::internal::count_of<Rows, Columns, Predicate>()>;
+          sla::position_predicate Predicate>
+pattern(shape_t<Rows, Columns>, Predicate)
+    -> pattern<Rows, Columns, sla::count_of<Rows, Columns, Predicate>()>;
 
 //! @brief Every position is stored: a matrix without structural zeros.
 //!
 //! @complexity Linear in the count of positions of the matrix, `O(rc)`, at
 //! compile time.
 template <std::size_t Rows, std::size_t Columns>
-inline constexpr pattern dense{shape<Rows, Columns>,
-                               sparse_linear_algebra::internal::every};
+inline constexpr pattern dense{shape<Rows, Columns>, sla::every};
 
 //! @brief No position is stored: the zero matrix.
 //!
@@ -471,9 +464,8 @@ inline constexpr pattern zero{shape<Rows, Columns>};
 //! compile time.
 template <std::size_t Rows, std::size_t Columns, std::size_t Lower,
           std::size_t Upper>
-inline constexpr pattern banded{
-    shape<Rows, Columns>,
-    sparse_linear_algebra::internal::within_band<Lower, Upper>};
+inline constexpr pattern banded{shape<Rows, Columns>,
+                                sla::within_band<Lower, Upper>};
 
 //! @brief The main diagonal of a square matrix.
 //!

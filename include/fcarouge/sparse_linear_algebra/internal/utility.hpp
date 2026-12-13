@@ -122,6 +122,13 @@ template <typename From, typename To>
 inline constexpr bool is_lossless<From, To, true>{
     is_exact_arithmetic<From, To>()};
 
+//! @brief Concept of two types converting to their standard common type without
+//! a loss.
+template <typename Lhs, typename Rhs>
+concept lossless_common_with =
+    is_lossless<Lhs, std::common_type_t<Lhs, Rhs>> and
+    is_lossless<Rhs, std::common_type_t<Lhs, Rhs>>;
+
 //! @brief The count of listed positions of a pattern, its class template
 //! argument.
 template <typename Pattern> struct listed_count {};

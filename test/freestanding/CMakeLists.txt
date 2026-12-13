@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("addition" BACKENDS "freestanding")
+build("common_type" BACKENDS "freestanding")
 build("constructor" BACKENDS "freestanding")
 build("division" BACKENDS "freestanding")
 build("dot" BACKENDS "freestanding")

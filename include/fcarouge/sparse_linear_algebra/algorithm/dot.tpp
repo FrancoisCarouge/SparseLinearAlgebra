@@ -136,10 +136,8 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type {
-  return sparse_linear_algebra::internal::dot_product(
-      lhs, rhs,
-      std::make_index_sequence<
-          sparse_linear_algebra::internal::dot_fold_count<Lhs, Rhs>>{});
+  return sla::dot_product(
+      lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
 }
 } // namespace fcarouge
 
