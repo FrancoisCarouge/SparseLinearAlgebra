@@ -32,13 +32,49 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_ONE_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_ONE_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <array>
 #include <cstddef>
+#include <utility>
 
 namespace fcarouge {
+namespace sparse_linear_algebra::internal {
+//! @brief Add the absolute values of each column of a matrix to its sum.
+template <typename Type, auto Pattern>
+constexpr void
+absolute_column_sums(std::array<Type, column_count<Pattern>> &sums,
+                     const sparse_matrix<Type, Pattern> &value) {
+  if constexpr (is_expanded<position_count<Pattern>, Pattern>) {
+    sums = absolute_sums<false>(
+        value, std::make_index_sequence<position_count<Pattern>>{});
+  } else {
+    constexpr auto pattern{listed_pattern<Pattern>};
+    const auto &stored{listed(value)};
+    const auto elements{stored.data()};
+
+    // Without a structural zero, the storage is row-major: the column of each
+    // stored element is the arithmetic of its index, which the compilers
+    // vectorize, rather than a read of its position.
+    if constexpr (is_dense<pattern>) {
+      for (std::size_t row{0}; row < pattern.rows; ++row) {
+        for (std::size_t column{0}; column < pattern.columns; ++column) {
+          sums[column] += absolute(elements[(row * pattern.columns) + column]);
+        }
+      }
+    } else {
+      constexpr const auto &columns{columns_table<pattern>};
+
+      for (std::size_t i{0}; i < pattern.stored; ++i) {
+        sums[columns[i]] += absolute(elements[i]);
+      }
+    }
+  }
+}
+} // namespace sparse_linear_algebra::internal
+
 //! @brief The one norm of a matrix: its largest absolute column sum.
 //!
 //! @details Of every shape, a vector included: the one norm of a row vector is
@@ -54,25 +90,8 @@ template <typename Type, sparsity_pattern auto Pattern>
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   std::array<Type, Pattern.columns> sums{};
   Type result{};
-  const auto elements{value.data()};
 
-  // Without a structural zero, the storage is row-major: the column of each
-  // stored element is the arithmetic of its index, which the compilers
-  // vectorize, rather than a read of its position.
-  if constexpr (sla::is_dense<Pattern>) {
-    for (std::size_t row{0}; row < Pattern.rows; ++row) {
-      for (std::size_t column{0}; column < Pattern.columns; ++column) {
-        sums[column] +=
-            sla::absolute(elements[(row * Pattern.columns) + column]);
-      }
-    }
-  } else {
-    constexpr const auto &columns{sla::columns_table<Pattern>};
-
-    for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      sums[columns[i]] += sla::absolute(elements[i]);
-    }
-  }
+  sla::absolute_column_sums(sums, value);
 
   for (const Type &sum : sums) {
     result = result < sum ? sum : result;

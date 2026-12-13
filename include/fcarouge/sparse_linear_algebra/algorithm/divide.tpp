@@ -32,6 +32,8 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -310,6 +312,64 @@ struct run_time_block {
   division_block end{};
 };
 
+//! @brief The tables of a division, of the listed positions of its operands,
+//! stored elements and constants.
+template <auto Lhs, auto Rhs>
+inline constexpr const auto &listed_plan{
+    division_plan<listed_pattern<Lhs>, listed_pattern<Rhs>>};
+
+//! @brief Load the elimination buffer of a block of a division of operands with
+//! constants: the denominator, the numerator, then the updates, as the loops
+//! over the same tables do.
+//!
+//! @details Each load is a separate expression of compile-time indexes: a
+//! constant is a literal value, not a copy beside the stored elements.
+template <auto Lhs, auto Rhs, typename Range, typename Type,
+          std::size_t BufferSize, std::size_t... Denominators,
+          std::size_t... Numerators, std::size_t... Updates>
+constexpr void load_listed(
+    const sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
+    std::array<Type, BufferSize> &buffer, const sparse_matrix<Type, Lhs> &lhs,
+    const sparse_matrix<Type, Rhs> &rhs,
+    std::index_sequence<Denominators...> denominators,
+    std::index_sequence<Numerators...> numerators,
+    std::index_sequence<Updates...> updates) {
+  static_cast<void>(result);
+  static_cast<void>(lhs);
+  static_cast<void>(denominators);
+  static_cast<void>(numerators);
+  static_cast<void>(updates);
+
+  constexpr const auto &plan{listed_plan<Lhs, Rhs>};
+  constexpr division_block start{Range::start};
+
+  ((buffer[plan.denominator_loads[start.denominator_end + Denominators]
+               .buffer] =
+        listed_element<
+            plan.denominator_loads[start.denominator_end + Denominators]
+                .element>(rhs)),
+   ...);
+  ((buffer[plan.numerator_loads[start.numerator_end + Numerators].buffer] =
+        listed_element<plan.numerator_loads[start.numerator_end + Numerators]
+                           .element>(lhs)),
+   ...);
+  ((buffer[plan.updates[start.update_end + Updates].buffer] =
+        buffer[plan.updates[start.update_end + Updates].buffer] -
+        (listed_element<plan.updates[start.update_end + Updates].denominator>(
+             rhs) *
+         result.data()[plan.updates[start.update_end + Updates].quotient])),
+   ...);
+}
+
+//! @brief Whether a division of operands with constants reads them in place: of
+//! blocks of constant table ranges, each table in a single fold expression.
+template <auto Lhs, auto Rhs>
+inline constexpr bool is_division_expanded{
+    division_count<Lhs, Rhs>.blocks <= division_constant_blocks and
+    division_count<Lhs, Rhs>.denominator_loads <= fold_size and
+    division_count<Lhs, Rhs>.numerator_loads <= fold_size and
+    division_count<Lhs, Rhs>.updates <= fold_size};
+
 //! @brief Solve a block of a division into the quotient.
 template <auto Lhs, auto Rhs, typename Type, std::size_t BufferSize,
           typename Range>
@@ -318,36 +378,48 @@ divide_block(sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> &result,
              std::array<Type, BufferSize> &buffer,
              const sparse_matrix<Type, Lhs> &lhs,
              const sparse_matrix<Type, Rhs> &rhs, const Range &range) {
-  constexpr const auto &plan{division_plan<Lhs, Rhs>};
+  constexpr const auto &plan{listed_plan<Lhs, Rhs>};
   const std::size_t size{range.end.size};
   const std::size_t width{range.end.width};
-  const auto lhs_elements{lhs.data()};
-  const auto rhs_elements{rhs.data()};
   const auto result_elements{result.data()};
 
   for (std::size_t i{0}; i < size * width; ++i) {
     buffer[i] = Type{};
   }
 
-  for (std::size_t i{range.start.denominator_end};
-       i < range.end.denominator_end; ++i) {
-    const auto [index, element]{plan.denominator_loads[i]};
+  if constexpr (has_constants(Lhs) or has_constants(Rhs)) {
+    load_listed<Lhs, Rhs, Range>(
+        result, buffer, lhs, rhs,
+        std::make_index_sequence<Range::end.denominator_end -
+                                 Range::start.denominator_end>{},
+        std::make_index_sequence<Range::end.numerator_end -
+                                 Range::start.numerator_end>{},
+        std::make_index_sequence<Range::end.update_end -
+                                 Range::start.update_end>{});
+  } else {
+    const auto lhs_elements{lhs.data()};
+    const auto rhs_elements{rhs.data()};
 
-    buffer[index] = rhs_elements[element];
-  }
+    for (std::size_t i{range.start.denominator_end};
+         i < range.end.denominator_end; ++i) {
+      const auto [index, element]{plan.denominator_loads[i]};
 
-  for (std::size_t i{range.start.numerator_end}; i < range.end.numerator_end;
-       ++i) {
-    const auto [index, element]{plan.numerator_loads[i]};
+      buffer[index] = rhs_elements[element];
+    }
 
-    buffer[index] = lhs_elements[element];
-  }
+    for (std::size_t i{range.start.numerator_end}; i < range.end.numerator_end;
+         ++i) {
+      const auto [index, element]{plan.numerator_loads[i]};
 
-  for (std::size_t i{range.start.update_end}; i < range.end.update_end; ++i) {
-    const auto [index, denominator, quotient]{plan.updates[i]};
+      buffer[index] = lhs_elements[element];
+    }
 
-    buffer[index] =
-        buffer[index] - (rhs_elements[denominator] * result_elements[quotient]);
+    for (std::size_t i{range.start.update_end}; i < range.end.update_end; ++i) {
+      const auto [index, denominator, quotient]{plan.updates[i]};
+
+      buffer[index] = buffer[index] -
+                      (rhs_elements[denominator] * result_elements[quotient]);
+    }
   }
 
   for (std::size_t pivot{0}; pivot < size; ++pivot) {
@@ -409,14 +481,18 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
   static_cast<void>(blocks);
 
-  constexpr const auto &plan{division_plan<Lhs, Rhs>};
-  constexpr std::size_t buffer_size{division_count<Lhs, Rhs>.buffer_size};
+  constexpr auto lhs_listed{listed_pattern<Lhs>};
+  constexpr auto rhs_listed{listed_pattern<Rhs>};
+  constexpr const auto &plan{listed_plan<Lhs, Rhs>};
+  constexpr std::size_t buffer_size{
+      division_count<lhs_listed, rhs_listed>.buffer_size};
   sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> result;
   std::array<Type, buffer_size> buffer{};
 
-  if constexpr (division_block_count<Lhs, Rhs> <= division_constant_blocks) {
+  if constexpr (division_block_count<lhs_listed, rhs_listed> <=
+                division_constant_blocks) {
     (divide_block<Lhs, Rhs>(result, buffer, lhs, rhs,
-                            constant_block<Lhs, Rhs, Blocks>{}),
+                            constant_block<lhs_listed, rhs_listed, Blocks>{}),
      ...);
   } else {
     run_time_block range{};
@@ -429,6 +505,33 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
   }
 
   return result;
+}
+
+//! @brief Solve a division, the constants of its operands read in place when it
+//! expands, and stored beforehand otherwise.
+template <auto Lhs, auto Rhs, typename Type>
+[[nodiscard]] constexpr auto solve(const sparse_matrix<Type, Lhs> &lhs,
+                                   const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
+  constexpr auto lhs_listed{listed_pattern<Lhs>};
+  constexpr auto rhs_listed{listed_pattern<Rhs>};
+
+  if constexpr ((has_constants(Lhs) or has_constants(Rhs)) and
+                not is_division_expanded<lhs_listed, rhs_listed>) {
+    return solve(listed(lhs), listed(rhs));
+  } else {
+    return divide(lhs, rhs,
+                  std::make_index_sequence<
+                      division_constant_count<lhs_listed, rhs_listed>>{});
+  }
+}
+
+//! @brief The operation dividing an element by a divisor.
+//!
+//! @details A function of the element type only, as `sum` is.
+template <typename Type>
+[[nodiscard]] constexpr auto inverse_scaling(const Type &divisor) {
+  return [&divisor](const Type &element) -> Type { return element / divisor; };
 }
 } // namespace sparse_linear_algebra::internal
 
@@ -470,9 +573,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
-  return sla::divide(
-      lhs, rhs,
-      std::make_index_sequence<sla::division_constant_count<Lhs, Rhs>>{});
+  return sla::solve(lhs, rhs);
 }
 
 //! @brief Scaling by the inverse of a scalar divisor, of the same pattern.
@@ -490,13 +591,12 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
-    -> sparse_matrix<Type, Pattern> {
+    -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
   const Type divisor{static_cast<Type>(rhs)};
-  sparse_matrix<Type, Pattern> result{lhs};
 
-  for (Type &element : result.data()) {
-    element = element / divisor;
-  }
+  sparse_matrix<Type, sparse::pattern_scaled<Pattern>> result;
+
+  sla::map(result, lhs, sla::inverse_scaling(divisor));
 
   return result;
 }

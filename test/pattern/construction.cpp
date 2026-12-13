@@ -88,6 +88,7 @@ inline constexpr pattern empty{shape<2, 3>};
 
 static_assert(empty.stored == 0);
 static_assert(empty.zeros == 6);
+static_assert(empty.constants == 0);
 static_assert(not empty.stores(0, 0));
 static_assert(empty.index_of(0, 0) == sparse::absent);
 
@@ -160,5 +161,12 @@ static_assert(not std::is_constructible_v<pattern<2, 2, 1>,
                                           sparse::shape_tag<2, 2>, indexes>);
 static_assert(not std::is_constructible_v<pattern<1, 1, 1>,
                                           sparse::shape_tag<1, 1>, indexes>);
+
+//! @test Verifies the construction from an array of positions, named or not.
+inline constexpr position corners[]{{1, 1}, {0, 0}};
+
+static_assert(pattern{shape<2, 2>, corners} == sparse::diagonal<2>);
+static_assert(pattern{shape<2, 2>, {position{0, 0}, position{1, 1}}} ==
+              sparse::diagonal<2>);
 } // namespace
 } // namespace fcarouge::test

@@ -76,6 +76,21 @@ nanobench reads no hardware performance counter on Windows: the instruction coun
 
 Disclaimer: naive benchmark results for illustration purposes only.
 
+## Constants
+
+The speedup of the prediction of a Kalman filter when the ones of its transition `F` are constants, `1_c`, over the same ones stored: higher is better. A range spans the `-O2` and `-O3` builds. The builds are without the hardening options, each case a program of its own.
+
+| Prediction | States | GCC 15 Speedup | Clang 21 Speedup |
+| --- | --: | --: | --: |
+| State, `F x` | 4 | 1.7 | 1.2 to 1.9 |
+| State, `F x` | 6 | 1.6 | 1.2 to 1.4 |
+| State, `F x` | 8 | 1.7 to 1.9 | 1.3 to 1.4 |
+| Covariance, `F P Fᵀ` | 4 | 1.1 to 1.2 | 1.9 |
+| Covariance, `F P Fᵀ` | 6 | 1.2 to 1.3 | 1.9 to 4.8 |
+| Covariance, `F P Fᵀ` | 8 | 1.3 | 1.5 to 3.6 |
+
+## Sparse Libraries
+
 The sparse matrix-vector (SpMV), sparse matrix-dense matrix (SpMM), and sparse matrix-sparse matrix (SpGEMM) products of [Eigen](https://gitlab.com/libeigen/eigen) `SparseMatrix`, [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) CHOLMOD, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) sparse BLAS (sequential, optimized with hints), and the library, at every order from 1 to 300. The left-hand side is a square tridiagonal matrix, the right-hand side a dense vector, a dense square matrix, and a tridiagonal matrix respectively, of the same random double precision elements for every library. The library's SpMM stops at order 184, at Clang's default constant evaluation limits.
 
 The comparison holds the libraries to the same terms:
