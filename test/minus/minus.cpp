@@ -32,8 +32,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -54,8 +52,7 @@ namespace {
 
   const auto negated{-value};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(negated)>, first_row>);
+  static_assert(decltype(negated)::structure == first_row::structure);
   assert((negated.at<0, 0>() == -1.));
   assert((negated.at<0, 1>() == 2.));
   assert((negated.at<1, 1>() == 0.));

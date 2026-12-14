@@ -32,8 +32,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cassert>
-#include <concepts>
-#include <type_traits>
 
 namespace fcarouge::test {
 namespace {
@@ -64,10 +62,8 @@ namespace {
   // Overlapping: the union of the patterns.
   const auto sum{lhs + rhs};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(sum)>,
-                   sparse_matrix<double, sparse::pattern_union<first_row,
-                                                               first_column>>>);
+  static_assert(decltype(sum)::structure ==
+                sparse::pattern_union<first_row, first_column>);
   assert((sum.at<0, 0>() == 4.));
   assert((sum.at<0, 1>() == 2.));
   assert((sum.at<1, 0>() == 4.));
@@ -85,17 +81,16 @@ namespace {
   assert((lhs + rhs == rhs + lhs));
 
   // A zero matrix is neutral, and the pattern does not grow.
-  const auto neutral{lhs + sparse_matrix<double, sparse::zero<2, 2>>{}};
+  const auto neutral{
+      (lhs + sparse_matrix<double, sparse::zero<2, 2>>{}).eval()};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(neutral)>,
-                             sparse_matrix<double, first_row>>);
+  static_assert(decltype(neutral)::structure == first_row);
   assert((neutral == lhs));
 
   // Elements cancelling out at run time stay stored: a pattern is structural.
   const auto cancelled{lhs + (-lhs)};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(cancelled)>,
-                             sparse_matrix<double, first_row>>);
+  static_assert(decltype(cancelled)::structure == first_row);
   assert((cancelled.at<0, 0>() == 0.));
 
   // Run-time values reach the result, through a dense reference.

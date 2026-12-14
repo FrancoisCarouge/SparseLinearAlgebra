@@ -43,14 +43,29 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <type_traits>
 
+namespace fcarouge::sparse_linear_algebra::internal {
+//! @brief The pattern of the common type of two matrices: the one of the two
+//! that represents every value of the other, or else the union of their
+//! positions, each a stored element of its own.
+template <auto Lhs, auto Rhs>
+inline constexpr auto common_pattern{[] {
+  if constexpr (is_representable<Rhs, Lhs>) {
+    return Lhs;
+  } else if constexpr (is_representable<Lhs, Rhs>) {
+    return Rhs;
+  } else {
+    return sparse::pattern_union<Lhs, Rhs>;
+  }
+}()};
+} // namespace fcarouge::sparse_linear_algebra::internal
+
 template <typename LhsType, auto Lhs, typename RhsType, auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
            fcarouge::sla::lossless_common_with<LhsType, RhsType>)
 struct std::common_type<fcarouge::sparse_matrix<LhsType, Lhs>,
                         fcarouge::sparse_matrix<RhsType, Rhs>> {
-  using type =
-      fcarouge::sparse_matrix<std::common_type_t<LhsType, RhsType>,
-                              fcarouge::sparse::pattern_union<Lhs, Rhs>>;
+  using type = fcarouge::sparse_matrix<std::common_type_t<LhsType, RhsType>,
+                                       fcarouge::sla::common_pattern<Lhs, Rhs>>;
 };
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_COMMON_TYPE_TPP

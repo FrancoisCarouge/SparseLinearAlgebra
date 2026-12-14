@@ -77,7 +77,7 @@ namespace {
   assert((square.at<31, 31>() == 5.));
 
   // A sum, a transposition, and the norms.
-  const auto sum{band + transposed(band)};
+  const auto sum{(band + transposed(band)).eval()};
 
   assert((sum.at<10, 10>() == 4.));
   assert((sum.at<10, 11>() == -2.));

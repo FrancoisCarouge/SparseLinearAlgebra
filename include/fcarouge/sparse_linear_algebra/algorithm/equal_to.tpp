@@ -33,6 +33,7 @@ For more information, please refer to <https://unlicense.org> */
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_EQUAL_TO_TPP
 
 #include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -55,39 +56,55 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool {
-  const auto lhs_elements{lhs.data()};
-  const auto rhs_elements{rhs.data()};
+  if constexpr (sla::is_plain<Lhs> and sla::is_plain<Rhs>) {
+    const auto lhs_elements{lhs.data()};
+    const auto rhs_elements{rhs.data()};
 
-  // The same patterns store the same positions at the same indexes.
-  if constexpr (Lhs == Rhs) {
-    for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      if (not(lhs_elements[i] == rhs_elements[i])) {
-        return false;
+    // The same patterns store the same positions at the same indexes.
+    if constexpr (Lhs == Rhs) {
+      for (std::size_t i{0}; i < sla::position_count<Lhs>; ++i) {
+        if (not(lhs_elements[i] == rhs_elements[i])) {
+          return false;
+        }
+      }
+    } else {
+      constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
+
+      for (const sla::term &element : table.both) {
+        if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.lhs_only) {
+        if (not(lhs_elements[element.lhs] == Type{})) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.rhs_only) {
+        if (not(Type{} == rhs_elements[element.rhs])) {
+          return false;
+        }
       }
     }
+
+    return true;
   } else {
-    constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
-
-    for (const sla::term &element : table.both) {
-      if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
-        return false;
-      }
-    }
-
-    for (const sla::term &element : table.lhs_only) {
-      if (not(lhs_elements[element.lhs] == Type{})) {
-        return false;
-      }
-    }
-
-    for (const sla::term &element : table.rhs_only) {
-      if (not(Type{} == rhs_elements[element.rhs])) {
-        return false;
-      }
-    }
+    return sla::expand(lhs) == sla::expand(rhs);
   }
-
-  return true;
+}
+//! @brief Equality of matrices of the same shape, an expression among them
+//! evaluated first.
+//!
+//! @complexity That of the evaluations, then linear in the count of stored
+//! elements, `O(nnz(lhs) + nnz(rhs))`. Constant space beyond the evaluations,
+//! `O(1)`.
+template <typename Lhs, typename Rhs>
+  requires(sla::same_shape<Lhs, Rhs> and sla::any_expression<Lhs, Rhs>)
+[[nodiscard]] constexpr auto operator==(const Lhs &lhs, const Rhs &rhs)
+    -> bool {
+  return sla::materialize(lhs) == sla::materialize(rhs);
 }
 } // namespace fcarouge
 

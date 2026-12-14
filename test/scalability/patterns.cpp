@@ -31,7 +31,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
-#include <concepts>
 #include <cstddef>
 
 namespace fcarouge::test {
@@ -82,7 +81,7 @@ inline constexpr auto square{[] -> auto {
     element = 2.;
   }
 
-  return value * value;
+  return (value * value).eval();
 }()};
 
 static_assert(decltype(square)::structure == sparse::banded<size, size, 2, 2>);
@@ -102,8 +101,8 @@ inline constexpr auto identity{[] -> auto {
   return value;
 }()};
 
-static_assert(std::same_as<decltype(identity * square),
-                           sparse_matrix<double, decltype(square)::structure>>);
+static_assert(decltype(identity * square)::structure ==
+              decltype(square)::structure);
 static_assert(identity * square == square);
 static_assert(square * identity == square);
 

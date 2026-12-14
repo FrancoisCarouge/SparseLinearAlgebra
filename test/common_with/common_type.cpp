@@ -201,5 +201,21 @@ static_assert(uncommon<sparse_column_vector<double, 3, 0>,
                        sparse_row_vector<double, 3, 0>>);
 static_assert(uncommon<sparse_matrix<double, diagonal<3>>, double>);
 static_assert(uncommon<sparse_matrix<double, dense<1, 1>>, double>);
+
+inline constexpr auto symmetric{sparse::symmetric<dense<3, 3>>};
+
+//! @test Verifies the common type of a structured matrix is the pattern that
+//! represents every value of the other: a symmetric matrix and itself, or a
+//! diagonal one, is symmetric; a symmetric and a lower triangular one, neither
+//! representing the other, is of the union of their positions, dense.
+static_assert(common_as<sparse_matrix<double, symmetric>,
+                        sparse_matrix<double, symmetric>,
+                        sparse_matrix<double, symmetric>>);
+static_assert(common_as<sparse_matrix<double, symmetric>,
+                        sparse_matrix<double, diagonal<3>>,
+                        sparse_matrix<double, symmetric>>);
+static_assert(common_as<sparse_matrix<double, symmetric>,
+                        sparse_matrix<double, lower_triangular<3>>,
+                        sparse_matrix<double, dense<3, 3>>>);
 } // namespace
 } // namespace fcarouge::test

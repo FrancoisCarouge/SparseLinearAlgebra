@@ -32,6 +32,8 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_DIVIDE_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -430,6 +432,62 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 
   return result;
 }
+
+//! @brief The operation of a division by a matrix.
+struct quotient {
+  //! @brief The structure of the result.
+  template <auto Lhs, auto Rhs>
+  static constexpr auto structure{sparse::pattern_quotient<Lhs, Rhs>};
+
+  //! @brief Evaluate the operation of two matrices.
+  template <typename Type, auto Lhs, auto Rhs>
+  [[nodiscard]] static constexpr auto
+  operator()(const sparse_matrix<Type, Lhs> &lhs,
+             const sparse_matrix<Type, Rhs> &rhs)
+      -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
+    if constexpr (is_plain<Lhs> and is_plain<Rhs>) {
+      return divide(
+          lhs, rhs,
+          std::make_index_sequence<division_constant_count<Lhs, Rhs>>{});
+    } else {
+      return quotient{}(expand(lhs), expand(rhs));
+    }
+  }
+};
+
+//! @brief The operation of a scaling by the inverse of a divisor.
+template <typename Type> struct scalar_division {
+  //! @brief The divisor.
+  Type divisor;
+
+  //! @brief The structure of the result.
+  template <auto Pattern>
+  static constexpr auto structure{sparse::pattern_scaled<Pattern>};
+
+  //! @brief The element of a position.
+  [[nodiscard]] constexpr auto apply(const Type &element) const -> Type {
+    return element / divisor;
+  }
+
+  //! @brief Evaluate the operation of a matrix.
+  template <auto Pattern>
+  [[nodiscard]] constexpr auto
+  operator()(const sparse_matrix<Type, Pattern> &lhs) const
+      -> sparse_matrix<Type, sparse::pattern_scaled<Pattern>> {
+    if constexpr (is_plain<Pattern>) {
+      sparse_matrix<Type, Pattern> result{lhs};
+
+      for (Type &element : result.data()) {
+        element = element / divisor;
+      }
+
+      return result;
+    } else {
+      return evaluate_unary<sparse::pattern_scaled<Pattern>, false,
+                            unary::division>(lhs, divisor);
+    }
+  }
+};
 } // namespace sparse_linear_algebra::internal
 
 //! @brief Matrix division, the quotient `x` of `x * rhs = lhs`, by a square
@@ -459,23 +517,24 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! of the quotient it reaches, `O(b²(b + q))`. Space of the largest irreducible
 //! block, its count of unknowns times the sum of its count of unknowns and of
 //! the count of rows of the quotient it reaches, `O(b(b + q))`. At compile
-//! time, that of its pattern, `sparse::pattern_quotient`, and linear in the
-//! counts of stored elements of the operands and of the result, and of terms
-//! coupling the blocks, `O(nnz(lhs) + nnz(rhs) + nnz(result) + t)`: a division
-//! by a 32 x 32 lower triangular matrix exceeds Clang's default limit of
-//! constant evaluation steps.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
-  requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
-           sparse::structural_rank<Rhs> == Rhs.rows)
-[[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
-                                       const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>> {
-  return sla::divide(
-      lhs, rhs,
-      std::make_index_sequence<sla::division_constant_count<Lhs, Rhs>>{});
+//! time, of operands of stored elements of their own, that of its pattern,
+//! `sparse::pattern_quotient`, and linear in the counts of stored elements of
+//! the operands and of the result, and of terms coupling the blocks,
+//! `O(nnz(lhs) + nnz(rhs) + nnz(result) + t)`: a division by a 32 x 32 lower
+//! triangular matrix exceeds Clang's default limit of constant evaluation
+//! steps.
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Rhs>
+  requires sla::divisible<Lhs, Rhs>
+[[nodiscard]] constexpr auto operator/(const Lhs &lhs, const Rhs &rhs)
+    -> sparse_expression<sla::quotient, Lhs, Rhs> {
+  return sparse_expression<sla::quotient, Lhs, Rhs>{{}, lhs, rhs};
 }
 
-//! @brief Scaling by the inverse of a scalar divisor, of the same pattern.
+//! @brief Scaling by the inverse of a scalar divisor, of the same pattern, or
+//! of the structure of `pattern_scaled`.
 //!
 //! @details The divisor converts to the element type without a loss: a
 //! scalar the element type would not hold exactly does not compile, for
@@ -486,19 +545,17 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
-  requires sla::is_lossless<Scalar, Type>
-[[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
-                                       const Scalar &rhs)
-    -> sparse_matrix<Type, Pattern> {
-  const Type divisor{static_cast<Type>(rhs)};
-  sparse_matrix<Type, Pattern> result{lhs};
+//!
+//! @return The expression of the operation, `sparse_expression`, evaluated
+//! when a matrix is made of it.
+template <typename Lhs, typename Scalar>
+  requires(sla::operand<Lhs> and sla::is_lossless<Scalar, sla::element_t<Lhs>>)
+[[nodiscard]] constexpr auto operator/(const Lhs &lhs, const Scalar &rhs)
+    -> sparse_expression<sla::scalar_division<sla::element_t<Lhs>>, Lhs> {
+  using type = sla::element_t<Lhs>;
 
-  for (Type &element : result.data()) {
-    element = element / divisor;
-  }
-
-  return result;
+  return sparse_expression<sla::scalar_division<type>, Lhs>{
+      {static_cast<type>(rhs)}, lhs};
 }
 } // namespace fcarouge
 

@@ -38,6 +38,7 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
+using literals::operator""_c;
 using literals::operator""_o;
 
 using column = sparse_column_vector<double, 3, 2, 0>;
@@ -112,5 +113,23 @@ static_assert([] -> double {
 
   return element;
 }() == 2.);
+
+inline constexpr sparse::pattern constant_first{sparse::shape<2, 1>,
+                                                {{0, 0, 1_c}, {1, 0}}};
+using constant_column = sparse_matrix<double, constant_first>;
+
+//! @test Verifies the tuple element is the constant element type at a
+//! structural constant, which takes no write, and a binding reads its value.
+static_assert(
+    std::same_as<std::tuple_element_t<0, constant_column>, const double>);
+static_assert(std::same_as<std::tuple_element_t<1, constant_column>, double>);
+static_assert(not writable<constant_column, 0>);
+static_assert(writable<constant_column, 1>);
+static_assert([] -> bool {
+  const constant_column value{2.};
+  const auto &[one, two]{value};
+
+  return one == 1. and two == 2.;
+}());
 } // namespace
 } // namespace fcarouge::test
