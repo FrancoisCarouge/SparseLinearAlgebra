@@ -153,15 +153,47 @@ product_fold(sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> &result,
 //! the expanded products'.
 inline constexpr std::size_t unrolled_term_limit{4096};
 
+//! @brief Accumulate the elementary products of a row of a matrix product, by
+//! column of the result.
+//!
+//! @details The first product of a result element starts its accumulator, the
+//! others accumulate into it, in the order of the stored elements of the left
+//! factor, the order of the expanded products: both compute the same values.
+template <auto Lhs, auto Rhs, typename Type>
+constexpr void accumulate_row(std::array<Type, column_count<Rhs>> &accumulator,
+                              std::array<bool, column_count<Rhs>> &started,
+                              const sparse_matrix<Type, Lhs> &lhs,
+                              const sparse_matrix<Type, Rhs> &rhs,
+                              std::size_t row) {
+  constexpr const auto &lhs_bounds{row_bounds<Lhs>};
+  constexpr const auto &rhs_bounds{row_bounds<Rhs>};
+  constexpr const auto &lhs_columns{columns_table<Lhs>};
+  constexpr const auto &rhs_columns{columns_table<Rhs>};
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+
+  for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
+    const std::size_t inner{lhs_columns[i]};
+
+    for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
+      const std::size_t column{rhs_columns[j]};
+
+      if (started[column]) {
+        accumulator[column] += lhs_elements[i] * rhs_elements[j];
+      } else {
+        accumulator[column] = lhs_elements[i] * rhs_elements[j];
+        started[column] = true;
+      }
+    }
+  }
+}
+
 //! @brief A matrix product, of all its elementary products, accumulated a row
 //! of the result at a time.
 //!
 //! @details For each row of the left factor, each stored element scales the row
 //! of the right factor it selects into an accumulator of a row of the result,
-//! whose stored elements are then gathered. The first product of a result
-//! element starts its accumulator, the others accumulate into it, in the order
-//! of the stored elements of the left factor, the order of the expanded
-//! products: both compute the same values. The compile-time tables are the row
+//! whose stored elements are then gathered. The compile-time tables are the row
 //! bounds and the columns of the patterns, linear in their stored elements,
 //! rather than the elementary products.
 template <auto Lhs, auto Rhs, typename Type>
@@ -169,35 +201,16 @@ template <auto Lhs, auto Rhs, typename Type>
                                          const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
   constexpr auto result_pattern{sparse::pattern_product<Lhs, Rhs>};
-  constexpr const auto &lhs_bounds{row_bounds<Lhs>};
-  constexpr const auto &rhs_bounds{row_bounds<Rhs>};
   constexpr const auto &result_bounds{row_bounds<result_pattern>};
-  constexpr const auto &lhs_columns{columns_table<Lhs>};
-  constexpr const auto &rhs_columns{columns_table<Rhs>};
   constexpr const auto &result_columns{columns_table<result_pattern>};
 
   sparse_matrix<Type, result_pattern> result;
   std::array<Type, column_count<Rhs>> accumulator{};
   std::array<bool, column_count<Rhs>> started{};
-  const auto lhs_elements{lhs.data()};
-  const auto rhs_elements{rhs.data()};
   const auto result_elements{result.data()};
 
   for (std::size_t row{0}; row < Lhs.rows; ++row) {
-    for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
-      const std::size_t inner{lhs_columns[i]};
-
-      for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
-        const std::size_t column{rhs_columns[j]};
-
-        if (started[column]) {
-          accumulator[column] += lhs_elements[i] * rhs_elements[j];
-        } else {
-          accumulator[column] = lhs_elements[i] * rhs_elements[j];
-          started[column] = true;
-        }
-      }
-    }
+    accumulate_row(accumulator, started, lhs, rhs, row);
 
     for (std::size_t k{result_bounds[row]}; k < result_bounds[row + 1]; ++k) {
       const std::size_t column{result_columns[k]};
@@ -226,6 +239,213 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
    ...);
 
   return result;
+}
+
+//! @brief The index of the first elementary product of each row of a matrix
+//! product, and their count.
+//!
+//! @details From the patterns alone, rather than from the table of elementary
+//! products, whose evaluation is near Clang's limit at its largest.
+template <auto Lhs, auto Rhs>
+inline constexpr auto product_row_term_bounds{
+    [] -> std::array<std::size_t, row_count<Lhs> + 1> {
+      std::array<std::size_t, row_count<Lhs> + 1> result{};
+
+      for (std::size_t i{0}; i < position_count<Lhs>; ++i) {
+        const auto [row, inner]{Lhs.positions[i]};
+
+        result[row + 1] += row_bounds<Rhs>[inner + 1] - row_bounds<Rhs>[inner];
+      }
+
+      for (std::size_t row{0}; row < Lhs.rows; ++row) {
+        result[row + 1] += result[row];
+      }
+
+      return result;
+    }()};
+
+//! @brief The count of elementary products of a row of a matrix product.
+template <auto Lhs, auto Rhs, std::size_t Row>
+inline constexpr std::size_t product_row_term_count{
+    product_row_term_bounds<Lhs, Rhs>[Row + 1] -
+    product_row_term_bounds<Lhs, Rhs>[Row]};
+
+//! @brief The count of stored elements of a row of a matrix product.
+template <auto Product, std::size_t Row>
+inline constexpr std::size_t product_row_size{row_bounds<Product>[Row + 1] -
+                                              row_bounds<Product>[Row]};
+
+//! @brief The stored elements of the left factor at positions its product does
+//! not store, the zeros of a product in place.
+template <auto Lhs, auto Product>
+inline constexpr auto product_zeros{
+    []
+    -> std::array<std::size_t, position_count<Lhs> - position_count<Product>> {
+      constexpr const auto &indexes{projection<Product, Lhs>};
+      std::array<std::size_t, position_count<Lhs> - position_count<Product>>
+          result{};
+      std::size_t count{0};
+
+      for (std::size_t i{0}; i < position_count<Lhs>; ++i) {
+        if (indexes[i] == sparse::absent) {
+          result[count] = i;
+          ++count;
+        }
+      }
+
+      return result;
+    }()};
+
+//! @brief Replace a row of the left factor by that of its product.
+//!
+//! @details The buffer, of that row alone, keeps its elements in registers,
+//! when the elementary products of the row expand in the same function: a
+//! function per run of them leaves the buffer in memory, several times slower.
+//! They expand as the initializers of a list, evaluated in order, whose count
+//! the bracket depth of the compilers does not limit, unlike that of a fold
+//! expression. A row of the product only reads the same row of the left factor:
+//! the replaced rows are no longer read.
+template <auto Lhs, auto Rhs, std::size_t Row, typename Type,
+          std::size_t... Terms>
+constexpr void product_row_in_place(sparse_matrix<Type, Lhs> &lhs,
+                                    const sparse_matrix<Type, Rhs> &rhs,
+                                    std::index_sequence<Terms...> terms) {
+  static_cast<void>(terms);
+
+  if constexpr (sizeof...(Terms) > 0) {
+    constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+    constexpr const auto &indexes{projection<Lhs, product_pattern>};
+    constexpr const auto &table{product_terms<Lhs, Rhs>};
+    constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
+    constexpr std::size_t offset{row_bounds<product_pattern>[Row]};
+    constexpr std::size_t first{product_row_term_bounds<Lhs, Rhs>[Row]};
+    const auto lhs_elements{lhs.data()};
+    const auto rhs_elements{rhs.data()};
+    std::array<Type, product_row_size<product_pattern, Row>> buffer{};
+
+    static_cast<void>(std::array<bool, sizeof...(Terms)>{
+        (static_cast<void>(starts[first + Terms]
+                               ? buffer[table[first + Terms].result - offset] =
+                                     lhs_elements[table[first + Terms].lhs] *
+                                     rhs_elements[table[first + Terms].rhs]
+                               : buffer[table[first + Terms].result - offset] +=
+                                 lhs_elements[table[first + Terms].lhs] *
+                                 rhs_elements[table[first + Terms].rhs]),
+         true)...});
+
+    for (std::size_t i{0}; i < buffer.size(); ++i) {
+      lhs_elements[indexes[offset + i]] = buffer[i];
+    }
+  }
+}
+
+//! @brief A matrix product in place of its left factor, of all its elementary
+//! products, a row at a time.
+template <auto Lhs, auto Rhs, typename Type, std::size_t... Rows>
+constexpr void product_in_place(sparse_matrix<Type, Lhs> &lhs,
+                                const sparse_matrix<Type, Rhs> &rhs,
+                                std::index_sequence<Rows...> rows) {
+  static_cast<void>(rows);
+
+  (product_row_in_place<Lhs, Rhs, Rows>(
+       lhs, rhs,
+       std::make_index_sequence<product_row_term_count<Lhs, Rhs, Rows>>{}),
+   ...);
+}
+
+//! @brief A matrix product in place of its left factor, accumulated a row at a
+//! time.
+template <auto Lhs, auto Rhs, typename Type>
+constexpr void row_product_in_place(sparse_matrix<Type, Lhs> &lhs,
+                                    const sparse_matrix<Type, Rhs> &rhs) {
+  constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+  constexpr const auto &bounds{row_bounds<product_pattern>};
+  constexpr const auto &columns{columns_table<product_pattern>};
+  constexpr const auto &indexes{projection<Lhs, product_pattern>};
+
+  std::array<Type, column_count<Rhs>> accumulator{};
+  std::array<bool, column_count<Rhs>> started{};
+  const auto lhs_elements{lhs.data()};
+
+  for (std::size_t row{0}; row < Lhs.rows; ++row) {
+    accumulate_row(accumulator, started, lhs, rhs, row);
+
+    for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
+      const std::size_t column{columns[i]};
+
+      lhs_elements[indexes[i]] = accumulator[column];
+      started[column] = false;
+    }
+  }
+}
+
+//! @brief Scale each column of a matrix by its element of a diagonal matrix.
+//!
+//! @details A diagonal matrix is scaled element by element, possibly by itself.
+//! Otherwise, the diagonal is copied first: the compilers vectorize the loops
+//! knowing that no write changes it. A dense matrix is scaled by whole rows,
+//! without a table of columns.
+template <auto Lhs, auto Rhs, typename Type>
+constexpr void scale_columns(sparse_matrix<Type, Lhs> &lhs,
+                             const sparse_matrix<Type, Rhs> &rhs) {
+  const auto lhs_elements{lhs.data()};
+
+  if constexpr (Lhs == Rhs) {
+    const auto rhs_elements{rhs.data()};
+
+    for (std::size_t i{0}; i < Lhs.stored; ++i) {
+      lhs_elements[i] = lhs_elements[i] * rhs_elements[i];
+    }
+  } else {
+    const sparse_matrix<Type, Rhs> diagonal{rhs};
+    const auto factors{diagonal.data()};
+
+    if constexpr (is_dense<Lhs>) {
+      for (std::size_t row{0}; row < Lhs.rows; ++row) {
+        for (std::size_t column{0}; column < Lhs.columns; ++column) {
+          const std::size_t index{(row * Lhs.columns) + column};
+
+          lhs_elements[index] = lhs_elements[index] * factors[column];
+        }
+      }
+    } else {
+      constexpr const auto &columns{columns_table<Lhs>};
+
+      for (std::size_t i{0}; i < Lhs.stored; ++i) {
+        lhs_elements[i] = lhs_elements[i] * factors[columns[i]];
+      }
+    }
+  }
+}
+
+//! @brief A matrix product in place of its left factor, the right factor being
+//! another matrix.
+//!
+//! @details The products expand at compile time up to the limit of the
+//! multiplication, beyond which they accumulate in a loop. Each expanded row is
+//! an instantiation naming both patterns, whose compile time and memory grow
+//! with the square of the rows: beyond the rows of a fold expression, the
+//! product is computed apart, then assigned. The elements the product does not
+//! store are zeros, as assigning it makes them.
+template <auto Lhs, auto Rhs, typename Type>
+constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
+                                 const sparse_matrix<Type, Rhs> &rhs) {
+  if constexpr (sparse::product_term_count<Lhs, Rhs> > unrolled_term_limit) {
+    row_product_in_place(lhs, rhs);
+  } else if constexpr (row_count<Lhs> <= fold_size) {
+    product_in_place(lhs, rhs, std::make_index_sequence<row_count<Lhs>>{});
+  } else {
+    lhs = product(lhs, rhs,
+                  std::make_index_sequence<product_fold_count<Lhs, Rhs>>{});
+
+    return;
+  }
+
+  constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+
+  for (const std::size_t index : product_zeros<Lhs, product_pattern>) {
+    lhs.data()[index] = Type{};
+  }
 }
 } // namespace sparse_linear_algebra::internal
 
@@ -309,6 +529,82 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
   }
 
   return result;
+}
+
+//! @brief Multiplication assignment by a matrix, whose product stores no
+//! position the assigned matrix does not store.
+//!
+//! @details Computes the values of `lhs = lhs * rhs`, in place, a row at a
+//! time: a row of the product only depends on the same row of the assigned
+//! matrix. A position the product does not store becomes a zero. The pattern of
+//! a matrix is part of its type and cannot widen: a product storing a position
+//! the assigned matrix does not store does not compile, as the element would be
+//! lost, for example that of two tridiagonal matrices, or of another shape. The
+//! factors may be the same matrix.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the count of stored elements of the assigned matrix
+//! and of elementary products `t`, `product_term_count`, `O(nnz(lhs) + t)`.
+//! Linear space in the count of columns, `O(c)`, a row of the product or a
+//! diagonal right factor, and that of a copy, `O(nnz(rhs))`, when the factors
+//! are the same matrix. Beyond 256 rows, up to 4096 elementary products, that
+//! of the multiplication's result, `O(nnz(lhs))`, which is then assigned. At
+//! compile time, that of the multiplication operator, and an instantiation per
+//! row, up to 256 rows, `O(r)`.
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.columns == Rhs.rows) and
+          sparse::is_subset_of<sparse::pattern_product<Lhs, Rhs>, Lhs>
+constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
+                          const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, Lhs> & {
+  if constexpr (Rhs == sparse::diagonal<sla::column_count<Rhs>>) {
+    sla::scale_columns(lhs, rhs);
+  } else {
+    // Only factors of the same pattern, thus of the same type, can be the same
+    // matrix: the right factor would then change with each row of the product.
+    if constexpr (Lhs == Rhs) {
+      if (&lhs == &rhs) {
+        const sparse_matrix<Type, Rhs> factor{rhs};
+
+        sla::multiply_in_place(lhs, factor);
+
+        return lhs;
+      }
+    }
+
+    sla::multiply_in_place(lhs, rhs);
+  }
+
+  return lhs;
+}
+
+//! @brief Scaling assignment by a scalar factor, of the same pattern.
+//!
+//! @details Computes the values of `lhs = lhs * rhs`, in place. The factor
+//! converts to the element type without a loss: a scalar the element type
+//! would not hold exactly does not compile, for example a `double` factor of a
+//! `float` matrix. The factor may be an element of the assigned matrix.
+//!
+//! @note A structural zero stays an exact zero, whatever the factor: see the
+//! note on non-finite values.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
+//! space, `O(1)`.
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sla::is_lossless<Scalar, Type>
+constexpr auto operator*=(sparse_matrix<Type, Pattern> &lhs, const Scalar &rhs)
+    -> sparse_matrix<Type, Pattern> & {
+  // A copy, before the first element changes: the factor may be one of them.
+  const Type factor{static_cast<Type>(rhs)};
+
+  for (Type &element : lhs.data()) {
+    element = element * factor;
+  }
+
+  return lhs;
 }
 } // namespace fcarouge
 

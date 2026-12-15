@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("addition" BACKENDS "freestanding")
+build("addition_assignment" BACKENDS "freestanding")
 build("common_type" BACKENDS "freestanding")
 build("constructor" BACKENDS "freestanding")
 build("division" BACKENDS "freestanding")
@@ -41,7 +42,9 @@ build("matrix_inf_norm" BACKENDS "freestanding")
 build("matrix_one_norm" BACKENDS "freestanding")
 build("minus" BACKENDS "freestanding")
 build("multiplication" BACKENDS "freestanding")
+build("multiplication_assignment" BACKENDS "freestanding")
 build("scale" BACKENDS "freestanding")
 build("subtraction" BACKENDS "freestanding")
+build("subtraction_assignment" BACKENDS "freestanding")
 build("structured_bindings" BACKENDS "freestanding")
 build("transposed" BACKENDS "freestanding")
