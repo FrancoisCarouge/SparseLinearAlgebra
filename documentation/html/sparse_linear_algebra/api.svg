@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 840 1688" width="840" height="1688" role="img" aria-labelledby="title description" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif">
   <title id="title">The public API of Sparse Linear Algebra</title>
-  <desc id="description">The public API of the fcarouge namespace. The sparse_matrix class template stores the elements of its compile-time pattern, a sparse::pattern of strictly ascending row-major positions, constructed from a shape and positions or a predicate, or taken from the predefined patterns. The sparse_row_vector and sparse_column_vector aliases name the vectors storing given indexes. A row or column vector is also accessed by a single index, and a singleton without an index. The sparsity_pattern concept constrains the matrix. Free functions and operators operate on it, their result patterns computed by the pattern algebra variable templates. The _o literal marks a structural zero in a construction from rows, and adapters support the standard library: the formatter, the common type of two matrices, and the tuple protocol of the vectors and singletons.</desc>
+  <desc id="description">The public API of the fcarouge namespace. The sparse_matrix class template stores the elements of its compile-time pattern, a sparse::pattern of strictly ascending row-major positions, constructed from a shape and positions or a predicate, or taken from the predefined patterns. The sparse_row_vector and sparse_column_vector aliases name the vectors storing given indexes. A row or column vector is also accessed by a single index, and a singleton without an index. The sparsity_pattern concept constrains the matrix. Free functions and operators operate on it, their result patterns computed by the pattern algebra variable templates, and compound assignments update their left operand in place. The _o literal marks a structural zero in a construction from rows, and adapters support the standard library: the formatter, the common type of two matrices, and the tuple protocol of the vectors and singletons.</desc>
   <style>
     @media (prefers-color-scheme: dark) {
       .card { fill: #0d1117; stroke: #3d444d; }
@@ -138,7 +138,7 @@
   <text class="ink" x="44" y="1047" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">template &lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; struct sparse::pattern;</text>
   <text class="ink" x="44" y="1065" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">template &lt;typename Type&gt; concept sparsity_pattern = requires …;</text>
   <text class="ink" x="44" y="1083" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">template &lt;typename Type, auto Pattern&gt; requires sparsity_pattern&lt;decltype(Pattern)&gt; class sparse_matrix;</text>
-  <rect class="layer" x="32" y="1148" width="400" height="314" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <rect class="layer" x="32" y="1148" width="400" height="350" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="32" y1="1194" x2="432" y2="1194" stroke="#d1d9e0"/>
   <text class="muted" x="44" y="1167" font-size="11" fill="#59636e">«free functions, argument-dependent lookup»</text>
   <text class="ink" x="44" y="1187" font-size="15" font-weight="600" fill="#1f2328">Operations</text>
@@ -157,18 +157,22 @@
   <text class="muted" x="240" y="1315" font-size="12" fill="#59636e">pattern_quotient</text>
   <text class="ink" x="44" y="1333" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs == rhs</text>
   <text class="muted" x="240" y="1333" font-size="12" fill="#59636e">a bool, every position</text>
-  <line class="rule" x1="32" y1="1346" x2="432" y2="1346" stroke="#d1d9e0"/>
-  <text class="muted" x="44" y="1361" font-size="11" font-weight="600" fill="#59636e">algorithms</text>
-  <text class="ink" x="44" y="1377" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">transposed(value)</text>
-  <text class="muted" x="240" y="1377" font-size="12" fill="#59636e">pattern_transpose</text>
-  <text class="ink" x="44" y="1395" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">dot(lhs, rhs)</text>
-  <text class="muted" x="240" y="1395" font-size="12" fill="#59636e">an element, of two vectors</text>
-  <text class="ink" x="44" y="1413" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_frob_norm(value)</text>
-  <text class="muted" x="240" y="1413" font-size="12" fill="#59636e">Frobenius norm</text>
-  <text class="ink" x="44" y="1431" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_inf_norm(value)</text>
-  <text class="muted" x="240" y="1431" font-size="12" fill="#59636e">maximum row sum</text>
-  <text class="ink" x="44" y="1449" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_one_norm(value)</text>
-  <text class="muted" x="240" y="1449" font-size="12" fill="#59636e">maximum column sum</text>
+  <text class="ink" x="44" y="1351" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs += rhs, lhs -= rhs</text>
+  <text class="muted" x="240" y="1351" font-size="12" fill="#59636e">the same pattern, in place</text>
+  <text class="ink" x="44" y="1369" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">lhs *= rhs, lhs *= scalar</text>
+  <text class="muted" x="240" y="1369" font-size="12" fill="#59636e">the same pattern, in place</text>
+  <line class="rule" x1="32" y1="1386" x2="432" y2="1386" stroke="#d1d9e0"/>
+  <text class="muted" x="44" y="1397" font-size="11" font-weight="600" fill="#59636e">algorithms</text>
+  <text class="ink" x="44" y="1413" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">transposed(value)</text>
+  <text class="muted" x="240" y="1413" font-size="12" fill="#59636e">pattern_transpose</text>
+  <text class="ink" x="44" y="1431" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">dot(lhs, rhs)</text>
+  <text class="muted" x="240" y="1431" font-size="12" fill="#59636e">an element, of two vectors</text>
+  <text class="ink" x="44" y="1449" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_frob_norm(value)</text>
+  <text class="muted" x="240" y="1449" font-size="12" fill="#59636e">Frobenius norm</text>
+  <text class="ink" x="44" y="1467" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_inf_norm(value)</text>
+  <text class="muted" x="240" y="1467" font-size="12" fill="#59636e">maximum row sum</text>
+  <text class="ink" x="44" y="1485" font-size="12" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">matrix_one_norm(value)</text>
+  <text class="muted" x="240" y="1485" font-size="12" fill="#59636e">maximum column sum</text>
   <rect class="layer" x="448" y="1148" width="400" height="278" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <line class="rule" x1="448" y1="1194" x2="848" y2="1194" stroke="#d1d9e0"/>
   <text class="muted" x="460" y="1167" font-size="11" fill="#59636e">«sparse:: variable templates»</text>

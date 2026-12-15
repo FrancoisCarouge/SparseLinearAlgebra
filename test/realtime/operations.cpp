@@ -104,6 +104,18 @@ namespace {
 
   assert((large_product.at<16, 0>() == 17.));
 
+  band_matrix assigned{band};
+
+  assigned += scale_matrix;
+  assigned -= band;
+  assigned *= scale_matrix;
+  assigned *= 2.;
+  assert((assigned.at<1, 1>() == 18.));
+
+  // The factors are the same matrix.
+  ones *= ones;
+  assert((ones.at<16, 0>() == 17.));
+
   return 0;
 }()};
 } // namespace

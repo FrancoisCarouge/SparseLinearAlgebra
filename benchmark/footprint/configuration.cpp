@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 
 #include <cstddef>
+#include <type_traits>
 
 namespace fcarouge::benchmark {
 //! @brief The order of the square matrices.
@@ -58,16 +59,25 @@ using quotient_matrix =
     sparse_matrix<float, sparse::pattern_quotient<structure, structure>>;
 using transposed_matrix =
     sparse_matrix<float, sparse::pattern_transpose<structure>>;
+
+//! @brief The right factor of a product in place: a matrix of the same pattern,
+//! or a diagonal one where the product of the pattern by itself widens it.
+using factor_matrix = std::conditional_t<
+    sparse::is_subset_of<sparse::pattern_product<structure, structure>,
+                         structure>,
+    matrix, sparse_matrix<float, sparse::diagonal<size>>>;
 } // namespace fcarouge::benchmark
 
 //! @brief The entry points of the operations, each linked alone, named after
 //! their operation.
 //!
 //! @details The operands are the caller's. A matrix result is statically
-//! allocated, a scalar result returned. The library algorithms are qualified,
-//! not to call the entry point of the same name.
+//! allocated, a scalar result returned, a compound assignment updates its left
+//! operand. The library algorithms are qualified, not to call the entry point
+//! of the same name.
 extern "C" {
 using fcarouge::benchmark::column;
+using fcarouge::benchmark::factor_matrix;
 using fcarouge::benchmark::matrix;
 using fcarouge::benchmark::product_matrix;
 using fcarouge::benchmark::quotient_matrix;
@@ -106,6 +116,21 @@ using fcarouge::benchmark::transposed_matrix;
   result = lhs * rhs;
   return &result;
 }
+
+[[gnu::flatten]] void addition_assignment(matrix &lhs, const matrix &rhs) {
+  lhs += rhs;
+}
+
+[[gnu::flatten]] void subtraction_assignment(matrix &lhs, const matrix &rhs) {
+  lhs -= rhs;
+}
+
+[[gnu::flatten]] void product_assignment(matrix &lhs,
+                                         const factor_matrix &rhs) {
+  lhs *= rhs;
+}
+
+[[gnu::flatten]] void scale_assignment(matrix &lhs, float rhs) { lhs *= rhs; }
 
 [[gnu::flatten]] auto division(const matrix &lhs, const matrix &rhs)
     -> const quotient_matrix * {

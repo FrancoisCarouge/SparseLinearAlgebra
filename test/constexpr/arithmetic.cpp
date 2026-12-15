@@ -90,6 +90,38 @@ static_assert(large_product.at<0, 0>() == 0.);
 static_assert(large_product.at<1, 2>() == 272.);
 static_assert(large_product.at<16, 16>() == 2176.);
 
+inline constexpr auto assigned{[] -> tridiagonal_matrix {
+  tridiagonal_matrix value{rhs};
+
+  value += lhs;
+  value -= rhs;
+  value += rhs;
+  value *= lhs;
+  value *= 2.;
+
+  return value;
+}()};
+
+static_assert(assigned.at<0, 0>() == 12.);
+static_assert(assigned.at<0, 1>() == 12.);
+static_assert(assigned.at<2, 2>() == 88.);
+
+//! @test Verifies a product in place of more elementary products than a product
+//! expands in a constant expression.
+inline constexpr auto large_assigned{[] -> auto {
+  sparse_matrix<double, sparse::dense<17, 17>> value;
+
+  for (double &element : value.data()) {
+    element = 1.;
+  }
+
+  value *= value;
+
+  return value;
+}()};
+
+static_assert(large_assigned.at<16, 16>() == 17.);
+
 inline constexpr auto scaled{lhs * 2.};
 
 static_assert(scaled.at<1, 1>() == 6.);

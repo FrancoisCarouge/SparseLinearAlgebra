@@ -4,6 +4,10 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 
 ## [Unreleased]
 
+### Added
+
+- The compound assignments `+=`, `-=`, and `*=`, by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.
+
 ### Changed
 
 - Requires CMake 4.5, up from 4.3.

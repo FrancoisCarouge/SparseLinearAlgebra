@@ -31,6 +31,10 @@ The benchmarks run serially, pinned to one processor, the libraries in turn at e
 
 The sparse library comparison writes `build/benchmark/spmv.txt`, `spmm.txt`, and `spgemm.txt`, with the median instruction count where hardware performance counters are available, and plots them into `spmv.png`, `spmm.png`, and `spgemm.png` with [Matplot++](https://github.com/alandefreitas/matplotplusplus), which requires [gnuplot](http://www.gnuplot.info). Each plot is stamped with its time, commit (`-dirty` with uncommitted changes; configure again after a commit), compiler, standard library, and system, and shares the elapsed time axis of every plot, from 0.1 ns to 1 ms. The comparison fetches [Eigen](https://gitlab.com/libeigen/eigen), [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse), and, on Linux x86-64, [oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html): about 250 MB to download, and about 90 GB for its 3,484 statically linked drivers.
 
+### Compound Assignments
+
+The `compound_assignment` benchmarks measure each compound assignment, `lhs op= rhs`, against the assignment of its operation, `lhs = lhs op rhs`, of double precision elements at orders 2, 4, 8, 16, and 32, and append to `build/benchmark/compound_assignment.txt`.
+
 ### Windows
 
 Build natively with MSVC from a Developer PowerShell for Visual Studio 2026, with [CMake](https://cmake.org/download) 4.5 or later and [gnuplot](http://www.gnuplot.info) first on the `PATH`. The drivers build in batches to fit the Windows command line, and the library's drivers last, with fewer jobs: one takes up to 9 GB of memory to compile.
@@ -91,3 +95,52 @@ On Windows, built with MSVC at `/Ob3`, the library is the fastest SpMV up to ord
 | <img src="spgemm_wsl2.png"> | <img src="spgemm_windows.png"> |
 
 Intel Core Ultra 9 275HX, x86-64, pinned to one performance core, the fastest of ten runs. Linux: Clang 21.1.8, libc++ 20.1, WSL2, oneMKL 2026.2.2. Windows: MSVC 19.52 `/Ob3`, Microsoft STL, Windows 11 Pro. Eigen 5.0.1-dev, SuiteSparse 7.14.1 (CHOLMOD 5.3.5).
+
+## Compound Assignments
+
+Times in nanoseconds of `lhs = lhs op rhs`, the assignment, and of `lhs op= rhs`, the compound assignment. The speedup is the first over the second: higher is better. From 8x8, a compound assignment is usually faster: up to 5 times with dense operands, up to 46 times with a diagonal one. Smaller matrices gain little, and some are slower.
+
+| Operation | Size | Clang Assignment | Clang Compound Assignment | Clang Speedup | GCC Assignment | GCC Compound Assignment | GCC Speedup |
+| --- | --- | --: | --: | --: | --: | --: | --: |
+| `dense += dense` | 2x2 | 1.93 | 1.86 | 1.04 | 1.92 | 1.88 | 1.02 |
+| `dense += dense` | 4x4 | 1.95 | 3.02 | 0.65 | 2.23 | 2.82 | 0.79 |
+| `dense += dense` | 8x8 | 8.16 | 6.34 | 1.29 | 25.36 | 6.63 | 3.83 |
+| `dense += dense` | 16x16 | 34.55 | 24.94 | 1.39 | 52.54 | 26.50 | 1.98 |
+| `dense += dense` | 32x32 | 136.24 | 68.36 | 1.99 | 157.69 | 87.22 | 1.81 |
+| `dense += diagonal` | 2x2 | 1.86 | 1.87 | 0.99 | 2.39 | 1.87 | 1.28 |
+| `dense += diagonal` | 4x4 | 1.86 | 1.86 | 1.00 | 2.39 | 1.88 | 1.27 |
+| `dense += diagonal` | 8x8 | 18.59 | 1.87 | 9.94 | 31.49 | 2.00 | 15.74 |
+| `dense += diagonal` | 16x16 | 71.95 | 3.35 | 21.48 | 85.60 | 3.00 | 28.53 |
+| `dense += diagonal` | 32x32 | 284.78 | 6.61 | 43.08 | 274.75 | 7.09 | 38.75 |
+| `dense -= dense` | 2x2 | 1.87 | 1.87 | 1.00 | 1.87 | 1.88 | 0.99 |
+| `dense -= dense` | 4x4 | 1.87 | 3.01 | 0.62 | 2.10 | 2.79 | 0.75 |
+| `dense -= dense` | 8x8 | 7.99 | 6.32 | 1.26 | 25.14 | 6.61 | 3.80 |
+| `dense -= dense` | 16x16 | 34.11 | 25.06 | 1.36 | 52.61 | 26.43 | 1.99 |
+| `dense -= dense` | 32x32 | 131.92 | 68.53 | 1.92 | 158.00 | 87.36 | 1.81 |
+| `dense -= diagonal` | 2x2 | 1.86 | 1.88 | 0.99 | 2.36 | 1.87 | 1.26 |
+| `dense -= diagonal` | 4x4 | 1.85 | 1.86 | 0.99 | 2.38 | 1.88 | 1.27 |
+| `dense -= diagonal` | 8x8 | 18.70 | 1.92 | 9.74 | 30.80 | 1.94 | 15.88 |
+| `dense -= diagonal` | 16x16 | 72.92 | 3.36 | 21.70 | 84.62 | 2.99 | 28.30 |
+| `dense -= diagonal` | 32x32 | 279.93 | 7.75 | 36.12 | 326.96 | 7.11 | 45.99 |
+| `dense *= scalar` | 2x2 | 1.86 | 1.85 | 1.01 | 2.25 | 1.87 | 1.20 |
+| `dense *= scalar` | 4x4 | 1.86 | 1.86 | 1.00 | 2.89 | 1.88 | 1.54 |
+| `dense *= scalar` | 8x8 | 8.08 | 6.35 | 1.27 | 25.93 | 6.48 | 4.00 |
+| `dense *= scalar` | 16x16 | 32.55 | 24.44 | 1.33 | 46.39 | 24.66 | 1.88 |
+| `dense *= scalar` | 32x32 | 126.67 | 56.93 | 2.23 | 139.01 | 75.36 | 1.84 |
+| `dense *= diagonal` | 2x2 | 1.86 | 1.86 | 1.00 | 1.87 | 1.87 | 1.00 |
+| `dense *= diagonal` | 4x4 | 1.86 | 1.86 | 1.00 | 1.95 | 1.92 | 1.02 |
+| `dense *= diagonal` | 8x8 | 6.31 | 6.32 | 1.00 | 6.54 | 4.52 | 1.45 |
+| `dense *= diagonal` | 16x16 | 43.48 | 24.21 | 1.80 | 24.11 | 15.49 | 1.56 |
+| `dense *= diagonal` | 32x32 | 242.01 | 50.46 | 4.80 | 176.91 | 50.43 | 3.51 |
+| `dense *= dense` | 2x2 | 2.83 | 2.87 | 0.99 | 2.84 | 2.82 | 1.01 |
+| `dense *= dense` | 4x4 | 5.05 | 5.06 | 1.00 | 5.40 | 7.49 | 0.72 |
+| `dense *= dense` | 8x8 | 31.60 | 29.73 | 1.06 | 32.65 | 28.99 | 1.13 |
+| `dense *= dense` | 16x16 | 311.79 | 257.93 | 1.21 | 1279.43 | 247.11 | 5.18 |
+| `dense *= dense` | 32x32 | 12208.11 | 12186.61 | 1.00 | 13477.44 | 13688.54 | 0.98 |
+| `upper *= upper` | 2x2 | 2.42 | 2.42 | 1.00 | 2.82 | 2.81 | 1.00 |
+| `upper *= upper` | 4x4 | 3.33 | 3.40 | 0.98 | 3.79 | 3.05 | 1.24 |
+| `upper *= upper` | 8x8 | 12.82 | 10.63 | 1.21 | 13.06 | 11.57 | 1.13 |
+| `upper *= upper` | 16x16 | 82.97 | 72.58 | 1.14 | 112.87 | 83.38 | 1.35 |
+| `upper *= upper` | 32x32 | 2609.79 | 2636.71 | 0.99 | 2683.85 | 2717.41 | 0.99 |
+
+Intel Core Ultra 9 275HX, x86-64, WSL2, pinned to one processor, Release, the fastest of ten runs. Clang 21 with libc++, GCC 15 with libstdc++.

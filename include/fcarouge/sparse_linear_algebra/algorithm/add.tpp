@@ -67,6 +67,31 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
     -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
   return sla::combine(lhs, rhs, sla::sum<Type>, sla::identity<Type>);
 }
+
+//! @brief Addition assignment of a matrix of the same shape, whose stored
+//! positions are all stored by the assigned matrix.
+//!
+//! @details Computes the values of `lhs = lhs + rhs`, in place: an element
+//! stored by both terms costs one addition, an element stored by the assigned
+//! matrix only is left untouched. The pattern of a matrix is part of its type
+//! and cannot widen: a term storing a position the assigned matrix does not
+//! store does not compile, as the element would be lost. The terms may be the
+//! same matrix.
+//!
+//! @return The assigned matrix.
+//!
+//! @complexity Linear in the count of stored elements of the right term,
+//! `O(nnz(rhs))`. Constant space, `O(1)`. At compile time, linear in the counts
+//! of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires sparse::is_subset_of<Rhs, Lhs>
+constexpr auto operator+=(sparse_matrix<Type, Lhs> &lhs,
+                          const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, Lhs> & {
+  sla::combine_in_place(lhs, rhs, sla::sum<Type>);
+
+  return lhs;
+}
 } // namespace fcarouge
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_ADD_TPP
