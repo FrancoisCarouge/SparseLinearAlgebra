@@ -50,10 +50,16 @@ FetchContent_MakeAvailable(nanobench)
 target_link_libraries(nanobench PRIVATE sparse_linear_algebra_options)
 
 if(BUILD_BENCHMARKING)
+  bench("compound_assignment" "2")
+  bench("compound_assignment" "4")
+  bench("compound_assignment" "16")
+  bench("compound_assignment" "32")
   bench("product" "2")
   bench("product" "4")
   bench("product" "8")
 endif()
+
+bench("compound_assignment" "8")
 
 # A 32 by 32 dense pattern's product terms exceed the compilers' default
 # constant evaluation limits.

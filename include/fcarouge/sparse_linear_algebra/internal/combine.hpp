@@ -34,7 +34,8 @@ For more information, please refer to <https://unlicense.org> */
 
 //! @file
 //!
-//! @brief The element-wise combination of two matrices of the same shape.
+//! @brief The element-wise combination of two matrices of the same shape, into
+//! a new matrix or in place.
 
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
@@ -92,6 +93,38 @@ template <typename Type, auto Lhs, auto Rhs>
   }
 
   return result;
+}
+
+//! @brief Combine the elements stored by the rhs matrix into those of the lhs
+//! matrix, whose pattern stores all of their positions.
+//!
+//! @details An element stored by the lhs matrix only is neither read nor
+//! written: the cost is that of the rhs matrix, whatever the lhs stores. The
+//! matrices may be the same one, as each element only depends on those of its
+//! own position.
+//!
+//! @param lhs The left matrix, also the result.
+//! @param rhs The right matrix, of a narrower, or the same, pattern.
+//! @param both The operation on the elements stored by both matrices.
+template <typename Type, auto Lhs, auto Rhs>
+constexpr void combine_in_place(sparse_matrix<Type, Lhs> &lhs,
+                                const sparse_matrix<Type, Rhs> &rhs,
+                                const auto &both) {
+  const auto lhs_elements{lhs.data()};
+  const auto rhs_elements{rhs.data()};
+
+  if constexpr (Lhs == Rhs) {
+    for (std::size_t i{0}; i < Lhs.stored; ++i) {
+      lhs_elements[i] = both(lhs_elements[i], rhs_elements[i]);
+    }
+  } else {
+    constexpr const auto &indexes{projection<Lhs, Rhs>};
+
+    for (std::size_t i{0}; i < Rhs.stored; ++i) {
+      lhs_elements[indexes[i]] =
+          both(lhs_elements[indexes[i]], rhs_elements[i]);
+    }
+  }
 }
 } // namespace fcarouge::sparse_linear_algebra::internal
 

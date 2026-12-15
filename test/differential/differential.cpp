@@ -136,6 +136,38 @@ struct differential {
     }
   }
 
+  //! @brief Each compound assignment assigns the same values as the assignment
+  //! of its operation, the operands the same matrix included, and exists for
+  //! the patterns whose assignment does.
+  template <auto Lhs, auto Rhs> static constexpr void verify_assignment() {
+    const auto lhs{fill<Lhs>(3.)};
+    const auto rhs{fill<Rhs>(11.)};
+
+    if constexpr (sparse::is_subset_of<Rhs, Lhs>) {
+      auto added{lhs};
+      auto subtracted{lhs};
+
+      added += rhs;
+      subtracted -= rhs;
+      assert(added == lhs + rhs);
+      assert(subtracted == lhs - rhs);
+    }
+
+    if constexpr (requires(decltype(auto{lhs}) value) { value *= rhs; }) {
+      auto multiplied{lhs};
+
+      multiplied *= rhs;
+      assert(multiplied == lhs * rhs);
+
+      if constexpr (Lhs == Rhs) {
+        auto squared{lhs};
+
+        squared *= squared;
+        assert(squared == lhs * lhs);
+      }
+    }
+  }
+
   //! @brief An invertible denominator of the pattern: its stored diagonal
   //! elements dominate.
   template <auto Pattern>
@@ -272,6 +304,7 @@ struct differential {
     (verify_additive<Lhs, Patterns>(), ...);
     (verify_product<Lhs, Patterns>(), ...);
     (verify_dense<Lhs, Patterns>(), ...);
+    (verify_assignment<Lhs, Patterns>(), ...);
   }
 
   template <auto... Patterns> static constexpr void verify_all_pairs() {
@@ -341,6 +374,20 @@ static_assert([] -> bool {
   differential::verify_product<sparse::dense<8, 600>, sparse::dense<600, 1>>();
   differential::verify_dense<sparse::tridiagonal<64>,
                              sparse::tridiagonal<64>>();
+
+  // Products in place of rectangular factors, of more rows than a product in
+  // place expands, and of more elementary products than a product expands, of
+  // which some leave a column of zeros.
+  constexpr sparse::pattern tailed{
+      sparse::shape<17, 17>,
+      [](std::size_t, std::size_t column) -> bool { return column > 0; }};
+
+  differential::verify_assignment<sparse::dense<2, 4>, sparse::dense<4, 4>>();
+  differential::verify_assignment<wide, sparse::diagonal<4>>();
+  differential::verify_assignment<sparse::dense<300, 2>, sparse::dense<2, 2>>();
+  differential::verify_assignment<sparse::dense<17, 17>,
+                                  sparse::dense<17, 17>>();
+  differential::verify_assignment<sparse::dense<17, 17>, tailed>();
 
   return 0;
 }()};

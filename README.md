@@ -275,15 +275,17 @@ The rejections of the writes and of the constructions are compile errors, which 
 
 ### Operations
 
-The operations below are supported, each as a function or an operator of the `fcarouge` namespace, found by argument-dependent lookup on `sparse_matrix`. Each result pattern is computed at compile time. The algorithms mirror the names of the C++26 standard linear algebra library, `std::linalg`, and return their results by value.
+The operations below are supported, named after those of `std::linalg`. They return their results by value, except the compound assignments, which update their left operand and compile only where its pattern can hold the result.
 
 | Operation | Result Pattern |
 | --- | --- |
-| `+`, binary `-` | The union of the patterns, of the same shape. |
-| Unary `-` | The same pattern. |
-| `*`, of matrices and vectors | The structural product of the patterns. |
-| `*`, `/`, by a scalar `Type` holds exactly | The same pattern. |
-| `/`, of matrices, the quotient `x` of `x * rhs = lhs` | The structural quotient of the patterns, by a square denominator of full structural rank. |
+| `+` | The union of the patterns, of the same shape. |
+| `-` | The union of the patterns, of the same shape. Unary, the same pattern. |
+| `*` | The structural product of the patterns. By a scalar `Type` holds exactly, the same pattern. |
+| `/` | The structural quotient of the patterns, the solution `x` of `x * rhs = lhs`, by a square denominator of full structural rank. By a scalar `Type` holds exactly, the same pattern. |
+| `+=` | The pattern of the left operand, which stores every position of the right operand. |
+| `-=` | The pattern of the left operand, which stores every position of the right operand. |
+| `*=` | The pattern of the left operand, which stores every position of the product. By a scalar `Type` holds exactly, the same pattern. |
 | `==` | Not applicable. Compares every position of the same shape: a structural zero equals a stored zero. |
 | `transposed` | The transposed pattern. Returns a matrix, not a view. |
 | `dot` | Not applicable. Returns an element. Vectors of the same size, of any orientation. |
