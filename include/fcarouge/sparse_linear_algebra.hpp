@@ -664,6 +664,30 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
     -> sparse_matrix<Type, Pattern>;
 
 template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires sparse::is_subset_of<Rhs, Lhs>
+constexpr auto operator+=(sparse_matrix<Type, Lhs> &lhs,
+                          const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, Lhs> &;
+
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires sparse::is_subset_of<Rhs, Lhs>
+constexpr auto operator-=(sparse_matrix<Type, Lhs> &lhs,
+                          const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, Lhs> &;
+
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.columns == Rhs.rows) and
+          sparse::is_subset_of<sparse::pattern_product<Lhs, Rhs>, Lhs>
+constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
+                          const sparse_matrix<Type, Rhs> &rhs)
+    -> sparse_matrix<Type, Lhs> &;
+
+template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+  requires sla::is_lossless<Scalar, Type>
+constexpr auto operator*=(sparse_matrix<Type, Pattern> &lhs, const Scalar &rhs)
+    -> sparse_matrix<Type, Pattern> &;
+
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,

@@ -220,6 +220,46 @@ static_assert(total::additions(storage<dense<3, 3>>{} +
 static_assert(total::additions(storage<first_row>{} + storage<last_row>{}) ==
               0);
 
+//! @brief The results of the compound assignments.
+struct assigned {
+  template <auto Lhs, auto Rhs>
+  [[nodiscard]] static consteval auto sum() -> storage<Lhs> {
+    storage<Lhs> result;
+
+    result += storage<Rhs>{};
+
+    return result;
+  }
+
+  template <auto Lhs, auto Rhs>
+  [[nodiscard]] static consteval auto product() -> storage<Lhs> {
+    storage<Lhs> result;
+
+    result *= storage<Rhs>{};
+
+    return result;
+  }
+};
+
+//! @test Verifies the compound assignments compute the operations of their
+//! binary operators, none more: an addition per element stored by the right
+//! term, and the elementary products of a product.
+static_assert(total::additions(assigned::sum<tridiagonal<3>, diagonal<3>>()) ==
+              3);
+static_assert(total::additions(assigned::sum<dense<3, 3>, zero<3, 3>>()) == 0);
+static_assert(total::multiplications(
+                  assigned::product<dense<3, 3>, dense<3, 3>>()) == 27);
+static_assert(total::additions(assigned::product<dense<3, 3>, dense<3, 3>>()) ==
+              18);
+static_assert(
+    total::multiplications(assigned::product<dense<3, 3>, diagonal<3>>()) == 9);
+static_assert(total::additions(assigned::product<dense<3, 3>, diagonal<3>>()) ==
+              0);
+static_assert(total::multiplications(
+                  assigned::product<dense<17, 17>, dense<17, 17>>()) == 4913);
+static_assert(total::additions(
+                  assigned::product<dense<17, 17>, dense<17, 17>>()) == 4624);
+
 //! @test Verifies the dot product only multiplies the elements stored by both
 //! vectors.
 inline constexpr sparse::pattern sparse_column_pattern{
