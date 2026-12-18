@@ -20,6 +20,7 @@ jobs:
         include:
         - { os: 'ubuntu-26.04', cxx: 'clang++-20', cc: 'clang-20', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build' }
         - { os: 'ubuntu-26.04', cxx: 'clang++-21', cc: 'clang-21', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build' }
+        - { os: 'ubuntu-26.04', cxx: 'clang++-22', cc: 'clang-22', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build', llvm: '22', packages: 'clang-22' }
         - { os: 'ubuntu-26.04', cxx: 'clang++-23', cc: 'clang-23', generator: 'Ninja', cpack_generator: 'DEB', build_dir: 'build', llvm: '23', packages: 'clang-23' }
         - { os: 'ubuntu-26.04', cxx: 'g++-14', cc: 'gcc-14', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
         - { os: 'ubuntu-26.04', cxx: 'g++-15', cc: 'gcc-15', generator: 'Unix Makefiles', cpack_generator: 'DEB', build_dir: 'build' }
