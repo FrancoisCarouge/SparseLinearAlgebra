@@ -6,7 +6,7 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 
 ### Added
 
-- The compound assignments `+=`, `-=`, and `*=`, by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.
+- The compound assignments `+=` and `-=` by a matrix, and `*=` by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.
 
 ### Changed
 
