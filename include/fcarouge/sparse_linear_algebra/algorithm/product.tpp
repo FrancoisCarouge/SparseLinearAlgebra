@@ -296,6 +296,30 @@ inline constexpr auto product_zeros{
       return result;
     }()};
 
+//! @brief The index in the left factor of a stored element of its product.
+//!
+//! @details The same index for the same pattern, rather than a read of a table
+//! of every index, which the program would hold.
+template <auto Lhs, auto Product>
+[[nodiscard]] constexpr auto product_index(std::size_t index) -> std::size_t {
+  if constexpr (Lhs == Product) {
+    return index;
+  } else {
+    return projection<Lhs, Product>[index];
+  }
+}
+
+//! @brief Whether a product of a left factor is computed apart, then assigned,
+//! rather than in place.
+//!
+//! @details Each expanded row of a product in place is an instantiation naming
+//! both patterns, whose compile time and memory grow with the square of the
+//! rows: beyond the rows of a fold expression, the product is expanded apart.
+template <auto Lhs, auto Rhs>
+inline constexpr bool is_product_apart{sparse::product_term_count<Lhs, Rhs> <=
+                                           unrolled_term_limit and
+                                       row_count<Lhs> > fold_size};
+
 //! @brief Replace a row of the left factor by that of its product.
 //!
 //! @details The buffer, of that row alone, keeps its elements in registers,
@@ -314,7 +338,6 @@ constexpr void product_row_in_place(sparse_matrix<Type, Lhs> &lhs,
 
   if constexpr (sizeof...(Terms) > 0) {
     constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
-    constexpr const auto &indexes{projection<Lhs, product_pattern>};
     constexpr const auto &table{product_terms<Lhs, Rhs>};
     constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
     constexpr std::size_t offset{row_bounds<product_pattern>[Row]};
@@ -334,7 +357,7 @@ constexpr void product_row_in_place(sparse_matrix<Type, Lhs> &lhs,
          true)...});
 
     for (std::size_t i{0}; i < buffer.size(); ++i) {
-      lhs_elements[indexes[offset + i]] = buffer[i];
+      lhs_elements[product_index<Lhs, product_pattern>(offset + i)] = buffer[i];
     }
   }
 }
@@ -361,7 +384,6 @@ constexpr void row_product_in_place(sparse_matrix<Type, Lhs> &lhs,
   constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
   constexpr const auto &bounds{row_bounds<product_pattern>};
   constexpr const auto &columns{columns_table<product_pattern>};
-  constexpr const auto &indexes{projection<Lhs, product_pattern>};
 
   std::array<Type, column_count<Rhs>> accumulator{};
   std::array<bool, column_count<Rhs>> started{};
@@ -373,7 +395,8 @@ constexpr void row_product_in_place(sparse_matrix<Type, Lhs> &lhs,
     for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
       const std::size_t column{columns[i]};
 
-      lhs_elements[indexes[i]] = accumulator[column];
+      lhs_elements[product_index<Lhs, product_pattern>(i)] =
+          accumulator[column];
       started[column] = false;
     }
   }
@@ -422,23 +445,15 @@ constexpr void scale_columns(sparse_matrix<Type, Lhs> &lhs,
 //! another matrix.
 //!
 //! @details The products expand at compile time up to the limit of the
-//! multiplication, beyond which they accumulate in a loop. Each expanded row is
-//! an instantiation naming both patterns, whose compile time and memory grow
-//! with the square of the rows: beyond the rows of a fold expression, the
-//! product is computed apart, then assigned. The elements the product does not
-//! store are zeros, as assigning it makes them.
+//! multiplication, beyond which they accumulate in a loop. The elements the
+//! product does not store are zeros, as assigning it makes them.
 template <auto Lhs, auto Rhs, typename Type>
 constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) {
   if constexpr (sparse::product_term_count<Lhs, Rhs> > unrolled_term_limit) {
     row_product_in_place(lhs, rhs);
-  } else if constexpr (row_count<Lhs> <= fold_size) {
-    product_in_place(lhs, rhs, std::make_index_sequence<row_count<Lhs>>{});
   } else {
-    lhs = product(lhs, rhs,
-                  std::make_index_sequence<product_fold_count<Lhs, Rhs>>{});
-
-    return;
+    product_in_place(lhs, rhs, std::make_index_sequence<row_count<Lhs>>{});
   }
 
   constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
@@ -548,7 +563,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //! and of elementary products `t`, `product_term_count`, `O(nnz(lhs) + t)`.
 //! Linear space in the count of columns, `O(c)`, a row of the product or a
 //! diagonal right factor, and that of a copy, `O(nnz(rhs))`, when the factors
-//! are the same matrix. Beyond 256 rows, up to 4096 elementary products, that
+//! have the same pattern. Beyond 256 rows, up to 4096 elementary products, that
 //! of the multiplication's result, `O(nnz(lhs))`, which is then assigned. At
 //! compile time, that of the multiplication operator, and an instantiation per
 //! row, up to 256 rows, `O(r)`.
@@ -560,19 +575,16 @@ constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
     -> sparse_matrix<Type, Lhs> & {
   if constexpr (Rhs == sparse::diagonal<sla::column_count<Rhs>>) {
     sla::scale_columns(lhs, rhs);
-  } else {
+  } else if constexpr (sla::is_product_apart<Lhs, Rhs>) {
+    lhs = lhs * rhs;
+  } else if constexpr (Lhs == Rhs) {
     // Only factors of the same pattern, thus of the same type, can be the same
     // matrix: the right factor would then change with each row of the product.
-    if constexpr (Lhs == Rhs) {
-      if (&lhs == &rhs) {
-        const sparse_matrix<Type, Rhs> factor{rhs};
+    // A copy whether or not they are, as a test would expand the product twice.
+    const sparse_matrix<Type, Rhs> factor{rhs};
 
-        sla::multiply_in_place(lhs, factor);
-
-        return lhs;
-      }
-    }
-
+    sla::multiply_in_place(lhs, factor);
+  } else {
     sla::multiply_in_place(lhs, rhs);
   }
 

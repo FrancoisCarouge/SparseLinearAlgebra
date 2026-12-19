@@ -376,11 +376,15 @@ static_assert([] -> bool {
                              sparse::tridiagonal<64>>();
 
   // Products in place of rectangular factors, of more rows than a product in
-  // place expands, and of more elementary products than a product expands, of
-  // which some leave a column of zeros.
+  // place expands, the factors the same matrix included, and of more elementary
+  // products than a product expands, of which some leave a column of zeros.
   constexpr sparse::pattern tailed{
       sparse::shape<17, 17>,
       [](std::size_t, std::size_t column) -> bool { return column > 0; }};
+  constexpr sparse::pattern pairs{
+      sparse::shape<300, 300>, [](std::size_t row, std::size_t column) -> bool {
+        return row / 2 == column / 2;
+      }};
 
   differential::verify_assignment<sparse::dense<2, 4>, sparse::dense<4, 4>>();
   differential::verify_assignment<wide, sparse::diagonal<4>>();
@@ -388,6 +392,7 @@ static_assert([] -> bool {
   differential::verify_assignment<sparse::dense<17, 17>,
                                   sparse::dense<17, 17>>();
   differential::verify_assignment<sparse::dense<17, 17>, tailed>();
+  differential::verify_assignment<pairs, pairs>();
 
   return 0;
 }()};
