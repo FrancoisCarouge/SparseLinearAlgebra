@@ -277,24 +277,24 @@ The rejections of the writes and of the constructions are compile errors, which 
 
 The operations below are supported, named after those of `std::linalg`. They return their results by value, except the compound assignments, which update their left operand and compile only where its pattern can hold the result.
 
-| Operation | Result Pattern |
+| Operation | Definition |
 | --- | --- |
-| `+` | The union of the patterns, of the same shape. |
-| `-` | The union of the patterns, of the same shape. Unary, the same pattern. |
-| `*` | The structural product of the patterns. By a scalar `Type` holds exactly, the same pattern. |
-| `/` | The structural quotient of the patterns, the solution `x` of `x * rhs = lhs`, by a square denominator of full structural rank. By a scalar `Type` holds exactly, the same pattern. |
-| `+=` | The pattern of the left operand, which stores every position of the right operand. |
-| `-=` | The pattern of the left operand, which stores every position of the right operand. |
-| `*=` | The pattern of the left operand, which stores every position of the product. By a scalar `Type` holds exactly, the same pattern. |
-| `==` | Not applicable. Compares every position of the same shape: a structural zero equals a stored zero. |
-| `transposed` | The transposed pattern. Returns a matrix, not a view. |
-| `dot` | Not applicable. Returns an element. Vectors of the same size, of any orientation. |
-| `matrix_frob_norm` | Not applicable. Returns an element. Floating-point elements only. |
-| `matrix_one_norm` | Not applicable. Returns an element, the largest absolute column sum. |
-| `matrix_inf_norm` | Not applicable. Returns an element, the largest absolute row sum. |
-| Construction from every row | The pattern of the matrix. |
-| Read of an element at a run-time position | Not applicable. Returns an element. |
-| Access of an element at a compile-time position | Not applicable. Returns an element. |
+| `+` | Adds two matrices of the same shape. The union of the patterns. |
+| `-` | Subtracts two matrices of the same shape. The union of the patterns. Unary, negates a matrix. The same pattern. |
+| `*` | Multiplies two matrices. The structural product of the patterns. Or scales a matrix by a scalar `Type` holds exactly. The same pattern. |
+| `/` | Divides by a square matrix of full structural rank: the solution `x` of `x * rhs = lhs`. The structural quotient of the patterns. Or divides a matrix by a scalar `Type` holds exactly. The same pattern. |
+| `+=` | Adds a matrix in place. The pattern of the left operand, which stores every position of the right operand. |
+| `-=` | Subtracts a matrix in place. The pattern of the left operand, which stores every position of the right operand. |
+| `*=` | Multiplies by a matrix in place. The pattern of the left operand, which stores every position of the product. Or scales by a scalar `Type` holds exactly. The same pattern. |
+| `==` | Compares every position of two matrices of the same shape: a structural zero equals a stored zero. No pattern: returns a boolean. |
+| `transposed` | Exchanges the rows and columns of a matrix. The transposed pattern. Returns a matrix, not a view. |
+| `dot` | Sums the products of the elements of two vectors of the same size, of any orientation. No pattern: returns an element. |
+| `matrix_frob_norm` | Computes the square root of the sum of the squared elements, floating-point only. No pattern: returns an element. |
+| `matrix_one_norm` | Computes the largest absolute column sum. No pattern: returns an element. |
+| `matrix_inf_norm` | Computes the largest absolute row sum. No pattern: returns an element. |
+| Construction from every row | Constructs a matrix from its stored elements and `0_o` structural zeros. The pattern of the matrix. |
+| Read of an element at a run-time position | Reads any element, by constant value at a structural zero. No pattern: returns an element. |
+| Access of an element at a compile-time position | Reads any element, or writes a stored one. No pattern: returns an element. |
 
 The following are not supported yet:
 
