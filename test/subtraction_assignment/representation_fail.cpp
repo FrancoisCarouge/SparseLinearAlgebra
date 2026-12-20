@@ -35,17 +35,18 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-//! @test Verifies the subtraction assignment does not mix element types: a
-//! conversion must be decided by the end-user.
+//! @test Verifies the subtraction assignment by a matrix of an element type the
+//! assigned one does not hold exactly does not compile: a lossy conversion must
+//! be decided by the end-user.
 [[maybe_unused]] const auto test{[] -> int {
-  sparse_matrix<double, sparse::diagonal<2>> value{1., 1.};
-  const sparse_matrix<float, sparse::diagonal<2>> term{1.F, 1.F};
+  sparse_matrix<float, sparse::diagonal<2>> value{1.F, 1.F};
+  const sparse_matrix<double, sparse::diagonal<2>> term{1., 1.};
 
   // Intended:
   // value -= value;
   value -= term;
 
-  assert((value.at<0, 0>() == 0.));
+  assert((value.at<0, 0>() == 0.F));
 
   return 0;
 }()};
