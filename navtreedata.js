@@ -28,14 +28,15 @@ var NAVTREE =
     [ "François Carouge / Sparse Linear Algebra", "index.xhtml", "index" ],
     [ "Changelog", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml", [
       [ "[Unreleased]", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased", [
+        [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
         [ "Changed", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed", null ]
       ] ],
       [ "[0.2.0] - 2026-11-27", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md020---2026-11-27", [
-        [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added", null ],
+        [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ],
         [ "Changed", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1", null ]
       ] ],
       [ "[0.1.0] - 2026-11-07", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#autotoc_md010---2026-11-07", [
-        [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-1", null ]
+        [ "Added", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#added-2", null ]
       ] ]
     ] ],
     [ "Contributor Covenant Code of Conduct", "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml", [
@@ -113,12 +114,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "add_8tpp.xhtml",
-"dir_7f3a6c91f339432c06d7f9ff2ee1de32.xhtml",
-"namespacefcarouge.xhtml#a78d1793268d3cf7d45837806abec416e",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02addition_8cpp_03.xhtml",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#afc86d359c92e4aed11bb24af084e9a13",
-"structfcarouge_1_1benchmark_1_1csr__matrix.xhtml#a8039de52c45b45a2ff5c55af1b126eba",
-"structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a768a81076207ea58466fec528bf2f500"
+"dir_0346ca29b66e17e55fd1a5a0ce22d724.xhtml",
+"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#security-policy",
+"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a61f4a5decbaefce9fa0a03326c7ea3a4",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02minus_8cpp_03.xhtml#a02391b143c4bcc66219d6e0f376a982c",
+"position__count__fail_8cpp.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#aa768c6ab99fb0314d48afe03cc5dd58d",
+"subtraction__assignment_2pattern__fail_8cpp.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -6,6 +6,7 @@ var namespacefcarouge_1_1test =
       [ "band", "namespacefcarouge_1_1test_1_1anonymous__namespace_02addition_8cpp_03.xhtml#a691657aacc9909cb89cc1e934bd04e22", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02addition_8cpp_03.xhtml#a3e4a1c14034650b6d66fabfbd1e25ff9", null ]
     ] ],
+    [ "anonymous_namespace{addition_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02addition__assignment_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02addition__assignment_8cpp_03" ],
     [ "anonymous_namespace{arithmetic.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03" ],
     [ "anonymous_namespace{assign.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02assign_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02assign_8cpp_03.xhtml#aefada804dc666ab962c33f89527ed6cb", null ]
@@ -41,6 +42,9 @@ var namespacefcarouge_1_1test =
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__with_8cpp_03.xhtml#a46e355b0ae277497d2eef53f55486b40", null ]
     ] ],
     [ "anonymous_namespace{concept.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02concept_8cpp_03.xhtml", null ],
+    [ "anonymous_namespace{const_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02const__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02const__fail_8cpp_03.xhtml#a65e5123e6062b8338d8ce45e2bf2e17a", null ]
+    ] ],
     [ "anonymous_namespace{constant_index_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constant__index__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constant__index__fail_8cpp_03.xhtml#ac718b6faf5c48387220033a7d33d4bbf", null ]
     ] ],
@@ -139,6 +143,7 @@ var namespacefcarouge_1_1test =
       [ "band", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication_8cpp_03.xhtml#a43936e010ea9bbb0e691a4fa87699e2f", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication_8cpp_03.xhtml#a98d216541d66cee789408d1265f0cdb2", null ]
     ] ],
+    [ "anonymous_namespace{multiplication_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03" ],
     [ "anonymous_namespace{named.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02named_8cpp_03.xhtml", null ],
     [ "anonymous_namespace{narrowing_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02narrowing__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02narrowing__fail_8cpp_03.xhtml#ac2b776225ec5066536f9148fbc553d4b", null ]
@@ -155,6 +160,9 @@ var namespacefcarouge_1_1test =
       [ "value", "namespacefcarouge_1_1test_1_1anonymous__namespace_02out__of__range__fail_8cpp_03.xhtml#a96e9f684ee33c3714bad2def9de33ed8", null ]
     ] ],
     [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03" ],
+    [ "anonymous_namespace{pattern_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__fail_8cpp_03.xhtml", [
+      [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__fail_8cpp_03.xhtml#a6541d8a7d2a4154a46b317f55d85fb24", null ]
+    ] ],
     [ "anonymous_namespace{patterns.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml", [
       [ "matrix_type", "namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a585da428e9f9ebbc2c8ecd84c62fac24", null ],
       [ "full", "namespacefcarouge_1_1test_1_1anonymous__namespace_02patterns_8cpp_03.xhtml#a7b9d1f02b0e9de9042647a8b5b025901", null ],
@@ -244,6 +252,7 @@ var namespacefcarouge_1_1test =
       [ "band", "namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction_8cpp_03.xhtml#ad0c8ea584d19bdb9d646543796f5b7c5", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction_8cpp_03.xhtml#a7efa6546ccfacea1ea53afafecbbe23b", null ]
     ] ],
+    [ "anonymous_namespace{subtraction_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__assignment_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__assignment_8cpp_03" ],
     [ "anonymous_namespace{transposed.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02transposed_8cpp_03.xhtml", [
       [ "band_matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02transposed_8cpp_03.xhtml#ac8646ae5d84e5b207bdf3d134ea09ebe", null ],
       [ "band", "namespacefcarouge_1_1test_1_1anonymous__namespace_02transposed_8cpp_03.xhtml#a2161ac6560eb96c39cc420e571f89718", null ],

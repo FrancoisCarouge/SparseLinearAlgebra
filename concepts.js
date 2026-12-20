@@ -13,6 +13,9 @@ var concepts =
           [ "run_time_writable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1run__time__writable.xhtml", null ],
           [ "writable_at", "conceptfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1writable__at.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{addition_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02addition__assignment_8cpp_03.xhtml", [
+          [ "assignable_addition", "conceptfcarouge_1_1test_1_1anonymous__namespace_02addition__assignment_8cpp_03_1_1assignable__addition.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{common_type.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03.xhtml", [
           [ "has_common_type", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1has__common__type.xhtml", null ],
           [ "common_as", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1common__as.xhtml", null ],
@@ -28,6 +31,9 @@ var concepts =
         [ "anonymous_namespace{layout.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02layout_8cpp_03.xhtml", [
           [ "exposes_storage", "conceptfcarouge_1_1test_1_1anonymous__namespace_02layout_8cpp_03_1_1exposes__storage.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{multiplication_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03.xhtml", [
+          [ "assignable_multiplication", "conceptfcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03_1_1assignable__multiplication.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", [
           [ "factorable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1factorable.xhtml", null ]
         ] ],
@@ -42,6 +48,9 @@ var concepts =
           [ "writable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02singleton_8cpp_03_1_1writable.xhtml", null ],
           [ "readable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02singleton_8cpp_03_1_1readable.xhtml", null ],
           [ "assignable_from", "conceptfcarouge_1_1test_1_1anonymous__namespace_02singleton_8cpp_03_1_1assignable__from.xhtml", null ]
+        ] ],
+        [ "anonymous_namespace{subtraction_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02subtraction__assignment_8cpp_03.xhtml", [
+          [ "assignable_subtraction", "conceptfcarouge_1_1test_1_1anonymous__namespace_02subtraction__assignment_8cpp_03_1_1assignable__subtraction.xhtml", null ]
         ] ],
         [ "anonymous_namespace{tuple.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02tuple_8cpp_03.xhtml", [
           [ "tuple_like", "conceptfcarouge_1_1test_1_1anonymous__namespace_02tuple_8cpp_03_1_1tuple__like.xhtml", null ],

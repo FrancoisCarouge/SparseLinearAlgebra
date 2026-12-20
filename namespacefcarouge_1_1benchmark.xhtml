@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
+<tr class="memitem:anonymous_5Fnamespace_7Bcompound_5Fassignment_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bcompound_5Fassignment_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml">anonymous_namespace{compound_assignment.cpp}</a></td></tr>
 <tr class="memitem:anonymous_5Fnamespace_7Bplot_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bplot_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml">anonymous_namespace{plot.cpp}</a></td></tr>
 <tr class="memitem:anonymous_5Fnamespace_7Bproduct_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bproduct_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02product_8cpp_03.xhtml">anonymous_namespace{product.cpp}</a></td></tr>
 <tr class="memitem:anonymous_5Fnamespace_7Bspgemm_5Feigen_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bspgemm_5Feigen_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02spgemm__eigen_8cpp_03.xhtml">anonymous_namespace{spgemm_eigen.cpp}</a></td></tr>
@@ -157,6 +158,8 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a6ffccbfc91ccfdf8795a99f10e700f23" id="r_a6ffccbfc91ccfdf8795a99f10e700f23"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a6ffccbfc91ccfdf8795a99f10e700f23">product_matrix</a></td></tr>
 <tr class="memitem:a5bb47dc7ce2514cc96fde7cbaee130b6" id="r_a5bb47dc7ce2514cc96fde7cbaee130b6"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5bb47dc7ce2514cc96fde7cbaee130b6">quotient_matrix</a></td></tr>
 <tr class="memitem:ad679d483b7a262fccb11691aa033f21e" id="r_ad679d483b7a262fccb11691aa033f21e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ad679d483b7a262fccb11691aa033f21e">transposed_matrix</a></td></tr>
+<tr class="memitem:ab7f9ae09bdb5dca23082aa70c608921b" id="r_ab7f9ae09bdb5dca23082aa70c608921b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab7f9ae09bdb5dca23082aa70c608921b">factor_matrix</a></td></tr>
+<tr class="memdesc:ab7f9ae09bdb5dca23082aa70c608921b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The right factor of a product in place: a matrix of the same pattern, or a diagonal one where the product of the pattern by itself widens it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -239,7 +242,33 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00054">54</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00055">55</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7f9ae09bdb5dca23082aa70c608921b" name="ab7f9ae09bdb5dca23082aa70c608921b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f9ae09bdb5dca23082aa70c608921b">&#9670;&#160;</a></span>factor_matrix</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ab7f9ae09bdb5dca23082aa70c608921b">fcarouge::benchmark::factor_matrix</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">std::conditional_t&lt;</div>
+<div class="line">   <a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea">sparse::is_subset_of&lt;sparse::pattern_product&lt;structure, structure&gt;</a>,</div>
+<div class="line">                        <a class="code hl_variable" href="#ac86df8b775ffab8f205befd3cf38e03e">structure</a>&gt;,</div>
+<div class="line">   <a class="code hl_typedef" href="#a5b1caa2d525bb850fa469bf182d296e4">matrix</a>, <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;float, sparse::diagonal&lt;size&gt;</a>&gt;&gt;</div>
+<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00092">sparse_linear_algebra.hpp:92</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a5b1caa2d525bb850fa469bf182d296e4"><div class="ttname"><a href="#a5b1caa2d525bb850fa469bf182d296e4">fcarouge::benchmark::matrix</a></div><div class="ttdeci">sparse_matrix&lt; float, structure &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_ac86df8b775ffab8f205befd3cf38e03e"><div class="ttname"><a href="#ac86df8b775ffab8f205befd3cf38e03e">fcarouge::benchmark::structure</a></div><div class="ttdeci">constexpr auto structure</div><div class="ttdoc">The pattern of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00045">configuration.cpp:45</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a812a97717e5886d75cc4171775a210ea"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea">fcarouge::sparse::is_subset_of</a></div><div class="ttdeci">constexpr bool is_subset_of</div><div class="ttdoc">Whether a pattern stores every position of another, of the same shape.</div><div class="ttdef"><b>Definition</b> <a href="pattern__algebra_8hpp_source.xhtml#l00158">pattern_algebra.hpp:158</a></div></div>
+</div><!-- fragment -->
+<p>The right factor of a product in place: a matrix of the same pattern, or a diagonal one where the product of the pattern by itself widens it. </p>
+
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00065">65</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -255,7 +284,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00052">52</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00053">53</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -272,9 +301,8 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line"><a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;float, sparse::pattern_product&lt;structure, structure&gt;</a>&gt;</div>
-<div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00092">sparse_linear_algebra.hpp:92</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00055">55</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00056">56</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -292,7 +320,7 @@ Variables</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line"><a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;float, sparse::pattern_quotient&lt;structure, structure&gt;</a>&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00057">57</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00058">58</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -308,7 +336,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00053">53</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00054">54</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -344,7 +372,7 @@ Variables</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line"> </div>
 <div class="line"><a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;float, sparse::pattern_transpose&lt;structure&gt;</a>&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00059">59</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00060">60</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -385,7 +413,6 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   55</span>  }</div>
 <div class="line"><span class="lineno">   56</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a8d3d696e9b8bd21f076aaf3b1dca7f06"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">fcarouge::sparse_matrix::data</a></div><div class="ttdeci">constexpr auto data() -&gt; std::span&lt; Type, sla::position_count&lt; Pattern &gt; &gt;</div><div class="ttdoc">The stored elements, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00292">sparse_linear_algebra.tpp:292</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a5b1caa2d525bb850fa469bf182d296e4"><div class="ttname"><a href="#a5b1caa2d525bb850fa469bf182d296e4">fcarouge::benchmark::matrix</a></div><div class="ttdeci">sparse_matrix&lt; float, structure &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00052">configuration.cpp:52</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="benchmark__sparse__linear__algebra_8hpp_source.xhtml#l00050">assign()</a>, and <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>.</p>
 
@@ -442,7 +469,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   81</span>  std::ranges::copy(data.<a class="code hl_variable" href="structfcarouge_1_1benchmark_1_1operands.xhtml#a2ec3b65ce949dbc2f15ecb9692acf0b3">rhs</a>, <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span> *<span class="keyword">&gt;</span>(<a class="code hl_typedef" href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a>-&gt;x));</div>
 <div class="line"><span class="lineno">   82</span>  <span class="keywordflow">return</span> <a class="code hl_typedef" href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a>;</div>
 <div class="line"><span class="lineno">   83</span>}</div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a5b1caa2d525bb850fa469bf182d296e4"><div class="ttname"><a href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a></div><div class="ttdeci">sparse_matrix&lt; float, structure &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00052">configuration.cpp:52</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a5b1caa2d525bb850fa469bf182d296e4"><div class="ttname"><a href="configuration_8cpp.xhtml#a5b1caa2d525bb850fa469bf182d296e4">matrix</a></div><div class="ttdeci">sparse_matrix&lt; float, structure &gt; matrix</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a5f774bce2dd3902c45348f1f2a7e044e"><div class="ttname"><a href="#a5f774bce2dd3902c45348f1f2a7e044e">fcarouge::benchmark::real</a></div><div class="ttdeci">constexpr int real</div><div class="ttdoc">The real double precision elements of CHOLMOD.</div><div class="ttdef"><b>Definition</b> <a href="benchmark__suitesparse_8hpp_source.xhtml#l00052">benchmark_suitesparse.hpp:52</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1benchmark_1_1operands_xhtml_a2ec3b65ce949dbc2f15ecb9692acf0b3"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1operands.xhtml#a2ec3b65ce949dbc2f15ecb9692acf0b3">fcarouge::benchmark::operands::rhs</a></div><div class="ttdeci">std::vector&lt; double &gt; rhs</div><div class="ttdoc">The elements of the right-hand side.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00114">benchmark.hpp:114</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1benchmark_1_1operands_xhtml_a83385c305c2ee9dba6a50839671f10d0"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1operands.xhtml#a83385c305c2ee9dba6a50839671f10d0">fcarouge::benchmark::operands::size</a></div><div class="ttdeci">std::size_t size</div><div class="ttdoc">The order of the operands.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00105">benchmark.hpp:105</a></div></div>
@@ -509,14 +536,14 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">  144</span>  <span class="keywordflow">return</span> data;</div>
 <div class="line"><span class="lineno">  145</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1benchmark_1_1random__element_xhtml"><div class="ttname"><a href="classfcarouge_1_1benchmark_1_1random__element.xhtml">fcarouge::benchmark::random_element</a></div><div class="ttdoc">Uniformly distributed random elements in [0, 1).</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00087">benchmark.hpp:87</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00055">configuration.cpp:55</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a0ba20a856c1e42e6190a2472ac27b23b"><div class="ttname"><a href="#a0ba20a856c1e42e6190a2472ac27b23b">fcarouge::benchmark::tridiagonal</a></div><div class="ttdeci">auto tridiagonal(std::size_t size) -&gt; std::vector&lt; std::pair&lt; std::size_t, std::size_t &gt; &gt;</div><div class="ttdoc">The stored positions of a square tridiagonal matrix of the given order, sorted by their major index,...</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00074">benchmark.hpp:74</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a48621d648e237026057c7fcb583db9b5"><div class="ttname"><a href="#a48621d648e237026057c7fcb583db9b5">fcarouge::benchmark::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The order of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00038">configuration.cpp:38</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a48621d648e237026057c7fcb583db9b5"><div class="ttname"><a href="#a48621d648e237026057c7fcb583db9b5">fcarouge::benchmark::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The order of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00039">configuration.cpp:39</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1benchmark_1_1operands_xhtml"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1operands.xhtml">fcarouge::benchmark::operands</a></div><div class="ttdoc">The operands of the product of a square tridiagonal matrix and a right-hand side of the same order,...</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00103">benchmark.hpp:103</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1benchmark_1_1operands_xhtml_a9390511433df159b1b438fc7e9128f36"><div class="ttname"><a href="structfcarouge_1_1benchmark_1_1operands.xhtml#a9390511433df159b1b438fc7e9128f36">fcarouge::benchmark::operands::lhs</a></div><div class="ttdeci">std::vector&lt; double &gt; lhs</div><div class="ttdoc">The elements of the tridiagonal left-hand side.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00111">benchmark.hpp:111</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00111">fcarouge::benchmark::operands::lhs</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00114">fcarouge::benchmark::operands::rhs</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00038">size</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>.</p>
+<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00111">fcarouge::benchmark::operands::lhs</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00114">fcarouge::benchmark::operands::rhs</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00039">size</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spmm__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_eigen.cpp}::bench()</a>, <a class="el" href="spmm__mkl_8cpp_source.xhtml#l00053">fcarouge::benchmark::anonymous_namespace{spmm_mkl.cpp}::bench()</a>, <a class="el" href="spmm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_suitesparse.cpp}::bench()</a>, <a class="el" href="spmv__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_eigen.cpp}::bench()</a>, <a class="el" href="spmv__mkl_8cpp_source.xhtml#l00052">fcarouge::benchmark::anonymous_namespace{spmv_mkl.cpp}::bench()</a>, <a class="el" href="spmv__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmv_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmv__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_suitesparse.cpp}::bench()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -621,8 +648,8 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   95</span>  }</div>
 <div class="line"><span class="lineno">   96</span>  <span class="keywordflow">return</span> ordered;</div>
 <div class="line"><span class="lineno">   97</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="#a6aa766d36c8df1fdbca1d6219bc002f5">fcarouge::benchmark::column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="#afe04b44f680fbbb76a4f8bedfe0ce3c1">fcarouge::benchmark::row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="#a6aa766d36c8df1fdbca1d6219bc002f5">fcarouge::benchmark::column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00055">configuration.cpp:55</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="#afe04b44f680fbbb76a4f8bedfe0ce3c1">fcarouge::benchmark::row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="benchmark__eigen_8hpp_source.xhtml#l00068">elements()</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -902,7 +929,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a68015aeff234a9eddef415e0de3861fc"><div class="ttname"><a href="#a68015aeff234a9eddef415e0de3861fc">fcarouge::benchmark::percent_per_ratio</a></div><div class="ttdeci">constexpr double percent_per_ratio</div><div class="ttdoc">Percent in a ratio, nanobench reporting its median absolute percentage error as a ratio.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00062">benchmark.hpp:62</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a9a45ced182795bd472a188a502e08756"><div class="ttname"><a href="#a9a45ced182795bd472a188a502e08756">fcarouge::benchmark::nanoseconds_per_second</a></div><div class="ttdeci">constexpr double nanoseconds_per_second</div><div class="ttdoc">Nanoseconds in a second, nanobench measuring elapsed time in seconds.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00058">benchmark.hpp:58</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00058">nanoseconds_per_second</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00062">percent_per_ratio</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00186">record()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00038">size</a>.</p>
+<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00058">nanoseconds_per_second</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00062">percent_per_ratio</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00186">record()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00039">size</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spgemm__eigen_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_eigen.cpp}::bench()</a>, <a class="el" href="spgemm__mkl_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_mkl.cpp}::bench()</a>, <a class="el" href="spgemm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spgemm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_suitesparse.cpp}::bench()</a>, <a class="el" href="spmm__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_eigen.cpp}::bench()</a>, <a class="el" href="spmm__mkl_8cpp_source.xhtml#l00053">fcarouge::benchmark::anonymous_namespace{spmm_mkl.cpp}::bench()</a>, <a class="el" href="spmm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_suitesparse.cpp}::bench()</a>, <a class="el" href="spmv__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_eigen.cpp}::bench()</a>, <a class="el" href="spmv__mkl_8cpp_source.xhtml#l00052">fcarouge::benchmark::anonymous_namespace{spmv_mkl.cpp}::bench()</a>, <a class="el" href="spmv__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmv_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmv__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_suitesparse.cpp}::bench()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00186">record()</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1203,7 +1230,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">   83</span>  <span class="keywordflow">return</span> positions;</div>
 <div class="line"><span class="lineno">   84</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="configuration_8cpp_source.xhtml#l00038">size</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>.</p>
+<p class="reference">References <a class="el" href="configuration_8cpp_source.xhtml#l00039">size</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>, <a class="el" href="benchmark__eigen_8hpp_source.xhtml#l00050">sparse()</a>, <a class="el" href="benchmark__suitesparse_8hpp_source.xhtml#l00056">sparse()</a>, <a class="el" href="benchmark__mkl_8hpp_source.xhtml#l00070">sparse()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1260,7 +1287,7 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">  158</span>  <span class="keywordflow">return</span> data;</div>
 <div class="line"><span class="lineno">  159</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00111">fcarouge::benchmark::operands::lhs</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00114">fcarouge::benchmark::operands::rhs</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00038">size</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
+<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00111">fcarouge::benchmark::operands::lhs</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00114">fcarouge::benchmark::operands::rhs</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00039">size</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spgemm__eigen_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_eigen.cpp}::bench()</a>, <a class="el" href="spgemm__mkl_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_mkl.cpp}::bench()</a>, <a class="el" href="spgemm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spgemm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_suitesparse.cpp}::bench()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1323,12 +1350,12 @@ template&lt;auto Pattern&gt; </div>
 <div class="line"><span class="lineno">  175</span>    }</div>
 <div class="line"><span class="lineno">  176</span>  }</div>
 <div class="line"><span class="lineno">  177</span>}</div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a267307f77ec1864f86d3c50e0688c482"><div class="ttname"><a href="configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482">product</a></div><div class="ttdeci">auto product(const matrix &amp;lhs, const matrix &amp;rhs) -&gt; const product_matrix *</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00097">configuration.cpp:97</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a267307f77ec1864f86d3c50e0688c482"><div class="ttname"><a href="configuration_8cpp.xhtml#a267307f77ec1864f86d3c50e0688c482">product</a></div><div class="ttdeci">auto product(const matrix &amp;lhs, const matrix &amp;rhs) -&gt; const product_matrix *</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00107">configuration.cpp:107</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a3a749e0d2e18e86ddadadb9fc9ad7c09"><div class="ttname"><a href="#a3a749e0d2e18e86ddadadb9fc9ad7c09">fcarouge::benchmark::right</a></div><div class="ttdeci">auto right(const operands &amp;data, std::size_t row, std::size_t column) -&gt; double</div><div class="ttdoc">The element of the right-hand side at the given position.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00124">benchmark.hpp:124</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a463d9a722ea15edc1ce22576b929ddbf"><div class="ttname"><a href="#a463d9a722ea15edc1ce22576b929ddbf">fcarouge::benchmark::left</a></div><div class="ttdeci">auto left(const operands &amp;data, std::size_t row, std::size_t column) -&gt; double</div><div class="ttdoc">The element of the left-hand side at the given position.</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00118">benchmark.hpp:118</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a667962181321de005ee069d9494ffda3"><div class="ttname"><a href="#a667962181321de005ee069d9494ffda3">fcarouge::benchmark::tolerance</a></div><div class="ttdeci">constexpr double tolerance</div><div class="ttdoc">The relative tolerance of a verified product element, the libraries summing their terms in different ...</div><div class="ttdef"><b>Definition</b> <a href="benchmark_8hpp_source.xhtml#l00066">benchmark.hpp:66</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00108">fcarouge::benchmark::operands::columns</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00118">left()</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00097">product()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00124">right()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00105">fcarouge::benchmark::operands::size</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00066">tolerance</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00163">verify()</a>.</p>
+<p class="reference">References <a class="el" href="benchmark_8hpp_source.xhtml#l00108">fcarouge::benchmark::operands::columns</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00118">left()</a>, <a class="el" href="configuration_8cpp_source.xhtml#l00107">product()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00124">right()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00105">fcarouge::benchmark::operands::size</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00066">tolerance</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00163">verify()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="spgemm__eigen_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_eigen.cpp}::bench()</a>, <a class="el" href="spgemm__mkl_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_mkl.cpp}::bench()</a>, <a class="el" href="spgemm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spgemm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spgemm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spgemm_suitesparse.cpp}::bench()</a>, <a class="el" href="spmm__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_eigen.cpp}::bench()</a>, <a class="el" href="spmm__mkl_8cpp_source.xhtml#l00053">fcarouge::benchmark::anonymous_namespace{spmm_mkl.cpp}::bench()</a>, <a class="el" href="spmm__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmm_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmm__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmm_suitesparse.cpp}::bench()</a>, <a class="el" href="spmv__eigen_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_eigen.cpp}::bench()</a>, <a class="el" href="spmv__mkl_8cpp_source.xhtml#l00052">fcarouge::benchmark::anonymous_namespace{spmv_mkl.cpp}::bench()</a>, <a class="el" href="spmv__sparse__linear__algebra_8cpp_source.xhtml#l00050">fcarouge::benchmark::anonymous_namespace{spmv_sparse_linear_algebra.cpp}::bench()</a>, <a class="el" href="spmv__suitesparse_8cpp_source.xhtml#l00051">fcarouge::benchmark::anonymous_namespace{spmv_suitesparse.cpp}::bench()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00163">verify()</a>.</p>
 <div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1369,7 +1396,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The number of sub-diagonals and super-diagonals stored. </p>
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00041">41</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00042">42</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -1395,7 +1422,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The pattern of the column vectors, the first column of the matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00050">50</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00051">51</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -1564,7 +1591,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The pattern of the row vectors, the first row of the matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00048">48</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>
@@ -1590,9 +1617,9 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The order of the square matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00038">38</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00039">39</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00186">record()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00088">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::bench()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00134">dense_operands()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00186">record()</a>, <a class="el" href="benchmark_8hpp_source.xhtml#l00074">tridiagonal()</a>, and <a class="el" href="benchmark_8hpp_source.xhtml#l00148">tridiagonal_operands()</a>.</p>
 
 </div>
 </div>
@@ -1618,7 +1645,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The pattern of the square matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configuration_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="configuration_8cpp_source.xhtml">configuration.cpp</a>.</p>
 
 </div>
 </div>

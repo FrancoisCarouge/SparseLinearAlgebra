@@ -9,6 +9,7 @@ var namespacemembers_vars =
     [ "g", "namespacemembers_vars_g.xhtml", null ],
     [ "i", "namespacemembers_vars_i.xhtml", null ],
     [ "l", "namespacemembers_vars_l.xhtml", null ],
+    [ "m", "namespacemembers_vars_m.xhtml", null ],
     [ "n", "namespacemembers_vars_n.xhtml", null ],
     [ "o", "namespacemembers_vars_o.xhtml", null ],
     [ "p", "namespacemembers_vars_p.xhtml", null ],

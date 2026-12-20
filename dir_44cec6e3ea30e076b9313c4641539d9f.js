@@ -6,6 +6,7 @@ var dir_44cec6e3ea30e076b9313c4641539d9f =
     [ "benchmark_mkl.hpp", "benchmark__mkl_8hpp.xhtml", "benchmark__mkl_8hpp" ],
     [ "benchmark_sparse_linear_algebra.hpp", "benchmark__sparse__linear__algebra_8hpp.xhtml", "benchmark__sparse__linear__algebra_8hpp" ],
     [ "benchmark_suitesparse.hpp", "benchmark__suitesparse_8hpp.xhtml", "benchmark__suitesparse_8hpp" ],
+    [ "compound_assignment.cpp", "compound__assignment_8cpp.xhtml", "compound__assignment_8cpp" ],
     [ "plot.cpp", "plot_8cpp.xhtml", "plot_8cpp" ],
     [ "product.cpp", "product_8cpp.xhtml", "product_8cpp" ],
     [ "spgemm_eigen.cpp", "spgemm__eigen_8cpp.xhtml", "spgemm__eigen_8cpp" ],

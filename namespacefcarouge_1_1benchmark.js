@@ -1,5 +1,20 @@
 var namespacefcarouge_1_1benchmark =
 [
+    [ "anonymous_namespace{compound_assignment.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml", [
+      [ "bench", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#ac0340576c728673fd98fa20e03b0b3e4", null ],
+      [ "identity", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#ae14c05f5bc014cf3f3f2f8510c0060c0", null ],
+      [ "measure", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a0d7fe923a8c8e3a3acd6acd6e01878ab", null ],
+      [ "random", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#ac91a1fae6bc5cc2fd90837ab362db9de", null ],
+      [ "add", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a86f3e3b6c74db8ddf28bd956e6aa2044", null ],
+      [ "add_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a4a0941c86e35abf811c2274029594676", null ],
+      [ "multiply", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a7d432bcb53a809fce55236a846987ff6", null ],
+      [ "multiply_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#aa10eb69ec47d5e7b595fe565f9d89879", null ],
+      [ "nanoseconds_per_second", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#ada6a7fdaa40a0c401ae41622f250a8a9", null ],
+      [ "opt_out", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a83711a677a2fe5ba1695f3f729e48380", null ],
+      [ "percent_per_ratio", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a92baec98a9b67184cad05229d8fb57c0", null ],
+      [ "subtract", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a4a96ebe812e14562c49a908e3ec9dd26", null ],
+      [ "subtract_assign", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03.xhtml#a93d7a0402275d602f8040cd9cedfe2ce", null ]
+    ] ],
     [ "anonymous_namespace{plot.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03" ],
     [ "anonymous_namespace{product.cpp}", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02product_8cpp_03.xhtml", [
       [ "bench", "namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02product_8cpp_03.xhtml#a092c9adb0b821ea4d68fc417409b9a71", null ],
@@ -62,6 +77,7 @@ var namespacefcarouge_1_1benchmark =
     [ "operands", "structfcarouge_1_1benchmark_1_1operands.xhtml", "structfcarouge_1_1benchmark_1_1operands" ],
     [ "random_element", "classfcarouge_1_1benchmark_1_1random__element.xhtml", "classfcarouge_1_1benchmark_1_1random__element" ],
     [ "column", "namespacefcarouge_1_1benchmark.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5", null ],
+    [ "factor_matrix", "namespacefcarouge_1_1benchmark.xhtml#ab7f9ae09bdb5dca23082aa70c608921b", null ],
     [ "matrix", "namespacefcarouge_1_1benchmark.xhtml#a5b1caa2d525bb850fa469bf182d296e4", null ],
     [ "product_matrix", "namespacefcarouge_1_1benchmark.xhtml#a6ffccbfc91ccfdf8795a99f10e700f23", null ],
     [ "quotient_matrix", "namespacefcarouge_1_1benchmark.xhtml#a5bb47dc7ce2514cc96fde7cbaee130b6", null ],

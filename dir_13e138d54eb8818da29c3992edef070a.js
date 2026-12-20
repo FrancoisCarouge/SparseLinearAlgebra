@@ -1,6 +1,7 @@
 var dir_13e138d54eb8818da29c3992edef070a =
 [
     [ "addition", "dir_7f3a6c91f339432c06d7f9ff2ee1de32.xhtml", "dir_7f3a6c91f339432c06d7f9ff2ee1de32" ],
+    [ "addition_assignment", "dir_b719cc24d8171b7ad78d1fd490053f23.xhtml", "dir_b719cc24d8171b7ad78d1fd490053f23" ],
     [ "amalgamate", "dir_17fe3c0cc77a147809ce78812d28f980.xhtml", "dir_17fe3c0cc77a147809ce78812d28f980" ],
     [ "assign", "dir_0e0710f50cc64881006e62ab338f5134.xhtml", "dir_0e0710f50cc64881006e62ab338f5134" ],
     [ "at", "dir_5dcc120ce88763492754ea9f01fb177a.xhtml", "dir_5dcc120ce88763492754ea9f01fb177a" ],
@@ -19,6 +20,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "matrix_one_norm", "dir_ea5954d6bf726df20589d7aa478e6f13.xhtml", "dir_ea5954d6bf726df20589d7aa478e6f13" ],
     [ "minus", "dir_c2689131500af98a26694fed65bbca21.xhtml", "dir_c2689131500af98a26694fed65bbca21" ],
     [ "multiplication", "dir_ee1764ef7e89f8bab90de731673224c8.xhtml", "dir_ee1764ef7e89f8bab90de731673224c8" ],
+    [ "multiplication_assignment", "dir_8b5474d35c455f67931208bff04c6386.xhtml", "dir_8b5474d35c455f67931208bff04c6386" ],
     [ "non_finite", "dir_e4226eaaca25aabd80ed941141037da3.xhtml", "dir_e4226eaaca25aabd80ed941141037da3" ],
     [ "operation_count", "dir_1a67d93f190b8ef834db8de0a8615057.xhtml", "dir_1a67d93f190b8ef834db8de0a8615057" ],
     [ "pattern", "dir_a35967d22e474cce15cdbf5b579676d2.xhtml", "dir_a35967d22e474cce15cdbf5b579676d2" ],
@@ -33,6 +35,7 @@ var dir_13e138d54eb8818da29c3992edef070a =
     [ "storage", "dir_8725bce45677786186d9828f11232b57.xhtml", "dir_8725bce45677786186d9828f11232b57" ],
     [ "structured_bindings", "dir_bb833da45de611d79770d70c20939231.xhtml", "dir_bb833da45de611d79770d70c20939231" ],
     [ "subtraction", "dir_4f3678926883fd205cbee147b4936add.xhtml", "dir_4f3678926883fd205cbee147b4936add" ],
+    [ "subtraction_assignment", "dir_10dee592b43eb5c8ce94781e54e7076f.xhtml", "dir_10dee592b43eb5c8ce94781e54e7076f" ],
     [ "transposed", "dir_1a6ddf7e0d22624ef70b722ca0f63316.xhtml", "dir_1a6ddf7e0d22624ef70b722ca0f63316" ],
     [ "vector", "dir_d5eda60f1b4ff282b2a41ea069590407.xhtml", "dir_d5eda60f1b4ff282b2a41ea069590407" ]
 ];

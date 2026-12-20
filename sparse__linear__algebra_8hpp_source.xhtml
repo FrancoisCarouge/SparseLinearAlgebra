@@ -421,26 +421,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sparse__linear
 <div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>    -&gt; sparse_matrix&lt;Type, Pattern&gt;;</div>
 <div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span> </div>
 <div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>  requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and</div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>           sparse::structural_rank&lt;Rhs&gt; == Rhs.rows)</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>[[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>                                       const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>    -&gt; sparse_matrix&lt;Type, sparse::pattern_quotient&lt;Lhs, Rhs&gt;&gt;;</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span> </div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>template &lt;typename Type, sparsity_pattern auto Pattern, typename Scalar&gt;</div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>  requires sla::is_lossless&lt;Scalar, Type&gt;</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>[[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>                                       const Scalar &amp;rhs)</div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>    -&gt; sparse_matrix&lt;Type, Pattern&gt;;</div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span> </div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>template &lt;typename Type, sparsity_pattern auto Pattern&gt;</div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>[[nodiscard]] constexpr auto</div>
-<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span><a class="code hl_function" href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a>(const sparse_matrix&lt;Type, Pattern&gt; &amp;value)</div>
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>    -&gt; sparse_matrix&lt;Type, sparse::pattern_transpose&lt;Pattern&gt;&gt;;</div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span></div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>} <span class="comment">// namespace fcarouge</span></div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span> </div>
-<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_HPP</span></div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>  requires sparse::is_subset_of&lt;Rhs, Lhs&gt;</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>constexpr auto operator+=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>                          const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>    -&gt; sparse_matrix&lt;Type, Lhs&gt; &amp;;</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span> </div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>  requires sparse::is_subset_of&lt;Rhs, Lhs&gt;</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>constexpr auto operator-=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>                          const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>    -&gt; sparse_matrix&lt;Type, Lhs&gt; &amp;;</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span> </div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>  requires(Lhs.columns == Rhs.rows) and</div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>          sparse::is_subset_of&lt;sparse::pattern_product&lt;Lhs, Rhs&gt;, Lhs&gt;</div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>constexpr auto operator*=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>                          const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>    -&gt; sparse_matrix&lt;Type, Lhs&gt; &amp;;</div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span> </div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>template &lt;typename Type, sparsity_pattern auto Pattern, typename Scalar&gt;</div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>  requires sla::is_lossless&lt;Scalar, Type&gt;</div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>constexpr auto operator*=(sparse_matrix&lt;Type, Pattern&gt; &amp;lhs, const Scalar &amp;rhs)</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>    -&gt; sparse_matrix&lt;Type, Pattern&gt; &amp;;</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span> </div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>template &lt;typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs&gt;</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>  requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>           sparse::structural_rank&lt;Rhs&gt; == Rhs.rows)</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>[[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>                                       const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>    -&gt; sparse_matrix&lt;Type, sparse::pattern_quotient&lt;Lhs, Rhs&gt;&gt;;</div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span> </div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>template &lt;typename Type, sparsity_pattern auto Pattern, typename Scalar&gt;</div>
+<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>  requires sla::is_lossless&lt;Scalar, Type&gt;</div>
+<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>[[nodiscard]] constexpr auto operator/(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>                                       const Scalar &amp;rhs)</div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>    -&gt; sparse_matrix&lt;Type, Pattern&gt;;</div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span> </div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>template &lt;typename Type, sparsity_pattern auto Pattern&gt;</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>[[nodiscard]] constexpr auto</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span><a class="code hl_function" href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a>(const sparse_matrix&lt;Type, Pattern&gt; &amp;value)</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>    -&gt; sparse_matrix&lt;Type, sparse::pattern_transpose&lt;Pattern&gt;&gt;;</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span></div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>} <span class="comment">// namespace fcarouge</span></div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span> </div>
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span><span class="preprocessor">#endif </span><span class="comment">// FCAROUGE_SPARSE_LINEAR_ALGEBRA_HPP</span></div>
 <div class="ttc" id="aadd_8tpp_xhtml"><div class="ttname"><a href="add_8tpp.xhtml">add.tpp</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00092">sparse_linear_algebra.hpp:92</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a421a2ffb963400003f9e1ef058df955b"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a421a2ffb963400003f9e1ef058df955b">fcarouge::sparse_matrix::sparse_matrix</a></div><div class="ttdeci">constexpr sparse_matrix(const Values &amp;...stored)</div><div class="ttdoc">Construct from every stored element, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00056">sparse_linear_algebra.tpp:56</a></div></div>
@@ -455,13 +479,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sparse__linear
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_aded4ae249092207b849ba8c99f646e97"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#aded4ae249092207b849ba8c99f646e97">fcarouge::sparse_matrix&lt; float, structure &gt;::columns</a></div><div class="ttdeci">static constexpr std::size_t columns</div><div class="ttdef"><b>Definition</b> <a href="#l00104">sparse_linear_algebra.hpp:104</a></div></div>
 <div class="ttc" id="acommon__type_8tpp_xhtml"><div class="ttname"><a href="common__type_8tpp.xhtml">common_type.tpp</a></div><div class="ttdoc">The common type definition, declared and documented in sparse_linear_algebra.hpp.</div></div>
 <div class="ttc" id="aconceptfcarouge_1_1sparsity__pattern_xhtml"><div class="ttname"><a href="conceptfcarouge_1_1sparsity__pattern.xhtml">fcarouge::sparsity_pattern</a></div><div class="ttdoc">Concept of a compile-time sparsity pattern.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra__forward_8hpp_source.xhtml#l00058">sparse_linear_algebra_forward.hpp:58</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a20cd7e84c263fac83b4a053e81a37387"><div class="ttname"><a href="configuration_8cpp.xhtml#a20cd7e84c263fac83b4a053e81a37387">matrix_inf_norm</a></div><div class="ttdeci">auto matrix_inf_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00143">configuration.cpp:143</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a3f8b3575d0605a187dfaf21a35ce4462"><div class="ttname"><a href="configuration_8cpp.xhtml#a3f8b3575d0605a187dfaf21a35ce4462">matrix_frob_norm</a></div><div class="ttdeci">auto matrix_frob_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00147">configuration.cpp:147</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_abad02c0248c91032b315b2dc2ea92481"><div class="ttname"><a href="configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481">dot</a></div><div class="ttdeci">auto dot(const row &amp;lhs, const column &amp;rhs) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00131">configuration.cpp:131</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_af4270a9e561a8416bf66b626d0464669"><div class="ttname"><a href="configuration_8cpp.xhtml#af4270a9e561a8416bf66b626d0464669">matrix_one_norm</a></div><div class="ttdeci">auto matrix_one_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00139">configuration.cpp:139</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_af8a2ef90ebf4ef3324856a214ab9006c"><div class="ttname"><a href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a></div><div class="ttdeci">auto transposed(const matrix &amp;value) -&gt; const transposed_matrix *</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00124">configuration.cpp:124</a></div></div>
-<div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00053">configuration.cpp:53</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a20cd7e84c263fac83b4a053e81a37387"><div class="ttname"><a href="configuration_8cpp.xhtml#a20cd7e84c263fac83b4a053e81a37387">matrix_inf_norm</a></div><div class="ttdeci">auto matrix_inf_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00168">configuration.cpp:168</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a3f8b3575d0605a187dfaf21a35ce4462"><div class="ttname"><a href="configuration_8cpp.xhtml#a3f8b3575d0605a187dfaf21a35ce4462">matrix_frob_norm</a></div><div class="ttdeci">auto matrix_frob_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00172">configuration.cpp:172</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_a6aa766d36c8df1fdbca1d6219bc002f5"><div class="ttname"><a href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a></div><div class="ttdeci">sparse_matrix&lt; float, column_structure &gt; column</div><div class="ttdoc">The entry points of the operations, each linked alone, named after their operation.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00055">configuration.cpp:55</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_abad02c0248c91032b315b2dc2ea92481"><div class="ttname"><a href="configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481">dot</a></div><div class="ttdeci">auto dot(const row &amp;lhs, const column &amp;rhs) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00156">configuration.cpp:156</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_af4270a9e561a8416bf66b626d0464669"><div class="ttname"><a href="configuration_8cpp.xhtml#af4270a9e561a8416bf66b626d0464669">matrix_one_norm</a></div><div class="ttdeci">auto matrix_one_norm(const matrix &amp;value) -&gt; float</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00164">configuration.cpp:164</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_af8a2ef90ebf4ef3324856a214ab9006c"><div class="ttname"><a href="configuration_8cpp.xhtml#af8a2ef90ebf4ef3324856a214ab9006c">transposed</a></div><div class="ttdeci">auto transposed(const matrix &amp;value) -&gt; const transposed_matrix *</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00149">configuration.cpp:149</a></div></div>
+<div class="ttc" id="aconfiguration_8cpp_xhtml_afe04b44f680fbbb76a4f8bedfe0ce3c1"><div class="ttname"><a href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a></div><div class="ttdeci">sparse_matrix&lt; float, row_structure &gt; row</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00054">configuration.cpp:54</a></div></div>
 <div class="ttc" id="adivide_8tpp_xhtml"><div class="ttname"><a href="divide_8tpp.xhtml">divide.tpp</a></div></div>
 <div class="ttc" id="adot_8tpp_xhtml"><div class="ttname"><a href="dot_8tpp.xhtml">dot.tpp</a></div></div>
 <div class="ttc" id="aequal__to_8tpp_xhtml"><div class="ttname"><a href="equal__to_8tpp.xhtml">equal_to.tpp</a></div></div>

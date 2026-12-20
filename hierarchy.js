@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::assigned", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1assigned.xhtml", null ],
     [ "std::common_type&lt; fcarouge::sparse_matrix&lt; LhsType, Lhs &gt;, fcarouge::sparse_matrix&lt; RhsType, Rhs &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60.xhtml", null ],
     [ "fcarouge::test::counted", "structfcarouge_1_1test_1_1counted.xhtml", null ],
     [ "fcarouge::benchmark::csr_matrix", "structfcarouge_1_1benchmark_1_1csr__matrix.xhtml", null ],

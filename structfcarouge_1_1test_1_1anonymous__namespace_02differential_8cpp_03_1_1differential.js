@@ -8,6 +8,7 @@ var structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1dif
     [ "to_reference", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a3c97e4a7f5bf863911355408bae8289a", null ],
     [ "verify_additive", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a6a9ded8fbc6ad35aa67140390b0c7e8f", null ],
     [ "verify_all_pairs", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a816315332213ea201c80d783cf4f3a92", null ],
+    [ "verify_assignment", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a15969d814d3ed47515e483c134fcbb46", null ],
     [ "verify_dense", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a5bccbff4083456f9a35d533e1d0054db", null ],
     [ "verify_product", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a0b3a30cef7d2ab378aa52b0e5f7bcdca", null ],
     [ "verify_quotient", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml#a2378b1e922e7d68d52acff1e5db78025", null ],

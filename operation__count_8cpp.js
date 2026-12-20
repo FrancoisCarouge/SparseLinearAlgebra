@@ -3,6 +3,7 @@ var operation__count_8cpp =
     [ "fcarouge::test::counted", "structfcarouge_1_1test_1_1counted.xhtml", "structfcarouge_1_1test_1_1counted" ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::total", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total" ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand" ],
+    [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::assigned", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1assigned.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1assigned" ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::storage", "namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml#a1b5bc91162ca3a46757550c2676471eb", null ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::anti_diagonal", "namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml#addb234c29ba0c7e16947a8b391f0753f", null ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::diagonal", "namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260", null ],

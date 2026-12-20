@@ -1,11 +1,11 @@
 var searchData=
 [
   ['scalar_2ecpp_0',['scalar.cpp',['../scalar_8cpp.xhtml',1,'']]],
-  ['scalar_5ftype_5ffail_2ecpp_1',['scalar_type_fail.cpp',['../scalar__type__fail_8cpp.xhtml',1,'']]],
+  ['scalar_5ftype_5ffail_2ecpp_1',['scalar_type_fail.cpp',['../multiplication_2scalar__type__fail_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication__assignment_2scalar__type__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['scale_2ecpp_2',['scale.cpp',['../freestanding_2scale_8cpp.xhtml',1,'(Global Namespace)'],['../scale_2scale_8cpp.xhtml',1,'(Global Namespace)']]],
   ['security_2emd_3',['SECURITY.md',['../_s_e_c_u_r_i_t_y_8md.xhtml',1,'']]],
   ['shape_2ecpp_4',['shape.cpp',['../shape_8cpp.xhtml',1,'']]],
-  ['shape_5ffail_2ecpp_5',['shape_fail.cpp',['../addition_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../equal__to_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2shape__fail_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['shape_5ffail_2ecpp_5',['shape_fail.cpp',['../addition_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../addition__assignment_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../equal__to_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication__assignment_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2shape__fail_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction__assignment_2shape__fail_8cpp.xhtml',1,'(Global Namespace)']]],
   ['signed_5fzero_2ecpp_6',['signed_zero.cpp',['../signed__zero_8cpp.xhtml',1,'']]],
   ['singleton_2ecpp_7',['singleton.cpp',['../singleton_8cpp.xhtml',1,'']]],
   ['singleton_5ffail_2ecpp_8',['singleton_fail.cpp',['../singleton__fail_8cpp.xhtml',1,'']]],
@@ -34,5 +34,6 @@ var searchData=
   ['structured_5fbindings_2ecpp_31',['structured_bindings.cpp',['../freestanding_2structured__bindings_8cpp.xhtml',1,'(Global Namespace)'],['../structured__bindings_2structured__bindings_8cpp.xhtml',1,'(Global Namespace)']]],
   ['subscript_5ffail_2ecpp_32',['subscript_fail.cpp',['../subscript__fail_8cpp.xhtml',1,'']]],
   ['subtract_2etpp_33',['subtract.tpp',['../subtract_8tpp.xhtml',1,'']]],
-  ['subtraction_2ecpp_34',['subtraction.cpp',['../freestanding_2subtraction_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2subtraction_8cpp.xhtml',1,'(Global Namespace)']]]
+  ['subtraction_2ecpp_34',['subtraction.cpp',['../freestanding_2subtraction_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction_2subtraction_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['subtraction_5fassignment_2ecpp_35',['subtraction_assignment.cpp',['../freestanding_2subtraction__assignment_8cpp.xhtml',1,'(Global Namespace)'],['../subtraction__assignment_2subtraction__assignment_8cpp.xhtml',1,'(Global Namespace)']]]
 ];

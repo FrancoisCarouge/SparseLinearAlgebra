@@ -77,6 +77,7 @@ var menudata={children:[
 {text:"g",url:"namespacemembers_vars_g.xhtml#index_g"},
 {text:"i",url:"namespacemembers_vars_i.xhtml#index_i"},
 {text:"l",url:"namespacemembers_vars_l.xhtml#index_l"},
+{text:"m",url:"namespacemembers_vars_m.xhtml#index_m"},
 {text:"n",url:"namespacemembers_vars_n.xhtml#index_n"},
 {text:"o",url:"namespacemembers_vars_o.xhtml#index_o"},
 {text:"p",url:"namespacemembers_vars_p.xhtml#index_p"},

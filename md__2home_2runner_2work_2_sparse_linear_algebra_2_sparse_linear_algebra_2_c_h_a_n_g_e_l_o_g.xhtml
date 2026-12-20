@@ -120,16 +120,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__2home_2run
 <p>All notable changes to SparseLinearAlgebra are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <h1 class="doxsection"><a class="anchor" id="unreleased"></a>
 [Unreleased]</h1>
+<h2 class="doxsection"><a class="anchor" id="added"></a>
+Added</h2>
+<ul>
+<li>The compound assignments <span class="tt">+=</span> and <span class="tt">-=</span> by a matrix, and <span class="tt">*=</span> by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.</li>
+<li>The vectors and singletons: their access by a single index or none, the construction of a vector from every element and of its pattern from its indexes, the assignment and conversion of a singleton from and to its element, and the <span class="tt">sparse_row_vector</span> and <span class="tt">sparse_column_vector</span> aliases.</li>
+<li>The tuple protocol of the vectors and singletons, for structured bindings.</li>
+<li>The <span class="tt">std::common_type</span> of two matrices, if lossless.</li>
+<li>The <span class="tt">rows</span>, <span class="tt">columns</span>, and <span class="tt">rank</span> constants of a matrix, and the <span class="tt">constants</span> count of the structural zeros of a pattern.</li>
+<li>Benchmarks of the sparse products against Eigen, SuiteSparse, and oneMKL.</li>
+</ul>
 <h2 class="doxsection"><a class="anchor" id="changed"></a>
 Changed</h2>
 <ul>
 <li>Requires CMake 4.5, up from 4.3.</li>
+<li>The <span class="tt">count</span> of a pattern is renamed <span class="tt">stored</span>.</li>
+<li>The stored elements of a matrix are private: the <span class="tt">data()</span> view replaces the <span class="tt">values</span> member.</li>
+<li>A value, or a matrix, converts implicitly to another element type only without a loss: <span class="tt">float</span> to <span class="tt">double</span> now compiles, and <span class="tt">0.1</span> scaling a <span class="tt">float</span> matrix no longer does.</li>
+<li>A read by value is constant: a write to it, which would be lost, does not compile for a class element type either.</li>
+<li>A transposition of at most 256 stored elements expands at compile time: it takes less stack, and more flash past about 32 elements.</li>
 <li>A sum of elementary products, of a matrix or a dot product, starts at its first product rather than adding it to a zero: a negative zero product stays a negative zero, and each result element takes an addition fewer.</li>
 <li>The one norm of a pattern with structural zeros, and a run-time read of an element, take less flash: their run-time code reads only the columns and the row bounds of the pattern, never the pattern itself. A run-time read searches the row of the element only.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md020---2026-11-27"></a>
 [0.2.0] - 2026-11-27</h1>
-<h2 class="doxsection"><a class="anchor" id="added"></a>
+<h2 class="doxsection"><a class="anchor" id="added-1"></a>
 Added</h2>
 <ul>
 <li>Division by a matrix, through its block triangular form.</li>
@@ -147,7 +162,7 @@ Changed</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md010---2026-11-07"></a>
 [0.1.0] - 2026-11-07</h1>
-<h2 class="doxsection"><a class="anchor" id="added-1"></a>
+<h2 class="doxsection"><a class="anchor" id="added-2"></a>
 Added</h2>
 <ul>
 <li>Compile-time sparsity patterns: <span class="tt">position</span>, <span class="tt">pattern</span>, the <span class="tt">sparsity_pattern</span> concept, the construction of a pattern from its <span class="tt">shape</span> and its listed positions or a predicate, and the <span class="tt">dense</span>, <span class="tt">zero</span>, <span class="tt">banded</span>, <span class="tt">diagonal</span>, <span class="tt">tridiagonal</span>, <span class="tt">lower_triangular</span>, and <span class="tt">upper_triangular</span> named patterns.</li>

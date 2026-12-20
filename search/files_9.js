@@ -11,5 +11,6 @@ var searchData=
   ['memory_2ecpp_8',['memory.cpp',['../memory_8cpp.xhtml',1,'']]],
   ['minus_2ecpp_9',['minus.cpp',['../freestanding_2minus_8cpp.xhtml',1,'(Global Namespace)'],['../minus_2minus_8cpp.xhtml',1,'(Global Namespace)']]],
   ['minus_2etpp_10',['minus.tpp',['../minus_8tpp.xhtml',1,'']]],
-  ['multiplication_2ecpp_11',['multiplication.cpp',['../freestanding_2multiplication_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2multiplication_8cpp.xhtml',1,'(Global Namespace)']]]
+  ['multiplication_2ecpp_11',['multiplication.cpp',['../freestanding_2multiplication_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication_2multiplication_8cpp.xhtml',1,'(Global Namespace)']]],
+  ['multiplication_5fassignment_2ecpp_12',['multiplication_assignment.cpp',['../freestanding_2multiplication__assignment_8cpp.xhtml',1,'(Global Namespace)'],['../multiplication__assignment_2multiplication__assignment_8cpp.xhtml',1,'(Global Namespace)']]]
 ];
