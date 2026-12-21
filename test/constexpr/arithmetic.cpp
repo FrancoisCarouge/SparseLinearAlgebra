@@ -74,33 +74,37 @@ static_assert(product.at<2, 0>() == 0.);
 
 //! @test Verifies a product of more elementary products than a product expands
 //! in a constant expression.
-inline constexpr auto large_product{[] -> auto {
-  sparse_matrix<double, sparse::dense<17, 17>> value;
-  std::size_t i{0};
+inline constexpr auto large_product{
+    [] -> auto {
+      sparse_matrix<double, sparse::dense<17, 17>> value;
+      std::size_t i{0};
 
-  for (double &element : value.data()) {
-    element = static_cast<double>(i % 17);
-    ++i;
-  }
+      for (double &element : value.data()) {
+        element = static_cast<double>(i % 17);
+        ++i;
+      }
 
-  return value * value;
-}()};
+      return value * value;
+    }(),
+};
 
 static_assert(large_product.at<0, 0>() == 0.);
 static_assert(large_product.at<1, 2>() == 272.);
 static_assert(large_product.at<16, 16>() == 2176.);
 
-inline constexpr auto assigned{[] -> tridiagonal_matrix {
-  tridiagonal_matrix value{rhs};
+inline constexpr auto assigned{
+    [] -> tridiagonal_matrix {
+      tridiagonal_matrix value{rhs};
 
-  value += lhs;
-  value -= rhs;
-  value += rhs;
-  value *= lhs;
-  value *= 2.;
+      value += lhs;
+      value -= rhs;
+      value += rhs;
+      value *= lhs;
+      value *= 2.;
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 static_assert(assigned.at<0, 0>() == 12.);
 static_assert(assigned.at<0, 1>() == 12.);
@@ -108,17 +112,19 @@ static_assert(assigned.at<2, 2>() == 88.);
 
 //! @test Verifies a product in place of more elementary products than a product
 //! expands in a constant expression.
-inline constexpr auto large_assigned{[] -> auto {
-  sparse_matrix<double, sparse::dense<17, 17>> value;
+inline constexpr auto large_assigned{
+    [] -> auto {
+      sparse_matrix<double, sparse::dense<17, 17>> value;
 
-  for (double &element : value.data()) {
-    element = 1.;
-  }
+      for (double &element : value.data()) {
+        element = 1.;
+      }
 
-  value *= value;
+      value *= value;
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 static_assert(large_assigned.at<16, 16>() == 17.);
 
@@ -157,13 +163,15 @@ inline constexpr sparse_matrix<double, first_third_pattern> first_third{2., 3.};
 static_assert(dot(first_third, first_third) == 13.);
 
 //! @test Verifies writes in a constant expression.
-inline constexpr auto written{[] -> diagonal_matrix {
-  diagonal_matrix value;
+inline constexpr auto written{
+    [] -> diagonal_matrix {
+      diagonal_matrix value;
 
-  value.at<1, 1>() = 7.;
+      value.at<1, 1>() = 7.;
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 static_assert(written.at<1, 1>() == 7.);
 static_assert(written.at<0, 0>() == 0.);

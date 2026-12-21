@@ -46,65 +46,72 @@ namespace {
 //! is a positive zero, an element stored by one term of a sum is copied, and
 //! one stored by the right term of a difference only is negated, where a dense
 //! computation adds or subtracts a positive zero.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using literals::operator""_o;
+      using literals::operator""_o;
 
-  // Products and dot products of negative zero products.
-  const sparse_matrix<double, sparse::dense<1, 2>> negative_zeros{-0., -0.};
-  const sparse_matrix<double, sparse::dense<2, 1>> ones{1., 1.};
+      // Products and dot products of negative zero products.
+      const sparse_matrix<double, sparse::dense<1, 2>> negative_zeros{-0., -0.};
+      const sparse_matrix<double, sparse::dense<2, 1>> ones{1., 1.};
 
-  assert(std::signbit((negative_zeros * ones).at<0, 0>()));
-  assert(std::signbit(dot(negative_zeros, ones)));
+      assert(std::signbit((negative_zeros * ones).at<0, 0>()));
+      assert(std::signbit(dot(negative_zeros, ones)));
 
-  // Beyond the expanded products: 17 x 17 x 17 elementary products.
-  sparse_matrix<double, sparse::dense<17, 17>> lhs;
-  sparse_matrix<double, sparse::dense<17, 17>> rhs;
+      // Beyond the expanded products: 17 x 17 x 17 elementary products.
+      sparse_matrix<double, sparse::dense<17, 17>> lhs;
+      sparse_matrix<double, sparse::dense<17, 17>> rhs;
 
-  for (std::size_t column{0}; column < 17; ++column) {
-    lhs[0, column] = -0.;
-  }
+      for (std::size_t column{0}; column < 17; ++column) {
+        lhs[0, column] = -0.;
+      }
 
-  for (double &element : rhs.data()) {
-    element = 1.;
-  }
+      for (double &element : rhs.data()) {
+        element = 1.;
+      }
 
-  const auto product{lhs * rhs};
+      const auto product{lhs * rhs};
 
-  assert(std::signbit(product.at<0, 0>()));
-  assert((product.at<0, 0>() == 0.));
-  assert(not std::signbit(product.at<1, 0>()));
+      assert(std::signbit(product.at<0, 0>()));
+      assert((product.at<0, 0>() == 0.));
+      assert(not std::signbit(product.at<1, 0>()));
 
-  // Sums of no product: positive zeros.
-  constexpr sparse::pattern first_last{sparse::shape<4, 1>, {{0, 0}, {3, 0}}};
-  constexpr sparse::pattern middle{sparse::shape<4, 1>, {{1, 0}, {2, 0}}};
-  const sparse_matrix<double, first_last> outer{{-0.}, {0_o}, {0_o}, {-0.}};
-  const sparse_matrix<double, middle> inner{{0_o}, {-0.}, {-0.}, {0_o}};
-  const sparse_matrix<double, sparse::zero<4, 1>> none;
-  const sparse_matrix<double, sparse::diagonal<2>> negative_diagonal{-0., -0.};
+      // Sums of no product: positive zeros.
+      constexpr sparse::pattern first_last{sparse::shape<4, 1>,
+                                           {{0, 0}, {3, 0}}};
+      constexpr sparse::pattern middle{sparse::shape<4, 1>, {{1, 0}, {2, 0}}};
+      const sparse_matrix<double, first_last> outer{{-0.}, {0_o}, {0_o}, {-0.}};
+      const sparse_matrix<double, middle> inner{{0_o}, {-0.}, {-0.}, {0_o}};
+      const sparse_matrix<double, sparse::zero<4, 1>> none;
+      const sparse_matrix<double, sparse::diagonal<2>> negative_diagonal{-0.,
+                                                                         -0.};
 
-  assert(not std::signbit(dot(outer, inner)));
-  assert(not std::signbit(dot(outer, none)));
-  assert(not std::signbit((negative_diagonal * negative_diagonal).at<0, 1>()));
+      assert(not std::signbit(dot(outer, inner)));
+      assert(not std::signbit(dot(outer, none)));
+      assert(
+          not std::signbit((negative_diagonal * negative_diagonal).at<0, 1>()));
 
-  // Sums and differences of a structural zero.
-  const sparse_matrix<double, sparse::tridiagonal<2>> band{-0., -0., 0., -0.};
-  const sparse_matrix<double, sparse::diagonal<2>> zeros{0., 0.};
-  const auto sum{zeros + band};
-  const auto difference{zeros - band};
+      // Sums and differences of a structural zero.
+      const sparse_matrix<double, sparse::tridiagonal<2>> band{-0., -0., 0.,
+                                                               -0.};
+      const sparse_matrix<double, sparse::diagonal<2>> zeros{0., 0.};
+      const auto sum{zeros + band};
+      const auto difference{zeros - band};
 
-  assert(std::signbit(sum.at<0, 1>()));
-  assert(not std::signbit(sum.at<0, 0>()));
-  assert(std::signbit(difference.at<1, 0>()));
-  assert(not std::signbit(difference.at<0, 1>()));
-  assert(not std::signbit((none + none).at<0, 0>()));
+      assert(std::signbit(sum.at<0, 1>()));
+      assert(not std::signbit(sum.at<0, 0>()));
+      assert(std::signbit(difference.at<1, 0>()));
+      assert(not std::signbit(difference.at<0, 1>()));
+      assert(not std::signbit((none + none).at<0, 0>()));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

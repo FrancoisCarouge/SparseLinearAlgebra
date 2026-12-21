@@ -202,18 +202,20 @@ static_assert(sparse::pattern_quotient<rectangular, diagonal<3>> ==
 //! pattern the lower triangle, and of a cycle the single position its
 //! elimination fills in.
 inline constexpr pattern cycle{shape<4, 4>,
-                               {{0, 0},
-                                {0, 1},
-                                {0, 3},
-                                {1, 0},
-                                {1, 1},
-                                {1, 2},
-                                {2, 1},
-                                {2, 2},
-                                {2, 3},
-                                {3, 0},
-                                {3, 2},
-                                {3, 3}}};
+                               {
+                                   {0, 0},
+                                   {0, 1},
+                                   {0, 3},
+                                   {1, 0},
+                                   {1, 1},
+                                   {1, 2},
+                                   {2, 1},
+                                   {2, 2},
+                                   {2, 3},
+                                   {3, 0},
+                                   {3, 2},
+                                   {3, 3},
+                               }};
 
 static_assert(sparse::pattern_cholesky<diagonal<4>> == diagonal<4>);
 static_assert(sparse::pattern_cholesky<tridiagonal<4>> ==
@@ -227,15 +229,17 @@ static_assert(sparse::pattern_cholesky<sparse::dense<3, 3>> ==
 static_assert(sparse::pattern_cholesky<sparse::dense<1, 1>> ==
               sparse::dense<1, 1>);
 static_assert(sparse::pattern_cholesky<cycle> == pattern{shape<4, 4>,
-                                                         {{0, 0},
-                                                          {1, 0},
-                                                          {1, 1},
-                                                          {2, 1},
-                                                          {2, 2},
-                                                          {3, 0},
-                                                          {3, 1},
-                                                          {3, 2},
-                                                          {3, 3}}});
+                                                         {
+                                                             {0, 0},
+                                                             {1, 0},
+                                                             {1, 1},
+                                                             {2, 1},
+                                                             {2, 2},
+                                                             {3, 0},
+                                                             {3, 1},
+                                                             {3, 2},
+                                                             {3, 3},
+                                                         }});
 
 //! @test Verifies the order of the rows and the columns decides the fill-in: an
 //! arrow pattern factors without fill-in when its dense row and column come

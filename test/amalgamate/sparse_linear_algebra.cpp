@@ -42,24 +42,26 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::test {
 namespace {
-[[maybe_unused]] const auto test{[] -> int {
-  const not_realtime opt_out;
+[[maybe_unused]] const auto test{
+    [] -> int {
+      const not_realtime opt_out;
 
-  using literals::operator""_o;
+      using literals::operator""_o;
 
-  using band_matrix = sparse_matrix<int, sparse::tridiagonal<3>>;
+      using band_matrix = sparse_matrix<int, sparse::tridiagonal<3>>;
 
-  const band_matrix band{{1, 2, 0_o},  //
-                         {3, 4, 5},    //
-                         {0_o, 6, 7}}; //
+      const band_matrix band{{1, 2, 0_o},  //
+                             {3, 4, 5},    //
+                             {0_o, 6, 7}}; //
 
-  assert(std::format("{}", band) == "[[1, 2, 0], [3, 4, 5], [0, 6, 7]]");
-  assert(std::format("{}", band + transposed(band)) ==
-         "[[2, 5, 0], [5, 8, 11], [0, 11, 14]]");
-  assert(std::format("{}", band * band) ==
-         "[[7, 10, 10], [15, 52, 55], [18, 66, 79]]");
+      assert(std::format("{}", band) == "[[1, 2, 0], [3, 4, 5], [0, 6, 7]]");
+      assert(std::format("{}", band + transposed(band)) ==
+             "[[2, 5, 0], [5, 8, 11], [0, 11, 14]]");
+      assert(std::format("{}", band * band) ==
+             "[[7, 10, 10], [15, 52, 55], [18, 66, 79]]");
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

@@ -222,8 +222,9 @@ struct differential {
 
       for (std::size_t row{0}; row < Size; ++row) {
         if (row != pivot) {
-          const double factor{system.at(row).at(pivot) /
-                              system.at(pivot).at(pivot)};
+          const double factor{
+              system.at(row).at(pivot) / system.at(pivot).at(pivot),
+          };
 
           for (std::size_t column{0}; column < Size; ++column) {
             system.at(row).at(column) -= factor * system.at(pivot).at(column);
@@ -264,7 +265,8 @@ struct differential {
       for (std::size_t column{0}; column < Rhs.columns; ++column) {
         [[maybe_unused]] const double value{values.at(row).at(column)};
         [[maybe_unused]] const double reference_value{
-            expected.at(row).at(column)};
+            expected.at(row).at(column),
+        };
 
         assert(std::abs(value - reference_value) <=
                1e-12 * (1. + std::abs(reference_value)));
@@ -312,9 +314,11 @@ struct differential {
   }
 };
 
-inline constexpr auto is_arrow{[](std::size_t row, std::size_t column) -> bool {
-  return row == 0 || column == 0 || row == column;
-}};
+inline constexpr auto is_arrow{
+    [](std::size_t row, std::size_t column) -> bool {
+      return row == 0 || column == 0 || row == column;
+    },
+};
 inline constexpr sparse::pattern arrow{sparse::shape<3, 3>, is_arrow};
 inline constexpr sparse::pattern anti_diagonal{sparse::shape<3, 3>,
                                                {{0, 2}, {1, 1}, {2, 0}}};
@@ -333,68 +337,80 @@ static_assert([] -> bool {
 
 //! @test Verifies every pair of a family of patterns, and rectangular factors,
 //! at run time.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  constexpr sparse::pattern wide{sparse::shape<2, 4>,
-                                 {{0, 0}, {0, 3}, {1, 1}, {1, 2}}};
-  constexpr sparse::pattern tall{sparse::shape<4, 3>,
-                                 {{0, 2}, {1, 0}, {2, 1}, {3, 0}, {3, 2}}};
+      constexpr sparse::pattern wide{sparse::shape<2, 4>,
+                                     {{0, 0}, {0, 3}, {1, 1}, {1, 2}}};
+      constexpr sparse::pattern tall{sparse::shape<4, 3>,
+                                     {{0, 2}, {1, 0}, {2, 1}, {3, 0}, {3, 2}}};
 
-  differential::verify_all_pairs<
-      sparse::diagonal<3>, sparse::tridiagonal<3>, sparse::lower_triangular<3>,
-      sparse::upper_triangular<3>, sparse::dense<3, 3>, sparse::zero<3, 3>,
-      arrow, anti_diagonal, corner>();
+      differential::verify_all_pairs<
+          sparse::diagonal<3>, sparse::tridiagonal<3>,
+          sparse::lower_triangular<3>, sparse::upper_triangular<3>,
+          sparse::dense<3, 3>, sparse::zero<3, 3>, arrow, anti_diagonal,
+          corner>();
 
-  differential::verify_product<wide, tall>();
+      differential::verify_product<wide, tall>();
 
-  differential::quotients_by<
-      sparse::diagonal<3>, sparse::tridiagonal<3>, sparse::lower_triangular<3>,
-      sparse::upper_triangular<3>, sparse::dense<3, 3>, arrow, anti_diagonal,
-      chained>::verify<sparse::diagonal<3>, sparse::tridiagonal<3>,
-                       sparse::lower_triangular<3>, sparse::upper_triangular<3>,
-                       sparse::dense<3, 3>, sparse::zero<3, 3>, arrow,
-                       anti_diagonal, corner, tall>();
-  differential::verify_product<wide, sparse::dense<4, 3>>();
-  differential::verify_product<sparse::dense<2, 4>, tall>();
-  differential::verify_product<wide, sparse::zero<4, 3>>();
-  differential::verify_additive<wide, sparse::dense<2, 4>>();
-  differential::verify_additive<wide, sparse::zero<2, 4>>();
+      differential::quotients_by<
+          sparse::diagonal<3>, sparse::tridiagonal<3>,
+          sparse::lower_triangular<3>, sparse::upper_triangular<3>,
+          sparse::dense<3, 3>, arrow, anti_diagonal,
+          chained>::verify<sparse::diagonal<3>, sparse::tridiagonal<3>,
+                           sparse::lower_triangular<3>,
+                           sparse::upper_triangular<3>, sparse::dense<3, 3>,
+                           sparse::zero<3, 3>, arrow, anti_diagonal, corner,
+                           tall>();
+      differential::verify_product<wide, sparse::dense<4, 3>>();
+      differential::verify_product<sparse::dense<2, 4>, tall>();
+      differential::verify_product<wide, sparse::zero<4, 3>>();
+      differential::verify_additive<wide, sparse::dense<2, 4>>();
+      differential::verify_additive<wide, sparse::zero<2, 4>>();
 
-  // Products of more elementary products than a product expands, of sparse,
-  // dense, and vector results, and a sparse product, expanded, against its
-  // dense one, accumulated.
-  differential::verify_product<sparse::banded<48, 48, 8, 8>,
-                               sparse::banded<48, 48, 8, 8>>();
-  differential::verify_product<sparse::dense<17, 17>, sparse::dense<17, 17>>();
-  differential::verify_product<sparse::dense<8, 600>, sparse::dense<600, 1>>();
-  differential::verify_dense<sparse::tridiagonal<64>,
-                             sparse::tridiagonal<64>>();
+      // Products of more elementary products than a product expands, of sparse,
+      // dense, and vector results, and a sparse product, expanded, against its
+      // dense one, accumulated.
+      differential::verify_product<sparse::banded<48, 48, 8, 8>,
+                                   sparse::banded<48, 48, 8, 8>>();
+      differential::verify_product<sparse::dense<17, 17>,
+                                   sparse::dense<17, 17>>();
+      differential::verify_product<sparse::dense<8, 600>,
+                                   sparse::dense<600, 1>>();
+      differential::verify_dense<sparse::tridiagonal<64>,
+                                 sparse::tridiagonal<64>>();
 
-  // Products in place of rectangular factors, of more rows than a product in
-  // place expands, the factors the same matrix included, and of more elementary
-  // products than a product expands, of which some leave a column of zeros.
-  constexpr sparse::pattern tailed{
-      sparse::shape<17, 17>,
-      [](std::size_t, std::size_t column) -> bool { return column > 0; }};
-  constexpr sparse::pattern pairs{
-      sparse::shape<300, 300>, [](std::size_t row, std::size_t column) -> bool {
-        return row / 2 == column / 2;
-      }};
+      // Products in place of rectangular factors, of more rows than a product
+      // in place expands, the factors the same matrix included, and of more
+      // elementary products than a product expands, of which some leave a
+      // column of zeros.
+      constexpr sparse::pattern tailed{
+          sparse::shape<17, 17>,
+          [](std::size_t, std::size_t column) -> bool { return column > 0; }};
+      constexpr sparse::pattern pairs{
+          sparse::shape<300, 300>,
+          [](std::size_t row, std::size_t column) -> bool {
+            return row / 2 == column / 2;
+          }};
 
-  differential::verify_assignment<sparse::dense<2, 4>, sparse::dense<4, 4>>();
-  differential::verify_assignment<wide, sparse::diagonal<4>>();
-  differential::verify_assignment<sparse::dense<300, 2>, sparse::dense<2, 2>>();
-  differential::verify_assignment<sparse::dense<17, 17>,
-                                  sparse::dense<17, 17>>();
-  differential::verify_assignment<sparse::dense<17, 17>, tailed>();
-  differential::verify_assignment<pairs, pairs>();
+      differential::verify_assignment<sparse::dense<2, 4>,
+                                      sparse::dense<4, 4>>();
+      differential::verify_assignment<wide, sparse::diagonal<4>>();
+      differential::verify_assignment<sparse::dense<300, 2>,
+                                      sparse::dense<2, 2>>();
+      differential::verify_assignment<sparse::dense<17, 17>,
+                                      sparse::dense<17, 17>>();
+      differential::verify_assignment<sparse::dense<17, 17>, tailed>();
+      differential::verify_assignment<pairs, pairs>();
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

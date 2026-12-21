@@ -39,8 +39,9 @@ using sparse::shape;
 //! @brief Whether the count of listed positions of a pattern is its count of
 //! stored elements.
 template <auto Pattern>
-inline constexpr bool counts_agree{sla::position_count<Pattern> ==
-                                   Pattern.stored};
+inline constexpr bool counts_agree{
+    sla::position_count<Pattern> == Pattern.stored,
+};
 
 inline constexpr pattern listed{shape<3, 4>, {{2, 3}, {0, 1}, {1, 2}}};
 inline constexpr pattern row_indexes{shape<1, 4>, {{3}, {1}}};

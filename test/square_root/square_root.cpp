@@ -57,8 +57,10 @@ static_assert(sla::square_root(std::numeric_limits<double>::infinity()) ==
 // expression.
 inline constexpr std::uint64_t exponent{0x7FF0'0000'0000'0000};
 inline constexpr std::uint64_t significand{0x000F'FFFF'FFFF'FFFF};
-inline constexpr std::uint64_t not_a_number_root{std::bit_cast<std::uint64_t>(
-    sla::square_root(std::numeric_limits<double>::quiet_NaN()))};
+inline constexpr std::uint64_t not_a_number_root{
+    std::bit_cast<std::uint64_t>(
+        sla::square_root(std::numeric_limits<double>::quiet_NaN())),
+};
 
 static_assert((not_a_number_root & exponent) == exponent);
 static_assert((not_a_number_root & significand) != 0);

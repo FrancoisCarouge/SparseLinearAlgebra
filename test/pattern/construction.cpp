@@ -92,9 +92,11 @@ static_assert(not empty.stores(0, 0));
 static_assert(empty.index_of(0, 0) == sparse::absent);
 
 //! @test Verifies a pattern generated from a predicate.
-inline constexpr auto is_even{[](std::size_t row, std::size_t column) -> bool {
-  return (row + column) % 2 == 0;
-}};
+inline constexpr auto is_even{
+    [](std::size_t row, std::size_t column) -> bool {
+      return (row + column) % 2 == 0;
+    },
+};
 inline constexpr pattern checkerboard{shape<3, 3>, is_even};
 
 static_assert(checkerboard.stored == 5);

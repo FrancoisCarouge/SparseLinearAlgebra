@@ -37,14 +37,16 @@ using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
 
 //! @test Verifies the multiplication assignment on a freestanding
 //! implementation.
-inline constexpr auto assigned{[] -> band_matrix {
-  band_matrix value{1., 2., 3., 4., 5., 6., 7.};
+inline constexpr auto assigned{
+    [] -> band_matrix {
+      band_matrix value{1., 2., 3., 4., 5., 6., 7.};
 
-  value *= sparse_matrix<double, sparse::diagonal<3>>{1., 1., 1.};
-  value *= 2.;
+      value *= sparse_matrix<double, sparse::diagonal<3>>{1., 1., 1.};
+      value *= 2.;
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 static_assert(assigned.at<0, 0>() == 2.);
 } // namespace

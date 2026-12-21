@@ -36,42 +36,47 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::test {
 namespace {
 //! @test Verifies the equality compares values, not patterns.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::dense;
-  using sparse::diagonal;
+      using sparse::dense;
+      using sparse::diagonal;
 
-  const sparse_matrix<double, diagonal<2>> narrow{1., 2.};
-  const sparse_matrix<double, dense<2, 2>> wide{1., 0., 0., 2.};
-  const sparse_matrix<double, dense<2, 2>> different{1., 3., 0., 2.};
-  const sparse_matrix<double, sparse::tridiagonal<2>> band{1., 0., 0., 2.};
+      const sparse_matrix<double, diagonal<2>> narrow{1., 2.};
+      const sparse_matrix<double, dense<2, 2>> wide{1., 0., 0., 2.};
+      const sparse_matrix<double, dense<2, 2>> different{1., 3., 0., 2.};
+      const sparse_matrix<double, sparse::tridiagonal<2>> band{1., 0., 0., 2.};
 
-  // A structural zero equals a stored zero, in both directions.
-  assert((narrow == wide));
-  assert((wide == narrow));
-  assert((narrow == band));
+      // A structural zero equals a stored zero, in both directions.
+      assert((narrow == wide));
+      assert((wide == narrow));
+      assert((narrow == band));
 
-  // A stored non-zero differs from a structural zero, in both directions.
-  assert((not(narrow == different)));
-  assert((not(different == narrow)));
-  assert((narrow != different));
+      // A stored non-zero differs from a structural zero, in both directions.
+      assert((not(narrow == different)));
+      assert((not(different == narrow)));
+      assert((narrow != different));
 
-  // A difference at a stored position, of the same pattern, and of different
-  // patterns, in both directions.
-  assert((narrow != sparse_matrix<double, diagonal<2>>{1., 3.}));
-  assert((not(narrow == sparse_matrix<double, dense<2, 2>>{1., 0., 0., 3.})));
-  assert((not(sparse_matrix<double, dense<2, 2>>{1., 0., 0., 3.} == narrow)));
+      // A difference at a stored position, of the same pattern, and of
+      // different patterns, in both directions.
+      assert((narrow != sparse_matrix<double, diagonal<2>>{1., 3.}));
+      assert(
+          (not(narrow == sparse_matrix<double, dense<2, 2>>{1., 0., 0., 3.})));
+      assert(
+          (not(sparse_matrix<double, dense<2, 2>>{1., 0., 0., 3.} == narrow)));
 
-  // The zero matrices of every pattern.
-  static_assert(sparse_matrix<double, sparse::zero<2, 2>>{} ==
-                sparse_matrix<double, dense<2, 2>>{});
+      // The zero matrices of every pattern.
+      static_assert(sparse_matrix<double, sparse::zero<2, 2>>{} ==
+                    sparse_matrix<double, dense<2, 2>>{});
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

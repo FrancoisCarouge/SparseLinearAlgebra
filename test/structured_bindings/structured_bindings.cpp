@@ -40,82 +40,85 @@ using literals::operator""_o;
 //! @test Verifies the structured bindings of the row and column vectors and of
 //! the singletons: every element read, a structural zero as a zero, and a
 //! stored element written through a reference binding.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using column = sparse_column_vector<double, 3, 2, 0>;
-  using row = sparse_row_vector<double, 4, 1, 2>;
-  using dense_row = sparse_matrix<double, sparse::dense<1, 2>>;
-  using singleton = sparse_matrix<double, sparse::dense<1, 1>>;
-  using zero_singleton = sparse_matrix<double, sparse::zero<1, 1>>;
+      using column = sparse_column_vector<double, 3, 2, 0>;
+      using row = sparse_row_vector<double, 4, 1, 2>;
+      using dense_row = sparse_matrix<double, sparse::dense<1, 2>>;
+      using singleton = sparse_matrix<double, sparse::dense<1, 1>>;
+      using zero_singleton = sparse_matrix<double, sparse::zero<1, 1>>;
 
-  column sparse_column{1., 0_o, 3.};
-  const row sparse_row{0_o, 2., -4., 0_o};
-  dense_row full_row{5., 6.};
-  singleton stored{7.};
-  const zero_singleton zero;
+      column sparse_column{1., 0_o, 3.};
+      const row sparse_row{0_o, 2., -4., 0_o};
+      dense_row full_row{5., 6.};
+      singleton stored{7.};
+      const zero_singleton zero;
 
-  // Every element read, structural zeros included.
-  const auto &[first, second, third]{sparse_column};
+      // Every element read, structural zeros included.
+      const auto &[first, second, third]{sparse_column};
 
-  assert(first == 1.);
-  assert(second == 0.);
-  assert(third == 3.);
+      assert(first == 1.);
+      assert(second == 0.);
+      assert(third == 3.);
 
-  const auto [zeroth, one, two, three]{sparse_row};
+      const auto [zeroth, one, two, three]{sparse_row};
 
-  assert(zeroth == 0.);
-  assert(one == 2.);
-  assert(two == -4.);
-  assert(three == 0.);
+      assert(zeroth == 0.);
+      assert(one == 2.);
+      assert(two == -4.);
+      assert(three == 0.);
 
-  // A stored element written through a reference binding.
-  auto &[top, middle, bottom]{sparse_column};
+      // A stored element written through a reference binding.
+      auto &[top, middle, bottom]{sparse_column};
 
-  top = 4.;
-  bottom = -2.;
+      top = 4.;
+      bottom = -2.;
 
-  assert(middle == 0.);
-  assert((sparse_column == column{4., -2.}));
+      assert(middle == 0.);
+      assert((sparse_column == column{4., -2.}));
 
-  auto &[left, right]{full_row};
+      auto &[left, right]{full_row};
 
-  right = 8.;
+      right = 8.;
 
-  assert(left == 5.);
-  assert((full_row == dense_row{5., 8.}));
+      assert(left == 5.);
+      assert((full_row == dense_row{5., 8.}));
 
-  // A copy is independent of the vector.
-  auto [copy_left, copy_right]{full_row};
+      // A copy is independent of the vector.
+      auto [copy_left, copy_right]{full_row};
 
-  copy_left = 9.;
+      copy_left = 9.;
 
-  assert(copy_right == 8.);
-  assert((full_row == dense_row{5., 8.}));
+      assert(copy_right == 8.);
+      assert((full_row == dense_row{5., 8.}));
 
-  // A singleton binds its element.
-  auto &[element]{stored};
+      // A singleton binds its element.
+      auto &[element]{stored};
 
-  element = 3.;
+      element = 3.;
 
-  assert(static_cast<double>(stored) == 3.);
+      assert(static_cast<double>(stored) == 3.);
 
-  const auto [nothing]{zero};
+      const auto [nothing]{zero};
 
-  assert(nothing == 0.);
+      assert(nothing == 0.);
 
-  // The tuple access by index.
-  get<1>(full_row) = 1.;
+      // The tuple access by index.
+      get<1>(full_row) = 1.;
 
-  assert(get<0>(sparse_row) == 0.);
-  assert(get<2>(sparse_row) == -4.);
-  assert(get<1>(full_row) == 1.);
+      assert(get<0>(sparse_row) == 0.);
+      assert(get<2>(sparse_row) == -4.);
+      assert(get<1>(full_row) == 1.);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

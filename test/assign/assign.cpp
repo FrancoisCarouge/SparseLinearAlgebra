@@ -37,44 +37,47 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the assignments of a matrix, from the same pattern and from a
 //! narrower pattern.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::diagonal;
+      using sparse::diagonal;
 
-  using diagonal_matrix = sparse_matrix<double, diagonal<2>>;
-  using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
+      using diagonal_matrix = sparse_matrix<double, diagonal<2>>;
+      using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
 
-  const diagonal_matrix listed{1., 2.};
+      const diagonal_matrix listed{1., 2.};
 
-  diagonal_matrix copy{3., 4.};
-  dense_matrix assigned{5., 6., 7., 8.};
+      diagonal_matrix copy{3., 4.};
+      dense_matrix assigned{5., 6., 7., 8.};
 
-  // An assignment of the same pattern.
-  copy = listed;
+      // An assignment of the same pattern.
+      copy = listed;
 
-  assert((copy.at<0, 0>() == 1.));
-  assert((copy.at<1, 1>() == 2.));
+      assert((copy.at<0, 0>() == 1.));
+      assert((copy.at<1, 1>() == 2.));
 
-  // A wider pattern is assigned from a narrower one, with its other elements
-  // zero.
-  assigned = listed;
+      // A wider pattern is assigned from a narrower one, with its other
+      // elements zero.
+      assigned = listed;
 
-  assert((assigned.at<0, 0>() == 1.));
-  assert((assigned.at<0, 1>() == 0.));
-  assert((assigned.at<1, 0>() == 0.));
-  assert((assigned.at<1, 1>() == 2.));
+      assert((assigned.at<0, 0>() == 1.));
+      assert((assigned.at<0, 1>() == 0.));
+      assert((assigned.at<1, 0>() == 0.));
+      assert((assigned.at<1, 1>() == 2.));
 
-  // The assignment of a result, of the pattern of the result.
-  assigned = listed + listed;
+      // The assignment of a result, of the pattern of the result.
+      assigned = listed + listed;
 
-  assert((assigned.at<1, 1>() == 4.));
+      assert((assigned.at<1, 1>() == 4.));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

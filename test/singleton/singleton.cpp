@@ -78,67 +78,70 @@ static_assert(
 static_assert(assignable_from<singleton, int>);
 
 //! @test Verifies the singleton matrix, stored or a structural zero.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  singleton value{2.};
-  const singleton other{5.};
-  const empty_singleton none;
+      singleton value{2.};
+      const singleton other{5.};
+      const empty_singleton none;
 
-  assert((value.at<0, 0>() == 2.));
-  assert((value[0, 0] == 2.));
+      assert((value.at<0, 0>() == 2.));
+      assert((value[0, 0] == 2.));
 
-  value.at<0, 0>() = 3.;
+      value.at<0, 0>() = 3.;
 
-  assert((value.at<0, 0>() == 3.));
+      assert((value.at<0, 0>() == 3.));
 
-  value[0, 0] = 4.;
+      value[0, 0] = 4.;
 
-  assert((value.at<0, 0>() == 4.));
+      assert((value.at<0, 0>() == 4.));
 
-  // Without an index, and as its element.
-  assert(value[] == 4.);
-  assert(value.at<>() == 4.);
-  assert(static_cast<double>(value) == 4.);
-  assert(other[] == 5.);
-  assert(other.at<>() == 5.);
+      // Without an index, and as its element.
+      assert(value[] == 4.);
+      assert(value.at<>() == 4.);
+      assert(static_cast<double>(value) == 4.);
+      assert(other[] == 5.);
+      assert(other.at<>() == 5.);
 
-  value[] = 6.;
+      value[] = 6.;
 
-  assert(value.at<>() == 6.);
+      assert(value.at<>() == 6.);
 
-  value.at<>() = 7.;
+      value.at<>() = 7.;
 
-  assert(value[] == 7.);
+      assert(value[] == 7.);
 
-  value = 4;
+      value = 4;
 
-  assert(static_cast<double>(value) == 4.);
+      assert(static_cast<double>(value) == 4.);
 
-  // Arithmetic is on the element.
-  assert(((value + other).at<0, 0>() == 9.));
-  assert(((value - other).at<0, 0>() == -1.));
-  assert(((value * other).at<0, 0>() == 20.));
-  assert(((value * 2.).at<0, 0>() == 8.));
-  assert(((value / 2.).at<0, 0>() == 2.));
-  assert((transposed(value) == value));
-  assert(dot(value, other) == 20.);
+      // Arithmetic is on the element.
+      assert(((value + other).at<0, 0>() == 9.));
+      assert(((value - other).at<0, 0>() == -1.));
+      assert(((value * other).at<0, 0>() == 20.));
+      assert(((value * 2.).at<0, 0>() == 8.));
+      assert(((value / 2.).at<0, 0>() == 2.));
+      assert((transposed(value) == value));
+      assert(dot(value, other) == 20.);
 
-  // A structural zero singleton reads, and operates, as a zero.
-  assert((none.at<0, 0>() == 0.));
-  assert(none[] == 0.);
-  assert(none.at<>() == 0.);
-  assert(static_cast<double>(none) == 0.);
-  assert((none == singleton{0.}));
-  assert(((none + other) == other));
-  assert(((none * other).at<0, 0>() == 0.));
-  assert(dot(none, other) == 0.);
+      // A structural zero singleton reads, and operates, as a zero.
+      assert((none.at<0, 0>() == 0.));
+      assert(none[] == 0.);
+      assert(none.at<>() == 0.);
+      assert(static_cast<double>(none) == 0.);
+      assert((none == singleton{0.}));
+      assert(((none + other) == other));
+      assert(((none * other).at<0, 0>() == 0.));
+      assert(dot(none, other) == 0.);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

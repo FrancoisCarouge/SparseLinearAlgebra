@@ -65,53 +65,56 @@ static_assert(not scales_on_the_right<
 
 //! @test Verifies the scaling of a matrix by a scalar, on either side, of the
 //! same pattern.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using tridiagonal_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
-  constexpr sparse::pattern column_vector_pattern{sparse::shape<3, 1>,
-                                                  {{1, 0}}};
-  using column_vector = sparse_matrix<double, column_vector_pattern>;
+      using tridiagonal_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
+      constexpr sparse::pattern column_vector_pattern{sparse::shape<3, 1>,
+                                                      {{1, 0}}};
+      using column_vector = sparse_matrix<double, column_vector_pattern>;
 
-  const tridiagonal_matrix value{1., 2., 3., 4., 5., 6., 7.};
-  const tridiagonal_matrix zero_value;
-  const column_vector column{4.};
+      const tridiagonal_matrix value{1., 2., 3., 4., 5., 6., 7.};
+      const tridiagonal_matrix zero_value;
+      const column_vector column{4.};
 
-  const auto right{value * 2.};
-  const auto left{2. * value};
+      const auto right{value * 2.};
+      const auto left{2. * value};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(right)>, tridiagonal_matrix>);
-  assert((right.at<0, 0>() == 2.));
-  assert((right.at<2, 2>() == 14.));
-  assert((right.at<0, 2>() == 0.));
-  assert((right == left));
+      static_assert(std::same_as<std::remove_cvref_t<decltype(right)>,
+                                 tridiagonal_matrix>);
+      assert((right.at<0, 0>() == 2.));
+      assert((right.at<2, 2>() == 14.));
+      assert((right.at<0, 2>() == 0.));
+      assert((right == left));
 
-  // A factor the element type holds exactly converts to it.
-  const auto right_integer{value * 2};
-  const auto left_float{2.F * value};
+      // A factor the element type holds exactly converts to it.
+      const auto right_integer{value * 2};
+      const auto left_float{2.F * value};
 
-  assert((right_integer == right));
-  assert((left_float == left));
+      assert((right_integer == right));
+      assert((left_float == left));
 
-  // A factor of zero keeps the pattern.
-  const auto none{value * 0.};
+      // A factor of zero keeps the pattern.
+      const auto none{value * 0.};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(none)>, tridiagonal_matrix>);
-  assert((none == zero_value));
+      static_assert(std::same_as<std::remove_cvref_t<decltype(none)>,
+                                 tridiagonal_matrix>);
+      assert((none == zero_value));
 
-  // A vector.
-  const auto scaled_column{column * 3.};
+      // A vector.
+      const auto scaled_column{column * 3.};
 
-  assert((scaled_column.at<0, 0>() == 0.));
-  assert((scaled_column.at<1, 0>() == 12.));
+      assert((scaled_column.at<0, 0>() == 0.));
+      assert((scaled_column.at<1, 0>() == 12.));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

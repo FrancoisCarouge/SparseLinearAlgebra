@@ -40,101 +40,105 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the element access of a stored element and a structural zero,
 //! through each accessor form, at run time.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using diagonal_matrix = sparse_matrix<double, sparse::diagonal<3>>;
-  using zero = std::integral_constant<std::size_t, 0>;
-  using one = std::integral_constant<std::size_t, 1>;
+      using diagonal_matrix = sparse_matrix<double, sparse::diagonal<3>>;
+      using zero = std::integral_constant<std::size_t, 0>;
+      using one = std::integral_constant<std::size_t, 1>;
 
-  diagonal_matrix value;
+      diagonal_matrix value;
 
-  assert((value.at<0, 0>() == 0.));
-  assert((value.at<0, 1>() == 0.));
+      assert((value.at<0, 0>() == 0.));
+      assert((value.at<0, 1>() == 0.));
 
-  value.at<0, 0>() = 1.;
-  value.at<1, 1>() = 2.;
-  value[std::integral_constant<std::size_t, 2>{},
-        std::integral_constant<std::size_t, 2>{}] = 3.;
+      value.at<0, 0>() = 1.;
+      value.at<1, 1>() = 2.;
+      value[std::integral_constant<std::size_t, 2>{},
+            std::integral_constant<std::size_t, 2>{}] = 3.;
 
-  assert((value.at<0, 0>() == 1.));
-  assert((value.at<1, 1>() == 2.));
-  assert((value.at<2, 2>() == 3.));
-  assert((value.at<0, 1>() == 0.));
-  assert((value.at<2, 0>() == 0.));
-  assert((value[1, 1] == 2.));
-  assert((value[1, 2] == 0.));
-  assert((value[one{}, one{}] == 2.));
-  assert((value[zero{}, one{}] == 0.));
+      assert((value.at<0, 0>() == 1.));
+      assert((value.at<1, 1>() == 2.));
+      assert((value.at<2, 2>() == 3.));
+      assert((value.at<0, 1>() == 0.));
+      assert((value.at<2, 0>() == 0.));
+      assert((value[1, 1] == 2.));
+      assert((value[1, 2] == 0.));
+      assert((value[one{}, one{}] == 2.));
+      assert((value[zero{}, one{}] == 0.));
 
-  // Run-time indexes reach every position.
-  double trace{0.};
-  double others{0.};
+      // Run-time indexes reach every position.
+      double trace{0.};
+      double others{0.};
 
-  for (std::size_t row{0}; row < 3; ++row) {
-    for (std::size_t column{0}; column < 3; ++column) {
-      (row == column ? trace : others) += value[row, column];
-    }
-  }
+      for (std::size_t row{0}; row < 3; ++row) {
+        for (std::size_t column{0}; column < 3; ++column) {
+          (row == column ? trace : others) += value[row, column];
+        }
+      }
 
-  assert(trace == 6.);
-  assert(others == 0.);
+      assert(trace == 6.);
+      assert(others == 0.);
 
-  // A run-time position outside a matrix of structural zeros reads as one.
-  assert((value[3, 0] == 0.));
-  assert((value[0, 3] == 0.));
+      // A run-time position outside a matrix of structural zeros reads as one.
+      assert((value[3, 0] == 0.));
+      assert((value[0, 3] == 0.));
 
-  // A stored element is a reference, a structural zero or a run-time position
-  // a value, of a modifiable matrix or not.
-  const diagonal_matrix constant{value};
+      // A stored element is a reference, a structural zero or a run-time
+      // position a value, of a modifiable matrix or not.
+      const diagonal_matrix constant{value};
 
-  static_assert(std::same_as<decltype(value.at<0, 0>()), double &>);
-  static_assert(std::same_as<decltype(value.at<0, 1>()), double>);
-  static_assert(std::same_as<decltype(constant.at<0, 0>()), double>);
-  static_assert(std::same_as<decltype(value[0, 0]), double>);
-  static_assert(std::same_as<decltype(value[zero{}, zero{}]), double &>);
-  static_assert(std::same_as<decltype(value[zero{}, one{}]), double>);
-  static_assert(std::same_as<decltype(constant[zero{}, zero{}]), double>);
-  static_assert(std::same_as<decltype(constant[zero{}, one{}]), double>);
-  assert((constant[one{}, one{}] == 2.));
-  assert((constant[zero{}, one{}] == 0.));
+      static_assert(std::same_as<decltype(value.at<0, 0>()), double &>);
+      static_assert(std::same_as<decltype(value.at<0, 1>()), double>);
+      static_assert(std::same_as<decltype(constant.at<0, 0>()), double>);
+      static_assert(std::same_as<decltype(value[0, 0]), double>);
+      static_assert(std::same_as<decltype(value[zero{}, zero{}]), double &>);
+      static_assert(std::same_as<decltype(value[zero{}, one{}]), double>);
+      static_assert(std::same_as<decltype(constant[zero{}, zero{}]), double>);
+      static_assert(std::same_as<decltype(constant[zero{}, one{}]), double>);
+      assert((constant[one{}, one{}] == 2.));
+      assert((constant[zero{}, one{}] == 0.));
 
-  // A run-time position of a matrix without a structural zero is a reference.
-  sparse_matrix<double, sparse::dense<2, 2>> dense_value;
+      // A run-time position of a matrix without a structural zero is a
+      // reference.
+      sparse_matrix<double, sparse::dense<2, 2>> dense_value;
 
-  dense_value[1, 0] = 4.;
+      dense_value[1, 0] = 4.;
 
-  static_assert(std::same_as<decltype(dense_value[0, 0]), double &>);
-  assert((dense_value.at<1, 0>() == 4.));
+      static_assert(std::same_as<decltype(dense_value[0, 0]), double &>);
+      assert((dense_value.at<1, 0>() == 4.));
 
-  // A run-time position of a constant matrix without a structural zero is a
-  // value, read at its row-major position.
-  const sparse_matrix<double, sparse::dense<2, 3>> dense_constant{1., 2., 3.,
-                                                                  4., 5., 6.};
+      // A run-time position of a constant matrix without a structural zero is a
+      // value, read at its row-major position.
+      const sparse_matrix<double, sparse::dense<2, 3>> dense_constant{
+          1., 2., 3., 4., 5., 6.};
 
-  static_assert(std::same_as<decltype(dense_constant[0, 0]), double>);
-  assert((dense_constant[0, 2] == 3.));
-  assert((dense_constant[1, 0] == 4.));
-  assert((dense_constant[1, 2] == 6.));
+      static_assert(std::same_as<decltype(dense_constant[0, 0]), double>);
+      assert((dense_constant[0, 2] == 3.));
+      assert((dense_constant[1, 0] == 4.));
+      assert((dense_constant[1, 2] == 6.));
 
-  // A vector.
-  constexpr sparse::pattern column_pattern{sparse::shape<4, 1>,
-                                           {{1, 0}, {3, 0}}};
-  sparse_matrix<double, column_pattern> column;
+      // A vector.
+      constexpr sparse::pattern column_pattern{sparse::shape<4, 1>,
+                                               {{1, 0}, {3, 0}}};
+      sparse_matrix<double, column_pattern> column;
 
-  column.at<1, 0>() = 5.;
-  column.at<3, 0>() = 6.;
+      column.at<1, 0>() = 5.;
+      column.at<3, 0>() = 6.;
 
-  assert((column.at<0, 0>() == 0.));
-  assert((column.at<1, 0>() == 5.));
-  assert((column.at<2, 0>() == 0.));
-  assert((column.at<3, 0>() == 6.));
+      assert((column.at<0, 0>() == 0.));
+      assert((column.at<1, 0>() == 5.));
+      assert((column.at<2, 0>() == 0.));
+      assert((column.at<3, 0>() == 6.));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

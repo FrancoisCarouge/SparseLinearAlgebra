@@ -38,36 +38,40 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the Frobenius norm, of the stored elements only, of every
 //! shape.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
+      using sparse::pattern;
+      using sparse::shape;
 
-  constexpr pattern value_pattern{shape<2, 3>,
-                                  {{0, 0}, {0, 1}, {1, 0}, {1, 2}}};
-  const sparse_matrix<double, value_pattern> value{1., -2., -3., 4.};
-  constexpr pattern row_pattern{shape<1, 3>, {{0, 0}, {0, 2}}};
-  const sparse_matrix<double, row_pattern> row{-3., 4.};
-  constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
-  const sparse_matrix<double, column_pattern> column{-3., 4.};
-  constexpr pattern corner_pattern{shape<2, 2>, {{0, 0}}};
-  const sparse_matrix<double, corner_pattern> corner{-2.};
-  const sparse_matrix<double, sparse::zero<2, 2>> none;
-  const sparse_matrix<float, sparse::diagonal<2>> single_precision{3.F, 4.F};
+      constexpr pattern value_pattern{shape<2, 3>,
+                                      {{0, 0}, {0, 1}, {1, 0}, {1, 2}}};
+      const sparse_matrix<double, value_pattern> value{1., -2., -3., 4.};
+      constexpr pattern row_pattern{shape<1, 3>, {{0, 0}, {0, 2}}};
+      const sparse_matrix<double, row_pattern> row{-3., 4.};
+      constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
+      const sparse_matrix<double, column_pattern> column{-3., 4.};
+      constexpr pattern corner_pattern{shape<2, 2>, {{0, 0}}};
+      const sparse_matrix<double, corner_pattern> corner{-2.};
+      const sparse_matrix<double, sparse::zero<2, 2>> none;
+      const sparse_matrix<float, sparse::diagonal<2>> single_precision{3.F,
+                                                                       4.F};
 
-  assert(matrix_frob_norm(value) == std::sqrt(30.));
-  assert(matrix_frob_norm(row) == 5.);
-  assert(matrix_frob_norm(column) == 5.);
-  assert(matrix_frob_norm(corner) == 2.);
-  assert(matrix_frob_norm(none) == 0.);
-  assert(matrix_frob_norm(single_precision) == 5.F);
+      assert(matrix_frob_norm(value) == std::sqrt(30.));
+      assert(matrix_frob_norm(row) == 5.);
+      assert(matrix_frob_norm(column) == 5.);
+      assert(matrix_frob_norm(corner) == 2.);
+      assert(matrix_frob_norm(none) == 0.);
+      assert(matrix_frob_norm(single_precision) == 5.F);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

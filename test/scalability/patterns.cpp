@@ -75,15 +75,17 @@ static_assert(sizeof(matrix_type) == 298 * sizeof(double));
 //! @test Verifies the operations on a matrix of that scale in constant
 //! evaluation: a tridiagonal squared is pentadiagonal, and the identity is
 //! neutral.
-inline constexpr auto square{[] -> auto {
-  sparse_matrix<double, wide> value;
+inline constexpr auto square{
+    [] -> auto {
+      sparse_matrix<double, wide> value;
 
-  for (auto &element : value.data()) {
-    element = 2.;
-  }
+      for (auto &element : value.data()) {
+        element = 2.;
+      }
 
-  return value * value;
-}()};
+      return value * value;
+    }(),
+};
 
 static_assert(decltype(square)::structure == sparse::banded<size, size, 2, 2>);
 static_assert(square[0, 0] == 8.);
@@ -92,15 +94,17 @@ static_assert(square[0, 2] == 4.);
 static_assert(square[0, 3] == 0.);
 static_assert(square[99, 99] == 8.);
 
-inline constexpr auto identity{[] -> auto {
-  sparse_matrix<double, sparse::diagonal<size>> value;
+inline constexpr auto identity{
+    [] -> auto {
+      sparse_matrix<double, sparse::diagonal<size>> value;
 
-  for (auto &element : value.data()) {
-    element = 1.;
-  }
+      for (auto &element : value.data()) {
+        element = 1.;
+      }
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 static_assert(std::same_as<decltype(identity * square),
                            sparse_matrix<double, decltype(square)::structure>>);

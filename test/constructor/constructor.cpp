@@ -36,92 +36,95 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::test {
 namespace {
 //! @test Verifies the constructions of a sparse matrix.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::diagonal;
-  using literals::operator""_o;
-  using sparse::tridiagonal;
+      using sparse::diagonal;
+      using literals::operator""_o;
+      using sparse::tridiagonal;
 
-  using diagonal_matrix = sparse_matrix<double, diagonal<2>>;
-  using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
+      using diagonal_matrix = sparse_matrix<double, diagonal<2>>;
+      using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
 
-  // A default construction is zero-initialized.
-  const diagonal_matrix zero_value;
+      // A default construction is zero-initialized.
+      const diagonal_matrix zero_value;
 
-  assert((zero_value.at<0, 0>() == 0.));
-  assert((zero_value.at<1, 1>() == 0.));
+      assert((zero_value.at<0, 0>() == 0.));
+      assert((zero_value.at<1, 1>() == 0.));
 
-  // Every position is given, a structural zero explicitly.
-  const diagonal_matrix listed{{1., 0_o},  //
-                               {0_o, 2.}}; //
+      // Every position is given, a structural zero explicitly.
+      const diagonal_matrix listed{{1., 0_o},  //
+                                   {0_o, 2.}}; //
 
-  assert((listed.at<0, 0>() == 1.));
-  assert((listed.at<0, 1>() == 0.));
-  assert((listed.at<1, 0>() == 0.));
-  assert((listed.at<1, 1>() == 2.));
+      assert((listed.at<0, 0>() == 1.));
+      assert((listed.at<0, 1>() == 0.));
+      assert((listed.at<1, 0>() == 0.));
+      assert((listed.at<1, 1>() == 2.));
 
-  // A construction from the stored elements, in row-major order.
-  const sparse_matrix<double, tridiagonal<3>> stored{1., 2., 3., 4.,
-                                                     5., 6., 7.};
+      // A construction from the stored elements, in row-major order.
+      const sparse_matrix<double, tridiagonal<3>> stored{1., 2., 3., 4.,
+                                                         5., 6., 7.};
 
-  assert((stored.at<0, 0>() == 1.));
-  assert((stored.at<0, 1>() == 2.));
-  assert((stored.at<1, 0>() == 3.));
-  assert((stored.at<1, 1>() == 4.));
-  assert((stored.at<1, 2>() == 5.));
-  assert((stored.at<2, 1>() == 6.));
-  assert((stored.at<2, 2>() == 7.));
-  assert((stored.at<0, 2>() == 0.));
-  assert((stored.at<2, 0>() == 0.));
+      assert((stored.at<0, 0>() == 1.));
+      assert((stored.at<0, 1>() == 2.));
+      assert((stored.at<1, 0>() == 3.));
+      assert((stored.at<1, 1>() == 4.));
+      assert((stored.at<1, 2>() == 5.));
+      assert((stored.at<2, 1>() == 6.));
+      assert((stored.at<2, 2>() == 7.));
+      assert((stored.at<0, 2>() == 0.));
+      assert((stored.at<2, 0>() == 0.));
 
-  // A copy owns its storage independently of the source.
-  diagonal_matrix copy{listed};
+      // A copy owns its storage independently of the source.
+      diagonal_matrix copy{listed};
 
-  copy.at<0, 0>() = 9.;
+      copy.at<0, 0>() = 9.;
 
-  assert((copy.at<0, 0>() == 9.));
-  assert((listed.at<0, 0>() == 1.));
+      assert((copy.at<0, 0>() == 9.));
+      assert((listed.at<0, 0>() == 1.));
 
-  // A wider pattern is constructed from a narrower one, with its other
-  // elements zero, explicitly or implicitly.
-  const dense_matrix widened{listed};
-  const dense_matrix converted = listed;
+      // A wider pattern is constructed from a narrower one, with its other
+      // elements zero, explicitly or implicitly.
+      const dense_matrix widened{listed};
+      const dense_matrix converted = listed;
 
-  assert((widened.at<0, 0>() == 1.));
-  assert((widened.at<0, 1>() == 0.));
-  assert((widened.at<1, 1>() == 2.));
-  assert((converted == widened));
+      assert((widened.at<0, 0>() == 1.));
+      assert((widened.at<0, 1>() == 0.));
+      assert((widened.at<1, 1>() == 2.));
+      assert((converted == widened));
 
-  // An element type holding every value of the other exactly is constructed
-  // from it, explicitly or implicitly, of the same or a wider pattern.
-  const sparse_matrix<float, diagonal<2>> single{{1.5F, 0_o}, //
-                                                 {0_o, 2.F}}; //
-  const diagonal_matrix promoted{single};
-  const dense_matrix promoted_widened = single;
+      // An element type holding every value of the other exactly is constructed
+      // from it, explicitly or implicitly, of the same or a wider pattern.
+      const sparse_matrix<float, diagonal<2>> single{{1.5F, 0_o}, //
+                                                     {0_o, 2.F}}; //
+      const diagonal_matrix promoted{single};
+      const dense_matrix promoted_widened = single;
 
-  assert((promoted.at<0, 0>() == 1.5));
-  assert((promoted.at<1, 1>() == 2.));
-  assert((promoted_widened.at<0, 0>() == 1.5));
-  assert((promoted_widened.at<0, 1>() == 0.));
-  assert((promoted_widened.at<1, 1>() == 2.));
+      assert((promoted.at<0, 0>() == 1.5));
+      assert((promoted.at<1, 1>() == 2.));
+      assert((promoted_widened.at<0, 0>() == 1.5));
+      assert((promoted_widened.at<0, 1>() == 0.));
+      assert((promoted_widened.at<1, 1>() == 2.));
 
-  // Stored elements of types the element type holds exactly.
-  const diagonal_matrix mixed{1.5F, 2};
+      // Stored elements of types the element type holds exactly.
+      const diagonal_matrix mixed{1.5F, 2};
 
-  assert((mixed == promoted));
+      assert((mixed == promoted));
 
-  // Every row, of values of types the element type holds exactly.
-  const diagonal_matrix mixed_rows{{1.5F, 0_o}, //
-                                   {0_o, 2}};   //
+      // Every row, of values of types the element type holds exactly.
+      const diagonal_matrix mixed_rows{{1.5F, 0_o}, //
+                                       {0_o, 2}};   //
 
-  assert((mixed_rows == promoted));
+      assert((mixed_rows == promoted));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

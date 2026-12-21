@@ -39,60 +39,63 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the subtraction of matrices of overlapping and disjoint
 //! patterns.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
-  using literals::operator""_o;
+      using sparse::pattern;
+      using sparse::shape;
+      using literals::operator""_o;
 
-  constexpr pattern first_row{shape<2, 2>, {{0, 0}, {0, 1}}};
-  constexpr pattern first_column{shape<2, 2>, {{0, 0}, {1, 0}}};
+      constexpr pattern first_row{shape<2, 2>, {{0, 0}, {0, 1}}};
+      constexpr pattern first_column{shape<2, 2>, {{0, 0}, {1, 0}}};
 
-  const sparse_matrix<double, first_row> lhs{{1., 2.},      //
-                                             {0_o, 0_o}};   //
-  const sparse_matrix<double, first_column> rhs{{3., 0_o},  //
-                                                {4., 0_o}}; //
-  const sparse_matrix<double, first_row> zero_value;
+      const sparse_matrix<double, first_row> lhs{{1., 2.},      //
+                                                 {0_o, 0_o}};   //
+      const sparse_matrix<double, first_column> rhs{{3., 0_o},  //
+                                                    {4., 0_o}}; //
+      const sparse_matrix<double, first_row> zero_value;
 
-  // An element stored by the right term only is negated, not copied.
-  const auto difference{lhs - rhs};
+      // An element stored by the right term only is negated, not copied.
+      const auto difference{lhs - rhs};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(difference)>,
-                   sparse_matrix<double, sparse::pattern_union<first_row,
-                                                               first_column>>>);
-  assert((difference.at<0, 0>() == -2.));
-  assert((difference.at<0, 1>() == 2.));
-  assert((difference.at<1, 0>() == -4.));
-  assert((difference.at<1, 1>() == 0.));
+      static_assert(
+          std::same_as<std::remove_cvref_t<decltype(difference)>,
+                       sparse_matrix<double, sparse::pattern_union<
+                                                 first_row, first_column>>>);
+      assert((difference.at<0, 0>() == -2.));
+      assert((difference.at<0, 1>() == 2.));
+      assert((difference.at<1, 0>() == -4.));
+      assert((difference.at<1, 1>() == 0.));
 
-  const auto reversed{rhs - lhs};
+      const auto reversed{rhs - lhs};
 
-  assert((reversed.at<0, 0>() == 2.));
-  assert((reversed.at<0, 1>() == -2.));
-  assert((reversed.at<1, 0>() == 4.));
-  assert((lhs - lhs == zero_value));
-  assert((-(lhs - rhs) == rhs - lhs));
+      assert((reversed.at<0, 0>() == 2.));
+      assert((reversed.at<0, 1>() == -2.));
+      assert((reversed.at<1, 0>() == 4.));
+      assert((lhs - lhs == zero_value));
+      assert((-(lhs - rhs) == rhs - lhs));
 
-  // An integer element type.
-  const sparse_matrix<int, first_row> integers{{1, 2},      //
-                                               {0_o, 0_o}}; //
+      // An integer element type.
+      const sparse_matrix<int, first_row> integers{{1, 2},      //
+                                                   {0_o, 0_o}}; //
 
-  const sparse_matrix<int, first_column> integer_column{{3, 0_o},  //
-                                                        {4, 0_o}}; //
-  const auto integer_difference{integers - integer_column};
+      const sparse_matrix<int, first_column> integer_column{{3, 0_o},  //
+                                                            {4, 0_o}}; //
+      const auto integer_difference{integers - integer_column};
 
-  assert(((integers - integers).at<0, 1>() == 0));
-  assert((integer_difference.at<0, 0>() == -2));
-  assert((integer_difference.at<0, 1>() == 2));
-  assert((integer_difference.at<1, 0>() == -4));
+      assert(((integers - integers).at<0, 1>() == 0));
+      assert((integer_difference.at<0, 0>() == -2));
+      assert((integer_difference.at<0, 1>() == 2));
+      assert((integer_difference.at<1, 0>() == -4));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

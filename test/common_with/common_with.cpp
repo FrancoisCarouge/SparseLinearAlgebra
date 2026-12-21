@@ -45,19 +45,24 @@ inline constexpr auto select{
       }
 
       return rhs;
-    }};
+    },
+};
 
 //! @test Verifies the common type holds every element of either matrix.
-[[maybe_unused]] const auto test{[] -> int {
-  const sparse_matrix<float, sparse::lower_triangular<2>> lower{1.F, 2.F, 3.F};
-  const sparse_matrix<double, sparse::upper_triangular<2>> upper{4., 5., 6.};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      const sparse_matrix<float, sparse::lower_triangular<2>> lower{1.F, 2.F,
+                                                                    3.F};
+      const sparse_matrix<double, sparse::upper_triangular<2>> upper{4., 5.,
+                                                                     6.};
 
-  assert((select(true, lower, upper) ==
-          sparse_matrix<double, sparse::dense<2, 2>>{1., 0., 2., 3.}));
-  assert((select(false, lower, upper) ==
-          sparse_matrix<double, sparse::dense<2, 2>>{4., 5., 0., 6.}));
+      assert((select(true, lower, upper) ==
+              sparse_matrix<double, sparse::dense<2, 2>>{1., 0., 2., 3.}));
+      assert((select(false, lower, upper) ==
+              sparse_matrix<double, sparse::dense<2, 2>>{4., 5., 0., 6.}));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

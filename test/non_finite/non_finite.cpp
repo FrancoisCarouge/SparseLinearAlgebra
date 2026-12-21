@@ -39,84 +39,90 @@ namespace {
 //! @test Verifies the documented semantics of non-finite values: a structural
 //! zero has no term, so it stays an exact zero, where a dense computation
 //! yields a not-a-number value.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::diagonal;
+      using sparse::diagonal;
 
-  constexpr double infinity{std::numeric_limits<double>::infinity()};
-  constexpr double not_a_number{std::numeric_limits<double>::quiet_NaN()};
+      constexpr double infinity{std::numeric_limits<double>::infinity()};
+      constexpr double not_a_number{std::numeric_limits<double>::quiet_NaN()};
 
-  const sparse_matrix<double, diagonal<2>> value{1., 2.};
-  const sparse_matrix<double, diagonal<2>> unbounded{infinity, 1.};
-  const sparse_matrix<double, diagonal<2>> invalid{not_a_number, 1.};
+      const sparse_matrix<double, diagonal<2>> value{1., 2.};
+      const sparse_matrix<double, diagonal<2>> unbounded{infinity, 1.};
+      const sparse_matrix<double, diagonal<2>> invalid{not_a_number, 1.};
 
-  // Scaling.
-  const auto scaled{value * infinity};
-  const auto dense_scaled{sparse_matrix<double, sparse::dense<2, 2>>{value} *
-                          infinity};
+      // Scaling.
+      const auto scaled{value * infinity};
+      const auto dense_scaled{
+          sparse_matrix<double, sparse::dense<2, 2>>{value} * infinity,
+      };
 
-  assert((scaled.at<0, 0>() == infinity));
-  assert((scaled.at<0, 1>() == 0.));
-  assert((dense_scaled.at<0, 1>() != dense_scaled.at<0, 1>()));
+      assert((scaled.at<0, 0>() == infinity));
+      assert((scaled.at<0, 1>() == 0.));
+      assert((dense_scaled.at<0, 1>() != dense_scaled.at<0, 1>()));
 
-  // Dividing by zero.
-  const auto divided{value / 0.};
+      // Dividing by zero.
+      const auto divided{value / 0.};
 
-  assert((divided.at<0, 0>() == infinity));
-  assert((divided.at<0, 1>() == 0.));
+      assert((divided.at<0, 0>() == infinity));
+      assert((divided.at<0, 1>() == 0.));
 
-  // Dividing by a matrix of blocks of a single unknown.
-  using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
+      // Dividing by a matrix of blocks of a single unknown.
+      using dense_matrix = sparse_matrix<double, sparse::dense<2, 2>>;
 
-  const auto quotient{unbounded / value};
-  const auto dense_quotient{dense_matrix{unbounded} / dense_matrix{value}};
+      const auto quotient{unbounded / value};
+      const auto dense_quotient{dense_matrix{unbounded} / dense_matrix{value}};
 
-  assert((quotient.at<0, 0>() == infinity));
-  assert((quotient.at<0, 1>() == 0.));
-  assert((quotient.at<1, 1>() == 0.5));
-  assert((dense_quotient.at<0, 1>() != dense_quotient.at<0, 1>()));
+      assert((quotient.at<0, 0>() == infinity));
+      assert((quotient.at<0, 1>() == 0.));
+      assert((quotient.at<1, 1>() == 0.5));
+      assert((dense_quotient.at<0, 1>() != dense_quotient.at<0, 1>()));
 
-  // A product.
-  const auto product{unbounded * value};
+      // A product.
+      const auto product{unbounded * value};
 
-  assert((product.at<0, 0>() == infinity));
-  assert((product.at<0, 1>() == 0.));
-  assert((product.at<1, 0>() == 0.));
+      assert((product.at<0, 0>() == infinity));
+      assert((product.at<0, 1>() == 0.));
+      assert((product.at<1, 0>() == 0.));
 
-  // A product of more elementary products than a product expands: the terms of
-  // the structural zeros are not computed either.
-  using band_matrix = sparse_matrix<double, sparse::banded<48, 48, 8, 8>>;
+      // A product of more elementary products than a product expands: the terms
+      // of the structural zeros are not computed either.
+      using band_matrix = sparse_matrix<double, sparse::banded<48, 48, 8, 8>>;
 
-  band_matrix ones;
+      band_matrix ones;
 
-  for (double &element : ones.data()) {
-    element = 1.;
-  }
+      for (double &element : ones.data()) {
+        element = 1.;
+      }
 
-  band_matrix unbounded_band{ones};
+      band_matrix unbounded_band{ones};
 
-  unbounded_band.at<0, 0>() = infinity;
+      unbounded_band.at<0, 0>() = infinity;
 
-  const auto large_product{unbounded_band * ones};
-  const auto dense_large_product{
-      sparse_matrix<double, sparse::dense<48, 48>>{unbounded_band} *
-      sparse_matrix<double, sparse::dense<48, 48>>{ones}};
+      const auto large_product{unbounded_band * ones};
+      const auto dense_large_product{
+          sparse_matrix<double, sparse::dense<48, 48>>{unbounded_band} *
+              sparse_matrix<double, sparse::dense<48, 48>>{ones},
+      };
 
-  assert((large_product.at<0, 0>() == infinity));
-  assert((large_product.at<0, 16>() == 1.));
-  assert((large_product.at<0, 17>() == 0.));
-  assert((dense_large_product.at<0, 16>() != dense_large_product.at<0, 16>()));
+      assert((large_product.at<0, 0>() == infinity));
+      assert((large_product.at<0, 16>() == 1.));
+      assert((large_product.at<0, 17>() == 0.));
+      assert(
+          (dense_large_product.at<0, 16>() != dense_large_product.at<0, 16>()));
 
-  // A stored not-a-number value stays visible.
-  assert((invalid != invalid));
-  assert((matrix_frob_norm(invalid) != matrix_frob_norm(invalid)));
+      // A stored not-a-number value stays visible.
+      assert((invalid != invalid));
+      assert((matrix_frob_norm(invalid) != matrix_frob_norm(invalid)));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

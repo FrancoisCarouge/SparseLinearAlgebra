@@ -37,47 +37,50 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the dot product only reaches the elements stored by both
 //! vectors, of any orientation.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
-  using literals::operator""_o;
+      using sparse::pattern;
+      using sparse::shape;
+      using literals::operator""_o;
 
-  constexpr pattern ends{shape<4, 1>, {{0, 0}, {3, 0}}};
-  constexpr pattern inner{shape<4, 1>, {{1, 0}, {2, 0}}};
-  constexpr pattern overlap{shape<4, 1>, {{0, 0}, {1, 0}, {3, 0}}};
-  constexpr pattern overlap_row{shape<1, 4>, {{0, 1}, {0, 3}}};
+      constexpr pattern ends{shape<4, 1>, {{0, 0}, {3, 0}}};
+      constexpr pattern inner{shape<4, 1>, {{1, 0}, {2, 0}}};
+      constexpr pattern overlap{shape<4, 1>, {{0, 0}, {1, 0}, {3, 0}}};
+      constexpr pattern overlap_row{shape<1, 4>, {{0, 1}, {0, 3}}};
 
-  const sparse_matrix<double, ends> lhs{{2.},         //
-                                        {0_o},        //
-                                        {0_o},        //
-                                        {-3.}};       //
-  const sparse_matrix<double, inner> disjoint{{0_o},  //
-                                              {5.},   //
-                                              {7.},   //
-                                              {0_o}}; //
-  const sparse_matrix<double, overlap> rhs{{4.},      //
-                                           {5.},      //
-                                           {0_o},     //
-                                           {6.}};     //
-  const sparse_matrix<double, overlap_row> row{{0_o, 5., 0_o, 6.}};
-  const sparse_matrix<double, sparse::zero<4, 1>> none;
+      const sparse_matrix<double, ends> lhs{{2.},         //
+                                            {0_o},        //
+                                            {0_o},        //
+                                            {-3.}};       //
+      const sparse_matrix<double, inner> disjoint{{0_o},  //
+                                                  {5.},   //
+                                                  {7.},   //
+                                                  {0_o}}; //
+      const sparse_matrix<double, overlap> rhs{{4.},      //
+                                               {5.},      //
+                                               {0_o},     //
+                                               {6.}};     //
+      const sparse_matrix<double, overlap_row> row{{0_o, 5., 0_o, 6.}};
+      const sparse_matrix<double, sparse::zero<4, 1>> none;
 
-  assert(dot(lhs, rhs) == -10.);
-  assert(dot(rhs, lhs) == -10.);
-  assert(dot(lhs, disjoint) == 0.);
-  assert(dot(lhs, lhs) == 13.);
-  assert(dot(rhs, row) == 61.);
-  assert(dot(row, rhs) == 61.);
-  assert(dot(lhs, row) == -18.);
-  assert(dot(lhs, none) == 0.);
+      assert(dot(lhs, rhs) == -10.);
+      assert(dot(rhs, lhs) == -10.);
+      assert(dot(lhs, disjoint) == 0.);
+      assert(dot(lhs, lhs) == 13.);
+      assert(dot(rhs, row) == 61.);
+      assert(dot(row, rhs) == 61.);
+      assert(dot(lhs, row) == -18.);
+      assert(dot(lhs, none) == 0.);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

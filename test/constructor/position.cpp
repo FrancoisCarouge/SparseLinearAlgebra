@@ -37,62 +37,65 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the construction of a matrix from a value at every position,
 //! a structural zero explicitly.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
-  using literals::operator""_o;
+      using sparse::pattern;
+      using sparse::shape;
+      using literals::operator""_o;
 
-  using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
-  constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
-  using column = sparse_matrix<double, column_pattern>;
-  constexpr pattern row_pattern{shape<1, 3>, {{0, 1}}};
-  using row = sparse_matrix<double, row_pattern>;
+      using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
+      constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
+      using column = sparse_matrix<double, column_pattern>;
+      constexpr pattern row_pattern{shape<1, 3>, {{0, 1}}};
+      using row = sparse_matrix<double, row_pattern>;
 
-  const band_matrix band{{1., 2., 0_o},  //
-                         {3., 4., 5.},   //
-                         {0_o, 6., 7.}}; //
+      const band_matrix band{{1., 2., 0_o},  //
+                             {3., 4., 5.},   //
+                             {0_o, 6., 7.}}; //
 
-  assert((band == band_matrix{1., 2., 3., 4., 5., 6., 7.}));
+      assert((band == band_matrix{1., 2., 3., 4., 5., 6., 7.}));
 
-  // A vector, of either orientation.
-  const column first_last{{1.},  //
-                          {0_o}, //
-                          {3.}}; //
-  const row middle{{0_o, 2., 0_o}};
+      // A vector, of either orientation.
+      const column first_last{{1.},  //
+                              {0_o}, //
+                              {3.}}; //
+      const row middle{{0_o, 2., 0_o}};
 
-  assert((first_last.at<0, 0>() == 1.));
-  assert((first_last.at<1, 0>() == 0.));
-  assert((first_last.at<2, 0>() == 3.));
-  assert((middle.at<0, 0>() == 0.));
-  assert((middle.at<0, 1>() == 2.));
+      assert((first_last.at<0, 0>() == 1.));
+      assert((first_last.at<1, 0>() == 0.));
+      assert((first_last.at<2, 0>() == 3.));
+      assert((middle.at<0, 0>() == 0.));
+      assert((middle.at<0, 1>() == 2.));
 
-  // A pattern without a stored element.
-  const sparse_matrix<double, sparse::zero<1, 2>> none{{0_o, 0_o}};
+      // A pattern without a stored element.
+      const sparse_matrix<double, sparse::zero<1, 2>> none{{0_o, 0_o}};
 
-  assert((none.at<0, 1>() == 0.));
+      assert((none.at<0, 1>() == 0.));
 
-  // Every spelling of a zero literal.
-  const column spelled{{1.},    //
-                       {0._o},  //
-                       {3.}};   //
-  const column decimal{{1.},    //
-                       {0.0_o}, //
-                       {3.}};   //
-  const column fraction{{1.},   //
-                        {.0_o}, //
-                        {3.}};  //
+      // Every spelling of a zero literal.
+      const column spelled{{1.},    //
+                           {0._o},  //
+                           {3.}};   //
+      const column decimal{{1.},    //
+                           {0.0_o}, //
+                           {3.}};   //
+      const column fraction{{1.},   //
+                            {.0_o}, //
+                            {3.}};  //
 
-  assert((spelled == first_last));
-  assert((decimal == first_last));
-  assert((fraction == first_last));
+      assert((spelled == first_last));
+      assert((decimal == first_last));
+      assert((fraction == first_last));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

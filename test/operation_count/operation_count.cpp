@@ -44,44 +44,54 @@ struct counted {
 
   [[nodiscard]] friend constexpr auto operator*(const counted &lhs,
                                                 const counted &rhs) -> counted {
-    return {.value = lhs.value * rhs.value,
-            .multiplications = lhs.multiplications + rhs.multiplications + 1,
-            .additions = lhs.additions + rhs.additions,
-            .divisions = lhs.divisions + rhs.divisions};
+    return {
+        .value = lhs.value * rhs.value,
+        .multiplications = lhs.multiplications + rhs.multiplications + 1,
+        .additions = lhs.additions + rhs.additions,
+        .divisions = lhs.divisions + rhs.divisions,
+    };
   }
 
   [[nodiscard]] friend constexpr auto operator+(const counted &lhs,
                                                 const counted &rhs) -> counted {
-    return {.value = lhs.value + rhs.value,
-            .multiplications = lhs.multiplications + rhs.multiplications,
-            .additions = lhs.additions + rhs.additions + 1,
-            .divisions = lhs.divisions + rhs.divisions};
+    return {
+        .value = lhs.value + rhs.value,
+        .multiplications = lhs.multiplications + rhs.multiplications,
+        .additions = lhs.additions + rhs.additions + 1,
+        .divisions = lhs.divisions + rhs.divisions,
+    };
   }
 
   //! @brief A subtraction, counted as an addition.
   [[nodiscard]] friend constexpr auto operator-(const counted &lhs,
                                                 const counted &rhs) -> counted {
-    return {.value = lhs.value - rhs.value,
-            .multiplications = lhs.multiplications + rhs.multiplications,
-            .additions = lhs.additions + rhs.additions + 1,
-            .divisions = lhs.divisions + rhs.divisions};
+    return {
+        .value = lhs.value - rhs.value,
+        .multiplications = lhs.multiplications + rhs.multiplications,
+        .additions = lhs.additions + rhs.additions + 1,
+        .divisions = lhs.divisions + rhs.divisions,
+    };
   }
 
   [[nodiscard]] friend constexpr auto operator/(const counted &lhs,
                                                 const counted &rhs) -> counted {
-    return {.value = lhs.value / rhs.value,
-            .multiplications = lhs.multiplications + rhs.multiplications,
-            .additions = lhs.additions + rhs.additions,
-            .divisions = lhs.divisions + rhs.divisions + 1};
+    return {
+        .value = lhs.value / rhs.value,
+        .multiplications = lhs.multiplications + rhs.multiplications,
+        .additions = lhs.additions + rhs.additions,
+        .divisions = lhs.divisions + rhs.divisions + 1,
+    };
   }
 
   //! @brief A negation, of the pivot search, not counted.
   [[nodiscard]] friend constexpr auto operator-(const counted &operand)
       -> counted {
-    return {.value = -operand.value,
-            .multiplications = operand.multiplications,
-            .additions = operand.additions,
-            .divisions = operand.divisions};
+    return {
+        .value = -operand.value,
+        .multiplications = operand.multiplications,
+        .additions = operand.additions,
+        .divisions = operand.divisions,
+    };
   }
 
   //! @brief A comparison, of the pivot search, of the values only.
@@ -163,9 +173,11 @@ using sparse::tridiagonal;
 using sparse::zero;
 
 inline constexpr auto first_row{
-    sparse::pattern{sparse::shape<3, 3>, {{0, 0}, {0, 1}, {0, 2}}}};
+    sparse::pattern{sparse::shape<3, 3>, {{0, 0}, {0, 1}, {0, 2}}},
+};
 inline constexpr auto last_row{
-    sparse::pattern{sparse::shape<3, 3>, {{2, 0}, {2, 1}, {2, 2}}}};
+    sparse::pattern{sparse::shape<3, 3>, {{2, 0}, {2, 1}, {2, 2}}},
+};
 
 //! @test Verifies a product computes exactly its elementary products, far fewer
 //! than the dense product's for the same shape.

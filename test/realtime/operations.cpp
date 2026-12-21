@@ -37,86 +37,89 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies every operation at run time, in the real-time context of the
 //! real-time sanitizer job: no memory allocation, no lock, no blocking call.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
-  using literals::operator""_o;
+      using sparse::pattern;
+      using sparse::shape;
+      using literals::operator""_o;
 
-  using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
-  constexpr pattern column_vector_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
-  using column_vector = sparse_matrix<double, column_vector_pattern>;
+      using band_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
+      constexpr pattern column_vector_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
+      using column_vector = sparse_matrix<double, column_vector_pattern>;
 
-  sparse_matrix<double, sparse::diagonal<3>> scale_matrix;
+      sparse_matrix<double, sparse::diagonal<3>> scale_matrix;
 
-  scale_matrix.at<0, 0>() = 2.;
-  scale_matrix.at<1, 1>() = 3.;
-  scale_matrix.at<2, 2>() = 4.;
+      scale_matrix.at<0, 0>() = 2.;
+      scale_matrix.at<1, 1>() = 3.;
+      scale_matrix.at<2, 2>() = 4.;
 
-  const band_matrix band{{1., 2., 0_o},  //
-                         {3., 4., 5.},   //
-                         {0_o, 6., 7.}}; //
-  const band_matrix copy{band};
-  const column_vector column{{3.},  //
-                             {0_o}, //
-                             {4.}}; //
+      const band_matrix band{{1., 2., 0_o},  //
+                             {3., 4., 5.},   //
+                             {0_o, 6., 7.}}; //
+      const band_matrix copy{band};
+      const column_vector column{{3.},  //
+                                 {0_o}, //
+                                 {4.}}; //
 
-  const auto product{scale_matrix * band};
-  const auto sum{scale_matrix + band};
-  const auto difference{scale_matrix - band};
-  const auto negated{-band};
-  const auto scaled{band * 2.};
-  const auto divided{band / 2.};
-  const auto quotient{band / scale_matrix};
-  const auto solved{scale_matrix / band};
-  const auto mirrored{transposed(band)};
-  const sparse_matrix<double, sparse::dense<3, 3>> widened{band};
+      const auto product{scale_matrix * band};
+      const auto sum{scale_matrix + band};
+      const auto difference{scale_matrix - band};
+      const auto negated{-band};
+      const auto scaled{band * 2.};
+      const auto divided{band / 2.};
+      const auto quotient{band / scale_matrix};
+      const auto solved{scale_matrix / band};
+      const auto mirrored{transposed(band)};
+      const sparse_matrix<double, sparse::dense<3, 3>> widened{band};
 
-  assert((product.at<2, 1>() == 24.));
-  assert((sum.at<0, 0>() == 3.));
-  assert((difference.at<1, 0>() == -3.));
-  assert((negated.at<0, 1>() == -2.));
-  assert((scaled.at<0, 1>() == 4.));
-  assert((divided.at<0, 1>() == 1.));
-  assert((quotient.at<1, 2>() == 1.25));
-  assert((solved.at<0, 0>() != 0.));
-  assert((mirrored.at<0, 1>() == 3.));
-  assert((widened == copy));
-  assert(dot(column, column) == 25.);
-  assert(matrix_frob_norm(column) == 5.);
-  assert(matrix_one_norm(band) == 12.);
-  assert(matrix_inf_norm(band) == 13.);
-  assert((band[1, 2] == 5.));
+      assert((product.at<2, 1>() == 24.));
+      assert((sum.at<0, 0>() == 3.));
+      assert((difference.at<1, 0>() == -3.));
+      assert((negated.at<0, 1>() == -2.));
+      assert((scaled.at<0, 1>() == 4.));
+      assert((divided.at<0, 1>() == 1.));
+      assert((quotient.at<1, 2>() == 1.25));
+      assert((solved.at<0, 0>() != 0.));
+      assert((mirrored.at<0, 1>() == 3.));
+      assert((widened == copy));
+      assert(dot(column, column) == 25.);
+      assert(matrix_frob_norm(column) == 5.);
+      assert(matrix_one_norm(band) == 12.);
+      assert(matrix_inf_norm(band) == 13.);
+      assert((band[1, 2] == 5.));
 
-  // A product of more elementary products than a product expands.
-  sparse_matrix<double, sparse::dense<17, 17>> ones;
+      // A product of more elementary products than a product expands.
+      sparse_matrix<double, sparse::dense<17, 17>> ones;
 
-  for (double &element : ones.data()) {
-    element = 1.;
-  }
+      for (double &element : ones.data()) {
+        element = 1.;
+      }
 
-  const auto large_product{ones * ones};
+      const auto large_product{ones * ones};
 
-  assert((large_product.at<16, 0>() == 17.));
+      assert((large_product.at<16, 0>() == 17.));
 
-  band_matrix assigned{band};
+      band_matrix assigned{band};
 
-  assigned += scale_matrix;
-  assigned -= band;
-  assigned *= scale_matrix;
-  assigned *= 2.;
-  assert((assigned.at<1, 1>() == 18.));
+      assigned += scale_matrix;
+      assigned -= band;
+      assigned *= scale_matrix;
+      assigned *= 2.;
+      assert((assigned.at<1, 1>() == 18.));
 
-  // The factors are the same matrix.
-  ones *= ones;
-  assert((ones.at<16, 0>() == 17.));
+      // The factors are the same matrix.
+      ones *= ones;
+      assert((ones.at<16, 0>() == 17.));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

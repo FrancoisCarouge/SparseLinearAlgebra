@@ -39,59 +39,62 @@ namespace {
 //! discriminate a wrong implementation: negative elements for an absolute
 //! value, a non-square matrix for a row and column mix-up, a row vector for a
 //! vector norm special case, a position shared between rows and columns.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
+      using sparse::pattern;
+      using sparse::shape;
 
-  // The largest absolute row sum is not the largest absolute column sum.
-  constexpr pattern value_pattern{shape<2, 3>,
-                                  {{0, 0}, {0, 1}, {1, 0}, {1, 2}}};
-  const sparse_matrix<double, value_pattern> value{1., -2., -3., 4.};
+      // The largest absolute row sum is not the largest absolute column sum.
+      constexpr pattern value_pattern{shape<2, 3>,
+                                      {{0, 0}, {0, 1}, {1, 0}, {1, 2}}};
+      const sparse_matrix<double, value_pattern> value{1., -2., -3., 4.};
 
-  assert(matrix_inf_norm(value) == 7.);
+      assert(matrix_inf_norm(value) == 7.);
 
-  // A row vector: the infinity norm is the sum of its absolute elements.
-  constexpr pattern row_pattern{shape<1, 3>, {{0, 0}, {0, 2}}};
-  const sparse_matrix<double, row_pattern> row{-3., 4.};
+      // A row vector: the infinity norm is the sum of its absolute elements.
+      constexpr pattern row_pattern{shape<1, 3>, {{0, 0}, {0, 2}}};
+      const sparse_matrix<double, row_pattern> row{-3., 4.};
 
-  assert(matrix_inf_norm(row) == 7.);
+      assert(matrix_inf_norm(row) == 7.);
 
-  // A column vector: the infinity norm is its largest absolute element.
-  constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
-  const sparse_matrix<double, column_pattern> column{-3., 4.};
+      // A column vector: the infinity norm is its largest absolute element.
+      constexpr pattern column_pattern{shape<3, 1>, {{0, 0}, {2, 0}}};
+      const sparse_matrix<double, column_pattern> column{-3., 4.};
 
-  assert(matrix_inf_norm(column) == 4.);
+      assert(matrix_inf_norm(column) == 4.);
 
-  // A row without any stored element.
-  constexpr pattern corner_pattern{shape<2, 2>, {{0, 0}}};
-  const sparse_matrix<double, corner_pattern> corner{-2.};
+      // A row without any stored element.
+      constexpr pattern corner_pattern{shape<2, 2>, {{0, 0}}};
+      const sparse_matrix<double, corner_pattern> corner{-2.};
 
-  assert(matrix_inf_norm(corner) == 2.);
+      assert(matrix_inf_norm(corner) == 2.);
 
-  // Every negative row: the maximum is not of the signed sums.
-  constexpr pattern last_row_pattern{shape<2, 2>, {{1, 0}, {1, 1}}};
-  const sparse_matrix<double, last_row_pattern> last_row{-1., -2.};
+      // Every negative row: the maximum is not of the signed sums.
+      constexpr pattern last_row_pattern{shape<2, 2>, {{1, 0}, {1, 1}}};
+      const sparse_matrix<double, last_row_pattern> last_row{-1., -2.};
 
-  assert(matrix_inf_norm(last_row) == 3.);
+      assert(matrix_inf_norm(last_row) == 3.);
 
-  // The zero matrix.
-  const sparse_matrix<double, sparse::zero<2, 2>> none;
+      // The zero matrix.
+      const sparse_matrix<double, sparse::zero<2, 2>> none;
 
-  assert(matrix_inf_norm(none) == 0.);
+      assert(matrix_inf_norm(none) == 0.);
 
-  // An integer element type, needing no square root.
-  constexpr pattern integers_pattern{shape<2, 2>, {{0, 0}, {1, 0}}};
-  const sparse_matrix<int, integers_pattern> integers{-2, 3};
+      // An integer element type, needing no square root.
+      constexpr pattern integers_pattern{shape<2, 2>, {{0, 0}, {1, 0}}};
+      const sparse_matrix<int, integers_pattern> integers{-2, 3};
 
-  assert(matrix_inf_norm(integers) == 3);
+      assert(matrix_inf_norm(integers) == 3);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

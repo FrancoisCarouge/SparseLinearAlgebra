@@ -39,29 +39,32 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies a structural zero is formatted as an element, so the format
 //! does not depend on the pattern.
-[[maybe_unused]] const auto test{[] -> int {
-  const not_realtime opt_out;
+[[maybe_unused]] const auto test{
+    [] -> int {
+      const not_realtime opt_out;
 
-  using sparse::pattern;
-  using sparse::shape;
+      using sparse::pattern;
+      using sparse::shape;
 
-  const sparse_matrix<double, sparse::diagonal<2>> value{1., 2.5};
-  const sparse_matrix<double, sparse::dense<2, 2>> dense_value{1., 0., 0., 2.5};
-  constexpr pattern column_pattern{shape<3, 1>, {{1, 0}}};
-  const sparse_matrix<double, column_pattern> column{4.};
-  constexpr pattern row_pattern{shape<1, 3>, {{0, 2}}};
-  const sparse_matrix<double, row_pattern> row{5.};
-  const sparse_matrix<double, sparse::zero<1, 1>> singleton;
-  const sparse_matrix<int, sparse::dense<1, 1>> stored_singleton{7};
+      const sparse_matrix<double, sparse::diagonal<2>> value{1., 2.5};
+      const sparse_matrix<double, sparse::dense<2, 2>> dense_value{1., 0., 0.,
+                                                                   2.5};
+      constexpr pattern column_pattern{shape<3, 1>, {{1, 0}}};
+      const sparse_matrix<double, column_pattern> column{4.};
+      constexpr pattern row_pattern{shape<1, 3>, {{0, 2}}};
+      const sparse_matrix<double, row_pattern> row{5.};
+      const sparse_matrix<double, sparse::zero<1, 1>> singleton;
+      const sparse_matrix<int, sparse::dense<1, 1>> stored_singleton{7};
 
-  assert(std::format("{}", value) == "[[1, 0], [0, 2.5]]");
-  assert(std::format("{}", value) == std::format("{}", dense_value));
-  assert(std::format("{}", column) == "[[0], [4], [0]]");
-  assert(std::format("{}", row) == "[0, 0, 5]");
-  assert(std::format("{}", singleton) == "0");
-  assert(std::format("{}", stored_singleton) == "7");
+      assert(std::format("{}", value) == "[[1, 0], [0, 2.5]]");
+      assert(std::format("{}", value) == std::format("{}", dense_value));
+      assert(std::format("{}", column) == "[[0], [4], [0]]");
+      assert(std::format("{}", row) == "[0, 0, 5]");
+      assert(std::format("{}", singleton) == "0");
+      assert(std::format("{}", stored_singleton) == "7");
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

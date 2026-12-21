@@ -39,84 +39,89 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the addition of matrices of overlapping and disjoint
 //! patterns.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using sparse::pattern;
-  using sparse::shape;
-  using literals::operator""_o;
+      using sparse::pattern;
+      using sparse::shape;
+      using literals::operator""_o;
 
-  constexpr pattern first_row{shape<2, 2>, {{0, 0}, {0, 1}}};
-  constexpr pattern first_column{shape<2, 2>, {{0, 0}, {1, 0}}};
-  constexpr pattern opposite{shape<2, 2>, {{1, 1}}};
+      constexpr pattern first_row{shape<2, 2>, {{0, 0}, {0, 1}}};
+      constexpr pattern first_column{shape<2, 2>, {{0, 0}, {1, 0}}};
+      constexpr pattern opposite{shape<2, 2>, {{1, 1}}};
 
-  const sparse_matrix<double, first_row> lhs{{1., 2.},      //
-                                             {0_o, 0_o}};   //
-  const sparse_matrix<double, first_column> rhs{{3., 0_o},  //
-                                                {4., 0_o}}; //
-  const sparse_matrix<double, opposite> other{{0_o, 0_o},   //
-                                              {0_o, 5.}};   //
+      const sparse_matrix<double, first_row> lhs{{1., 2.},      //
+                                                 {0_o, 0_o}};   //
+      const sparse_matrix<double, first_column> rhs{{3., 0_o},  //
+                                                    {4., 0_o}}; //
+      const sparse_matrix<double, opposite> other{{0_o, 0_o},   //
+                                                  {0_o, 5.}};   //
 
-  // Overlapping: the union of the patterns.
-  const auto sum{lhs + rhs};
+      // Overlapping: the union of the patterns.
+      const auto sum{lhs + rhs};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(sum)>,
-                   sparse_matrix<double, sparse::pattern_union<first_row,
-                                                               first_column>>>);
-  assert((sum.at<0, 0>() == 4.));
-  assert((sum.at<0, 1>() == 2.));
-  assert((sum.at<1, 0>() == 4.));
-  assert((sum.at<1, 1>() == 0.));
+      static_assert(
+          std::same_as<std::remove_cvref_t<decltype(sum)>,
+                       sparse_matrix<double, sparse::pattern_union<
+                                                 first_row, first_column>>>);
+      assert((sum.at<0, 0>() == 4.));
+      assert((sum.at<0, 1>() == 2.));
+      assert((sum.at<1, 0>() == 4.));
+      assert((sum.at<1, 1>() == 0.));
 
-  // Disjoint.
-  const auto disjoint{lhs + other};
+      // Disjoint.
+      const auto disjoint{lhs + other};
 
-  assert((disjoint.at<0, 0>() == 1.));
-  assert((disjoint.at<0, 1>() == 2.));
-  assert((disjoint.at<1, 0>() == 0.));
-  assert((disjoint.at<1, 1>() == 5.));
+      assert((disjoint.at<0, 0>() == 1.));
+      assert((disjoint.at<0, 1>() == 2.));
+      assert((disjoint.at<1, 0>() == 0.));
+      assert((disjoint.at<1, 1>() == 5.));
 
-  // Commutative.
-  assert((lhs + rhs == rhs + lhs));
+      // Commutative.
+      assert((lhs + rhs == rhs + lhs));
 
-  // A zero matrix is neutral, and the pattern does not grow.
-  const auto neutral{lhs + sparse_matrix<double, sparse::zero<2, 2>>{}};
+      // A zero matrix is neutral, and the pattern does not grow.
+      const auto neutral{lhs + sparse_matrix<double, sparse::zero<2, 2>>{}};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(neutral)>,
-                             sparse_matrix<double, first_row>>);
-  assert((neutral == lhs));
+      static_assert(std::same_as<std::remove_cvref_t<decltype(neutral)>,
+                                 sparse_matrix<double, first_row>>);
+      assert((neutral == lhs));
 
-  // Elements cancelling out at run time stay stored: a pattern is structural.
-  const auto cancelled{lhs + (-lhs)};
+      // Elements cancelling out at run time stay stored: a pattern is
+      // structural.
+      const auto cancelled{lhs + (-lhs)};
 
-  static_assert(std::same_as<std::remove_cvref_t<decltype(cancelled)>,
-                             sparse_matrix<double, first_row>>);
-  assert((cancelled.at<0, 0>() == 0.));
+      static_assert(std::same_as<std::remove_cvref_t<decltype(cancelled)>,
+                                 sparse_matrix<double, first_row>>);
+      assert((cancelled.at<0, 0>() == 0.));
 
-  // Run-time values reach the result, through a dense reference.
-  const sparse_matrix<double, sparse::dense<2, 2>> reference{4., 2., 4., 0.};
+      // Run-time values reach the result, through a dense reference.
+      const sparse_matrix<double, sparse::dense<2, 2>> reference{4., 2., 4.,
+                                                                 0.};
 
-  assert((sum == reference));
+      assert((sum == reference));
 
-  // An integer element type.
-  const sparse_matrix<int, first_row> integers{{1, 2},      //
-                                               {0_o, 0_o}}; //
+      // An integer element type.
+      const sparse_matrix<int, first_row> integers{{1, 2},      //
+                                                   {0_o, 0_o}}; //
 
-  const sparse_matrix<int, first_column> integer_column{{3, 0_o},  //
-                                                        {4, 0_o}}; //
-  const auto integer_sum{integers + integer_column};
+      const sparse_matrix<int, first_column> integer_column{{3, 0_o},  //
+                                                            {4, 0_o}}; //
+      const auto integer_sum{integers + integer_column};
 
-  assert(((integers + integers).at<0, 1>() == 4));
-  assert((integer_sum.at<0, 0>() == 4));
-  assert((integer_sum.at<0, 1>() == 2));
-  assert((integer_sum.at<1, 0>() == 4));
+      assert(((integers + integers).at<0, 1>() == 4));
+      assert((integer_sum.at<0, 0>() == 4));
+      assert((integer_sum.at<0, 1>() == 2));
+      assert((integer_sum.at<1, 0>() == 4));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

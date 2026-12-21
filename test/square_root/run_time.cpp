@@ -41,29 +41,36 @@ namespace {
 //! computed by Newton's method rather than by `std::sqrt`: the exact root of a
 //! perfect square, below and above one, and the identity on zero and on an
 //! infinite value.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: the square root is `constexpr`, and this test
-  // would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: the square root is `constexpr`, and this
+      // test would otherwise be evaluated at compile time, and never at run
+      // time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  constexpr double infinity{std::numeric_limits<double>::infinity()};
-  constexpr std::array<std::array<double, 2>, 6> roots{{{0., 0.},
-                                                        {1., 1.},
-                                                        {0.25, 0.5},
-                                                        {144., 12.},
-                                                        {1e10, 1e5},
-                                                        {infinity, infinity}}};
-  [[maybe_unused]] const volatile float quarter{0.25F};
+      constexpr double infinity{std::numeric_limits<double>::infinity()};
+      constexpr std::array<std::array<double, 2>, 6> roots{
+          {
+              {0., 0.},
+              {1., 1.},
+              {0.25, 0.5},
+              {144., 12.},
+              {1e10, 1e5},
+              {infinity, infinity},
+          },
+      };
+      [[maybe_unused]] const volatile float quarter{0.25F};
 
-  for ([[maybe_unused]] const auto &[value, root] : roots) {
-    assert(sla::square_root(value) == root);
-  }
+      for ([[maybe_unused]] const auto &[value, root] : roots) {
+        assert(sla::square_root(value) == root);
+      }
 
-  assert(sla::square_root(quarter) == 0.5F);
+      assert(sla::square_root(quarter) == 0.5F);
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

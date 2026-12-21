@@ -39,34 +39,37 @@ namespace fcarouge::test {
 namespace {
 //! @test Verifies the negation keeps the pattern and negates the stored
 //! elements.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  constexpr sparse::pattern first_row_pattern{sparse::shape<2, 2>,
-                                              {{0, 0}, {0, 1}}};
-  using first_row = sparse_matrix<double, first_row_pattern>;
+      constexpr sparse::pattern first_row_pattern{sparse::shape<2, 2>,
+                                                  {{0, 0}, {0, 1}}};
+      using first_row = sparse_matrix<double, first_row_pattern>;
 
-  const first_row value{1., -2.};
+      const first_row value{1., -2.};
 
-  const auto negated{-value};
+      const auto negated{-value};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(negated)>, first_row>);
-  assert((negated.at<0, 0>() == -1.));
-  assert((negated.at<0, 1>() == 2.));
-  assert((negated.at<1, 1>() == 0.));
-  assert((-negated == value));
+      static_assert(
+          std::same_as<std::remove_cvref_t<decltype(negated)>, first_row>);
+      assert((negated.at<0, 0>() == -1.));
+      assert((negated.at<0, 1>() == 2.));
+      assert((negated.at<1, 1>() == 0.));
+      assert((-negated == value));
 
-  // An integer element type.
-  const sparse_matrix<int, sparse::diagonal<2>> integers{1, -2};
+      // An integer element type.
+      const sparse_matrix<int, sparse::diagonal<2>> integers{1, -2};
 
-  assert(((-integers).at<1, 1>() == 2));
+      assert(((-integers).at<1, 1>() == 2));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

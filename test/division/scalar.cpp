@@ -50,41 +50,44 @@ static_assert(
     not divides_by<sparse_matrix<std::int32_t, sparse::diagonal<2>>, double>);
 
 //! @test Verifies the division of a matrix by a scalar, of the same pattern.
-[[maybe_unused]] const auto test{[] -> int {
-  // Not a constant expression: every operation below is `constexpr`, and this
-  // test would otherwise be evaluated at compile time, and never at run time.
-  [[maybe_unused]] const volatile int run_time{0};
+[[maybe_unused]] const auto test{
+    [] -> int {
+      // Not a constant expression: every operation below is `constexpr`, and
+      // this test would otherwise be evaluated at compile time, and never at
+      // run time.
+      [[maybe_unused]] const volatile int run_time{0};
 
-  assert(run_time == 0);
+      assert(run_time == 0);
 
-  using tridiagonal_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
+      using tridiagonal_matrix = sparse_matrix<double, sparse::tridiagonal<3>>;
 
-  const tridiagonal_matrix value{1., 2., 3., 4., 5., 6., 7.};
+      const tridiagonal_matrix value{1., 2., 3., 4., 5., 6., 7.};
 
-  const auto divided{value / 2.};
+      const auto divided{value / 2.};
 
-  static_assert(
-      std::same_as<std::remove_cvref_t<decltype(divided)>, tridiagonal_matrix>);
-  assert((divided.at<0, 0>() == 0.5));
-  assert((divided.at<1, 2>() == 2.5));
-  assert((divided.at<2, 0>() == 0.));
-  assert((divided * 2. == value));
+      static_assert(std::same_as<std::remove_cvref_t<decltype(divided)>,
+                                 tridiagonal_matrix>);
+      assert((divided.at<0, 0>() == 0.5));
+      assert((divided.at<1, 2>() == 2.5));
+      assert((divided.at<2, 0>() == 0.));
+      assert((divided * 2. == value));
 
-  // A divisor the element type holds exactly converts to it.
-  const auto by_integer{value / 2};
-  const auto by_float{value / 2.F};
+      // A divisor the element type holds exactly converts to it.
+      const auto by_integer{value / 2};
+      const auto by_float{value / 2.F};
 
-  assert((by_integer == divided));
-  assert((by_float == divided));
+      assert((by_integer == divided));
+      assert((by_float == divided));
 
-  // An integer division truncates each stored element.
-  const sparse_matrix<int, sparse::diagonal<2>> integers{3, -5};
-  const auto truncated{integers / 2};
+      // An integer division truncates each stored element.
+      const sparse_matrix<int, sparse::diagonal<2>> integers{3, -5};
+      const auto truncated{integers / 2};
 
-  assert((truncated.at<0, 0>() == 1));
-  assert((truncated.at<1, 1>() == -2));
+      assert((truncated.at<0, 0>() == 1));
+      assert((truncated.at<1, 1>() == -2));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::test

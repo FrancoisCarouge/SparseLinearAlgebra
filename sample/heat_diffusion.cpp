@@ -49,47 +49,51 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::sample {
 namespace {
 //! @example heat_diffusion.cpp
-[[maybe_unused]] const auto sample{[] -> int {
-  const not_realtime opt_out;
+[[maybe_unused]] const auto sample{
+    [] -> int {
+      const not_realtime opt_out;
 
-  using sparse::dense;
-  using sparse::tridiagonal;
+      using sparse::dense;
+      using sparse::tridiagonal;
 
-  constexpr std::size_t cells{8};
+      constexpr std::size_t cells{8};
 
-  using stencil = sparse_matrix<double, tridiagonal<cells>>;
-  using temperatures = sparse_matrix<double, dense<cells, 1>>;
+      using stencil = sparse_matrix<double, tridiagonal<cells>>;
+      using temperatures = sparse_matrix<double, dense<cells, 1>>;
 
-  constexpr std::size_t stored{stencil::structure.stored};
+      constexpr std::size_t stored{stencil::structure.stored};
 
-  static_assert(stored == 22);
-  static_assert(
-      sparse::product_term_count<tridiagonal<cells>, dense<cells, 1>> == 22);
+      static_assert(stored == 22);
+      static_assert(
+          sparse::product_term_count<tridiagonal<cells>, dense<cells, 1>> ==
+          22);
 
-  stencil diffusion;
-  temperatures rod{0., 0., 0., 16., 16., 0., 0., 0.};
+      stencil diffusion;
+      temperatures rod{0., 0., 0., 16., 16., 0., 0., 0.};
 
-  // Each stored element by its position: a cell or one of its neighbors.
-  std::size_t i{0};
+      // Each stored element by its position: a cell or one of its neighbors.
+      std::size_t i{0};
 
-  for (double &element : diffusion.data()) {
-    const auto [row, column]{stencil::structure.positions.at(i)};
+      for (double &element : diffusion.data()) {
+        const auto [row, column]{stencil::structure.positions.at(i)};
 
-    element = row == column ? 0.5 : 0.25;
-    ++i;
-  }
+        element = row == column ? 0.5 : 0.25;
+        ++i;
+      }
 
-  std::println("Step 0: {}", rod);
+      std::println("Step 0: {}", rod);
 
-  for (int step{1}; step <= 3; ++step) {
-    rod = diffusion * rod;
+      for (int step{1}; step <= 3; ++step) {
+        rod = diffusion * rod;
 
-    std::println("Step {}: {}", step, rod);
-  }
+        std::println("Step {}: {}", step, rod);
+      }
 
-  assert((rod == temperatures{0.25, 1.75, 5.25, 8.75, 8.75, 5.25, 1.75, 0.25}));
+      assert((rod ==
+              temperatures{0.25, 1.75, 5.25, 8.75, 8.75, 5.25, 1.75, 0.25}));
 
-  return 0;
-}()};
+      return 0;
+    }(),
+};
 } // namespace
 } // namespace fcarouge::sample

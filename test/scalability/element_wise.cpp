@@ -44,25 +44,29 @@ inline constexpr std::size_t size{100};
 using band = sparse_matrix<double, sparse::tridiagonal<size>>;
 using dense = sparse_matrix<double, sparse::dense<size, size>>;
 
-inline constexpr auto lhs{[] -> band {
-  band value;
+inline constexpr auto lhs{
+    [] -> band {
+      band value;
 
-  for (auto &element : value.data()) {
-    element = 2.;
-  }
+      for (auto &element : value.data()) {
+        element = 2.;
+      }
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
-inline constexpr auto rhs{[] -> dense {
-  dense value;
+inline constexpr auto rhs{
+    [] -> dense {
+      dense value;
 
-  for (auto &element : value.data()) {
-    element = 1.;
-  }
+      for (auto &element : value.data()) {
+        element = 1.;
+      }
 
-  return value;
-}()};
+      return value;
+    }(),
+};
 
 inline constexpr auto sum{lhs + rhs};
 inline constexpr auto difference{lhs - rhs};
