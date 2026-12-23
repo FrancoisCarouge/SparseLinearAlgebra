@@ -31,7 +31,7 @@
 
 # Type sanitizer ignore list.
 #
-# The Clang 21 type sanitizer reports a type-aliasing violation on every read of
+# The Clang type sanitizer reports a type-aliasing violation on every read of
 # an element of a `std::array` of static storage duration, with libc++ and
 # libstdc++ alike, scalar elements included, where a C array or an automatic
 # `std::array` reports none: a false positive. The library reads its patterns
