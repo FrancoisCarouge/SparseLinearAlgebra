@@ -162,10 +162,10 @@ template <std::size_t Rows, std::size_t Columns, std::size_t Count>
 struct pattern;
 
 template <std::size_t Rows, std::size_t Columns>
-struct shape_t;
+struct shape_tag;
 
 template <std::size_t Rows, std::size_t Columns>
-inline constexpr shape_t<Rows, Columns> shape;
+inline constexpr shape_tag<Rows, Columns> shape;
 }
 ```
 
