@@ -57,13 +57,13 @@ void position_out_of_range_or_duplicate();
 //! strictly ascending row-major order: the pattern algebra's results, without
 //! the verification of listed positions, which a large pattern could not
 //! afford within the compilers' constant evaluation limits.
-struct sorted_positions_t {
+struct sorted_positions_tag {
   //! @brief Construct the tag.
-  explicit sorted_positions_t() = default;
+  explicit sorted_positions_tag() = default;
 };
 
 //! @brief The tag of the construction of a pattern from sorted positions.
-inline constexpr sorted_positions_t sorted_positions{};
+inline constexpr sorted_positions_tag sorted_positions{};
 
 //! @brief The index of a stored element of a vector, given at the construction
 //! of its pattern as a position of a single index: `{{0}, {2}}`.
@@ -130,15 +130,15 @@ namespace sparse {
 //!
 //! @tparam Rows The count of rows of the matrix.
 //! @tparam Columns The count of columns of the matrix.
-template <std::size_t Rows, std::size_t Columns> struct shape_t {
+template <std::size_t Rows, std::size_t Columns> struct shape_tag {
   //! @brief Construct the tag.
-  explicit shape_t() = default;
+  explicit shape_tag() = default;
 };
 
 //! @brief The shape of a matrix, the first argument of the construction of a
 //! pattern, from which its counts of rows and columns are deduced.
 template <std::size_t Rows, std::size_t Columns>
-inline constexpr shape_t<Rows, Columns> shape{};
+inline constexpr shape_tag<Rows, Columns> shape{};
 
 //! @brief The index of a position a pattern does not store.
 inline constexpr std::size_t absent{std::numeric_limits<std::size_t>::max()};
@@ -216,7 +216,8 @@ struct pattern {
   //! @param dimensions The shape of the matrix.
   //!
   //! @complexity Constant time and space, `O(1)`.
-  consteval explicit pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions)
+  consteval explicit pattern(
+      [[maybe_unused]] shape_tag<Rows, Columns> dimensions)
     requires(Count == 0)
   {}
 
@@ -237,7 +238,7 @@ struct pattern {
   //! beyond the pattern, `O(1)`.
   template <std::size_t Size>
     requires(Size == Count)
-  consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
+  consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
                     const position (&listed)[Size]) {
     for (std::size_t i{0}; i < Count; ++i) {
       const position value{listed[i]};
@@ -278,7 +279,7 @@ struct pattern {
   //! pattern, `O(1)`.
   template <std::size_t Size>
     requires(Size == Count and ((Rows == 1) != (Columns == 1)))
-  consteval pattern(shape_t<Rows, Columns> dimensions,
+  consteval pattern(shape_tag<Rows, Columns> dimensions,
                     const sla::listed_index (&indexes)[Size])
       : pattern{dimensions, indexes, std::make_index_sequence<Size>{}} {}
 
@@ -293,8 +294,8 @@ struct pattern {
   //!
   //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
   //! space beyond the pattern, `O(1)`.
-  consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
-                    [[maybe_unused]] sla::sorted_positions_t tag,
+  consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
+                    [[maybe_unused]] sla::sorted_positions_tag tag,
                     const std::array<position, Count> &sorted)
     requires(Count > 0)
   {
@@ -315,7 +316,7 @@ struct pattern {
   //! Constant space beyond the pattern, `O(1)`.
   template <sla::position_predicate Predicate>
     requires(sla::count_of<Rows, Columns, Predicate>() == Count)
-  consteval pattern([[maybe_unused]] shape_t<Rows, Columns> dimensions,
+  consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
                     const Predicate &predicate) {
     std::size_t index{0};
 
@@ -386,7 +387,7 @@ private:
   //! @tparam Size The count of the given indexes.
   //! @tparam Order The order of each index.
   template <std::size_t Size, std::size_t... Order>
-  consteval pattern(shape_t<Rows, Columns> dimensions,
+  consteval pattern(shape_tag<Rows, Columns> dimensions,
                     const sla::listed_index (&indexes)[Size],
                     [[maybe_unused]] std::index_sequence<Order...> sequence)
       : pattern{dimensions, {as_position(indexes[Order])...}} {}
@@ -426,22 +427,22 @@ operator==(const pattern<LhsRows, LhsColumns, LhsCount> &lhs,
 
 //! @brief Deduce the pattern without any stored position.
 template <std::size_t Rows, std::size_t Columns>
-pattern(shape_t<Rows, Columns>) -> pattern<Rows, Columns, 0>;
+pattern(shape_tag<Rows, Columns>) -> pattern<Rows, Columns, 0>;
 
 //! @brief Deduce the pattern of the given positions.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
-pattern(shape_t<Rows, Columns>, const position (&)[Count])
+pattern(shape_tag<Rows, Columns>, const position (&)[Count])
     -> pattern<Rows, Columns, Count>;
 
 //! @brief Deduce the pattern of the given indexes of a vector.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
-pattern(shape_t<Rows, Columns>, const sla::listed_index (&)[Count])
+pattern(shape_tag<Rows, Columns>, const sla::listed_index (&)[Count])
     -> pattern<Rows, Columns, Count>;
 
 //! @brief Deduce the pattern of the positions satisfying a predicate.
 template <std::size_t Rows, std::size_t Columns,
           sla::position_predicate Predicate>
-pattern(shape_t<Rows, Columns>, Predicate)
+pattern(shape_tag<Rows, Columns>, Predicate)
     -> pattern<Rows, Columns, sla::count_of<Rows, Columns, Predicate>()>;
 
 //! @brief Every position is stored: a matrix without structural zeros.

@@ -118,19 +118,19 @@ static_assert(
 //! @test Verifies a pattern of explicit arguments is constructed from a
 //! predicate selecting as many positions, and only then.
 static_assert(pattern<3, 3, 5>{shape<3, 3>, is_even} == checkerboard);
-static_assert(std::is_constructible_v<pattern<3, 3, 5>, sparse::shape_t<3, 3>,
+static_assert(std::is_constructible_v<pattern<3, 3, 5>, sparse::shape_tag<3, 3>,
                                       decltype(is_even)>);
 static_assert(not std::is_constructible_v<
-              pattern<3, 3, 4>, sparse::shape_t<3, 3>, decltype(is_even)>);
+              pattern<3, 3, 4>, sparse::shape_tag<3, 3>, decltype(is_even)>);
 
 //! @test Verifies a pattern is only constructed from its shape: not from
 //! another shape, not by default, and not from its members, which would skip
 //! the order of its positions.
 using empty_pattern = std::remove_const_t<decltype(empty)>;
 
-static_assert(std::is_constructible_v<empty_pattern, sparse::shape_t<2, 3>>);
+static_assert(std::is_constructible_v<empty_pattern, sparse::shape_tag<2, 3>>);
 static_assert(
-    not std::is_constructible_v<empty_pattern, sparse::shape_t<3, 2>>);
+    not std::is_constructible_v<empty_pattern, sparse::shape_tag<3, 2>>);
 static_assert(not std::is_default_constructible_v<empty_pattern>);
 static_assert(not std::is_aggregate_v<pattern<2, 2, 1>>);
 
@@ -152,13 +152,13 @@ static_assert(std::same_as<sparse_matrix<double, row_indexes>,
 //! matrix of two dimensions nor a singleton, whose positions take two.
 using indexes = const sla::listed_index (&)[1];
 
-static_assert(
-    std::is_constructible_v<pattern<1, 4, 1>, sparse::shape_t<1, 4>, indexes>);
-static_assert(
-    std::is_constructible_v<pattern<4, 1, 1>, sparse::shape_t<4, 1>, indexes>);
+static_assert(std::is_constructible_v<pattern<1, 4, 1>, sparse::shape_tag<1, 4>,
+                                      indexes>);
+static_assert(std::is_constructible_v<pattern<4, 1, 1>, sparse::shape_tag<4, 1>,
+                                      indexes>);
 static_assert(not std::is_constructible_v<pattern<2, 2, 1>,
-                                          sparse::shape_t<2, 2>, indexes>);
+                                          sparse::shape_tag<2, 2>, indexes>);
 static_assert(not std::is_constructible_v<pattern<1, 1, 1>,
-                                          sparse::shape_t<1, 1>, indexes>);
+                                          sparse::shape_tag<1, 1>, indexes>);
 } // namespace
 } // namespace fcarouge::test
