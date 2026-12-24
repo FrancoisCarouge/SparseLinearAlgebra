@@ -1,11 +1,11 @@
 var structfcarouge_1_1sparse_1_1pattern =
 [
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#af2bd2641cfb0b5aec5a66eb51d678bba", null ],
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#aa2c1aecce7910a1aa5c85a9e8c31c6bf", null ],
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a79e6fb38b1f425d6cd91aabf10a141da", null ],
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#aa768c6ab99fb0314d48afe03cc5dd58d", null ],
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a15f1a10f1a9441b5fc9d1ca54d6ab1f4", null ],
-    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#aee151df0441456ea43a6559f93f7b717", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a980fd27ba48d9828d6ee984119f4dece", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a29253791661086c7cc4c209ff7f6a22c", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a10255871a849b9add869b5323df57186", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a2233455ee6f1c34af6239e7d6e35729e", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a24eec26f5137c91022e028d5030744b8", null ],
+    [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml#a5101b48c902053bce0169b0b275e57ef", null ],
     [ "as_position", "structfcarouge_1_1sparse_1_1pattern.xhtml#a7a72434a2d09f21a4746f04fae614eba", null ],
     [ "index_of", "structfcarouge_1_1sparse_1_1pattern.xhtml#a7ff181b7cbc3e9282eb49d04e5442089", null ],
     [ "lower_bound", "structfcarouge_1_1sparse_1_1pattern.xhtml#a44187daf05a333b2893cd4732b3c2757", null ],

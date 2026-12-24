@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['shape_5ft_0',['shape_t',['../structfcarouge_1_1sparse_1_1shape__t.xhtml',1,'fcarouge::sparse']]],
+  ['shape_5ftag_0',['shape_tag',['../structfcarouge_1_1sparse_1_1shape__tag.xhtml',1,'fcarouge::sparse']]],
   ['sparse_5fmatrix_1',['sparse_matrix',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
   ['sparse_5fmatrix_3c_20complex_2c_20sparse_3a_3adense_3c_202_2c_202_20_3e_20_3e_2',['sparse_matrix&lt; complex, sparse::dense&lt; 2, 2 &gt; &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
   ['sparse_5fmatrix_3c_20complex_2c_20sparse_3a_3adiagonal_3c_202_20_3e_20_3e_3',['sparse_matrix&lt; complex, sparse::diagonal&lt; 2 &gt; &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],

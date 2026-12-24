@@ -95,7 +95,7 @@ var namespacefcarouge_1_1sparse__linear__algebra =
       [ "rank", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a8b27fb567d6bd2de5007c47029557210", null ],
       [ "row_bounds", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9af356b554c67eca0ded2fcbc40c50e2", null ],
       [ "row_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a433b211012e809ad37ff6b444f78dab1", null ],
-      [ "sorted_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa563497ca0bd75647d0655a8e0505315", null ],
+      [ "sorted_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a0562b9bc82bc2abc149727a6cf5f36ca", null ],
       [ "stored_count", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a42702f4f3e8882576fbcbbcf8a80072f", null ],
       [ "stored_in_row", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a2a46880afae74b629f68a0b90d0ef919", null ],
       [ "stored_terms", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a65ff44de0b6a95bc2957ac79d98ba28f", null ],

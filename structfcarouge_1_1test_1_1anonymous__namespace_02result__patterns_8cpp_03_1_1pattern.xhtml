@@ -130,22 +130,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structfcarouge
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af2bd2641cfb0b5aec5a66eb51d678bba" id="r_af2bd2641cfb0b5aec5a66eb51d678bba"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#af2bd2641cfb0b5aec5a66eb51d678bba">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions)</td></tr>
-<tr class="memdesc:af2bd2641cfb0b5aec5a66eb51d678bba"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern without any stored position.  <br /></td></tr>
-<tr class="memitem:aa2c1aecce7910a1aa5c85a9e8c31c6bf" id="r_aa2c1aecce7910a1aa5c85a9e8c31c6bf"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; <br />
+<tr class="memitem:a980fd27ba48d9828d6ee984119f4dece" id="r_a980fd27ba48d9828d6ee984119f4dece"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a980fd27ba48d9828d6ee984119f4dece">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions)</td></tr>
+<tr class="memdesc:a980fd27ba48d9828d6ee984119f4dece"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern without any stored position.  <br /></td></tr>
+<tr class="memitem:a29253791661086c7cc4c209ff7f6a22c" id="r_a29253791661086c7cc4c209ff7f6a22c"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; <br />
 requires (Size == Count)</td></tr>
-<tr class="memitem:aa2c1aecce7910a1aa5c85a9e8c31c6bf template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#aa2c1aecce7910a1aa5c85a9e8c31c6bf">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions, const position(&amp;listed)[Size])</td></tr>
-<tr class="memdesc:aa2c1aecce7910a1aa5c85a9e8c31c6bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the given positions, in any order.  <br /></td></tr>
-<tr class="memitem:a79e6fb38b1f425d6cd91aabf10a141da" id="r_a79e6fb38b1f425d6cd91aabf10a141da"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; <br />
+<tr class="memitem:a29253791661086c7cc4c209ff7f6a22c template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a29253791661086c7cc4c209ff7f6a22c">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions, const position(&amp;listed)[Size])</td></tr>
+<tr class="memdesc:a29253791661086c7cc4c209ff7f6a22c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the given positions, in any order.  <br /></td></tr>
+<tr class="memitem:a10255871a849b9add869b5323df57186" id="r_a10255871a849b9add869b5323df57186"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; <br />
 requires (Size == Count &amp;&amp; ((Rows == 1) != (Columns == 1)))</td></tr>
-<tr class="memitem:a79e6fb38b1f425d6cd91aabf10a141da template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a79e6fb38b1f425d6cd91aabf10a141da">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions, const sla::listed_index(&amp;indexes)[Size])</td></tr>
-<tr class="memdesc:a79e6fb38b1f425d6cd91aabf10a141da"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of a row or column vector of the given indexes, in any order: each index is a position of a single index, its column in a row, its row in a column.  <br /></td></tr>
-<tr class="memitem:aa768c6ab99fb0314d48afe03cc5dd58d" id="r_aa768c6ab99fb0314d48afe03cc5dd58d"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#aa768c6ab99fb0314d48afe03cc5dd58d">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions, sla::sorted_positions_t tag, const std::array&lt; position, Count &gt; &amp;sorted)</td></tr>
-<tr class="memdesc:aa768c6ab99fb0314d48afe03cc5dd58d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of positions already in strictly ascending row-major order.  <br /></td></tr>
-<tr class="memitem:a15f1a10f1a9441b5fc9d1ca54d6ab1f4" id="r_a15f1a10f1a9441b5fc9d1ca54d6ab1f4"><td class="memTemplParams" colspan="2">template&lt;sla::position_predicate Predicate&gt; <br />
+<tr class="memitem:a10255871a849b9add869b5323df57186 template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a10255871a849b9add869b5323df57186">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions, const sla::listed_index(&amp;indexes)[Size])</td></tr>
+<tr class="memdesc:a10255871a849b9add869b5323df57186"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of a row or column vector of the given indexes, in any order: each index is a position of a single index, its column in a row, its row in a column.  <br /></td></tr>
+<tr class="memitem:a2233455ee6f1c34af6239e7d6e35729e" id="r_a2233455ee6f1c34af6239e7d6e35729e"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a2233455ee6f1c34af6239e7d6e35729e">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions, sla::sorted_positions_tag tag, const std::array&lt; position, Count &gt; &amp;sorted)</td></tr>
+<tr class="memdesc:a2233455ee6f1c34af6239e7d6e35729e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of positions already in strictly ascending row-major order.  <br /></td></tr>
+<tr class="memitem:a24eec26f5137c91022e028d5030744b8" id="r_a24eec26f5137c91022e028d5030744b8"><td class="memTemplParams" colspan="2">template&lt;sla::position_predicate Predicate&gt; <br />
 requires (sla::count_of&lt;Rows, Columns, Predicate&gt;() == Count)</td></tr>
-<tr class="memitem:a15f1a10f1a9441b5fc9d1ca54d6ab1f4 template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a15f1a10f1a9441b5fc9d1ca54d6ab1f4">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions, const Predicate &amp;predicate)</td></tr>
-<tr class="memdesc:a15f1a10f1a9441b5fc9d1ca54d6ab1f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the positions satisfying a predicate.  <br /></td></tr>
+<tr class="memitem:a24eec26f5137c91022e028d5030744b8 template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a24eec26f5137c91022e028d5030744b8">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions, const Predicate &amp;predicate)</td></tr>
+<tr class="memdesc:a24eec26f5137c91022e028d5030744b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the positions satisfying a predicate.  <br /></td></tr>
 <tr class="memitem:a44187daf05a333b2893cd4732b3c2757" id="r_a44187daf05a333b2893cd4732b3c2757"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a44187daf05a333b2893cd4732b3c2757">lower_bound</a> (position value) const -&gt; std::size_t</td></tr>
 <tr class="memdesc:a44187daf05a333b2893cd4732b3c2757"><td class="mdescLeft">&#160;</td><td class="mdescRight">The index of the first stored position not before the given one.  <br /></td></tr>
 <tr class="memitem:a7ff181b7cbc3e9282eb49d04e5442089" id="r_a7ff181b7cbc3e9282eb49d04e5442089"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7ff181b7cbc3e9282eb49d04e5442089">index_of</a> (std::size_t row<a class="el" href="configuration_8cpp.xhtml#afe04b44f680fbbb76a4f8bedfe0ce3c1">row</a>, std::size_t column<a class="el" href="configuration_8cpp.xhtml#a6aa766d36c8df1fdbca1d6219bc002f5">column</a>) const -&gt; std::size_t</td></tr>
@@ -168,9 +168,9 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:aee151df0441456ea43a6559f93f7b717" id="r_aee151df0441456ea43a6559f93f7b717"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size, std::size_t... Order&gt; </td></tr>
-<tr class="memitem:aee151df0441456ea43a6559f93f7b717 template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#aee151df0441456ea43a6559f93f7b717">pattern</a> (shape_t&lt; Rows, Columns &gt; dimensions, const sla::listed_index(&amp;indexes)[Size], std::index_sequence&lt; Order... &gt; sequence)</td></tr>
-<tr class="memdesc:aee151df0441456ea43a6559f93f7b717"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the positions of the listed indexes of a vector: the pattern of the positions listed in their stead.  <br /></td></tr>
+<tr class="memitem:a5101b48c902053bce0169b0b275e57ef" id="r_a5101b48c902053bce0169b0b275e57ef"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size, std::size_t... Order&gt; </td></tr>
+<tr class="memitem:a5101b48c902053bce0169b0b275e57ef template"><td class="memItemLeft">consteval&#160;</td><td class="memItemRight"><a class="el" href="#a5101b48c902053bce0169b0b275e57ef">pattern</a> (shape_tag&lt; Rows, Columns &gt; dimensions, const sla::listed_index(&amp;indexes)[Size], std::index_sequence&lt; Order... &gt; sequence)</td></tr>
+<tr class="memdesc:a5101b48c902053bce0169b0b275e57ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pattern of the positions of the listed indexes of a vector: the pattern of the positions listed in their stead.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -180,7 +180,7 @@ Static Private Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt;<br />
 struct fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern&lt; Rows, Columns, Count &gt;</div><p>The positions of the stored elements of a matrix. </p>
-<p>A structural type, usable as a template argument, of strictly ascending row-major positions: two equal patterns are one and the same type of matrix, and a stored element's index is its rank among the positions. Its constructors establish that order, from listed positions or from a predicate, and the class template arguments are deduced from them: <span class="tt"><a class="el" href="structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml" title="The positions of the stored elements of a matrix.">pattern</a>{<a class="el" href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13" title="The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...">shape</a>&lt;2, 3&gt;, {{0, 2}, {1, 0}}}</span>.</p>
+<p>A structural type, usable as a template argument, of strictly ascending row-major positions: two equal patterns are one and the same type of matrix, and a stored element's index is its rank among the positions. Its constructors establish that order, from listed positions or from a predicate, and the class template arguments are deduced from them: <span class="tt"><a class="el" href="structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml" title="The positions of the stored elements of a matrix.">pattern</a>{<a class="el" href="namespacefcarouge_1_1sparse.xhtml#a5385c6bfe0dc37beb81de13e54497f01" title="The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...">shape</a>&lt;2, 3&gt;, {{0, 2}, {1, 0}}}</span>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Rows</td><td>The count of rows of the matrix. </td></tr>
@@ -192,8 +192,8 @@ struct fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern&lt; Row
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00194">194</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="af2bd2641cfb0b5aec5a66eb51d678bba" name="af2bd2641cfb0b5aec5a66eb51d678bba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af2bd2641cfb0b5aec5a66eb51d678bba">&#9670;&#160;</a></span>pattern() <span class="overload">[1/6]</span></h2>
+<a id="a980fd27ba48d9828d6ee984119f4dece" name="a980fd27ba48d9828d6ee984119f4dece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a980fd27ba48d9828d6ee984119f4dece">&#9670;&#160;</a></span>pattern() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -206,7 +206,7 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span></td><td>)</td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -227,12 +227,12 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00219">219</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  221</span>  {}</div>
+<div class="fragment"><div class="line"><span class="lineno">  222</span>  {}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="aa2c1aecce7910a1aa5c85a9e8c31c6bf" name="aa2c1aecce7910a1aa5c85a9e8c31c6bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2c1aecce7910a1aa5c85a9e8c31c6bf">&#9670;&#160;</a></span>pattern() <span class="overload">[2/6]</span></h2>
+<a id="a29253791661086c7cc4c209ff7f6a22c" name="a29253791661086c7cc4c209ff7f6a22c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29253791661086c7cc4c209ff7f6a22c">&#9670;&#160;</a></span>pattern() <span class="overload">[2/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -248,7 +248,7 @@ requires (Size == Count)</div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -280,34 +280,34 @@ requires (Size == Count)</div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Quadratic in the count of stored elements in the worst case, <span class="tt">O(nnz²)</span>, of positions given in descending order, linear in the best case, <span class="tt">O(nnz)</span>, of positions given in row-major order. Constant space beyond the pattern, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00240">240</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  241</span>                                                    {</div>
-<div class="line"><span class="lineno">  242</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>) {</div>
-<div class="line"><span class="lineno">  243</span>      <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">position</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>]};</div>
-<div class="line"><span class="lineno">  244</span>      <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>};</div>
-<div class="line"><span class="lineno">  245</span> </div>
-<div class="line"><span class="lineno">  246</span>      <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>.row &gt;= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Rows</a> || <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>.column &gt;= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a>) {</div>
-<div class="line"><span class="lineno">  247</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sla::position_out_of_range_or_duplicate</a>();</div>
-<div class="line"><span class="lineno">  248</span>      }</div>
-<div class="line"><span class="lineno">  249</span> </div>
-<div class="line"><span class="lineno">  250</span>      <span class="keywordflow">for</span> (; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> &gt; 0 &amp;&amp; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> &lt; <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1]; --<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>) {</div>
-<div class="line"><span class="lineno">  251</span>        <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>] = <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1];</div>
-<div class="line"><span class="lineno">  252</span>      }</div>
-<div class="line"><span class="lineno">  253</span> </div>
-<div class="line"><span class="lineno">  254</span>      <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> &gt; 0 &amp;&amp; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> == <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1]) {</div>
-<div class="line"><span class="lineno">  255</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sla::position_out_of_range_or_duplicate</a>();</div>
-<div class="line"><span class="lineno">  256</span>      }</div>
-<div class="line"><span class="lineno">  257</span> </div>
-<div class="line"><span class="lineno">  258</span>      <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>] = <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>;</div>
-<div class="line"><span class="lineno">  259</span>    }</div>
-<div class="line"><span class="lineno">  260</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00241">241</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  242</span>                                                    {</div>
+<div class="line"><span class="lineno">  243</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>) {</div>
+<div class="line"><span class="lineno">  244</span>      <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">position</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>]};</div>
+<div class="line"><span class="lineno">  245</span>      <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>};</div>
+<div class="line"><span class="lineno">  246</span> </div>
+<div class="line"><span class="lineno">  247</span>      <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>.row &gt;= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Rows</a> || <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>.column &gt;= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a>) {</div>
+<div class="line"><span class="lineno">  248</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sla::position_out_of_range_or_duplicate</a>();</div>
+<div class="line"><span class="lineno">  249</span>      }</div>
+<div class="line"><span class="lineno">  250</span> </div>
+<div class="line"><span class="lineno">  251</span>      <span class="keywordflow">for</span> (; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> &gt; 0 &amp;&amp; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> &lt; <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1]; --<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>) {</div>
+<div class="line"><span class="lineno">  252</span>        <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>] = <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1];</div>
+<div class="line"><span class="lineno">  253</span>      }</div>
+<div class="line"><span class="lineno">  254</span> </div>
+<div class="line"><span class="lineno">  255</span>      <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> &gt; 0 &amp;&amp; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> == <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a> - 1]) {</div>
+<div class="line"><span class="lineno">  256</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sla::position_out_of_range_or_duplicate</a>();</div>
+<div class="line"><span class="lineno">  257</span>      }</div>
+<div class="line"><span class="lineno">  258</span> </div>
+<div class="line"><span class="lineno">  259</span>      <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">j</a>] = <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>;</div>
+<div class="line"><span class="lineno">  260</span>    }</div>
+<div class="line"><span class="lineno">  261</span>  }</div>
 <div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00194">pattern.hpp:194</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a9f09dfa4f6cdbf5fef0d1442be3cc61d"><div class="ttname"><a href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::positions</a></div><div class="ttdeci">std::array&lt; position,(Count &gt; 0 ? Count :1)&gt; positions</div><div class="ttdoc">The stored positions, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00212">pattern.hpp:212</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a79e6fb38b1f425d6cd91aabf10a141da" name="a79e6fb38b1f425d6cd91aabf10a141da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79e6fb38b1f425d6cd91aabf10a141da">&#9670;&#160;</a></span>pattern() <span class="overload">[3/6]</span></h2>
+<a id="a10255871a849b9add869b5323df57186" name="a10255871a849b9add869b5323df57186"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10255871a849b9add869b5323df57186">&#9670;&#160;</a></span>pattern() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -323,7 +323,7 @@ requires (Size == Count &amp;&amp; ((Rows == 1) != (Columns == 1)))</div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -355,14 +355,14 @@ requires (Size == Count &amp;&amp; ((Rows == 1) != (Columns == 1)))</div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Quadratic in the count of stored elements in the worst case, <span class="tt">O(nnz²)</span>, of indexes given in descending order, linear in the best case, <span class="tt">O(nnz)</span>, of indexes given in ascending order. Constant space beyond the pattern, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00281">281</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  283</span>      : <a class="code hl_function" href="#af2bd2641cfb0b5aec5a66eb51d678bba">pattern</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">dimensions</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">indexes</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::make_index_sequence&lt;Size&gt;</a>{}} {}</div>
-<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_af2bd2641cfb0b5aec5a66eb51d678bba"><div class="ttname"><a href="#af2bd2641cfb0b5aec5a66eb51d678bba">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::pattern</a></div><div class="ttdeci">consteval pattern(shape_t&lt; Rows, Columns &gt; dimensions)</div><div class="ttdoc">The pattern without any stored position.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00219">pattern.hpp:219</a></div></div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00282">282</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  284</span>      : <a class="code hl_function" href="#a980fd27ba48d9828d6ee984119f4dece">pattern</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">dimensions</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">indexes</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::make_index_sequence&lt;Size&gt;</a>{}} {}</div>
+<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a980fd27ba48d9828d6ee984119f4dece"><div class="ttname"><a href="#a980fd27ba48d9828d6ee984119f4dece">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::pattern</a></div><div class="ttdeci">consteval pattern(shape_tag&lt; Rows, Columns &gt; dimensions)</div><div class="ttdoc">The pattern without any stored position.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00219">pattern.hpp:219</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="aa768c6ab99fb0314d48afe03cc5dd58d" name="aa768c6ab99fb0314d48afe03cc5dd58d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa768c6ab99fb0314d48afe03cc5dd58d">&#9670;&#160;</a></span>pattern() <span class="overload">[4/6]</span></h2>
+<a id="a2233455ee6f1c34af6239e7d6e35729e" name="a2233455ee6f1c34af6239e7d6e35729e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2233455ee6f1c34af6239e7d6e35729e">&#9670;&#160;</a></span>pattern() <span class="overload">[4/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -375,12 +375,12 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">sla::sorted_positions_t</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
+          <td class="paramtype">sla::sorted_positions_tag</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -407,20 +407,20 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>. Constant space beyond the pattern, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00296">296</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  300</span>  {</div>
-<div class="line"><span class="lineno">  301</span>    <span class="comment">// Each position is a new value, of its fields: GCC keeps the</span></div>
-<div class="line"><span class="lineno">  302</span>    <span class="comment">// qualification of a copied constant object in a template argument, and</span></div>
-<div class="line"><span class="lineno">  303</span>    <span class="comment">// two patterns equal but for it would be two types.</span></div>
-<div class="line"><span class="lineno">  304</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>) {</div>
-<div class="line"><span class="lineno">  305</span>      <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>] = {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sorted</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>].row, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sorted</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>].column};</div>
-<div class="line"><span class="lineno">  306</span>    }</div>
-<div class="line"><span class="lineno">  307</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00297">297</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  301</span>  {</div>
+<div class="line"><span class="lineno">  302</span>    <span class="comment">// Each position is a new value, of its fields: GCC keeps the</span></div>
+<div class="line"><span class="lineno">  303</span>    <span class="comment">// qualification of a copied constant object in a template argument, and</span></div>
+<div class="line"><span class="lineno">  304</span>    <span class="comment">// two patterns equal but for it would be two types.</span></div>
+<div class="line"><span class="lineno">  305</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>) {</div>
+<div class="line"><span class="lineno">  306</span>      <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>] = {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sorted</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>].row, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sorted</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">i</a>].column};</div>
+<div class="line"><span class="lineno">  307</span>    }</div>
+<div class="line"><span class="lineno">  308</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a15f1a10f1a9441b5fc9d1ca54d6ab1f4" name="a15f1a10f1a9441b5fc9d1ca54d6ab1f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15f1a10f1a9441b5fc9d1ca54d6ab1f4">&#9670;&#160;</a></span>pattern() <span class="overload">[5/6]</span></h2>
+<a id="a24eec26f5137c91022e028d5030744b8" name="a24eec26f5137c91022e028d5030744b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24eec26f5137c91022e028d5030744b8">&#9670;&#160;</a></span>pattern() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -436,7 +436,7 @@ requires (sla::count_of&lt;Rows, Columns, Predicate&gt;() == Count)</div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -461,24 +461,24 @@ requires (sla::count_of&lt;Rows, Columns, Predicate&gt;() == Count)</div>
 </dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>. Constant space beyond the pattern, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00318">318</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  319</span>                                                {</div>
-<div class="line"><span class="lineno">  320</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>{0};</div>
-<div class="line"><span class="lineno">  321</span> </div>
-<div class="line"><span class="lineno">  322</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Rows</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>) {</div>
-<div class="line"><span class="lineno">  323</span>      <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>) {</div>
-<div class="line"><span class="lineno">  324</span>        <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">predicate</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>)) {</div>
-<div class="line"><span class="lineno">  325</span>          <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>] = {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>};</div>
-<div class="line"><span class="lineno">  326</span>          ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>;</div>
-<div class="line"><span class="lineno">  327</span>        }</div>
-<div class="line"><span class="lineno">  328</span>      }</div>
-<div class="line"><span class="lineno">  329</span>    }</div>
-<div class="line"><span class="lineno">  330</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00319">319</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  320</span>                                                {</div>
+<div class="line"><span class="lineno">  321</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>{0};</div>
+<div class="line"><span class="lineno">  322</span> </div>
+<div class="line"><span class="lineno">  323</span>    <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Rows</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>) {</div>
+<div class="line"><span class="lineno">  324</span>      <span class="keywordflow">for</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>{0}; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a>; ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>) {</div>
+<div class="line"><span class="lineno">  325</span>        <span class="keywordflow">if</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">predicate</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>)) {</div>
+<div class="line"><span class="lineno">  326</span>          <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>] = {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>};</div>
+<div class="line"><span class="lineno">  327</span>          ++<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>;</div>
+<div class="line"><span class="lineno">  328</span>        }</div>
+<div class="line"><span class="lineno">  329</span>      }</div>
+<div class="line"><span class="lineno">  330</span>    }</div>
+<div class="line"><span class="lineno">  331</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="aee151df0441456ea43a6559f93f7b717" name="aee151df0441456ea43a6559f93f7b717"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee151df0441456ea43a6559f93f7b717">&#9670;&#160;</a></span>pattern() <span class="overload">[6/6]</span></h2>
+<a id="a5101b48c902053bce0169b0b275e57ef" name="a5101b48c902053bce0169b0b275e57ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5101b48c902053bce0169b0b275e57ef">&#9670;&#160;</a></span>pattern() <span class="overload">[6/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -493,7 +493,7 @@ template&lt;std::size_t Size, std::size_t... Order&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::pattern </td>
           <td>(</td>
-          <td class="paramtype">shape_t&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
+          <td class="paramtype">shape_tag&lt; Rows, Columns &gt;</td>          <td class="paramname"><span class="paramname"><em>dimensions</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -530,9 +530,9 @@ template&lt;std::size_t Size, std::size_t... Order&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00389">389</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  392</span>      : <a class="code hl_function" href="#af2bd2641cfb0b5aec5a66eb51d678bba">pattern</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">dimensions</a>, {<a class="code hl_function" href="#a7a72434a2d09f21a4746f04fae614eba">as_position</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">indexes</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Order</a>])...}} {}</div>
-<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a7a72434a2d09f21a4746f04fae614eba"><div class="ttname"><a href="#a7a72434a2d09f21a4746f04fae614eba">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::as_position</a></div><div class="ttdeci">static consteval auto as_position(const sla::listed_index &amp;listed) -&gt; position</div><div class="ttdoc">The position of a listed index of a vector: its column in a row, its row in a column.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00399">pattern.hpp:399</a></div></div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00390">390</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  393</span>      : <a class="code hl_function" href="#a980fd27ba48d9828d6ee984119f4dece">pattern</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">dimensions</a>, {<a class="code hl_function" href="#a7a72434a2d09f21a4746f04fae614eba">as_position</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">indexes</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Order</a>])...}} {}</div>
+<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a7a72434a2d09f21a4746f04fae614eba"><div class="ttname"><a href="#a7a72434a2d09f21a4746f04fae614eba">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::as_position</a></div><div class="ttdeci">static consteval auto as_position(const sla::listed_index &amp;listed) -&gt; position</div><div class="ttdoc">The position of a listed index of a vector: its column in a row, its row in a column.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00400">pattern.hpp:400</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -570,14 +570,14 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00399">399</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  399</span>                                                         {</div>
-<div class="line"><span class="lineno">  400</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a> == 1) {</div>
-<div class="line"><span class="lineno">  401</span>      <span class="keywordflow">return</span> {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>.value, 0};</div>
-<div class="line"><span class="lineno">  402</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  403</span>      <span class="keywordflow">return</span> {0, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>.value};</div>
-<div class="line"><span class="lineno">  404</span>    }</div>
-<div class="line"><span class="lineno">  405</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00400">400</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  400</span>                                                         {</div>
+<div class="line"><span class="lineno">  401</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Columns</a> == 1) {</div>
+<div class="line"><span class="lineno">  402</span>      <span class="keywordflow">return</span> {<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>.value, 0};</div>
+<div class="line"><span class="lineno">  403</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  404</span>      <span class="keywordflow">return</span> {0, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">listed</a>.value};</div>
+<div class="line"><span class="lineno">  405</span>    }</div>
+<div class="line"><span class="lineno">  406</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -613,14 +613,14 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 <p>The index of the stored element at the given row and column, or <span class="tt"><a class="el" href="namespacefcarouge_1_1sparse.xhtml#a60901167b3058282c44c4fe6d9c27da0" title="The index of a position a pattern does not store.">absent</a></span> for a structural zero. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Logarithmic in the count of stored elements, <span class="tt">O(log nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00360">360</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  362</span>                   {</div>
-<div class="line"><span class="lineno">  363</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">position</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>};</div>
-<div class="line"><span class="lineno">  364</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>{<a class="code hl_function" href="#a44187daf05a333b2893cd4732b3c2757">lower_bound</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>)};</div>
-<div class="line"><span class="lineno">  365</span> </div>
-<div class="line"><span class="lineno">  366</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a> &amp;&amp; <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>] == <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> ? <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a> : <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">absent</a>;</div>
-<div class="line"><span class="lineno">  367</span>  }</div>
-<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a44187daf05a333b2893cd4732b3c2757"><div class="ttname"><a href="#a44187daf05a333b2893cd4732b3c2757">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::lower_bound</a></div><div class="ttdeci">constexpr auto lower_bound(position value) const -&gt; std::size_t</div><div class="ttdoc">The index of the first stored position not before the given one.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00336">pattern.hpp:336</a></div></div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00361">361</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  363</span>                   {</div>
+<div class="line"><span class="lineno">  364</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">position</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>};</div>
+<div class="line"><span class="lineno">  365</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>{<a class="code hl_function" href="#a44187daf05a333b2893cd4732b3c2757">lower_bound</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>)};</div>
+<div class="line"><span class="lineno">  366</span> </div>
+<div class="line"><span class="lineno">  367</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a> &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a> &amp;&amp; <a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a>] == <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a> ? <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">index</a> : <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">absent</a>;</div>
+<div class="line"><span class="lineno">  368</span>  }</div>
+<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a44187daf05a333b2893cd4732b3c2757"><div class="ttname"><a href="#a44187daf05a333b2893cd4732b3c2757">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::lower_bound</a></div><div class="ttdeci">constexpr auto lower_bound(position value) const -&gt; std::size_t</div><div class="ttdoc">The index of the first stored position not before the given one.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00337">pattern.hpp:337</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -652,24 +652,24 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 <p>The index of the first stored position not before the given one. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Logarithmic in the count of stored elements, <span class="tt">O(log nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00336">336</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  337</span>                   {</div>
-<div class="line"><span class="lineno">  338</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a>{0};</div>
-<div class="line"><span class="lineno">  339</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>};</div>
-<div class="line"><span class="lineno">  340</span> </div>
-<div class="line"><span class="lineno">  341</span>    <span class="keywordflow">while</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> &gt; 0) {</div>
-<div class="line"><span class="lineno">  342</span>      <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> / 2};</div>
-<div class="line"><span class="lineno">  343</span> </div>
-<div class="line"><span class="lineno">  344</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a> + <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>] &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>) {</div>
-<div class="line"><span class="lineno">  345</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a> += <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a> + 1;</div>
-<div class="line"><span class="lineno">  346</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> -= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a> + 1;</div>
-<div class="line"><span class="lineno">  347</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  348</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> = <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>;</div>
-<div class="line"><span class="lineno">  349</span>      }</div>
-<div class="line"><span class="lineno">  350</span>    }</div>
-<div class="line"><span class="lineno">  351</span> </div>
-<div class="line"><span class="lineno">  352</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a>;</div>
-<div class="line"><span class="lineno">  353</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00337">337</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  338</span>                   {</div>
+<div class="line"><span class="lineno">  339</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a>{0};</div>
+<div class="line"><span class="lineno">  340</span>    <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">Count</a>};</div>
+<div class="line"><span class="lineno">  341</span> </div>
+<div class="line"><span class="lineno">  342</span>    <span class="keywordflow">while</span> (<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> &gt; 0) {</div>
+<div class="line"><span class="lineno">  343</span>      <span class="keyword">const</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">std::size_t</a> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>{<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> / 2};</div>
+<div class="line"><span class="lineno">  344</span> </div>
+<div class="line"><span class="lineno">  345</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a>[<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a> + <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>] &lt; <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">value</a>) {</div>
+<div class="line"><span class="lineno">  346</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a> += <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a> + 1;</div>
+<div class="line"><span class="lineno">  347</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> -= <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a> + 1;</div>
+<div class="line"><span class="lineno">  348</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  349</span>        <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">size</a> = <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">half</a>;</div>
+<div class="line"><span class="lineno">  350</span>      }</div>
+<div class="line"><span class="lineno">  351</span>    }</div>
+<div class="line"><span class="lineno">  352</span> </div>
+<div class="line"><span class="lineno">  353</span>    <span class="keywordflow">return</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">first</a>;</div>
+<div class="line"><span class="lineno">  354</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -705,11 +705,11 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 <p>Whether the given row and column is a stored element. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Logarithmic in the count of stored elements, <span class="tt">O(log nnz)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00373">373</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  374</span>              {</div>
-<div class="line"><span class="lineno">  375</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a7ff181b7cbc3e9282eb49d04e5442089">index_of</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>) != <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">absent</a>;</div>
-<div class="line"><span class="lineno">  376</span>  }</div>
-<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a7ff181b7cbc3e9282eb49d04e5442089"><div class="ttname"><a href="#a7ff181b7cbc3e9282eb49d04e5442089">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::index_of</a></div><div class="ttdeci">constexpr auto index_of(std::size_t row, std::size_t column) const -&gt; std::size_t</div><div class="ttdoc">The index of the stored element at the given row and column, or absent for a structural zero.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00360">pattern.hpp:360</a></div></div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00374">374</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  375</span>              {</div>
+<div class="line"><span class="lineno">  376</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a7ff181b7cbc3e9282eb49d04e5442089">index_of</a>(<a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">row</a>, <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">column</a>) != <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">absent</a>;</div>
+<div class="line"><span class="lineno">  377</span>  }</div>
+<div class="ttc" id="astructfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern_xhtml_a7ff181b7cbc3e9282eb49d04e5442089"><div class="ttname"><a href="#a7ff181b7cbc3e9282eb49d04e5442089">fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern::index_of</a></div><div class="ttdeci">constexpr auto index_of(std::size_t row, std::size_t column) const -&gt; std::size_t</div><div class="ttdoc">The index of the stored element at the given row and column, or absent for a structural zero.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00361">pattern.hpp:361</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

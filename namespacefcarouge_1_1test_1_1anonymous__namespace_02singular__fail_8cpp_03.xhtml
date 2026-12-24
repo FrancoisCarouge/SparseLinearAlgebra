@@ -134,7 +134,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{[] -&gt; <span class="keywordtype">int</span> {</div>
-<div class="line">  <span class="keyword">constexpr</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sparse::pattern</a> first_column{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">sparse::shape&lt;2, 2&gt;</a>, {{0, 0}, {1, 0}}};</div>
+<div class="line">  <span class="keyword">constexpr</span> <a class="code hl_struct" href="structfcarouge_1_1sparse_1_1pattern.xhtml">sparse::pattern</a> first_column{<a class="code hl_variable" href="namespacefcarouge_1_1sparse.xhtml#a5385c6bfe0dc37beb81de13e54497f01">sparse::shape&lt;2, 2&gt;</a>, {{0, 0}, {1, 0}}};</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">const</span> sparse_matrix&lt;double, sparse::diagonal&lt;2&gt;&gt; lhs{1., 1.};</div>
 <div class="line">  <span class="keyword">const</span> sparse_matrix&lt;double, sparse::diagonal&lt;2&gt;&gt; regular{1., 1.};</div>
@@ -149,7 +149,7 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keywordflow">return</span> 0;</div>
 <div class="line">}()}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_afc86d359c92e4aed11bb24af084e9a13"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#afc86d359c92e4aed11bb24af084e9a13">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_t&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00141">pattern.hpp:141</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a5385c6bfe0dc37beb81de13e54497f01"><div class="ttname"><a href="namespacefcarouge_1_1sparse.xhtml#a5385c6bfe0dc37beb81de13e54497f01">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_tag&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00141">pattern.hpp:141</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_xhtml_a68042103167071e0e95c059e2229c9b2"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a68042103167071e0e95c059e2229c9b2">fcarouge::test::anonymous_namespace{arithmetic.cpp}::lhs</a></div><div class="ttdeci">constexpr diagonal_matrix lhs</div><div class="ttdef"><b>Definition</b> <a href="arithmetic_8cpp_source.xhtml#l00047">arithmetic.cpp:47</a></div></div>
 <div class="ttc" id="astructfcarouge_1_1sparse_1_1pattern_xhtml"><div class="ttname"><a href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a></div><div class="ttdoc">The positions of the stored elements of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00194">pattern.hpp:194</a></div></div>
 </div><!-- fragment --><dl class="test"><dt><b><a class="el" href="test.xhtml#_test000066">Test</a></b></dt><dd>Verifies a division by a denominator of a structural rank below its size does not compile: it is singular whatever its values. </dd></dl>
