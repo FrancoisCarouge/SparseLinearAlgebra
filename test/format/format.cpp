@@ -38,7 +38,7 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge::test {
 namespace {
 //! @test Verifies a structural zero is formatted as an element, so the format
-//! does not depend on the pattern.
+//! does not depend on the pattern, and an expression as its matrix.
 [[maybe_unused]] const auto test{[] -> int {
   const not_realtime opt_out;
 
@@ -60,6 +60,10 @@ namespace {
   assert(std::format("{}", row) == "[0, 0, 5]");
   assert(std::format("{}", singleton) == "0");
   assert(std::format("{}", stored_singleton) == "7");
+
+  // An expression formats as the matrix it evaluates to.
+  assert(std::format("{}", value + value) == "[[2, 0], [0, 5]]");
+  assert(std::format("{}", value * 2.) == std::format("{}", value + value));
 
   return 0;
 }()};

@@ -66,7 +66,7 @@ namespace {
     element = 1.;
   }
 
-  const auto square{band * band};
+  const auto square{(band * band).eval()};
 
   // Far from the boundaries: the stencil squared.
   assert((square.at<10, 10>() == 6.));
@@ -77,7 +77,7 @@ namespace {
   assert((square.at<31, 31>() == 5.));
 
   // A sum, a transposition, and the norms.
-  const auto sum{band + transposed(band)};
+  const auto sum{(band + transposed(band)).eval()};
 
   assert((sum.at<10, 10>() == 4.));
   assert((sum.at<10, 11>() == -2.));
@@ -85,7 +85,7 @@ namespace {
   assert((matrix_one_norm(band) == 4.));
 
   // A matrix-vector product: the Laplacian of a constant vanishes inside.
-  const auto image{band * constant};
+  const auto image{(band * constant).eval()};
 
   assert((image.at<0, 0>() == 1.));
   assert((image.at<10, 0>() == 0.));
@@ -101,7 +101,7 @@ namespace {
     element = 0.5;
   }
 
-  const auto full_square{full * full};
+  const auto full_square{(full * full).eval()};
 
   assert((full_square.at<0, 0>() == 25.));
   assert((full_square.at<99, 42>() == 25.));

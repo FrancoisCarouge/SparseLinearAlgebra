@@ -31,7 +31,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include "fcarouge/sparse_linear_algebra.hpp"
 
-#include <concepts>
 #include <cstddef>
 
 namespace fcarouge::test {
@@ -68,7 +67,7 @@ inline constexpr auto sum{lhs + rhs};
 inline constexpr auto difference{lhs - rhs};
 inline constexpr dense converted{lhs};
 
-static_assert(std::same_as<decltype(sum), const dense>);
+static_assert(decltype(sum)::structure == dense::structure);
 static_assert(sum[0, 0] == 3.);
 static_assert(sum[0, 2] == 1.);
 static_assert(sum[99, 98] == 3.);
