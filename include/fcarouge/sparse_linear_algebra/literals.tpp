@@ -44,6 +44,13 @@ template <char... Characters>
 [[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero {
   return {};
 }
+
+template <char... Characters>
+  requires(sla::parsed<Characters...>.valid)
+[[nodiscard]] consteval auto operator""_c() noexcept
+    -> sla::constant_value<sla::parsed<Characters...>.value> {
+  return {};
+}
 } // namespace fcarouge::literals
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_LITERALS_TPP

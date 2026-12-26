@@ -36,6 +36,7 @@ For more information, please refer to <https://unlicense.org> */
 //!
 //! @brief The member definitions of the compile-time sparsity pattern matrix.
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
@@ -62,15 +63,11 @@ template <typename Type, auto Pattern>
 template <typename OtherType, auto Other>
   requires(sparsity_pattern<decltype(Other)> and
            sparse::is_subset_of<Other, Pattern> and
+           sla::keeps_constants<Other, Pattern> and
            sla::is_lossless<OtherType, Type>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
     const sparse_matrix<OtherType, Other> &other) {
-  constexpr const auto &table{sla::stored_terms<Other, Pattern, Pattern>};
-  const auto other_elements{other.data()};
-
-  for (const sla::term &element : table.both) {
-    values[element.result] = static_cast<Type>(other_elements[element.lhs]);
-  }
+  sla::convert<Pattern>(values, other);
 }
 
 template <typename Type, auto Pattern>
@@ -183,9 +180,7 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[](
   if constexpr (sla::is_dense<Pattern>) {
     return values[(row * Pattern.columns) + column];
   } else {
-    const std::size_t index{sla::index_of<Pattern>(row, column)};
-
-    return index == sparse::absent ? Type{} : values[index];
+    return sla::read_listed(*this, sla::index_of<Pattern>(row, column));
   }
 }
 
@@ -244,10 +239,12 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
     -> std::add_const_t<Type> {
   static constexpr std::size_t index{Pattern.index_of(Row, Column)};
 
-  if constexpr (index == sparse::absent) {
-    return Type{};
-  } else {
+  if constexpr (index != sparse::absent) {
     return values[index];
+  } else if constexpr (sla::has_constants(Pattern)) {
+    return static_cast<Type>(sla::constant_at<Pattern, Row, Column>);
+  } else {
+    return Type{};
   }
 }
 
@@ -290,14 +287,14 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::data()
-    -> std::span<Type, sla::position_count<Pattern>> {
+    -> std::span<Type, sla::stored_size<Pattern>> {
   return values;
 }
 
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 constexpr auto sparse_matrix<Type, Pattern>::data() const
-    -> std::span<const Type, sla::position_count<Pattern>> {
+    -> std::span<const Type, sla::stored_size<Pattern>> {
   return values;
 }
 } // namespace fcarouge

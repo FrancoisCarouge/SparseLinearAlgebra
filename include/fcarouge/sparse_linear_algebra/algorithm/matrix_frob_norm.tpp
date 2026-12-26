@@ -32,12 +32,53 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_FROB_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <concepts>
+#include <cstddef>
+#include <utility>
 
 namespace fcarouge {
+namespace sparse_linear_algebra::internal {
+//! @brief The sum of the squares of the listed positions, in their order, in a
+//! single fold expression.
+template <typename Type, auto Pattern, std::size_t... Elements>
+[[nodiscard]] constexpr auto
+sum_of_squares_fold(const sparse_matrix<Type, Pattern> &value,
+                    std::index_sequence<Elements...> elements) -> Type {
+  static_cast<void>(elements);
+
+  Type result{};
+
+  ((result +=
+    listed_element<Elements>(value) * listed_element<Elements>(value)),
+   ...);
+
+  return result;
+}
+
+//! @brief The sum of the squares of the listed positions, in their order.
+template <typename Type, auto Pattern>
+[[nodiscard]] constexpr auto
+sum_of_squares(const sparse_matrix<Type, Pattern> &value) -> Type {
+  if constexpr (is_expanded<position_count<Pattern>, Pattern>) {
+    return sum_of_squares_fold(
+        value, std::make_index_sequence<position_count<Pattern>>{});
+  } else {
+    const auto &stored{listed(value)};
+    Type result{};
+
+    for (const Type &element : stored.data()) {
+      result += element * element;
+    }
+
+    return result;
+  }
+}
+} // namespace sparse_linear_algebra::internal
+
 //! @brief The Frobenius norm of a matrix.
 //!
 //! @details The square root of the sum of the squares of the stored elements.
@@ -54,13 +95,7 @@ namespace fcarouge {
 template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  Type result{};
-
-  for (const Type &element : value.data()) {
-    result += element * element;
-  }
-
-  return sla::square_root(result);
+  return sla::square_root(sla::sum_of_squares(value));
 }
 } // namespace fcarouge
 

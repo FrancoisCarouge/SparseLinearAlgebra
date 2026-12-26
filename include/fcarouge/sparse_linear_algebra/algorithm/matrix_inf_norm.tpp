@@ -32,12 +32,49 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_INF_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <cstddef>
+#include <utility>
 
 namespace fcarouge {
+namespace sparse_linear_algebra::internal {
+//! @brief The largest sum of the absolute values of a row of a matrix.
+template <typename Type, auto Pattern>
+[[nodiscard]] constexpr auto
+largest_absolute_row_sum(const sparse_matrix<Type, Pattern> &value) -> Type {
+  Type result{};
+
+  if constexpr (is_expanded<position_count<Pattern>, Pattern>) {
+    for (const Type &sum : absolute_sums<true>(
+             value, std::make_index_sequence<position_count<Pattern>>{})) {
+      result = result < sum ? sum : result;
+    }
+  } else {
+    constexpr const auto &bounds{row_bounds<Pattern>};
+    const auto &stored{listed(value)};
+    const auto elements{stored.data()};
+
+    // The stored elements of a row are contiguous: each row sum accumulates in
+    // turn, rather than into an array of sums indexed by the row of each
+    // position.
+    for (std::size_t row{0}; row < Pattern.rows; ++row) {
+      Type sum{};
+
+      for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
+        sum += absolute(elements[i]);
+      }
+
+      result = result < sum ? sum : result;
+    }
+  }
+
+  return result;
+}
+} // namespace sparse_linear_algebra::internal
+
 //! @brief The infinity norm of a matrix: its largest absolute row sum.
 //!
 //! @details Of every shape, a vector included: the infinity norm of a row
@@ -51,24 +88,7 @@ namespace fcarouge {
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  constexpr const auto &bounds{sla::row_bounds<Pattern>};
-  Type result{};
-  const auto elements{value.data()};
-
-  // The stored elements of a row are contiguous: each row sum accumulates in
-  // turn, rather than into an array of sums indexed by the row of each
-  // position.
-  for (std::size_t row{0}; row < Pattern.rows; ++row) {
-    Type sum{};
-
-    for (std::size_t i{bounds[row]}; i < bounds[row + 1]; ++i) {
-      sum += sla::absolute(elements[i]);
-    }
-
-    result = result < sum ? sum : result;
-  }
-
-  return result;
+  return sla::largest_absolute_row_sum(value);
 }
 } // namespace fcarouge
 
