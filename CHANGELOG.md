@@ -10,7 +10,7 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 - The vectors and singletons: their access by a single index or none, the construction of a vector from every element and of its pattern from its indexes, the assignment and conversion of a singleton from and to its element, and the `sparse_row_vector` and `sparse_column_vector` aliases.
 - The tuple protocol of the vectors and singletons, for structured bindings.
 - The `std::common_type` of two matrices, if lossless.
-- The `rows`, `columns`, and `rank` constants of a matrix, and the `constants` count of the structural zeros of a pattern.
+- The `rows`, `columns`, and `rank` constants of a matrix, and the `zeros` count of the structural zeros of a pattern.
 - Benchmarks of the sparse products against Eigen, SuiteSparse, and oneMKL.
 
 ### Changed

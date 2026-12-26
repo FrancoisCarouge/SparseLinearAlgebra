@@ -201,9 +201,9 @@ struct pattern {
   //! @brief The count of stored elements of the matrix: its values in memory.
   std::size_t stored{Count};
 
-  //! @brief The count of structural constants of the matrix: its positions
-  //! reading no stored element, its structural zeros.
-  std::size_t constants{(Rows * Columns) - Count};
+  //! @brief The count of structural zeros of the matrix: its positions reading
+  //! no stored element. `stored + zeros` is `rows * columns`.
+  std::size_t zeros{(Rows * Columns) - Count};
 
   //! @brief The stored positions, in row-major order.
   //!
