@@ -184,7 +184,7 @@ inline constexpr shape_tag<Rows, Columns> shape;
 | `rows` | The count of rows. |
 | `columns` | The count of columns. |
 | `stored` | The count of stored elements: the values in memory. |
-| `constants` | The count of structural constants: the positions reading no stored element, the structural zeros. |
+| `zeros` | The count of structural zeros: the positions reading no stored element. `stored + zeros` is `rows * columns`. |
 | `positions` | The `std::array` of the stored positions, in row-major order. A `position` has a `row` and a `column`. |
 
 #### Member Functions
