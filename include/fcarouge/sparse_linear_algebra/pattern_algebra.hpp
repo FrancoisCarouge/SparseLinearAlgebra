@@ -37,6 +37,7 @@ For more information, please refer to <https://unlicense.org> */
 //! @brief The pattern algebra: the compile-time computations the operations
 //! derive the patterns of their results with.
 
+#include "fcarouge/sparse_linear_algebra/internal/structure.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -47,8 +48,9 @@ namespace fcarouge::sparse {
 //! @name Pattern Algebra
 //! @{
 
-//! @brief The positions stored by either pattern of the same shape: the pattern
-//! of a sum or a difference.
+//! @brief The positions listed by either pattern of the same shape, each a
+//! stored element of its own: the pattern of a sum or a difference of patterns
+//! of stored elements of their own.
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
@@ -59,7 +61,8 @@ inline constexpr auto pattern_union{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, true>()>()};
 
-//! @brief The positions stored by both patterns of the same shape.
+//! @brief The positions listed by both patterns of the same shape, each a
+//! stored element of its own.
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
@@ -70,14 +73,86 @@ inline constexpr auto pattern_intersection{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, false>()>()};
 
+//! @brief The pattern of an element-wise sum.
+//!
+//! @details Of patterns of stored elements of their own, their union.
+//! Otherwise, the structure of the sum found from the symbolic values of its
+//! positions: a sum of structural constants is a structural constant, a zero a
+//! structural zero, and positions of the same value, up to a negation, a
+//! conjugation, or both, share a stored element: the sum of two symmetric
+//! matrices is symmetric.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
+inline constexpr auto pattern_sum{[] {
+  if constexpr (sla::is_plain<Lhs> and sla::is_plain<Rhs>) {
+    return pattern_union<Lhs, Rhs>;
+  } else {
+    return sla::structured_pattern<sla::sum_operation<Lhs, Rhs, false>>;
+  }
+}()};
+
+//! @brief The pattern of an element-wise difference.
+//!
+//! @details Of patterns of stored elements of their own, their union.
+//! Otherwise, the structure of the difference found from the symbolic values
+//! of its positions, as of a sum.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+  requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
+inline constexpr auto pattern_difference{[] {
+  if constexpr (sla::is_plain<Lhs> and sla::is_plain<Rhs>) {
+    return pattern_union<Lhs, Rhs>;
+  } else {
+    return sla::structured_pattern<sla::sum_operation<Lhs, Rhs, true>>;
+  }
+}()};
+
+//! @brief The pattern of a negation: the same pattern, its structural
+//! constants negated.
+template <sparsity_pattern auto Pattern>
+inline constexpr auto pattern_negation{[] {
+  if constexpr (sla::is_plain<Pattern>) {
+    return Pattern;
+  } else {
+    return sla::structured_pattern<sla::negation_operation<Pattern>>;
+  }
+}()};
+
+//! @brief The pattern of a scaling by a scalar factor, or a division by a
+//! scalar divisor, of any value.
+//!
+//! @details Of a pattern of stored elements of its own, the same pattern.
+//! Otherwise, the structure found from the symbolic values of its positions:
+//! the structural constants become stored elements, shared by the positions of
+//! the same constant, and a conjugated mirror is not, as the scalar may not be
+//! real: the identity scaled is a scalar matrix.
+template <sparsity_pattern auto Pattern>
+inline constexpr auto pattern_scaled{[] {
+  if constexpr (sla::is_plain<Pattern>) {
+    return Pattern;
+  } else {
+    return sla::structured_pattern<sla::scaled_operation<Pattern>>;
+  }
+}()};
+
 //! @brief The transposed pattern.
 //!
-//! @complexity Linear in the counts of stored elements and of columns,
-//! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
+//! @details Of a pattern of stored elements of its own, its transposed
+//! positions. Otherwise, the structure of the transposed matrix found from the
+//! symbolic values of its positions: the transposed matrix of a symmetric one
+//! is symmetric, of a skew-symmetric one skew-symmetric.
+//!
+//! @complexity Of a pattern of stored elements of its own, linear in the counts
+//! of stored elements and of columns, `O(nnz + c)`, at compile time. Space
+//! linear in them, `O(nnz + c)`.
 template <sparsity_pattern auto Pattern>
-inline constexpr auto pattern_transpose{
-    sla::to_pattern<Pattern.columns, Pattern.rows,
-                    sla::transpose_positions<Pattern>()>()};
+inline constexpr auto pattern_transpose{[] {
+  if constexpr (sla::is_plain<Pattern>) {
+    return sla::to_pattern<Pattern.columns, Pattern.rows,
+                           sla::transpose_positions<Pattern>()>();
+  } else {
+    return sla::structured_pattern<sla::transpose_operation<Pattern>>;
+  }
+}()};
 
 //! @brief The count of elementary products of a matrix product.
 //!
@@ -94,18 +169,38 @@ inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 
 //! @brief The structural pattern of a matrix product.
 //!
-//! @details A position is stored whenever a term reaches it, even if the values
-//! of the terms may cancel each other out at run time.
+//! @details A position is listed whenever a term reaches it, even if the
+//! values of the terms may cancel each other out at run time. Of patterns of
+//! stored elements of their own, each a stored element of its own. Otherwise,
+//! the structure of the product found from the symbolic values of its
+//! positions: the identity times a symmetric matrix is symmetric, while the
+//! product of two symmetric matrices is not. Beyond `symbolic_term_limit`
+//! elementary products, within the compilers' constant evaluation limits, the
+//! product by the identity is the other factor, and another product is of its
+//! positions, each a stored element of its own.
 //!
-//! @complexity Linear in the count of positions of the result's shape, and in
-//! the count of stored elements of `Lhs` times the count of 64-bit words of a
-//! row of the result, `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a
-//! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`.
+//! @complexity Of patterns of stored elements of their own, linear in the
+//! count of positions of the result's shape, and in the count of stored
+//! elements of `Lhs` times the count of 64-bit words of a row of the result,
+//! `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a bit per position of
+//! the result's shape and of `Rhs`, `O(rc + kc)`.
 template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
-inline constexpr auto pattern_product{
-    sla::to_pattern<Lhs.rows, Rhs.columns,
-                    sla::product_positions<Lhs, Rhs>()>()};
+inline constexpr auto pattern_product{[] {
+  if constexpr (sla::is_plain<Lhs> and sla::is_plain<Rhs>) {
+    return sla::to_pattern<Lhs.rows, Rhs.columns,
+                           sla::product_positions<Lhs, Rhs>()>();
+  } else if constexpr (sla::is_identity<Lhs>) {
+    return Rhs;
+  } else if constexpr (sla::is_identity<Rhs>) {
+    return Lhs;
+  } else if constexpr (sla::term_count<Lhs, Rhs> <= sla::symbolic_term_limit) {
+    return sla::structured_pattern<sla::product_operation<Lhs, Rhs>>;
+  } else {
+    return sla::to_pattern<Lhs.rows, Rhs.columns,
+                           sla::product_positions<Lhs, Rhs>()>();
+  }
+}()};
 
 //! @brief The structural rank of a pattern: the largest count of its positions
 //! no two of which share a row or a column.

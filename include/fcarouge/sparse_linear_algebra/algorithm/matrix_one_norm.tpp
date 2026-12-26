@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_ONE_NORM_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MATRIX_ONE_NORM_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/expression.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
@@ -52,33 +53,48 @@ namespace fcarouge {
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  std::array<Type, Pattern.columns> sums{};
-  Type result{};
-  const auto elements{value.data()};
+  if constexpr (sla::is_plain<Pattern>) {
+    std::array<Type, Pattern.columns> sums{};
+    Type result{};
+    const auto elements{value.data()};
 
-  // Without a structural zero, the storage is row-major: the column of each
-  // stored element is the arithmetic of its index, which the compilers
-  // vectorize, rather than a read of its position.
-  if constexpr (sla::is_dense<Pattern>) {
-    for (std::size_t row{0}; row < Pattern.rows; ++row) {
-      for (std::size_t column{0}; column < Pattern.columns; ++column) {
-        sums[column] +=
-            sla::absolute(elements[(row * Pattern.columns) + column]);
+    // Without a structural zero, the storage is row-major: the column of each
+    // stored element is the arithmetic of its index, which the compilers
+    // vectorize, rather than a read of its position.
+    if constexpr (sla::is_dense<Pattern>) {
+      for (std::size_t row{0}; row < Pattern.rows; ++row) {
+        for (std::size_t column{0}; column < Pattern.columns; ++column) {
+          sums[column] +=
+              sla::absolute(elements[(row * Pattern.columns) + column]);
+        }
+      }
+    } else {
+      constexpr const auto &columns{sla::columns_table<Pattern>};
+
+      for (std::size_t i{0}; i < Pattern.stored; ++i) {
+        sums[columns[i]] += sla::absolute(elements[i]);
       }
     }
-  } else {
-    constexpr const auto &columns{sla::columns_table<Pattern>};
 
-    for (std::size_t i{0}; i < Pattern.stored; ++i) {
-      sums[columns[i]] += sla::absolute(elements[i]);
+    for (const Type &sum : sums) {
+      result = result < sum ? sum : result;
     }
-  }
 
-  for (const Type &sum : sums) {
-    result = result < sum ? sum : result;
+    return result;
+  } else {
+    return matrix_one_norm(sla::expand(value));
   }
-
-  return result;
+}
+//! @brief One norm of an expression, evaluated first.
+//!
+//! @complexity That of the evaluation, then linear in the counts of stored
+//! elements and of columns, `O(nnz + c)`. Space linear in the count of columns
+//! beyond the evaluation, `O(c)`, a sum each.
+template <typename Value>
+  requires sla::is_expression<Value>
+[[nodiscard]] constexpr auto matrix_one_norm(const Value &value)
+    -> sla::element_t<Value> {
+  return matrix_one_norm(value.eval());
 }
 } // namespace fcarouge
 
