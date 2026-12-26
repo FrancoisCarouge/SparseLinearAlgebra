@@ -9,6 +9,6 @@ var searchData=
   ['division_6',['division',['../configuration_8cpp.xhtml#a47b14cdf6aedcc7c3fdeac6ec4148ec3',1,'configuration.cpp']]],
   ['divisions_7',['divisions',['../structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a0b60004bc0e51b12184db36d1c350772',1,'fcarouge::test::anonymous_namespace{operation_count.cpp}::total']]],
   ['dot_8',['dot',['../configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481',1,'dot():&#160;configuration.cpp'],['../namespacefcarouge.xhtml#ae2a6bc01c911af73ac553f0e33ce3c7a',1,'fcarouge::dot()']]],
-  ['dot_5ffold_9',['dot_fold',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a2be98ff5a73861a2f01940999cb12398',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['dot_5ffold_9',['dot_fold',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a1ae9c3b99cbc91113f7246af00016d4b',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5fproduct_10',['dot_product',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371',1,'fcarouge::sparse_linear_algebra::internal']]]
 ];

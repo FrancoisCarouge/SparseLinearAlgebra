@@ -9,7 +9,7 @@ var product_8tpp =
     [ "fcarouge::operator*=", "namespacefcarouge.xhtml#a1e4a1d4d2ee41ea7229a2f52de83f2c4", null ],
     [ "fcarouge::operator*=", "namespacefcarouge.xhtml#a28ed20210ca05c08b85108e8dc55cd29", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a4874e78c5cb3383a399ee4a66cf03aa8", null ],
-    [ "fcarouge::sparse_linear_algebra::internal::product_fold", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa1e43045da4eca8246889671e17649fa", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::product_fold", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a301d20b370aa4d83a083569042a1d135", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_in_place", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ab79fbb9056f703be91a68af752a83c3b", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_index", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a240f24e8dd26ef3b652891c2b3f417f2", null ],
     [ "fcarouge::sparse_linear_algebra::internal::product_row_in_place", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3aa73577a9281ff72cf2445602710727", null ],

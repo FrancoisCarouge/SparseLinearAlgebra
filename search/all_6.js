@@ -31,7 +31,7 @@ var searchData=
   ['dot_28',['dot',['../configuration_8cpp.xhtml#abad02c0248c91032b315b2dc2ea92481',1,'dot():&#160;configuration.cpp'],['../namespacefcarouge.xhtml#ae2a6bc01c911af73ac553f0e33ce3c7a',1,'fcarouge::dot()']]],
   ['dot_2ecpp_29',['dot.cpp',['../dot_2dot_8cpp.xhtml',1,'(Global Namespace)'],['../freestanding_2dot_8cpp.xhtml',1,'(Global Namespace)']]],
   ['dot_2etpp_30',['dot.tpp',['../dot_8tpp.xhtml',1,'']]],
-  ['dot_5ffold_31',['dot_fold',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a2be98ff5a73861a2f01940999cb12398',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['dot_5ffold_31',['dot_fold',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a1ae9c3b99cbc91113f7246af00016d4b',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5ffold_5fcount_32',['dot_fold_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a14784f856c2099387bbb9291b23693ae',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5ffold_5fterm_5fcount_33',['dot_fold_term_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#abda46351e2236c70ba12ade8717632a3',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5fproduct_34',['dot_product',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371',1,'fcarouge::sparse_linear_algebra::internal']]],
