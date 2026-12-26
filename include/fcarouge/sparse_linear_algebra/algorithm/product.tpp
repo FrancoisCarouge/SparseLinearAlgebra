@@ -119,26 +119,25 @@ inline constexpr std::size_t product_fold_term_count{
 //! compilers keep the result elements in registers. The first product of a
 //! result element starts it, and the others accumulate into it, in the order
 //! of the table: no addition to a zero, which would turn a negative zero
-//! product into a positive zero.
+//! product into a positive zero. The stored elements are passed by pointer: GCC
+//! at `-O2` does not see through the views of matrix parameters when it
+//! estimates the size of the inlined function, and calls a small product out of
+//! line.
 template <auto Lhs, auto Rhs, std::size_t Fold, typename Type,
           std::size_t... Terms>
-constexpr void
-product_fold(sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> &result,
-             const sparse_matrix<Type, Lhs> &lhs,
-             const sparse_matrix<Type, Rhs> &rhs,
-             std::index_sequence<Terms...> terms) {
+constexpr void product_fold(Type *result, const Type *lhs, const Type *rhs,
+                            std::index_sequence<Terms...> terms) {
   static_cast<void>(terms);
 
   constexpr const auto &table{product_terms<Lhs, Rhs>};
   constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
   constexpr std::size_t first{Fold * fold_size};
 
-  ((starts[first + Terms] ? result.data()[table[first + Terms].result] =
-                                lhs.data()[table[first + Terms].lhs] *
-                                rhs.data()[table[first + Terms].rhs]
-                          : result.data()[table[first + Terms].result] +=
-                            lhs.data()[table[first + Terms].lhs] *
-                            rhs.data()[table[first + Terms].rhs]),
+  ((starts[first + Terms]
+        ? result[table[first + Terms].result] =
+              lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]
+        : result[table[first + Terms].result] +=
+          lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]),
    ...);
 }
 
@@ -234,7 +233,7 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
   sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> result;
 
   (product_fold<Lhs, Rhs, Folds>(
-       result, lhs, rhs,
+       result.data().data(), lhs.data().data(), rhs.data().data(),
        std::make_index_sequence<product_fold_term_count<Lhs, Rhs, Folds>>{}),
    ...);
 

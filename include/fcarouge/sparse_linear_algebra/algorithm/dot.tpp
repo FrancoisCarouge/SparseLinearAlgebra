@@ -65,12 +65,12 @@ inline constexpr std::size_t dot_fold_term_count{
 //! indexes, rather than a loop over a table of indexes loaded from memory. The
 //! products add to the partial sum in the order of the stored elements; the
 //! first run starts the sum with its first product, and ignores the partial
-//! sum.
+//! sum. The stored elements are passed by pointer, as those of a matrix product
+//! are, for GCC to inline a small dot product.
 template <auto Lhs, auto Rhs, std::size_t Fold, typename Type,
           std::size_t... Terms>
-[[nodiscard]] constexpr auto dot_fold(const Type &sum,
-                                      const sparse_matrix<Type, Lhs> &lhs,
-                                      const sparse_matrix<Type, Rhs> &rhs,
+[[nodiscard]] constexpr auto dot_fold(const Type &sum, const Type *lhs,
+                                      const Type *rhs,
                                       std::index_sequence<Terms...> terms)
     -> Type {
   static_cast<void>(terms);
@@ -83,12 +83,11 @@ template <auto Lhs, auto Rhs, std::size_t Fold, typename Type,
   if constexpr (Fold == 0) {
     static_cast<void>(sum);
 
-    return (... + (lhs.data()[table[first + Terms].lhs] *
-                   rhs.data()[table[first + Terms].rhs]));
+    return (... +
+            (lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]));
   } else {
     return (sum + ... +
-            (lhs.data()[table[first + Terms].lhs] *
-             rhs.data()[table[first + Terms].rhs]));
+            (lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]));
   }
 }
 
@@ -104,7 +103,7 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
   Type result{};
 
   ((result = dot_fold<Lhs, Rhs, Folds>(
-        result, lhs, rhs,
+        result, lhs.data().data(), rhs.data().data(),
         std::make_index_sequence<dot_fold_term_count<Lhs, Rhs, Folds>>{})),
    ...);
 
