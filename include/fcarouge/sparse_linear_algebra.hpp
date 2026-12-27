@@ -575,8 +575,19 @@ namespace literals {
 //!
 //! @complexity Constant time and space, `O(1)`, at compile time.
 template <char... Characters>
-  requires sla::is_zero_literal<Characters...>
+  requires(sla::parse({Characters...}) == 0.)
 [[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero;
+
+//! @brief The constant literal: a decimal number known at compile time.
+//!
+//! @details Its value is the one of the same `double` literal. A literal that
+//! is not a decimal number, or beyond 2⁵³ or 22 decimals, does not compile.
+//!
+//! @note A pattern does not list a constant yet.
+//!
+//! @complexity Linear in the count of characters, at compile time.
+template <char... Characters>
+[[nodiscard]] consteval auto operator""_c() noexcept;
 } // namespace literals
 
 //! @}

@@ -40,9 +40,14 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::literals {
 template <char... Characters>
-  requires sla::is_zero_literal<Characters...>
+  requires(sla::parse({Characters...}) == 0.)
 [[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero {
   return {};
+}
+
+template <char... Characters>
+[[nodiscard]] consteval auto operator""_c() noexcept {
+  return sla::constant_value<sla::parse({Characters...})>{};
 }
 } // namespace fcarouge::literals
 
