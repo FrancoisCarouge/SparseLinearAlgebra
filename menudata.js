@@ -126,7 +126,8 @@ var menudata={children:[
 {text:"r",url:"functions_r.xhtml#index_r"},
 {text:"s",url:"functions_s.xhtml#index_s"},
 {text:"t",url:"functions_t.xhtml#index_t"},
-{text:"v",url:"functions_v.xhtml#index_v"}]},
+{text:"v",url:"functions_v.xhtml#index_v"},
+{text:"z",url:"functions_z.xhtml#index_z"}]},
 {text:"Functions",url:"functions_func.xhtml",children:[
 {text:"a",url:"functions_func.xhtml#index_a"},
 {text:"d",url:"functions_func.xhtml#index_d"},
@@ -152,7 +153,8 @@ var menudata={children:[
 {text:"r",url:"functions_vars.xhtml#index_r"},
 {text:"s",url:"functions_vars.xhtml#index_s"},
 {text:"t",url:"functions_vars.xhtml#index_t"},
-{text:"v",url:"functions_vars.xhtml#index_v"}]},
+{text:"v",url:"functions_vars.xhtml#index_v"},
+{text:"z",url:"functions_vars.xhtml#index_z"}]},
 {text:"Typedefs",url:"functions_type.xhtml"},
 {text:"Related Symbols",url:"functions_rela.xhtml"}]}]},
 {text:"Files",url:"files.xhtml",children:[

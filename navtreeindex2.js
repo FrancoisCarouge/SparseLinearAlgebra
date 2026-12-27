@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#requesting-features":[3,2],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#security-policy":[3,3],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_o_r_s.xhtml":[4],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml":[9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a52354c9751451152f2df21def771fe2a":[12,0,0,4,0,81],
 "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5394438da5772db9bf12772eda56aaba":[12,0,0,4,0,4],
 "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a548278aea9c53ee0c0f48afe0fe35fa3":[12,0,0,4,0,48],
-"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335":[12,0,0,4,0,104],
-"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f":[12,0,0,4,0,64]
+"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57e5ef53f0bf8e1d2cbda41f787a8335":[12,0,0,4,0,104]
 };

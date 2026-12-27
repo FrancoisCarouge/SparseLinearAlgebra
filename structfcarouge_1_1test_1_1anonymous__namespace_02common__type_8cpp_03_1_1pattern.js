@@ -11,8 +11,8 @@ var structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pat
     [ "lower_bound", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a44187daf05a333b2893cd4732b3c2757", null ],
     [ "stores", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a8b1bf39b65494984c57787f8b6172f35", null ],
     [ "columns", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e", null ],
-    [ "constants", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a19b6c5e6ec987a278ac543fdd48caa28", null ],
     [ "positions", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a9f09dfa4f6cdbf5fef0d1442be3cc61d", null ],
     [ "rows", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a821fb938001c910c812a0da69c11003f", null ],
-    [ "stored", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42", null ]
+    [ "stored", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42", null ],
+    [ "zeros", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#ae92a9292fd81b6eff78af31c84ccf35e", null ]
 ];

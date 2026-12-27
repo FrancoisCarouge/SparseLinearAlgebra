@@ -15,5 +15,6 @@ var functions_dup =
     [ "r", "functions_r.xhtml", null ],
     [ "s", "functions_s.xhtml", null ],
     [ "t", "functions_t.xhtml", null ],
-    [ "v", "functions_v.xhtml", null ]
+    [ "v", "functions_v.xhtml", null ],
+    [ "z", "functions_z.xhtml", null ]
 ];

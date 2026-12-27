@@ -147,6 +147,7 @@ var NAVTREEINDEX1 =
 "functions_type.xhtml":[14,3,3],
 "functions_v.xhtml":[14,3,0,15],
 "functions_vars.xhtml":[14,3,2],
+"functions_z.xhtml":[14,3,0,16],
 "globals.xhtml":[15,1,0],
 "globals_defs.xhtml":[15,1,3],
 "globals_func.xhtml":[15,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pre-commit-hooks":[3,5],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#pull-request-merge-checklist":[3,6],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#questions--ideas":[3,4],
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs":[3,1],
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#requesting-features":[3,2]
+"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs":[3,1]
 };

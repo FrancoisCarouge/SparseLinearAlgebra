@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structfcarouge
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
 <div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern__coll__graph.svg" width="256" height="531"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern__coll__graph.svg" width="252" height="531"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -162,8 +162,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:aee1cce2be1db63325902705a276eb68e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of columns of the matrix.  <br /></td></tr>
 <tr class="memitem:a8ee921c6e7ba728c9a08143c573c6a42" id="r_a8ee921c6e7ba728c9a08143c573c6a42"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8ee921c6e7ba728c9a08143c573c6a42">stored</a> {Count}</td></tr>
 <tr class="memdesc:a8ee921c6e7ba728c9a08143c573c6a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of stored elements of the matrix: its values in memory.  <br /></td></tr>
-<tr class="memitem:a19b6c5e6ec987a278ac543fdd48caa28" id="r_a19b6c5e6ec987a278ac543fdd48caa28"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a19b6c5e6ec987a278ac543fdd48caa28">constants</a> {(Rows * Columns) - Count}</td></tr>
-<tr class="memdesc:a19b6c5e6ec987a278ac543fdd48caa28"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of structural constants of the matrix: its positions reading no stored element, its structural zeros.  <br /></td></tr>
+<tr class="memitem:ae92a9292fd81b6eff78af31c84ccf35e" id="r_ae92a9292fd81b6eff78af31c84ccf35e"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae92a9292fd81b6eff78af31c84ccf35e">zeros</a> {(Rows * Columns) - Count}</td></tr>
+<tr class="memdesc:ae92a9292fd81b6eff78af31c84ccf35e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The count of structural zeros of the matrix: its positions reading no stored element. <span class="tt"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42" title="The count of stored elements of the matrix: its values in memory.">stored</a> + <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#ae92a9292fd81b6eff78af31c84ccf35e" title="The count of structural zeros of the matrix: its positions reading no stored element....">zeros</a></span> is <span class="tt"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#a821fb938001c910c812a0da69c11003f" title="The count of rows of the matrix.">rows</a> * <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e" title="The count of columns of the matrix.">columns</a></span>.  <br /></td></tr>
 <tr class="memitem:a9f09dfa4f6cdbf5fef0d1442be3cc61d" id="r_a9f09dfa4f6cdbf5fef0d1442be3cc61d"><td class="memItemLeft">std::array&lt; position,(Count &gt; 0 ? Count :1)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">positions</a> {}</td></tr>
 <tr class="memdesc:a9f09dfa4f6cdbf5fef0d1442be3cc61d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stored positions, in row-major order.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -735,26 +735,6 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 
 </div>
 </div>
-<a id="a19b6c5e6ec987a278ac543fdd48caa28" name="a19b6c5e6ec987a278ac543fdd48caa28"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a19b6c5e6ec987a278ac543fdd48caa28">&#9670;&#160;</a></span>constants</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">std::size_t <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::constants {(Rows * Columns) - Count}</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>The count of structural constants of the matrix: its positions reading no stored element, its structural zeros. </p>
-
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00206">206</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-
-</div>
-</div>
 <a id="a9f09dfa4f6cdbf5fef0d1442be3cc61d" name="a9f09dfa4f6cdbf5fef0d1442be3cc61d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9f09dfa4f6cdbf5fef0d1442be3cc61d">&#9670;&#160;</a></span>positions</h2>
 
@@ -813,6 +793,26 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
 <p>The count of stored elements of the matrix: its values in memory. </p>
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00202">202</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae92a9292fd81b6eff78af31c84ccf35e" name="ae92a9292fd81b6eff78af31c84ccf35e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae92a9292fd81b6eff78af31c84ccf35e">&#9670;&#160;</a></span>zeros</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t Rows, std::size_t Columns, std::size_t Count&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">fcarouge::sparse::pattern</a>&lt; Rows, Columns, Count &gt;::zeros {(Rows * Columns) - Count}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The count of structural zeros of the matrix: its positions reading no stored element. <span class="tt"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42" title="The count of stored elements of the matrix: its values in memory.">stored</a> + <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#ae92a9292fd81b6eff78af31c84ccf35e" title="The count of structural zeros of the matrix: its positions reading no stored element....">zeros</a></span> is <span class="tt"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#a821fb938001c910c812a0da69c11003f" title="The count of rows of the matrix.">rows</a> * <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml#aee1cce2be1db63325902705a276eb68e" title="The count of columns of the matrix.">columns</a></span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00206">206</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
