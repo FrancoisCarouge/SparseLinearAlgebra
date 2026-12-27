@@ -105,6 +105,17 @@ struct listed_index {
   std::size_t value;
 };
 
+//! @brief A value known at compile time, the type of the `_c` literal: the
+//! value is the type.
+//!
+//! @tparam Value The value, whose zeros of either sign are two types.
+template <double Value> struct constant_value {
+  //! @brief The opposite constant: a literal has no sign of its own.
+  [[nodiscard]] consteval auto operator-() const -> constant_value<-Value> {
+    return {};
+  }
+};
+
 //! @brief The predicate of every position.
 inline constexpr auto every{[](std::size_t row, std::size_t column) -> bool {
   static_cast<void>(row);

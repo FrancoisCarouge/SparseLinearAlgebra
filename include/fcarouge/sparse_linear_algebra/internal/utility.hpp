@@ -45,6 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <concepts>
 #include <cstddef>
 #include <cstdint>
+#include <initializer_list>
 #include <limits>
 #include <type_traits>
 #include <utility>
@@ -173,13 +174,51 @@ inline constexpr std::size_t rank{[] -> std::size_t {
 //! every row, the result of the `_o` literal.
 struct structural_zero {};
 
-//! @brief Whether the characters of a literal spell a zero: zero digits, at
-//! least one, and at most one decimal point.
-template <char... Characters>
-inline constexpr bool is_zero_literal{
-    ((Characters == '0' or Characters == '.') and ...) and
-    ((Characters == '0' ? 1 : 0) + ... + 0) >= 1 and
-    ((Characters == '.' ? 1 : 0) + ... + 0) <= 1};
+//! @brief Called by a literal that is not a decimal number: never defined, its
+//! call ends the constant evaluation, and is the name the compiler's diagnostic
+//! reports.
+void literal_not_a_decimal();
+
+//! @brief Called by a literal of more digits than its value is sure to round
+//! only once, likewise.
+void literal_too_precise();
+
+//! @brief The value of the characters of a decimal literal.
+//!
+//! @details The value the compiler gives the same literal without its suffix:
+//! the quotient of two integers a `double` holds exactly, a single rounding.
+//! Any other literal does not compile.
+[[nodiscard]] consteval auto parse(std::initializer_list<char> characters)
+    -> double {
+  constexpr std::uint64_t largest_exact_integer{
+      std::uint64_t{1} << std::numeric_limits<double>::digits};
+  constexpr double largest_exact_power{1e22};
+  std::uint64_t digits{0};
+  double scale{1.};
+  bool point{false};
+
+  for (const char character : characters) {
+    if (character == '.') {
+      point = true;
+    } else if (character >= '0' and character <= '9') {
+      digits = (digits * 10) + static_cast<std::uint64_t>(character - '0');
+      scale *= point ? 10. : 1.;
+    } else if (character != '\'') {
+      literal_not_a_decimal();
+    }
+
+    if (digits > largest_exact_integer or scale > largest_exact_power) {
+      literal_too_precise();
+    }
+  }
+
+  // An integer of several digits and a leading zero is an octal literal.
+  if (not point and characters.size() > 1 and *characters.begin() == '0') {
+    literal_not_a_decimal();
+  }
+
+  return static_cast<double>(digits) / scale;
+}
 
 //! @brief Whether a value may be given at a linear position of a pattern: a
 //! structural zero only takes the `_o` literal, a stored element only takes a
