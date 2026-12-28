@@ -55,7 +55,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "sparse_linear_algebra/pattern_algebra.hpp"
 #include "sparse_linear_algebra_forward.hpp"
 
-#include <array>
 #include <concepts>
 #include <cstddef>
 #include <span>
