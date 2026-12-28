@@ -389,21 +389,9 @@ template <auto Pattern>
     }
 
     const std::size_t end{bounds[row + 1]};
-    std::size_t first{bounds[row]};
-    std::size_t size{end - first};
+    const std::size_t index{lower_bound(columns, bounds[row], end, column)};
 
-    while (size > 0) {
-      const std::size_t half{size / 2};
-
-      if (columns[first + half] < column) {
-        first += half + 1;
-        size -= half + 1;
-      } else {
-        size = half;
-      }
-    }
-
-    return first < end and columns[first] == column ? first : sparse::absent;
+    return index < end and columns[index] == column ? index : sparse::absent;
   }
 }
 

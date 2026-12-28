@@ -65,6 +65,36 @@ struct sorted_positions_tag {
 //! @brief The tag of the construction of a pattern from sorted positions.
 inline constexpr sorted_positions_tag sorted_positions{};
 
+//! @brief The index of the first element not before the given value, from the
+//! first index to the last one, excluded, or the last index without any: a
+//! binary search of elements in ascending order.
+//!
+//! @details In place of `std::lower_bound`, whose iterators and comparison
+//! object take the search of a large pattern at compile time past Clang's
+//! default limit of constant evaluation steps.
+//!
+//! @complexity Logarithmic in the count `n` of elements searched, `O(log n)`.
+//! Constant space, `O(1)`.
+template <typename Type, std::size_t Size>
+[[nodiscard]] constexpr auto lower_bound(const std::array<Type, Size> &elements,
+                                         std::size_t first, std::size_t last,
+                                         const Type &value) -> std::size_t {
+  std::size_t size{last - first};
+
+  while (size > 0) {
+    const std::size_t half{size / 2};
+
+    if (elements[first + half] < value) {
+      first += half + 1;
+      size -= half + 1;
+    } else {
+      size = half;
+    }
+  }
+
+  return first;
+}
+
 //! @brief The index of a stored element of a vector, given at the construction
 //! of its pattern as a position of a single index: `{{0}, {2}}`.
 //!
@@ -336,21 +366,7 @@ struct pattern {
   //! Constant space, `O(1)`.
   [[nodiscard]] constexpr auto lower_bound(position value) const
       -> std::size_t {
-    std::size_t first{0};
-    std::size_t size{Count};
-
-    while (size > 0) {
-      const std::size_t half{size / 2};
-
-      if (positions[first + half] < value) {
-        first += half + 1;
-        size -= half + 1;
-      } else {
-        size = half;
-      }
-    }
-
-    return first;
+    return sla::lower_bound(positions, 0, Count, value);
   }
 
   //! @brief The index of the stored element at the given row and column, or
