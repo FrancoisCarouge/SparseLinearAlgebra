@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_TRANSPOSED_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/constant.hpp"
 #include "fcarouge/sparse_linear_algebra/internal/utility.hpp"
 #include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
@@ -69,7 +70,7 @@ transpose_fold(const sparse_matrix<Type, Pattern> &value,
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
   static_cast<void>(elements);
 
-  constexpr const auto &indexes{transpose_indexes<Pattern>};
+  constexpr const auto &indexes{transpose_indexes<stored_pattern<Pattern>>};
   sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
   const auto value_elements{value.data()};
   const auto result_elements{result.data()};
@@ -95,9 +96,11 @@ transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
   // A small transposition expands its copies at compile time, in a single fold
   // expression, within Clang's expression nesting limit; a larger one loops.
-  if constexpr (sla::position_count<Pattern> <= sla::fold_size) {
+  // The constants are transposed with the pattern: only the stored elements are
+  // copied.
+  if constexpr (Pattern.stored <= sla::fold_size) {
     return sla::transpose_fold<Pattern>(
-        value, std::make_index_sequence<sla::position_count<Pattern>>{});
+        value, std::make_index_sequence<sla::stored_size<Pattern>>{});
   } else {
     sparse_matrix<Type, sparse::pattern_transpose<Pattern>> result;
     const auto value_elements{value.data()};
@@ -114,7 +117,8 @@ transposed(const sparse_matrix<Type, Pattern> &value)
         }
       }
     } else {
-      constexpr const auto &indexes{sla::transpose_indexes<Pattern>};
+      constexpr const auto &indexes{
+          sla::transpose_indexes<sla::stored_pattern<Pattern>>};
 
       for (std::size_t i{0}; i < Pattern.stored; ++i) {
         result_elements[i] = value_elements[indexes[i]];

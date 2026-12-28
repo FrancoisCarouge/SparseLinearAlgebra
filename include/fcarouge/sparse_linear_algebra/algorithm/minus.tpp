@@ -32,22 +32,22 @@ For more information, please refer to <https://unlicense.org> */
 #ifndef FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MINUS_TPP
 #define FCAROUGE_SPARSE_LINEAR_ALGEBRA_ALGORITHM_MINUS_TPP
 
+#include "fcarouge/sparse_linear_algebra/internal/combine.hpp"
+#include "fcarouge/sparse_linear_algebra/pattern_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 namespace fcarouge {
-//! @brief Negation, of the same pattern.
+//! @brief Negation, of the same pattern, its constants negated.
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
 template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 operator-(const sparse_matrix<Type, Pattern> &value)
-    -> sparse_matrix<Type, Pattern> {
-  sparse_matrix<Type, Pattern> result{value};
+    -> sparse_matrix<Type, sparse::pattern_negation<Pattern, Type>> {
+  sparse_matrix<Type, sparse::pattern_negation<Pattern, Type>> result;
 
-  for (Type &element : result.data()) {
-    element = -element;
-  }
+  sla::map(result, value, sla::negation<Type>);
 
   return result;
 }

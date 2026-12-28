@@ -43,6 +43,7 @@ static_assert(sparse::tridiagonal<1>.stored == 1);
 static_assert(sparse::lower_triangular<4>.stored == 10);
 static_assert(sparse::upper_triangular<4>.stored == 10);
 static_assert(sparse::dense<2, 3>.zeros == 0);
+static_assert(sparse::dense<2, 3>.constants == 0);
 static_assert(sparse::zero<2, 3>.zeros == 6);
 static_assert(sparse::diagonal<4>.zeros == 12);
 static_assert(sparse::tridiagonal<4>.zeros == 6);

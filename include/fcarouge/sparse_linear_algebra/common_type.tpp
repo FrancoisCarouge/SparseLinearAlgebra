@@ -48,9 +48,8 @@ template <typename LhsType, auto Lhs, typename RhsType, auto Rhs>
            fcarouge::sla::lossless_common_with<LhsType, RhsType>)
 struct std::common_type<fcarouge::sparse_matrix<LhsType, Lhs>,
                         fcarouge::sparse_matrix<RhsType, Rhs>> {
-  using type =
-      fcarouge::sparse_matrix<std::common_type_t<LhsType, RhsType>,
-                              fcarouge::sparse::pattern_union<Lhs, Rhs>>;
+  using type = fcarouge::sparse_matrix<std::common_type_t<LhsType, RhsType>,
+                                       fcarouge::sla::common_pattern<Lhs, Rhs>>;
 };
 
 #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_COMMON_TYPE_TPP
