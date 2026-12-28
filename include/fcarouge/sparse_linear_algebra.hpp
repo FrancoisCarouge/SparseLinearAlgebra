@@ -578,12 +578,13 @@ template <char... Characters>
   requires(sla::parse({Characters...}) == 0.)
 [[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero;
 
-//! @brief The constant literal: a decimal number known at compile time.
+//! @brief The constant literal: a decimal number known at compile time, the
+//! value of a constant of a pattern.
 //!
 //! @details Its value is the one of the same `double` literal. A literal that
 //! is not a decimal number, or beyond 2⁵³ or 22 decimals, does not compile.
 //!
-//! @note A pattern does not list a constant yet.
+//! @note A matrix does not take a pattern with constants yet.
 //!
 //! @complexity Linear in the count of characters, at compile time.
 template <char... Characters>

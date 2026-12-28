@@ -30,5 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("literal")
+build("pattern")
+fail("duplicate_fail")
 fail("literal_decimal_fail")
 fail("literal_precision_fail")

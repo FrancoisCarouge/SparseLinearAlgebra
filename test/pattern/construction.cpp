@@ -87,6 +87,7 @@ static_assert(std::same_as<sparse_matrix<double, ascending>,
 inline constexpr pattern empty{shape<2, 3>};
 
 static_assert(empty.stored == 0);
+static_assert(empty.constants == 0);
 static_assert(empty.zeros == 6);
 static_assert(not empty.stores(0, 0));
 static_assert(empty.index_of(0, 0) == sparse::absent);
