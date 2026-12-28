@@ -40,8 +40,10 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
 #include <array>
+#include <bit>
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <limits>
 #include <type_traits>
 #include <utility>
@@ -219,19 +221,60 @@ struct position {
   }
 };
 
-//! @brief The positions of the stored elements of a matrix.
+//! @brief A constant of a matrix, `{row, column, 1_c}`: an element without
+//! memory, whose value is known at compile time.
+struct constant {
+  //! @brief The row of the constant.
+  std::size_t row{0};
+
+  //! @brief The column of the constant.
+  std::size_t column{0};
+
+  //! @brief The value of the constant.
+  double value{0.};
+
+  //! @brief The unused constant of a pattern without any.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  consteval constant() = default;
+
+  //! @brief The constant of the given row, column, and literal.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  template <double Value>
+  consteval constant(std::size_t row_index, std::size_t column_index,
+                     [[maybe_unused]] sla::constant_value<Value> literal)
+      : row{row_index}, column{column_index}, value{Value} {}
+
+  //! @brief Whether two constants are the same, of the same representation, as
+  //! two template arguments are: the zeros of either sign are not.
+  //!
+  //! @complexity Constant time and space, `O(1)`.
+  [[nodiscard]] friend constexpr auto operator==(const constant &lhs,
+                                                 const constant &rhs) -> bool {
+    return lhs.row == rhs.row and lhs.column == rhs.column and
+           std::bit_cast<std::uint64_t>(lhs.value) ==
+               std::bit_cast<std::uint64_t>(rhs.value);
+  }
+};
+
+//! @brief The positions of the stored elements of a matrix, and its constants.
 //!
 //! @details A structural type, usable as a template argument, of strictly
 //! ascending row-major positions: two equal patterns are one and the same type
 //! of matrix, and a stored element's index is its rank among the positions.
 //! Its constructors establish that order, from listed positions or from a
 //! predicate, and the class template arguments are deduced from them:
-//! `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}`.
+//! `pattern{shape<2, 3>, {{0, 2}, {1, 0}}}`. The constants are a list of their
+//! own, after the stored positions:
+//! `pattern{shape<2, 2>, {{0, 1}}, {{0, 0, 1_c}, {1, 1, 1_c}}}`.
 //!
 //! @tparam Rows The count of rows of the matrix.
 //! @tparam Columns The count of columns of the matrix.
 //! @tparam Count The count of stored elements of the matrix.
-template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+//! @tparam Constants The count of constants of the matrix, none by default.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants>
 struct pattern {
   //! @brief The count of rows of the matrix.
   std::size_t rows{Rows};
@@ -242,15 +285,25 @@ struct pattern {
   //! @brief The count of stored elements of the matrix: its values in memory.
   std::size_t stored{Count};
 
-  //! @brief The count of structural zeros of the matrix: its positions reading
-  //! no stored element. `stored + zeros` is `rows * columns`.
-  std::size_t zeros{(Rows * Columns) - Count};
+  //! @brief The count of constants of the matrix, a constant zero, `0_c`,
+  //! included.
+  std::size_t constants{Constants};
+
+  //! @brief The count of structural zeros of the matrix: its positions neither
+  //! stored nor constant. `stored + constants + zeros` is `rows * columns`.
+  std::size_t zeros{(Rows * Columns) - Count - Constants};
 
   //! @brief The stored positions, in row-major order.
   //!
   //! @details One unused position when none is stored: not every standard
   //! library's empty array is a structural type.
   std::array<position, (Count > 0 ? Count : 1)> positions{};
+
+  //! @brief The constants, in row-major order.
+  //!
+  //! @details One unused constant when the pattern has none, as for the
+  //! positions.
+  std::array<constant, (Constants > 0 ? Constants : 1)> constant_values{};
 
   //! @brief The pattern without any stored position.
   //!
@@ -259,7 +312,7 @@ struct pattern {
   //! @complexity Constant time and space, `O(1)`.
   consteval explicit pattern(
       [[maybe_unused]] shape_tag<Rows, Columns> dimensions)
-    requires(Count == 0)
+    requires(Count == 0 and Constants == 0)
   {}
 
   //! @brief The pattern of the given positions, in any order.
@@ -278,7 +331,7 @@ struct pattern {
   //! case, `O(nnz)`, of positions given in row-major order. Constant space
   //! beyond the pattern, `O(1)`.
   template <std::size_t Size>
-    requires(Size == Count)
+    requires(Size == Count and Constants == 0)
   consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
                     const position (&listed)[Size]) {
     for (std::size_t i{0}; i < Count; ++i) {
@@ -301,6 +354,50 @@ struct pattern {
     }
   }
 
+  //! @brief The pattern of the given constants, in any order, without any
+  //! stored position.
+  //!
+  //! @details A constant out of the matrix, or two at the same position, does
+  //! not compile.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param values The constants, in any order.
+  //!
+  //! @tparam Size The count of the given constants, a template parameter of its
+  //! own: an array of no constant is not a type.
+  //!
+  //! @complexity As the construction from as many positions.
+  template <std::size_t Size>
+    requires(Count == 0 and Size == Constants)
+  consteval pattern(shape_tag<Rows, Columns> dimensions,
+                    const constant (&values)[Size]) {
+    place(dimensions, values, std::make_index_sequence<Size>{});
+  }
+
+  //! @brief The pattern of the given stored positions and constants, each in
+  //! any order.
+  //!
+  //! @details As the construction from either. A constant at a stored position
+  //! does not compile.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param listed The stored positions, in any order.
+  //! @param values The constants, in any order.
+  //!
+  //! @tparam Size The count of the given positions.
+  //! @tparam ValuesSize The count of the given constants.
+  //!
+  //! @complexity As the construction from the positions, then from the
+  //! constants.
+  template <std::size_t Size, std::size_t ValuesSize>
+    requires(Size == Count and ValuesSize == Constants)
+  consteval pattern(shape_tag<Rows, Columns> dimensions,
+                    const position (&listed)[Size],
+                    const constant (&values)[ValuesSize])
+      : positions{pattern<Rows, Columns, Count>{dimensions, listed}.positions} {
+    place(dimensions, values, std::make_index_sequence<ValuesSize>{});
+  }
+
   //! @brief The pattern of a row or column vector of the given indexes, in any
   //! order: each index is a position of a single index, its column in a row,
   //! its row in a column.
@@ -319,7 +416,8 @@ struct pattern {
   //! `O(nnz)`, of indexes given in ascending order. Constant space beyond the
   //! pattern, `O(1)`.
   template <std::size_t Size>
-    requires(Size == Count and ((Rows == 1) != (Columns == 1)))
+    requires(Size == Count and Constants == 0 and
+             ((Rows == 1) != (Columns == 1)))
   consteval pattern(shape_tag<Rows, Columns> dimensions,
                     const sla::listed_index (&indexes)[Size])
       : pattern{dimensions, indexes, std::make_index_sequence<Size>{}} {}
@@ -338,7 +436,7 @@ struct pattern {
   consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
                     [[maybe_unused]] sla::sorted_positions_tag tag,
                     const std::array<position, Count> &sorted)
-    requires(Count > 0)
+    requires(Count > 0 and Constants == 0)
   {
     // Each position is a new value, of its fields: GCC keeps the
     // qualification of a copied constant object in a template argument, and
@@ -356,7 +454,8 @@ struct pattern {
   //! @complexity Linear in the count of positions of the matrix, `O(rc)`.
   //! Constant space beyond the pattern, `O(1)`.
   template <sla::position_predicate Predicate>
-    requires(sla::count_of<Rows, Columns, Predicate>() == Count)
+    requires(sla::count_of<Rows, Columns, Predicate>() == Count and
+             Constants == 0)
   consteval pattern([[maybe_unused]] shape_tag<Rows, Columns> dimensions,
                     const Predicate &predicate) {
     std::size_t index{0};
@@ -381,7 +480,7 @@ struct pattern {
   }
 
   //! @brief The index of the stored element at the given row and column, or
-  //! `absent` for a structural zero.
+  //! `absent` for a constant or a structural zero.
   //!
   //! @complexity Logarithmic in the count of stored elements, `O(log nnz)`.
   //! Constant space, `O(1)`.
@@ -419,6 +518,31 @@ private:
                     [[maybe_unused]] std::index_sequence<Order...> sequence)
       : pattern{dimensions, {as_position(indexes[Order])...}} {}
 
+  //! @brief Place the constants in row-major order, that of the pattern storing
+  //! their positions, which verifies them.
+  //!
+  //! @param dimensions The shape of the matrix.
+  //! @param values The constants, in any order.
+  //! @param sequence The sequence of the constants' order.
+  //!
+  //! @tparam Size The count of the given constants.
+  //! @tparam Order The order of each constant.
+  template <std::size_t Size, std::size_t... Order>
+  consteval void
+  place(shape_tag<Rows, Columns> dimensions, const constant (&values)[Size],
+        [[maybe_unused]] std::index_sequence<Order...> sequence) {
+    const pattern<Rows, Columns, Size> places{
+        dimensions, {position{values[Order].row, values[Order].column}...}};
+
+    for (const constant &value : values) {
+      if (stores(value.row, value.column)) {
+        sla::position_out_of_range_or_duplicate();
+      }
+
+      constant_values[places.index_of(value.row, value.column)] = value;
+    }
+  }
+
   //! @brief The position of a listed index of a vector: its column in a row,
   //! its row in a column.
   //!
@@ -434,21 +558,24 @@ private:
 };
 
 //! @brief Whether two patterns, of any sizes, store the same positions of the
-//! same shape.
+//! same shape, and have the same constants.
 //!
-//! @complexity Linear in the count of stored elements, `O(nnz)`, constant for
-//! patterns of different shapes or counts of stored elements, `O(1)`. Constant
-//! space, `O(1)`.
+//! @complexity Linear in the counts of stored elements and of constants,
+//! `O(nnz)`, constant for patterns of different shapes or counts, `O(1)`.
+//! Constant space, `O(1)`.
 template <std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount,
-          std::size_t RhsRows, std::size_t RhsColumns, std::size_t RhsCount>
+          std::size_t LhsConstants, std::size_t RhsRows, std::size_t RhsColumns,
+          std::size_t RhsCount, std::size_t RhsConstants>
 [[nodiscard]] constexpr auto
-operator==(const pattern<LhsRows, LhsColumns, LhsCount> &lhs,
-           const pattern<RhsRows, RhsColumns, RhsCount> &rhs) -> bool {
+operator==(const pattern<LhsRows, LhsColumns, LhsCount, LhsConstants> &lhs,
+           const pattern<RhsRows, RhsColumns, RhsCount, RhsConstants> &rhs)
+    -> bool {
   if constexpr (LhsRows != RhsRows || LhsColumns != RhsColumns ||
-                LhsCount != RhsCount) {
+                LhsCount != RhsCount || LhsConstants != RhsConstants) {
     return false;
   } else {
-    return lhs.positions == rhs.positions;
+    return lhs.positions == rhs.positions &&
+           lhs.constant_values == rhs.constant_values;
   }
 }
 
@@ -460,6 +587,18 @@ pattern(shape_tag<Rows, Columns>) -> pattern<Rows, Columns, 0>;
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>
 pattern(shape_tag<Rows, Columns>, const position (&)[Count])
     -> pattern<Rows, Columns, Count>;
+
+//! @brief Deduce the pattern of the given constants.
+template <std::size_t Rows, std::size_t Columns, std::size_t Constants>
+pattern(shape_tag<Rows, Columns>, const constant (&)[Constants])
+    -> pattern<Rows, Columns, 0, Constants>;
+
+//! @brief Deduce the pattern of the given positions and constants.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants>
+pattern(shape_tag<Rows, Columns>, const position (&)[Count],
+        const constant (&)[Constants])
+    -> pattern<Rows, Columns, Count, Constants>;
 
 //! @brief Deduce the pattern of the given indexes of a vector.
 template <std::size_t Rows, std::size_t Columns, std::size_t Count>

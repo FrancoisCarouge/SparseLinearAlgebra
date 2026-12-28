@@ -45,7 +45,8 @@ For more information, please refer to <https://unlicense.org> */
 
 namespace fcarouge::sparse {
 struct position;
-template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants = 0>
 struct pattern;
 } // namespace fcarouge::sparse
 
@@ -54,6 +55,8 @@ namespace fcarouge {
 //!
 //! @details A pattern, of any count of rows, columns, and stored elements:
 //! the deduction of the arguments of a pattern from the type.
+//!
+//! @note A pattern with constants does not satisfy it yet: no matrix takes one.
 template <typename Type>
 concept sparsity_pattern = requires(std::remove_cv_t<Type> *value) {
   []<std::size_t Rows, std::size_t Columns, std::size_t Count>(
