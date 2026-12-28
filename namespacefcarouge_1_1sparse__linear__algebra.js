@@ -19,6 +19,7 @@ var namespacefcarouge_1_1sparse__linear__algebra =
       [ "enter_component", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a6568827e87d652e67f2c7e999927bb2d", null ],
       [ "index_of", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa73f0042022ff0cd4995d91889e3d035", null ],
       [ "is_exact_arithmetic", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ae582881e85ceb1be8ce282b7aca6041b", null ],
+      [ "lower_bound", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9e940b8c01a5d62c8e15648e8d1531d4", null ],
       [ "maximum_matching", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aa841c042225e0a9c3abcf9c8f3f18038", null ],
       [ "merge_positions", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a226b2f8eabf880917ed494bc82f5fdb7", null ],
       [ "multiply_in_place", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a81366353bd9b3b744c1cba68416a3a10", null ],

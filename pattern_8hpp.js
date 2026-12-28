@@ -4,6 +4,7 @@ var pattern_8hpp =
     [ "fcarouge::sparse::position", "structfcarouge_1_1sparse_1_1position.xhtml", "structfcarouge_1_1sparse_1_1position" ],
     [ "fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1sparse_1_1pattern.xhtml", "structfcarouge_1_1sparse_1_1pattern" ],
     [ "fcarouge::sparse_linear_algebra::internal::count_of", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3e69c6a92af98ef6d7f40e6175a6238e", null ],
+    [ "fcarouge::sparse_linear_algebra::internal::lower_bound", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9e940b8c01a5d62c8e15648e8d1531d4", null ],
     [ "fcarouge::sparse::operator==", "namespacefcarouge_1_1sparse.xhtml#a3c6949c0273c292c8266ff66e9d8fb9b", null ],
     [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#af8fffd67300b5f68645efdab9e7d6dea", null ],
     [ "fcarouge::sparse::pattern", "namespacefcarouge_1_1sparse.xhtml#aa2fa42442524d336bf671ed8b372e903", null ],
