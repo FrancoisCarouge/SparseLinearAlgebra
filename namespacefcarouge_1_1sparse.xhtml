@@ -244,19 +244,19 @@ template&lt;std::size_t LhsRows, std::size_t LhsColumns, std::size_t LhsCount, s
 <p>Whether two patterns, of any sizes, store the same positions of the same shape. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of stored elements, <span class="tt">O(nnz)</span>, constant for patterns of different shapes or counts of stored elements, <span class="tt">O(1)</span>. Constant space, <span class="tt">O(1)</span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00434">434</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  435</span>                                                                      {</div>
-<div class="line"><span class="lineno">  436</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (LhsRows != RhsRows || LhsColumns != RhsColumns ||</div>
-<div class="line"><span class="lineno">  437</span>                LhsCount != RhsCount) {</div>
-<div class="line"><span class="lineno">  438</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  439</span>  } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  440</span>    <span class="keywordflow">return</span> lhs.positions == rhs.positions;</div>
-<div class="line"><span class="lineno">  441</span>  }</div>
-<div class="line"><span class="lineno">  442</span>}</div>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00445">445</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  446</span>                                                                      {</div>
+<div class="line"><span class="lineno">  447</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (LhsRows != RhsRows || LhsColumns != RhsColumns ||</div>
+<div class="line"><span class="lineno">  448</span>                LhsCount != RhsCount) {</div>
+<div class="line"><span class="lineno">  449</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  450</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  451</span>    <span class="keywordflow">return</span> lhs.positions == rhs.positions;</div>
+<div class="line"><span class="lineno">  452</span>  }</div>
+<div class="line"><span class="lineno">  453</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00434">operator==()</a>.</p>
+<p class="reference">References <a class="el" href="pattern_8hpp_source.xhtml#l00445">operator==()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pattern_8hpp_source.xhtml#l00434">operator==()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pattern_8hpp_source.xhtml#l00445">operator==()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -391,9 +391,9 @@ template&lt;std::size_t Rows, std::size_t Columns, sla::position_predicate Predi
 
 <p>The index of a position a pattern does not store. </p>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00174">174</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00185">185</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00243">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::at()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00858">fcarouge::sparse_linear_algebra::internal::augment()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01182">fcarouge::sparse_linear_algebra::internal::cholesky_columns()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00995">fcarouge::sparse_linear_algebra::internal::close_component()</a>, <a class="el" href="pattern_8hpp_source.xhtml#l00377">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00376">fcarouge::sparse_linear_algebra::internal::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00913">fcarouge::sparse_linear_algebra::internal::maximum_matching()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00181">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, and <a class="el" href="pattern_8hpp_source.xhtml#l00390">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::stores()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00243">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::at()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00897">fcarouge::sparse_linear_algebra::internal::augment()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01221">fcarouge::sparse_linear_algebra::internal::cholesky_columns()</a>, <a class="el" href="utility_8hpp_source.xhtml#l01034">fcarouge::sparse_linear_algebra::internal::close_component()</a>, <a class="el" href="pattern_8hpp_source.xhtml#l00388">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00415">fcarouge::sparse_linear_algebra::internal::index_of()</a>, <a class="el" href="utility_8hpp_source.xhtml#l00952">fcarouge::sparse_linear_algebra::internal::maximum_matching()</a>, <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00181">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::operator[]()</a>, and <a class="el" href="pattern_8hpp_source.xhtml#l00401">fcarouge::sparse::pattern&lt; Rows, Columns, Count &gt;::stores()</a>.</p>
 
 </div>
 </div>
@@ -420,12 +420,12 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Lower, std::size_
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{<a class="code hl_variable" href="#a5385c6bfe0dc37beb81de13e54497f01">shape&lt;Rows, Columns&gt;</a>,</div>
 <div class="line">                                sla::within_band&lt;Lower, Upper&gt;}</div>
-<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a5385c6bfe0dc37beb81de13e54497f01"><div class="ttname"><a href="#a5385c6bfe0dc37beb81de13e54497f01">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_tag&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00171">pattern.hpp:171</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1sparse_xhtml_a5385c6bfe0dc37beb81de13e54497f01"><div class="ttname"><a href="#a5385c6bfe0dc37beb81de13e54497f01">fcarouge::sparse::shape</a></div><div class="ttdeci">constexpr shape_tag&lt; Rows, Columns &gt; shape</div><div class="ttdoc">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of ...</div><div class="ttdef"><b>Definition</b> <a href="pattern_8hpp_source.xhtml#l00182">pattern.hpp:182</a></div></div>
 </div><!-- fragment -->
 <p>The positions of the <span class="tt">Lower</span> sub-diagonals, the main diagonal, and the <span class="tt">Upper</span> super-diagonals. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00484">484</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00495">495</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -456,7 +456,7 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="constant_velocity_8cpp-example.xhtml#a0">constant_velocity.cpp</a>, and <a class="el" href="heat_diffusion_8cpp-example.xhtml#a0">heat_diffusion.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00469">469</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00480">480</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="differential_8cpp_source.xhtml#l00289">fcarouge::test::anonymous_namespace{differential.cpp}::differential::verify_dense()</a>.</p>
 
@@ -489,7 +489,7 @@ template&lt;std::size_t Size&gt; </div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="constant_velocity_8cpp-example.xhtml#a1">constant_velocity.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00492">492</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00503">503</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="product_8tpp_source.xhtml#l00572">fcarouge::operator*=()</a>.</p>
 
@@ -588,7 +588,7 @@ template&lt;std::size_t Size&gt; </div>
 <p>The main diagonal and below of a square matrix. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00506">506</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00517">517</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -851,9 +851,9 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 
 <p>The shape of a matrix, the first argument of the construction of a pattern, from which its counts of rows and columns are deduced. </p>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00171">171</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00182">182</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00444">fcarouge::sparse_linear_algebra::internal::to_pattern()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="utility_8hpp_source.xhtml#l00483">fcarouge::sparse_linear_algebra::internal::to_pattern()</a>.</p>
 
 </div>
 </div>
@@ -916,7 +916,7 @@ template&lt;std::size_t Size&gt; </div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="heat_diffusion_8cpp-example.xhtml#a1">heat_diffusion.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00499">499</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00510">510</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -947,7 +947,7 @@ template&lt;std::size_t Size&gt; </div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="constant_velocity_8cpp-example.xhtml#a2">constant_velocity.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00513">513</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00524">524</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>
@@ -976,7 +976,7 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
 <p>No position is stored: the zero matrix. </p>
 <dl class="section user"><dt>Complexity</dt><dd>Constant time and space, <span class="tt">O(1)</span>, at compile time. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00475">475</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00486">486</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
 
 </div>
 </div>

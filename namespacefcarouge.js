@@ -2,7 +2,8 @@ var namespacefcarouge =
 [
     [ "benchmark", "namespacefcarouge_1_1benchmark.xhtml", "namespacefcarouge_1_1benchmark" ],
     [ "literals", "namespacefcarouge_1_1literals.xhtml", [
-      [ "operator\"\"_o", "namespacefcarouge_1_1literals.xhtml#a5b8df34bf605f3a99a6bea5983eb1450", null ]
+      [ "operator\"\"_c", "namespacefcarouge_1_1literals.xhtml#a044a8911ec6ecc42112f2e47d2d18d3d", null ],
+      [ "operator\"\"_o", "namespacefcarouge_1_1literals.xhtml#af1a26fd30ffc60febbf21e68af6b4ead", null ]
     ] ],
     [ "sample", "namespacefcarouge_1_1sample.xhtml", "namespacefcarouge_1_1sample" ],
     [ "sparse", "namespacefcarouge_1_1sparse.xhtml", "namespacefcarouge_1_1sparse" ],

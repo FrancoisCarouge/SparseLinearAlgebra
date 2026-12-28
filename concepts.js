@@ -31,6 +31,9 @@ var concepts =
         [ "anonymous_namespace{layout.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02layout_8cpp_03.xhtml", [
           [ "exposes_storage", "conceptfcarouge_1_1test_1_1anonymous__namespace_02layout_8cpp_03_1_1exposes__storage.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{literal.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02literal_8cpp_03.xhtml", [
+          [ "is_constant", "conceptfcarouge_1_1test_1_1anonymous__namespace_02literal_8cpp_03_1_1is__constant.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{multiplication_assignment.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03.xhtml", [
           [ "assignable_multiplication", "conceptfcarouge_1_1test_1_1anonymous__namespace_02multiplication__assignment_8cpp_03_1_1assignable__multiplication.xhtml", null ]
         ] ],

@@ -120,20 +120,60 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450" id="r_a5b8df34bf605f3a99a6bea5983eb1450"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
-requires sla::is_zero_literal&lt;Characters...&gt;</td></tr>
-<tr class="memitem:a5b8df34bf605f3a99a6bea5983eb1450 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#a5b8df34bf605f3a99a6bea5983eb1450">operator&quot;&quot;_o</a> () noexcept -&gt; sla::structural_zero</td></tr>
-<tr class="memdesc:a5b8df34bf605f3a99a6bea5983eb1450"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
+<tr class="memitem:af1a26fd30ffc60febbf21e68af6b4ead" id="r_af1a26fd30ffc60febbf21e68af6b4ead"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; <br />
+requires (sla::parse({Characters...}) == 0.)</td></tr>
+<tr class="memitem:af1a26fd30ffc60febbf21e68af6b4ead template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#af1a26fd30ffc60febbf21e68af6b4ead">operator&quot;&quot;_o</a> () noexcept -&gt; sla::structural_zero</td></tr>
+<tr class="memdesc:af1a26fd30ffc60febbf21e68af6b4ead"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
+<tr class="memitem:a044a8911ec6ecc42112f2e47d2d18d3d" id="r_a044a8911ec6ecc42112f2e47d2d18d3d"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; </td></tr>
+<tr class="memitem:a044a8911ec6ecc42112f2e47d2d18d3d template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#a044a8911ec6ecc42112f2e47d2d18d3d">operator&quot;&quot;_c</a> () noexcept</td></tr>
+<tr class="memdesc:a044a8911ec6ecc42112f2e47d2d18d3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The constant literal: a decimal number known at compile time.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a5b8df34bf605f3a99a6bea5983eb1450" name="a5b8df34bf605f3a99a6bea5983eb1450"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b8df34bf605f3a99a6bea5983eb1450">&#9670;&#160;</a></span>operator&quot;&quot;_o()</h2>
+<a id="a044a8911ec6ecc42112f2e47d2d18d3d" name="a044a8911ec6ecc42112f2e47d2d18d3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a044a8911ec6ecc42112f2e47d2d18d3d">&#9670;&#160;</a></span>operator&quot;&quot;_c()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;char... Characters&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto fcarouge::literals::operator&quot;&quot;_c </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel consteval">consteval</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The constant literal: a decimal number known at compile time. </p>
+<p>Its value is the one of the same <span class="tt">double</span> literal. A literal that is not a decimal number, or beyond 2⁵³ or 22 decimals, does not compile.</p>
+<dl class="section note"><dt>Note</dt><dd>A pattern does not list a constant yet.</dd></dl>
+<dl class="section user"><dt>Complexity</dt><dd>Linear in the count of characters, at compile time. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="literals_8tpp_source.xhtml#l00049">49</a> of file <a class="el" href="literals_8tpp_source.xhtml">literals.tpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   49</span>                                                     {</div>
+<div class="line"><span class="lineno">   50</span>  <span class="keywordflow">return</span> sla::constant_value&lt;sla::parse({Characters...})&gt;{};</div>
+<div class="line"><span class="lineno">   51</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="af1a26fd30ffc60febbf21e68af6b4ead" name="af1a26fd30ffc60febbf21e68af6b4ead"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1a26fd30ffc60febbf21e68af6b4ead">&#9670;&#160;</a></span>operator&quot;&quot;_o()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;char... Characters&gt; <br />
-requires sla::is_zero_literal&lt;Characters...&gt;</div>
+requires (sla::parse({Characters...}) == 0.)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">

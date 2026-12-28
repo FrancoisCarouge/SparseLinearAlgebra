@@ -114,13 +114,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "add_8tpp.xhtml",
-"dir_0346ca29b66e17e55fd1a5a0ce22d724.xhtml",
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#requesting-features",
-"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a57f3af2e66fea7ebfc78fe3d8796c85f",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix__one__norm_8cpp_03.xhtml#add22476d807d4132261a388641a2fe2c",
-"position__count_8cpp.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a8ee921c6e7ba728c9a08143c573c6a42",
-"subtraction__assignment_2const__fail_8cpp.xhtml"
+"differential_8cpp.xhtml",
+"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#our-responsibilities",
+"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a3c867de958aff6b24ced8b9fe3bf0899",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02literal__decimal__fail_8cpp_03.xhtml#ace6efc82319a6993a60a8cb6b65d47b9",
+"pattern_2index__fail_8cpp_source.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml#a2233455ee6f1c34af6239e7d6e35729e",
+"structstd_1_1tuple__size_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

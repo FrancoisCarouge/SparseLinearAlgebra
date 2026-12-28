@@ -15,6 +15,5 @@ var searchData=
   ['is_5fproduct_5fapart_12',['is_product_apart',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a11b3bf25852b3651be04b38e3c4fbbb1',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['is_5fstored_5fsingleton_13',['is_stored_singleton',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a871ed656c41f5a92ea03fcdec8a6faad',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['is_5fstructurally_5fsymmetric_14',['is_structurally_symmetric',['../namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564',1,'fcarouge::sparse']]],
-  ['is_5fsubset_5fof_15',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]],
-  ['is_5fzero_5fliteral_16',['is_zero_literal',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a62ae2e88187b445423e25870823e64b6',1,'fcarouge::sparse_linear_algebra::internal']]]
+  ['is_5fsubset_5fof_15',['is_subset_of',['../namespacefcarouge_1_1sparse.xhtml#a812a97717e5886d75cc4171775a210ea',1,'fcarouge::sparse']]]
 ];
