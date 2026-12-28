@@ -38,7 +38,6 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <array>
 #include <cstddef>
-#include <type_traits>
 #include <utility>
 
 namespace fcarouge {
