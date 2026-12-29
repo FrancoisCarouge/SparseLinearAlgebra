@@ -45,6 +45,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <cctype>
 #include <chrono>
 #include <cstddef>
+#include <cstdlib>
 #include <format>
 #include <fstream>
 #include <iterator>
@@ -254,5 +255,5 @@ auto main() -> int {
     fcarouge::benchmark::plot(measured, generation);
   }
 
-  return 0;
+  return EXIT_SUCCESS;
 }
