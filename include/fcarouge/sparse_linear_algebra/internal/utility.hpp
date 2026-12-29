@@ -63,17 +63,6 @@ template <typename Type> inline constexpr bool is_matrix{false};
 template <typename Type, sparsity_pattern auto Pattern>
 inline constexpr bool is_matrix<sparse_matrix<Type, Pattern>>{true};
 
-//! @brief The element type of a sparse matrix.
-template <typename Matrix> struct element {};
-
-template <typename Type, sparsity_pattern auto Pattern>
-struct element<sparse_matrix<Type, Pattern>> {
-  using type = Type;
-};
-
-//! @brief The element type of a sparse matrix.
-template <typename Matrix> using element_t = element<Matrix>::type;
-
 //! @brief Concept of a pattern of stored elements only, without constants.
 //!
 //! @details The pattern algebra and the operations take no other yet, so that
