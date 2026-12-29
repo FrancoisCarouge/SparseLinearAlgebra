@@ -50,7 +50,7 @@ namespace fcarouge {
 //! patterns, `O(nnz(lhs) + nnz(rhs))`. Constant space, `O(1)`. At compile time,
 //! linear in the counts of stored elements of both operands,
 //! `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)

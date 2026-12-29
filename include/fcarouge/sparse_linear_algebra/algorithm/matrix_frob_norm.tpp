@@ -51,7 +51,7 @@ namespace fcarouge {
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <std::floating_point Type, sparsity_pattern auto Pattern>
+template <std::floating_point Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   Type result{};

@@ -53,14 +53,13 @@ struct pattern;
 namespace fcarouge {
 //! @brief Concept of a compile-time sparsity pattern.
 //!
-//! @details A pattern, of any count of rows, columns, and stored elements:
-//! the deduction of the arguments of a pattern from the type.
-//!
-//! @note A pattern with constants does not satisfy it yet: no matrix takes one.
+//! @details A pattern, of any count of rows, columns, stored elements, and
+//! constants: the deduction of the arguments of a pattern from the type.
 template <typename Type>
 concept sparsity_pattern = requires(std::remove_cv_t<Type> *value) {
-  []<std::size_t Rows, std::size_t Columns, std::size_t Count>(
-      sparse::pattern<Rows, Columns, Count> *) {}(value);
+  []<std::size_t Rows, std::size_t Columns, std::size_t Count,
+     std::size_t Constants>(
+      sparse::pattern<Rows, Columns, Count, Constants> *) {}(value);
 };
 
 // The sparsity pattern is constrained by a requires-clause rather than by a

@@ -463,7 +463,7 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Blocks>
 //! coupling the blocks, `O(nnz(lhs) + nnz(rhs) + nnz(result) + t)`: a division
 //! by a 32 x 32 lower triangular matrix exceeds Clang's default limit of
 //! constant evaluation steps.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
@@ -485,7 +485,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)

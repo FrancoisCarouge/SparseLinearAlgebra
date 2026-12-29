@@ -477,7 +477,7 @@ constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
 //! elementary products, `O(t log t)`, up to 4096 of them, about 800000 steps,
 //! near Clang's default limit of 1048576, and that of its pattern,
 //! `sparse::pattern_product`, `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
@@ -503,7 +503,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
@@ -529,7 +529,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
@@ -565,7 +565,7 @@ template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
 //! of the multiplication's result, `O(nnz(lhs))`, which is then assigned. At
 //! compile time, that of the multiplication operator, and an instantiation per
 //! row, up to 256 rows, `O(r)`.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows) and
           sparse::is_subset_of<sparse::pattern_product<Lhs, Rhs>, Lhs>
 constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
@@ -603,7 +603,7 @@ constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 constexpr auto operator*=(sparse_matrix<Type, Pattern> &lhs, const Scalar &rhs)
     -> sparse_matrix<Type, Pattern> & {

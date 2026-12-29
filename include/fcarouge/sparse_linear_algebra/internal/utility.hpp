@@ -74,6 +74,18 @@ struct element<sparse_matrix<Type, Pattern>> {
 //! @brief The element type of a sparse matrix.
 template <typename Matrix> using element_t = element<Matrix>::type;
 
+//! @brief Concept of a pattern of stored elements only, without constants.
+//!
+//! @details The pattern algebra and the operations take no other yet, so that
+//! none ignores a constant. Each operation is constrained by it, rather than by
+//! the pattern of its result: MSVC does not compile a constraint naming a
+//! variable template whose own constraints are not satisfied.
+template <typename Type>
+concept stored_only = requires(std::remove_cv_t<Type> *value) {
+  []<std::size_t Rows, std::size_t Columns, std::size_t Count>(
+      sparse::pattern<Rows, Columns, Count> *) {}(value);
+};
+
 //! @brief Whether every value of an arithmetic type is exactly a value of
 //! another arithmetic type.
 //!
@@ -134,8 +146,9 @@ concept lossless_common_with =
 //! argument.
 template <typename Pattern> struct listed_count {};
 
-template <std::size_t Rows, std::size_t Columns, std::size_t Count>
-struct listed_count<sparse::pattern<Rows, Columns, Count>> {
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants>
+struct listed_count<sparse::pattern<Rows, Columns, Count, Constants>> {
   static constexpr std::size_t value{Count};
 };
 
@@ -152,7 +165,7 @@ inline constexpr std::size_t position_count{
     listed_count<std::remove_cvref_t<decltype(Pattern)>>::value};
 
 //! @brief Whether a pattern stores every position: a pattern without a
-//! structural zero.
+//! structural zero nor a constant.
 template <auto Pattern>
 inline constexpr bool is_dense{position_count<Pattern> ==
                                Pattern.rows * Pattern.columns};
@@ -220,9 +233,89 @@ void literal_too_precise();
   return static_cast<double>(digits) / scale;
 }
 
+//! @brief Whether a type holds constants exactly: an arithmetic type, each
+//! constant converting to it and back to the same representation.
+template <typename Type, std::size_t Size>
+[[nodiscard]] consteval auto
+holds(const std::array<sparse::constant, Size> &values) -> bool {
+  if constexpr (std::is_arithmetic_v<Type>) {
+    for (const sparse::constant &listed : values) {
+      sparse::constant held{listed};
+
+      held.value = static_cast<double>(static_cast<Type>(listed.value));
+
+      if (held != listed) {
+        return false;
+      }
+    }
+
+    return true;
+  } else {
+    return false;
+  }
+}
+
+//! @brief The pattern storing the positions of the constants of a pattern.
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants>
+  requires(Constants > 0)
+[[nodiscard]] consteval auto constant_positions(
+    const sparse::pattern<Rows, Columns, Count, Constants> &pattern)
+    -> sparse::pattern<Rows, Columns, Constants> {
+  std::array<sparse::position, Constants> positions{};
+
+  for (std::size_t i{0}; i < Constants; ++i) {
+    positions[i] = {pattern.constant_values[i].row,
+                    pattern.constant_values[i].column};
+  }
+
+  return {sparse::shape<Rows, Columns>, sorted_positions, positions};
+}
+
+//! @brief The constants of a pattern, as the stored elements of a matrix: what
+//! a matrix of the pattern reads where it does not store.
+template <typename Type, auto Pattern>
+inline constexpr auto constants{[] {
+  sparse_matrix<Type, constant_positions(Pattern)> result;
+  const auto elements{result.data()};
+
+  for (std::size_t i{0}; i < Pattern.constants; ++i) {
+    elements[i] = static_cast<Type>(Pattern.constant_values[i].value);
+  }
+
+  return result;
+}()};
+
+//! @brief The literal given at a linear position a pattern does not store: that
+//! of its constant, or the `0_o` literal at a structural zero.
+template <auto Pattern, std::size_t Position>
+[[nodiscard]] consteval auto literal_at() {
+  constexpr std::size_t row{Position / Pattern.columns};
+  constexpr std::size_t column{Position % Pattern.columns};
+
+  if constexpr (Pattern.constants == 0) {
+    return structural_zero{};
+  } else if constexpr (constant_positions(Pattern).stores(row, column)) {
+    constexpr double value{
+        constants<double, Pattern>.template at<row, column>()};
+
+    return constant_value<value>{};
+  } else {
+    return structural_zero{};
+  }
+}
+
+//! @brief Whether a given value is a literal, which is not stored.
+template <typename Value>
+inline constexpr bool is_literal{std::same_as<Value, structural_zero>};
+
+template <double Value>
+inline constexpr bool is_literal<constant_value<Value>>{true};
+
 //! @brief Whether a value may be given at a linear position of a pattern: a
-//! structural zero only takes the `_o` literal, a stored element only takes a
-//! value converting to the element type without a loss.
+//! structural zero only takes the `_o` literal, a constant only takes its own
+//! `_c` literal, a stored element only takes a value converting to the element
+//! type without a loss.
 //!
 //! @details Partially specialized variable templates rather than immediately
 //! invoked templated lambdas, for the constraints' evaluation by MSVC.
@@ -233,7 +326,7 @@ inline constexpr bool is_given_at{is_lossless<Value, Type>};
 
 template <typename Value, typename Type, auto Pattern, std::size_t Position>
 inline constexpr bool is_given_at<Value, Type, Pattern, Position, false>{
-    std::same_as<Value, structural_zero>};
+    std::same_as<Value, decltype(literal_at<Pattern, Position>())>};
 
 template <typename Type, auto Pattern, std::size_t Row, typename Columns,
           typename... Values>
@@ -275,12 +368,11 @@ inline constexpr std::size_t stored_in_row{[] consteval -> std::size_t {
 }()};
 
 //! @brief Write a given value into the next stored element, unless it is a
-//! structural zero: the stored elements are the given values in row-major
-//! order.
+//! literal: the stored elements are the given values in row-major order.
 template <typename Type, std::size_t Count, typename Value>
 constexpr void store_given(std::array<Type, Count> &stored, std::size_t &index,
                            const Value &value) {
-  if constexpr (not std::same_as<Value, structural_zero>) {
+  if constexpr (not is_literal<Value>) {
     stored[index] = static_cast<Type>(value);
     ++index;
   }
@@ -299,7 +391,7 @@ constexpr void append_row(std::array<Type, Count> &stored, std::size_t &index,
 
 //! @brief The stored elements of a row of a matrix, given at every column: a
 //! value converting to the element type without a loss at a stored element, the
-//! `0_o` literal at a structural zero.
+//! `0_o` literal at a structural zero, its `_c` literal at a constant.
 //!
 //! @details Implicitly constructed from a braced row of a matrix declaration.
 template <typename Type, auto Pattern, std::size_t Row> struct row {

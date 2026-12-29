@@ -43,6 +43,10 @@ For more information, please refer to <https://unlicense.org> */
 //! no exception, no input-output, and every operation is `constexpr`. A pattern
 //! without a structural zero behaves as any dense storage.
 //!
+//! A pattern may also list constants: elements without memory either, whose
+//! values are known at compile time. No operation takes a matrix with constants
+//! yet.
+//!
 //! @note Freestanding compatible. The formatting support requires a hosted
 //! implementation.
 //!
@@ -74,6 +78,10 @@ namespace fcarouge {
 //! value can be lost: a write to a structural zero does not compile. A pattern
 //! without a structural zero behaves as any dense storage.
 //!
+//! A constant of the pattern, `{row, column, 1_c}`, has no memory either: it
+//! reads as its value, and a write to it does not compile. The element type of
+//! a matrix with constants is an arithmetic type holding each one exactly.
+//!
 //! @note Each `@complexity` states the time, then the space beyond the
 //! operands and the result. Its Big-O notations count `r` rows, `c` columns,
 //! and `nnz` stored elements: of the matrix or the pattern, or of the result of
@@ -90,6 +98,11 @@ template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 class sparse_matrix : private sla::storage<Type, Pattern> {
 public:
+  static_assert(Pattern.constants == 0 or
+                    sla::holds<Type>(Pattern.constant_values),
+                "The element type must be an arithmetic type holding every "
+                "constant of the pattern exactly.");
+
   //! @name Public Member Variables
   //! @{
 
@@ -115,7 +128,7 @@ public:
   //! @name Public Member Functions
   //! @{
 
-  //! @brief Construct a zero matrix.
+  //! @brief Construct a matrix whose stored elements are zeros.
   //!
   //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
   //! space, `O(1)`.
@@ -125,9 +138,10 @@ public:
   //! of every column: the matrix as it reads.
   //!
   //! @details Each stored element converts to the element type without a
-  //! loss, and each structural zero is the `0_o` literal: a value at a
-  //! structural zero, even a zero, does not compile, nor does `0_o` at a stored
-  //! element, nor does a value the element type would not hold exactly.
+  //! loss, each constant is its own `_c` literal, and each structural zero is
+  //! the `0_o` literal: a value at a structural zero, even a zero, does not
+  //! compile, nor does `0_o` at a stored element, nor does a value the element
+  //! type would not hold exactly.
   //!
   //! @complexity Linear in the count of positions, `O(rc)`. Constant space,
   //! `O(1)`. At compile time, a template instantiation per row, `O(r)`.
@@ -168,7 +182,8 @@ public:
   //! space, `O(1)`. At compile time, linear in the counts of stored elements of
   //! both patterns, `O(nnz(other) + nnz)`.
   template <typename OtherType, auto Other>
-    requires(sparsity_pattern<decltype(Other)> and
+    requires(sla::stored_only<decltype(Other)> and
+             sla::stored_only<decltype(Pattern)> and
              sparse::is_subset_of<Other, Pattern> and
              sla::is_lossless<OtherType, Type>)
   constexpr explicit(false)
@@ -532,7 +547,8 @@ template <std::size_t Index, typename Matrix>
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time.
-template <typename LhsType, auto Lhs, typename RhsType, auto Rhs>
+template <typename LhsType, fcarouge::sla::stored_only auto Lhs,
+          typename RhsType, fcarouge::sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
            fcarouge::sla::lossless_common_with<LhsType, RhsType>)
 struct std::common_type<fcarouge::sparse_matrix<LhsType, Lhs>,
@@ -553,7 +569,7 @@ struct std::tuple_size<fcarouge::sparse_matrix<Type, Pattern>>;
 //! @brief Tuple element specialization in support of structured bindings.
 //!
 //! @details The element type at a stored element, and the constant element
-//! type at a structural zero.
+//! type at a structural zero or a constant.
 template <std::size_t Index, typename Type, auto Pattern>
   requires(fcarouge::sla::pattern_rank<Pattern> <= 1 and
            (Index < Pattern.rows * Pattern.columns))
@@ -578,12 +594,11 @@ template <char... Characters>
 [[nodiscard]] consteval auto operator""_o() noexcept -> sla::structural_zero;
 
 //! @brief The constant literal: a decimal number known at compile time, the
-//! value of a constant of a pattern.
+//! value of a constant of a pattern, and of the same position in a construction
+//! from every row.
 //!
 //! @details Its value is the one of the same `double` literal. A literal that
 //! is not a decimal number, or beyond 2⁵³ or 22 decimals, does not compile.
-//!
-//! @note A matrix does not take a pattern with constants yet.
 //!
 //! @complexity Linear in the count of characters, at compile time.
 template <char... Characters>
@@ -614,104 +629,104 @@ namespace fcarouge {
 //! @name Algorithms
 //! @{
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires((Lhs.rows == 1 or Lhs.columns == 1) and
            (Rhs.rows == 1 or Rhs.columns == 1) and
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type;
 
-template <std::floating_point Type, sparsity_pattern auto Pattern>
+template <std::floating_point Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator+(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 operator-(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator*(const Scalar &lhs,
                                        const sparse_matrix<Type, Pattern> &rhs)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires sparse::is_subset_of<Rhs, Lhs>
 constexpr auto operator+=(sparse_matrix<Type, Lhs> &lhs,
                           const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, Lhs> &;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires sparse::is_subset_of<Rhs, Lhs>
 constexpr auto operator-=(sparse_matrix<Type, Lhs> &lhs,
                           const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, Lhs> &;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows) and
           sparse::is_subset_of<sparse::pattern_product<Lhs, Rhs>, Lhs>
 constexpr auto operator*=(sparse_matrix<Type, Lhs> &lhs,
                           const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, Lhs> &;
 
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 constexpr auto operator*=(sparse_matrix<Type, Pattern> &lhs, const Scalar &rhs)
     -> sparse_matrix<Type, Pattern> &;
 
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            sparse::structural_rank<Rhs> == Rhs.rows)
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
     -> sparse_matrix<Type, sparse::pattern_quotient<Lhs, Rhs>>;
 
-template <typename Type, sparsity_pattern auto Pattern, typename Scalar>
+template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>
 [[nodiscard]] constexpr auto operator/(const sparse_matrix<Type, Pattern> &lhs,
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>>;

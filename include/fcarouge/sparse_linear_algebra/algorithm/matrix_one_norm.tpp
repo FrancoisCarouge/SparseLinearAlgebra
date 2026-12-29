@@ -49,7 +49,7 @@ namespace fcarouge {
 //!
 //! @complexity Linear in the count of stored elements and of columns,
 //! `O(nnz + c)`. Space linear in the count of columns, `O(c)`, a sum each.
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
   std::array<Type, Pattern.columns> sums{};

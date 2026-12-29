@@ -53,7 +53,7 @@ namespace fcarouge::sparse {
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
 //! `O(nnz(Lhs) + nnz(Rhs))`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 inline constexpr auto pattern_union{
     sla::to_pattern<Lhs.rows, Lhs.columns,
@@ -64,7 +64,7 @@ inline constexpr auto pattern_union{
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
 //! `O(nnz(Lhs) + nnz(Rhs))`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 inline constexpr auto pattern_intersection{
     sla::to_pattern<Lhs.rows, Lhs.columns,
@@ -74,7 +74,7 @@ inline constexpr auto pattern_intersection{
 //!
 //! @complexity Linear in the counts of stored elements and of columns,
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
-template <sparsity_pattern auto Pattern>
+template <sla::stored_only auto Pattern>
 inline constexpr auto pattern_transpose{
     sla::to_pattern<Pattern.columns, Pattern.rows,
                     sla::transpose_positions<Pattern>()>()};
@@ -88,7 +88,7 @@ inline constexpr auto pattern_transpose{
 //! count of rows of `Rhs` times the logarithm of its count of stored elements,
 //! `O(nnz(Lhs) + k log nnz(Rhs))`, at compile time. Space linear in the count
 //! of rows of `Rhs`, `O(k)`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 
@@ -101,7 +101,7 @@ inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 //! the count of stored elements of `Lhs` times the count of 64-bit words of a
 //! row of the result, `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a
 //! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 inline constexpr auto pattern_product{
     sla::to_pattern<Lhs.rows, Rhs.columns,
@@ -121,7 +121,7 @@ inline constexpr auto pattern_product{
 //! count of rows times the logarithm of the count of stored elements,
 //! `O(r log nnz)`. Space linear in the counts of rows and of columns,
 //! `O(r + c)`.
-template <sparsity_pattern auto Pattern>
+template <sla::stored_only auto Pattern>
 inline constexpr std::size_t structural_rank{
     sla::maximum_matching<Pattern>().size};
 
@@ -141,7 +141,7 @@ inline constexpr std::size_t structural_rank{
 //! elements and of columns of `Rhs`, `O(r(nnz(Rhs) + c))`, for the reach of its
 //! blocks, at compile time. Space of a flag per position of the quotient,
 //! `O(rc)`.
-template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Rhs.rows == Rhs.columns and Lhs.columns == Rhs.rows and
            structural_rank<Rhs> == Rhs.rows)
 inline constexpr auto pattern_quotient{
@@ -154,7 +154,7 @@ inline constexpr auto pattern_quotient{
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Inner) + nnz(Outer))`, constant for patterns of different shapes,
 //! `O(1)`, at compile time. Constant space, `O(1)`.
-template <sparsity_pattern auto Inner, sparsity_pattern auto Outer>
+template <sla::stored_only auto Inner, sla::stored_only auto Outer>
 inline constexpr bool is_subset_of{[] -> bool {
   if constexpr (Inner.rows != Outer.rows or Inner.columns != Outer.columns) {
     return false;
@@ -173,7 +173,7 @@ inline constexpr bool is_subset_of{[] -> bool {
 //!
 //! @complexity Linear in the counts of stored elements and of columns,
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
-template <sparsity_pattern auto Pattern>
+template <sla::stored_only auto Pattern>
 inline constexpr bool is_structurally_symmetric{sla::lists_transposed<Pattern>};
 
 //! @brief The structural pattern of the Cholesky factor `L` of a symmetric
@@ -201,7 +201,7 @@ inline constexpr bool is_structurally_symmetric{sla::lists_transposed<Pattern>};
 //! lower triangle, the climbs of the elimination tree being linear in the count
 //! of stored elements of the factor, `O(nnz(L))`, at compile time. Space of a
 //! bit per position, `O(r²)`.
-template <sparsity_pattern auto Pattern>
+template <sla::stored_only auto Pattern>
   requires(is_structurally_symmetric<Pattern> and
            is_subset_of<diagonal<Pattern.rows>, Pattern>)
 inline constexpr auto pattern_cholesky{

@@ -60,7 +60,8 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(const Values &...stored) {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <typename OtherType, auto Other>
-  requires(sparsity_pattern<decltype(Other)> and
+  requires(sla::stored_only<decltype(Other)> and
+           sla::stored_only<decltype(Pattern)> and
            sparse::is_subset_of<Other, Pattern> and
            sla::is_lossless<OtherType, Type>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
@@ -185,7 +186,13 @@ constexpr auto sparse_matrix<Type, Pattern>::operator[](
   } else {
     const std::size_t index{sla::index_of<Pattern>(row, column)};
 
-    return index == sparse::absent ? Type{} : values[index];
+    if constexpr (Pattern.constants > 0) {
+      return index == sparse::absent
+                 ? sla::constants<Type, Pattern>[row, column]
+                 : values[index];
+    } else {
+      return index == sparse::absent ? Type{} : values[index];
+    }
   }
 }
 
@@ -244,10 +251,12 @@ constexpr auto sparse_matrix<Type, Pattern>::at() const
     -> std::add_const_t<Type> {
   static constexpr std::size_t index{Pattern.index_of(Row, Column)};
 
-  if constexpr (index == sparse::absent) {
-    return Type{};
-  } else {
+  if constexpr (index != sparse::absent) {
     return values[index];
+  } else if constexpr (Pattern.constants > 0) {
+    return sla::constants<Type, Pattern>.template at<Row, Column>();
+  } else {
+    return Type{};
   }
 }
 

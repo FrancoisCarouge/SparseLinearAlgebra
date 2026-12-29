@@ -61,7 +61,7 @@ namespace fcarouge {
 //! @complexity Linear in the count of stored elements of the result,
 //! `O(nnz(result))`. Constant space, `O(1)`. At compile time, linear in the
 //! counts of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
@@ -84,7 +84,7 @@ template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
 //! @complexity Linear in the count of stored elements of the right term,
 //! `O(nnz(rhs))`. Constant space, `O(1)`. At compile time, linear in the counts
 //! of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
+template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires sparse::is_subset_of<Rhs, Lhs>
 constexpr auto operator-=(sparse_matrix<Type, Lhs> &lhs,
                           const sparse_matrix<Type, Rhs> &rhs)

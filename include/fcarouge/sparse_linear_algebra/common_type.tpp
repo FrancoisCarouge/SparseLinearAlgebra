@@ -43,7 +43,8 @@ For more information, please refer to <https://unlicense.org> */
 
 #include <type_traits>
 
-template <typename LhsType, auto Lhs, typename RhsType, auto Rhs>
+template <typename LhsType, fcarouge::sla::stored_only auto Lhs,
+          typename RhsType, fcarouge::sla::stored_only auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
            fcarouge::sla::lossless_common_with<LhsType, RhsType>)
 struct std::common_type<fcarouge::sparse_matrix<LhsType, Lhs>,
