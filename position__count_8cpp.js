@@ -1,6 +1,6 @@
 var position__count_8cpp =
 [
-    [ "fcarouge::test::anonymous_namespace{position_count.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{position_count.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{position_count.cpp}::column_indexes", "namespacefcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03.xhtml#a3e314be95d2e39c2452f2cfffa0f5970", null ],
     [ "fcarouge::test::anonymous_namespace{position_count.cpp}::counts_agree", "namespacefcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03.xhtml#acc440683bc9e89cec0d18e6c17dadad5", null ],
     [ "fcarouge::test::anonymous_namespace{position_count.cpp}::empty", "namespacefcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03.xhtml#a41818f563ecc22754f803421a59d20ff", null ],

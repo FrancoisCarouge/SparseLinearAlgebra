@@ -1,6 +1,6 @@
 var pattern__algebra_8cpp =
 [
-    [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::factorable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1factorable.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::anti_diagonal", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#ab7d5d2e4929564ac81eef04fea75ee21", null ],
     [ "fcarouge::test::anonymous_namespace{pattern_algebra.cpp}::arrow_first", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a5d541c7e3c2e568a58c37d81e8a24153", null ],

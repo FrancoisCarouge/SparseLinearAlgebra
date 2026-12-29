@@ -3,7 +3,7 @@ var searchData=
   ['uncommon_0',['uncommon',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1uncommon.xhtml',1,'fcarouge::test::anonymous_namespace{common_type.cpp}']]],
   ['union_5fterms_1',['union_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#aec6da8ad8086d592f3d49182ea4e68b4',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['unit_20test_20code_20coverage_2',['Unit Test Code Coverage',['../unit_test_coverage.xhtml',1,'']]],
-  ['unordered_3',['unordered',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#acfba3aa9494ad1cd7bccb3e64ac6855c',1,'fcarouge::test::anonymous_namespace{construction.cpp}']]],
+  ['unordered_3',['unordered',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03.xhtml#a7562d67dd624c7af563e2600aa50433f',1,'fcarouge::test::anonymous_namespace{pattern.cpp}::unordered'],['../namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#acfba3aa9494ad1cd7bccb3e64ac6855c',1,'fcarouge::test::anonymous_namespace{construction.cpp}::unordered']]],
   ['unrelated_4',['unrelated',['../structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1unrelated.xhtml',1,'fcarouge::test::anonymous_namespace{common_type.cpp}']]],
   ['unreleased_5',['[Unreleased]',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased',1,'']]],
   ['unrolled_5fterm_5flimit_6',['unrolled_term_limit',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a92764c97516df80a7a6acb2e8cdbe442',1,'fcarouge::sparse_linear_algebra::internal']]],

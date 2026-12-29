@@ -1,7 +1,7 @@
 var common__with_2common__type_8cpp =
 [
     [ "fcarouge::test::anonymous_namespace{common_type.cpp}::unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1unrelated.xhtml", null ],
-    [ "fcarouge::test::anonymous_namespace{common_type.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{common_type.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{common_type.cpp}::has_common_type", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1has__common__type.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{common_type.cpp}::common_as", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1common__as.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{common_type.cpp}::uncommon", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1uncommon.xhtml", null ],

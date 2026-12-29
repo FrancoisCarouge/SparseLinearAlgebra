@@ -2,7 +2,7 @@ var dir_a35967d22e474cce15cdbf5b579676d2 =
 [
     [ "concept.cpp", "concept_8cpp.xhtml", null ],
     [ "construction.cpp", "construction_8cpp.xhtml", "construction_8cpp" ],
-    [ "duplicate_fail.cpp", "duplicate__fail_8cpp.xhtml", "duplicate__fail_8cpp" ],
+    [ "duplicate_fail.cpp", "pattern_2duplicate__fail_8cpp.xhtml", null ],
     [ "index_fail.cpp", "pattern_2index__fail_8cpp.xhtml", "pattern_2index__fail_8cpp" ],
     [ "index_out_of_range_fail.cpp", "index__out__of__range__fail_8cpp.xhtml", "index__out__of__range__fail_8cpp" ],
     [ "matrix_fail.cpp", "pattern_2matrix__fail_8cpp.xhtml", "pattern_2matrix__fail_8cpp" ],

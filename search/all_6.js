@@ -37,5 +37,5 @@ var searchData=
   ['dot_5fproduct_34',['dot_product',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a98744a66b47c2bb28445161a9fcc4371',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5fterm_5fcount_35',['dot_term_count',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a8d5e598eb7e5138d42a26ddd4be3d996',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['dot_5fterms_36',['dot_terms',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a88c2d25e777e6730b2b1b20c342c2584',1,'fcarouge::sparse_linear_algebra::internal']]],
-  ['duplicate_5ffail_2ecpp_37',['duplicate_fail.cpp',['../duplicate__fail_8cpp.xhtml',1,'']]]
+  ['duplicate_5ffail_2ecpp_37',['duplicate_fail.cpp',['../constant_2duplicate__fail_8cpp.xhtml',1,'(Global Namespace)'],['../pattern_2duplicate__fail_8cpp.xhtml',1,'(Global Namespace)']]]
 ];

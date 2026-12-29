@@ -1,5 +1,9 @@
 var NAVTREEINDEX1 =
 {
+"convertible_8cpp.xhtml":[15,0,3,8,1],
+"convertible_8cpp_source.xhtml":[15,0,3,8,1],
+"count__fail_8cpp.xhtml":[15,0,3,8,2],
+"count__fail_8cpp_source.xhtml":[15,0,3,8,2],
 "differential_8cpp.xhtml":[15,0,3,9,0],
 "differential_8cpp_source.xhtml":[15,0,3,9,0],
 "dir_0346ca29b66e17e55fd1a5a0ce22d724.xhtml":[15,0,3,32],
@@ -67,8 +71,6 @@ var NAVTREEINDEX1 =
 "dot_8tpp.xhtml":[15,0,1,0,0,0,2],
 "dot_8tpp.xhtml#af34cf13fa6c8ccee94c3d70d258f7236":[15,0,1,0,0,0,2,0],
 "dot_8tpp_source.xhtml":[15,0,1,0,0,0,2],
-"duplicate__fail_8cpp.xhtml":[15,0,3,24,2],
-"duplicate__fail_8cpp_source.xhtml":[15,0,3,24,2],
 "element__fail_8cpp.xhtml":[15,0,3,38,3],
 "element__fail_8cpp_source.xhtml":[15,0,3,38,3],
 "element__narrowing__fail_8cpp.xhtml":[15,0,3,8,3],
@@ -211,12 +213,12 @@ var NAVTREEINDEX1 =
 "large_8cpp_source.xhtml":[15,0,3,27,1],
 "layout_8cpp.xhtml":[15,0,3,33,0],
 "layout_8cpp_source.xhtml":[15,0,3,33,0],
-"literal_8cpp.xhtml":[15,0,3,6,0],
-"literal_8cpp_source.xhtml":[15,0,3,6,0],
-"literal__decimal__fail_8cpp.xhtml":[15,0,3,6,1],
-"literal__decimal__fail_8cpp_source.xhtml":[15,0,3,6,1],
-"literal__precision__fail_8cpp.xhtml":[15,0,3,6,2],
-"literal__precision__fail_8cpp_source.xhtml":[15,0,3,6,2],
+"literal_8cpp.xhtml":[15,0,3,6,1],
+"literal_8cpp_source.xhtml":[15,0,3,6,1],
+"literal__decimal__fail_8cpp.xhtml":[15,0,3,6,2],
+"literal__decimal__fail_8cpp_source.xhtml":[15,0,3,6,2],
+"literal__precision__fail_8cpp.xhtml":[15,0,3,6,3],
+"literal__precision__fail_8cpp_source.xhtml":[15,0,3,6,3],
 "literals_8tpp.xhtml":[15,0,1,0,0,4],
 "literals_8tpp.xhtml#a3c5de2d8984130ac2b159c3f3151c57a":[15,0,1,0,0,4,0],
 "literals_8tpp_source.xhtml":[15,0,1,0,0,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#changed-1":[1,1,1],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_h_a_n_g_e_l_o_g.xhtml#unreleased":[1,0],
 "md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml":[2],
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution":[2,5],
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#enforcement":[2,4],
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#our-pledge":[2,0]
+"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#attribution":[2,5]
 };

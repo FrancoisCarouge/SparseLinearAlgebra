@@ -12,6 +12,7 @@ var annotated_dup =
       [ "sparse", "namespacefcarouge_1_1sparse.xhtml", [
         [ "shape_tag", "structfcarouge_1_1sparse_1_1shape__tag.xhtml", "structfcarouge_1_1sparse_1_1shape__tag" ],
         [ "position", "structfcarouge_1_1sparse_1_1position.xhtml", "structfcarouge_1_1sparse_1_1position" ],
+        [ "constant", "structfcarouge_1_1sparse_1_1constant.xhtml", "structfcarouge_1_1sparse_1_1constant" ],
         [ "pattern", "structfcarouge_1_1sparse_1_1pattern.xhtml", "structfcarouge_1_1sparse_1_1pattern" ]
       ] ],
       [ "test", "namespacefcarouge_1_1test.xhtml", [
@@ -32,10 +33,20 @@ var annotated_dup =
         [ "anonymous_namespace{differential.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml", [
           [ "differential", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential" ]
         ] ],
+        [ "anonymous_namespace{duplicate_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{operation_count.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml", [
           [ "total", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total" ],
           [ "operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand" ],
           [ "assigned", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1assigned.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1assigned" ]
+        ] ],
+        [ "anonymous_namespace{pattern.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03.xhtml", [
+          [ "argument", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1argument.xhtml", null ],
+          [ "constant", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1constant.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1constant" ],
+          [ "extended", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1extended.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1extended" ],
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1pattern" ],
+          [ "position", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03_1_1position" ]
         ] ],
         [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern" ]

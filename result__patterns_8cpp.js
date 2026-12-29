@@ -1,6 +1,6 @@
 var result__patterns_8cpp =
 [
-    [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#acb832466f78210fd5f6eed6e1af14885", null ],
     [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::banded", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212", null ],
     [ "fcarouge::test::anonymous_namespace{result_patterns.cpp}::diagonal", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml#ae4a0cbe5582ab666b4aee74fbae8c260", null ],

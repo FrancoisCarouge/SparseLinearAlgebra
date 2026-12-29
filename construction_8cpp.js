@@ -1,6 +1,6 @@
 var construction_8cpp =
 [
-    [ "fcarouge::test::anonymous_namespace{construction.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{construction.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position" ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::empty_pattern", "namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a90ba51a5f6c36cec3d655c9fabb9f8af", null ],
     [ "fcarouge::test::anonymous_namespace{construction.cpp}::indexes", "namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml#a639e5b34dd98932cedadd8328f8c0772", null ],

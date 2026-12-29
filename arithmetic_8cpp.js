@@ -1,6 +1,6 @@
 var arithmetic_8cpp =
 [
-    [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern&lt; Rows, Columns, Count &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern" ],
+    [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::pattern&lt; Rows, Columns, Count, Constants &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03_1_1pattern" ],
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::diagonal_matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a4735ea677c4c31d1bfd063a48bb73a8a", null ],
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::tridiagonal_matrix", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a70eb900550acd7cfb3684c13a0683443", null ],
     [ "fcarouge::test::anonymous_namespace{arithmetic.cpp}::anti_diagonal_pattern", "namespacefcarouge_1_1test_1_1anonymous__namespace_02arithmetic_8cpp_03.xhtml#a01c960f119a80d27c6084e12f96b19af", null ],

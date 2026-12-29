@@ -126,7 +126,7 @@ requires (sla::parse({Characters...}) == 0.)</td></tr>
 <tr class="memdesc:af1a26fd30ffc60febbf21e68af6b4ead"><td class="mdescLeft">&#160;</td><td class="mdescRight">The structural zero literal, the value of a structural zero in a construction from every row: <span class="tt">0_o</span>, or <span class="tt">0._o</span>.  <br /></td></tr>
 <tr class="memitem:a044a8911ec6ecc42112f2e47d2d18d3d" id="r_a044a8911ec6ecc42112f2e47d2d18d3d"><td class="memTemplParams" colspan="2">template&lt;char... Characters&gt; </td></tr>
 <tr class="memitem:a044a8911ec6ecc42112f2e47d2d18d3d template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#a044a8911ec6ecc42112f2e47d2d18d3d">operator&quot;&quot;_c</a> () noexcept</td></tr>
-<tr class="memdesc:a044a8911ec6ecc42112f2e47d2d18d3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The constant literal: a decimal number known at compile time.  <br /></td></tr>
+<tr class="memdesc:a044a8911ec6ecc42112f2e47d2d18d3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The constant literal: a decimal number known at compile time, the value of a constant of a pattern.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a044a8911ec6ecc42112f2e47d2d18d3d" name="a044a8911ec6ecc42112f2e47d2d18d3d"></a>
@@ -154,9 +154,9 @@ template&lt;char... Characters&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The constant literal: a decimal number known at compile time. </p>
+<p>The constant literal: a decimal number known at compile time, the value of a constant of a pattern. </p>
 <p>Its value is the one of the same <span class="tt">double</span> literal. A literal that is not a decimal number, or beyond 2⁵³ or 22 decimals, does not compile.</p>
-<dl class="section note"><dt>Note</dt><dd>A pattern does not list a constant yet.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>A matrix does not take a pattern with constants yet.</dd></dl>
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of characters, at compile time. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="literals_8tpp_source.xhtml#l00049">49</a> of file <a class="el" href="literals_8tpp_source.xhtml">literals.tpp</a>.</p>

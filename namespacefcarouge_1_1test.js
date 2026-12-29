@@ -69,9 +69,7 @@ var namespacefcarouge_1_1test =
     [ "anonymous_namespace{dot.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02dot_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02dot_8cpp_03.xhtml#af99cb3cd0ab9d4707a7e0859b4f83d07", null ]
     ] ],
-    [ "anonymous_namespace{duplicate_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml", [
-      [ "value", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388", null ]
-    ] ],
+    [ "anonymous_namespace{duplicate_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03" ],
     [ "anonymous_namespace{element_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02element__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02element__fail_8cpp_03.xhtml#a232720cb63c4166688869d3559113baf", null ]
     ] ],
@@ -166,6 +164,7 @@ var namespacefcarouge_1_1test =
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02out__of__range__fail_8cpp_03.xhtml#ade0ccec7a8924dd689fe049d9c0c75a0", null ],
       [ "value", "namespacefcarouge_1_1test_1_1anonymous__namespace_02out__of__range__fail_8cpp_03.xhtml#a96e9f684ee33c3714bad2def9de33ed8", null ]
     ] ],
+    [ "anonymous_namespace{pattern.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern_8cpp_03" ],
     [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03" ],
     [ "anonymous_namespace{pattern_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__fail_8cpp_03.xhtml#a6541d8a7d2a4154a46b317f55d85fb24", null ]

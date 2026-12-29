@@ -130,6 +130,7 @@ var menudata={children:[
 {text:"z",url:"functions_z.xhtml#index_z"}]},
 {text:"Functions",url:"functions_func.xhtml",children:[
 {text:"a",url:"functions_func.xhtml#index_a"},
+{text:"c",url:"functions_func.xhtml#index_c"},
 {text:"d",url:"functions_func.xhtml#index_d"},
 {text:"f",url:"functions_func.xhtml#index_f"},
 {text:"i",url:"functions_func.xhtml#index_i"},
