@@ -35,6 +35,7 @@ For more information, please refer to <https://unlicense.org> */
 #include <nanobench.h>
 
 #include <cstddef>
+#include <cstdlib>
 #include <format>
 #include <fstream>
 #include <ios>
@@ -100,5 +101,5 @@ auto main() -> int {
   fcarouge::benchmark::bench<size, fcarouge::sparse::diagonal<size>>(
       "diagonal");
 
-  return 0;
+  return EXIT_SUCCESS;
 }

@@ -35,4 +35,6 @@ For more information, please refer to <https://unlicense.org> */
 #include "fcarouge/sparse_linear_algebra.hpp"
 #include "fcarouge/sparse_linear_algebra_forward.hpp"
 
-auto main() -> int { return 0; }
+#include <cstdlib>
+
+auto main() -> int { return EXIT_SUCCESS; }
