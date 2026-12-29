@@ -84,11 +84,11 @@ Every public class, function, type, and constant of the library at a glance, det
 
 ### Namespace
 
-The `sparse_matrix` class, its operations, and the `sparsity_pattern` concept live in the `fcarouge` namespace, and the `0_o` structural zero literal in the `fcarouge::literals` namespace. The patterns and their algebra live in the `fcarouge::sparse` namespace. Import them with a using-declaration or namespace alias as your project's style prefers.
+The `sparse_matrix` class, its operations, and the `sparsity_pattern` concept live in the `fcarouge` namespace, and the `0_o` structural zero and `1_c` constant literals in the `fcarouge::literals` namespace. The patterns and their algebra live in the `fcarouge::sparse` namespace. Import them with a using-declaration or namespace alias as your project's style prefers.
 
 ### Class Sparse Matrix
 
-Compile-time sparsity pattern matrix. Stores the elements of the pattern in place, in row-major order. Every other element is a structural zero: it reads as a zero, and a write to it does not compile.
+Compile-time sparsity pattern matrix. Stores the elements of the pattern in place, in row-major order. Every other element is a structural zero, which reads as a zero, or a [constant](#constant-literal), which reads as its value: a write to either does not compile.
 
 Also documented in the [fcarouge/sparse_linear_algebra.hpp](https://github.com/FrancoisCarouge/SparseLinearAlgebra/blob/master/include/fcarouge/sparse_linear_algebra.hpp) header.
 
@@ -129,9 +129,9 @@ class sparse_matrix;
 
 | Member Function | Definition |
 | --- | --- |
-| `(default constructor)` | Construct a zero matrix. |
+| `(default constructor)` | Construct a matrix whose stored elements are zeros. |
 | `(explicit constructor)` | Construct from every stored element, in row-major order. `Type` holds each one exactly, and there is at least one. |
-| `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal). |
+| `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal), each constant its own [`_c` literal](#constant-literal). |
 | `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type `Type` holds every value of exactly. |
 | `(explicit constructor)` | Construct a row or column vector with a structural zero from every element, in order: each stored element a value `Type` holds exactly, each structural zero `0_o`. |
 | `operator=(value)` | Assign the element of a stored singleton, a value `Type` holds exactly. |
@@ -158,7 +158,10 @@ struct position;
 
 inline constexpr std::size_t absent;
 
-template <std::size_t Rows, std::size_t Columns, std::size_t Count>
+struct constant;
+
+template <std::size_t Rows, std::size_t Columns, std::size_t Count,
+          std::size_t Constants = 0>
 struct pattern;
 
 template <std::size_t Rows, std::size_t Columns>
@@ -176,6 +179,7 @@ inline constexpr shape_tag<Rows, Columns> shape;
 | `Rows` | The count of rows of the matrix. |
 | `Columns` | The count of columns of the matrix. |
 | `Count` | The count of stored elements of the matrix. |
+| `Constants` | The count of constants of the matrix. |
 
 #### Member Variables
 
@@ -184,18 +188,20 @@ inline constexpr shape_tag<Rows, Columns> shape;
 | `rows` | The count of rows. |
 | `columns` | The count of columns. |
 | `stored` | The count of stored elements: the values in memory. |
-| `zeros` | The count of structural zeros: the positions reading no stored element. `stored + zeros` is `rows * columns`. |
+| `constants` | The count of constants, a constant zero `0_c` included. |
+| `zeros` | The count of structural zeros: the positions neither stored nor constant. `stored + constants + zeros` is `rows * columns`. |
 | `positions` | The `std::array` of the stored positions, in row-major order. A `position` has a `row` and a `column`. |
+| `constant_values` | The `std::array` of the constants, in row-major order. A `constant` has a `row`, a `column`, and a `value`. |
 
 #### Member Functions
 
 | Member Function | Definition |
 | --- | --- |
-| `(constructor)` | Construct from the shape of the matrix, `shape<R, C>`, and the stored positions or a predicate: see [Patterns](#patterns). Not default-constructible, and not an aggregate. |
+| `(constructor)` | Construct from the shape of the matrix, `shape<R, C>`, and the stored positions, the constants, or a predicate: see [Patterns](#patterns). Not default-constructible, and not an aggregate. |
 | `lower_bound(position)` | The index of the first stored position not before the given one. |
-| `index_of(row, column)` | The index of the stored element at the given position, or `absent` for a structural zero. |
+| `index_of(row, column)` | The index of the stored element at the given position, or `absent` for a structural zero or a constant. |
 | `stores(row, column)` | Whether the given position is a stored element. |
-| `operator==` | Whether two patterns, of any sizes, store the same positions of the same shape. |
+| `operator==` | Whether two patterns, of any sizes, store the same positions, and have the same constants, of the same shape. |
 
 ### Patterns
 
@@ -205,6 +211,7 @@ A pattern is constructed at compile time from the shape of its matrix, `shape<R,
 | --- | --- | --- |
 | `pattern{shape<R, C>}` | ![A 4 by 6 pattern without position.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_empty.svg) | No position. |
 | `pattern{shape<R, C>, {{i, j}, ...}}` | ![A 4 by 6 pattern of five listed positions.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_listed.svg) | The listed positions, in any order. A duplicate or out-of-range position does not compile. |
+| `pattern{shape<R, C>, {{i, j}, ...}, {{i, j, 1_c}, ...}}` | `pattern{shape<2, 2>, {{0, 1}}, {{0, 0, 1_c}, {1, 1, 1_c}}}` | The listed positions, then the [constants](#constant-literal), each in any order. The constants alone for a matrix without stored elements. Two at the same position do not compile. |
 | `pattern{shape<R, C>, predicate}` | ![A 4 by 6 pattern of the positions whose row and column sum to a multiple of three.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/generate.svg) | The positions satisfying a stateless predicate of a row and a column. |
 | `pattern{shape<1, C>, {{j}, ...}}`, `pattern{shape<R, 1>, {{i}, ...}}` | ![A row vector pattern of size 6 of the listed indexes 0, 3, and 5.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/make_pattern_indexed.svg) | The listed indexes of a row or column vector, in any order. A duplicate or out-of-range index does not compile, nor does an index of a matrix that is not a vector. |
 | `dense<R, C>` | ![A dense 4 by 6 pattern: every position.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern/dense.svg) | Every position: a matrix without structural zeros. |
@@ -219,7 +226,7 @@ The examples draw the stored positions filled and the structural zeros empty: th
 
 ### Pattern Algebra
 
-The operations use these compile-time computations to find which positions of their result are stored. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
+The operations use these compile-time computations to find which positions of their result are stored. They do not take a pattern with constants yet. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
 
 | Variable | Example | Definition |
 | --- | --- | --- |
@@ -254,18 +261,41 @@ const sparse_matrix<double, lower_triangular<2>> value{{1., 0_o}, //
                                                        {2., 3.}}; //
 ```
 
+### Constant Literal
+
+```cpp
+namespace fcarouge::literals {
+template <char... Characters>
+[[nodiscard]] consteval auto operator""_c() noexcept;
+}
+```
+
+A decimal number known at compile time: the value of a constant of a pattern, and of the same position in a construction from every row. A constant takes no memory: only the matrix type has its value.
+
+```cpp
+using literals::operator""_c;
+using literals::operator""_o;
+
+constexpr pattern transition{shape<2, 2>, {{0, 1}}, {{0, 0, 1_c}, {1, 1, 1_c}}};
+
+const sparse_matrix<double, transition> motion{{1_c, 0.1},  // Stores 0.1 only.
+                                               {0_o, 1_c}}; //
+```
+
+The element type, an arithmetic type, holds each constant exactly: `0.1_c` is a constant of a `double` matrix, not of a `float` one. A constant zero, `0_c`, is a value, not the structural zero `0_o`: neither compiles in the place of the other.
+
 ### Element Access
 
 A structural zero has nothing to refer to. A read is by constant value, and a write that would be lost does not compile, whatever the value and the element type: neither an assignment nor a modifying member function of an element of a class type reaches a read. A pattern without a structural zero is an ordinary dense storage.
 
-| Access | Stored Element | Structural Zero |
-| --- | --- | --- |
-| Read: `at<i, j>()`, `operator[i, j]` | Yes. | Yes, by constant value. A zero of the element type. |
-| Write: `at<i, j>() = value` | Yes. | Does not compile. |
-| Write: `operator[i, j] = value` | Without a structural zero only: its position is only known at run time. | Does not compile. |
-| Construction from the stored elements | Yes, in row-major order. | Takes no value. |
-| Construction from every row | Yes, of a value `Type` holds exactly. | Yes, `0_o`. |
-| Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. |
+| Access | Stored Element | Structural Zero | Constant |
+| --- | --- | --- | --- |
+| Read: `at<i, j>()`, `operator[i, j]` | Yes. | Yes, by constant value. A zero of the element type. | Yes, by constant value. |
+| Write: `at<i, j>() = value` | Yes. | Does not compile. | Does not compile. |
+| Write: `operator[i, j] = value` | Without a structural zero or a constant only: its position is only known at run time. | Does not compile. | Does not compile. |
+| Construction from the stored elements | Yes, in row-major order. | Takes no value. | Takes no value. |
+| Construction from every row | Yes, of a value `Type` holds exactly. | Yes, `0_o`. | Yes, its own literal: `1_c`. |
+| Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. | Not yet. |
 
 A row or column vector is also accessed by a single index, `at<i>()` and `operator[i]`, and constructed from every element, `{1., 0_o, 3.}`; a singleton is accessed without an index, `at<>()` and `operator[]`, and explicitly converts to its element. The same rules apply.
 
@@ -292,12 +322,13 @@ The operations below are supported, named after those of `std::linalg`. They ret
 | `matrix_frob_norm` | Computes the square root of the sum of the squared elements, floating-point only. No pattern: returns an element. |
 | `matrix_one_norm` | Computes the largest absolute column sum. No pattern: returns an element. |
 | `matrix_inf_norm` | Computes the largest absolute row sum. No pattern: returns an element. |
-| Construction from every row | Constructs a matrix from its stored elements and `0_o` structural zeros. The pattern of the matrix. |
-| Read of an element at a run-time position | Reads any element, by constant value at a structural zero. No pattern: returns an element. |
+| Construction from every row | Constructs a matrix from its stored elements, `0_o` structural zeros, and `_c` constants. The pattern of the matrix. |
+| Read of an element at a run-time position | Reads any element, by constant value at a structural zero or a constant. No pattern: returns an element. |
 | Access of an element at a compile-time position | Reads any element, or writes a stored one. No pattern: returns an element. |
 
 The following are not supported yet:
 
+- The operations and the conversions of a matrix with [constants](#constant-literal): it is only constructed, read, written, and formatted.
 - The `std::linalg` out-parameter algorithms: `add`, `matrix_product`, `matrix_rank_1_update`, `matrix_vector_product`, and `scale`.
 
 ### Concepts

@@ -138,8 +138,7 @@ static_assert(not takes_constant<0, 1>);
 static_assert(not takes_constant<2, 0>);
 static_assert(not takes_constant<0, 2>);
 
-//! @test Verifies a pattern with constants is not yet one of a matrix.
-static_assert(sparsity_pattern<pattern<2, 2, 1, 0>>);
-static_assert(not sparsity_pattern<decltype(transition)>);
+//! @test Verifies a pattern with constants is a sparsity pattern.
+static_assert(sparsity_pattern<decltype(transition)>);
 } // namespace
 } // namespace fcarouge::test

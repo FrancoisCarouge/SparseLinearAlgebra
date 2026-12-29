@@ -39,7 +39,7 @@ namespace fcarouge {
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <typename Type, sparsity_pattern auto Pattern>
+template <typename Type, sla::stored_only auto Pattern>
 [[nodiscard]] constexpr auto
 operator-(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, Pattern> {
