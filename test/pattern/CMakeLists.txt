@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> ]]
 build("concept")
 build("constraint")
 build("construction")
+build("equal_to")
 build("named")
 build("origin")
 build("position_count")
