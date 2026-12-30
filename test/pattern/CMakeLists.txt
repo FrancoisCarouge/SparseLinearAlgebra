@@ -32,6 +32,7 @@ For more information, please refer to <https://unlicense.org> ]]
 build("concept")
 build("construction")
 build("named")
+build("origin")
 build("position_count")
 fail("duplicate_fail")
 fail("index_fail")
