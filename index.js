@@ -24,6 +24,7 @@ var index =
       [ "Patterns", "index.xhtml#patterns", null ],
       [ "Pattern Algebra", "index.xhtml#pattern-algebra", null ],
       [ "Structural Zero Literal", "index.xhtml#structural-zero-literal", null ],
+      [ "Constant Literal", "index.xhtml#constant-literal", null ],
       [ "Element Access", "index.xhtml#element-access", null ],
       [ "Operations", "index.xhtml#operations", null ],
       [ "Concepts", "index.xhtml#concepts", null ],

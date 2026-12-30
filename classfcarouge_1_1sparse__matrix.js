@@ -2,7 +2,7 @@ var classfcarouge_1_1sparse__matrix =
 [
     [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml#aa94e05bb752ac3dd28c45a44e873662f", null ],
     [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml#a421a2ffb963400003f9e1ef058df955b", null ],
-    [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml#a8b452713da1f3c1272cc057655f05c54", null ],
+    [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml#a4661d04674ff6673f2f9d1b12aa6867f", null ],
     [ "sparse_matrix", "classfcarouge_1_1sparse__matrix.xhtml#aa1b4084e63ba19b1cef09931ccf511d3", null ],
     [ "at", "classfcarouge_1_1sparse__matrix.xhtml#a651b5a061d8fb9a8cb7052ad923ec6f5", null ],
     [ "at", "classfcarouge_1_1sparse__matrix.xhtml#a0cfa9a4c71a61e21994906a2a89fc285", null ],

@@ -36,6 +36,12 @@ var annotated_dup =
         [ "anonymous_namespace{duplicate_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern" ]
         ] ],
+        [ "anonymous_namespace{inexact_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03_1_1pattern" ]
+        ] ],
+        [ "anonymous_namespace{matrix.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{operation_count.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03.xhtml", [
           [ "total", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total" ],
           [ "operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand" ],
@@ -54,8 +60,14 @@ var annotated_dup =
         [ "anonymous_namespace{position_count.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02position__count_8cpp_03_1_1pattern" ]
         ] ],
+        [ "anonymous_namespace{range_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02range__fail_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02range__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02range__fail_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{result_patterns.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern" ]
+        ] ],
+        [ "anonymous_namespace{write_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03_1_1pattern" ]
         ] ],
         [ "counted", "structfcarouge_1_1test_1_1counted.xhtml", "structfcarouge_1_1test_1_1counted" ]
       ] ],

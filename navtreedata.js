@@ -92,7 +92,7 @@ var NAVTREE =
       [ "Class Hierarchy", "hierarchy.xhtml", "hierarchy" ],
       [ "Class Members", "functions.xhtml", [
         [ "All", "functions.xhtml", "functions_dup" ],
-        [ "Functions", "functions_func.xhtml", null ],
+        [ "Functions", "functions_func.xhtml", "functions_func" ],
         [ "Variables", "functions_vars.xhtml", null ],
         [ "Typedefs", "functions_type.xhtml", null ],
         [ "Related Symbols", "functions_rela.xhtml", null ]
@@ -114,14 +114,15 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "add_8tpp.xhtml",
-"convertible_8cpp.xhtml",
-"md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml#enforcement",
-"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a39c6e3a68553bf78e6447a6ee7ee6be0",
-"namespacefcarouge_1_1test_1_1anonymous__namespace_02layout_8cpp_03.xhtml#a4878f89526272a6edbf9099732f4a690",
-"namespacemembers_vars_s.xhtml",
-"structfcarouge_1_1test_1_1anonymous__namespace_02access_8cpp_03_1_1pattern.xhtml#a8d68c2a6152af5a7cb6b56f7c0da417e",
-"structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1total.xhtml#a393769a3e06f844d5ac0ca31caa378b6",
-"subtraction_2subtraction_8cpp_source.xhtml"
+"constant_8cpp_source.xhtml",
+"literals_8tpp_source.xhtml",
+"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a04bdb935278c02c96b7a2eb5403418c6",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml#ae9ff9b80da2adc1c37c8cb190f72e388",
+"namespacefcarouge_1_1test_1_1anonymous__namespace_02tuple_8cpp_03.xhtml",
+"structfcarouge_1_1sparse_1_1pattern.xhtml#aa01be8571860e0c50ba8322988ba4ff9",
+"structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml",
+"structfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1pattern.xhtml#ab63da447690611b815cd2a09a27164e3",
+"type__fail_8cpp_source.xhtml"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

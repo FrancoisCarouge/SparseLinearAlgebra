@@ -17,11 +17,12 @@ var searchData=
   ['compound_20assignments_14',['Compound Assignments',['../dir_44cec6e3ea30e076b9313c4641539d9f.xhtml#compound-assignments',1,'Compound Assignments'],['../dir_44cec6e3ea30e076b9313c4641539d9f.xhtml#compound-assignments-1',1,'Compound Assignments']]],
   ['concepts_15',['Concepts',['../index.xhtml#concepts',1,'']]],
   ['conduct_16',['Conduct',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#code-of-conduct',1,'Code of Conduct'],['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml',1,'Contributor Covenant Code of Conduct']]],
-  ['consulting_17',['Commercial Support &amp;amp; Consulting',['../index.xhtml#commercial-support--consulting',1,'']]],
-  ['contributing_20to_20sparselinearalgebra_18',['Contributing to SparseLinearAlgebra',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml',1,'']]],
-  ['contributor_20covenant_20code_20of_20conduct_19',['Contributor Covenant Code of Conduct',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml',1,'']]],
-  ['contributors_20',['Contributors',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_o_r_s.xhtml',1,'Contributors'],['../index.xhtml#contributors-1',1,'Contributors']]],
-  ['corporations_20institutions_21',['Corporations &amp;amp; Institutions',['../index.xhtml#corporations--institutions',1,'']]],
-  ['covenant_20code_20of_20conduct_22',['Contributor Covenant Code of Conduct',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml',1,'']]],
-  ['coverage_23',['Unit Test Code Coverage',['../unit_test_coverage.xhtml',1,'']]]
+  ['constant_20literal_17',['Constant Literal',['../index.xhtml#constant-literal',1,'']]],
+  ['consulting_18',['Commercial Support &amp;amp; Consulting',['../index.xhtml#commercial-support--consulting',1,'']]],
+  ['contributing_20to_20sparselinearalgebra_19',['Contributing to SparseLinearAlgebra',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml',1,'']]],
+  ['contributor_20covenant_20code_20of_20conduct_20',['Contributor Covenant Code of Conduct',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml',1,'']]],
+  ['contributors_21',['Contributors',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_o_r_s.xhtml',1,'Contributors'],['../index.xhtml#contributors-1',1,'Contributors']]],
+  ['corporations_20institutions_22',['Corporations &amp;amp; Institutions',['../index.xhtml#corporations--institutions',1,'']]],
+  ['covenant_20code_20of_20conduct_23',['Contributor Covenant Code of Conduct',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_d_e___o_f___c_o_n_d_u_c_t.xhtml',1,'']]],
+  ['coverage_24',['Unit Test Code Coverage',['../unit_test_coverage.xhtml',1,'']]]
 ];
