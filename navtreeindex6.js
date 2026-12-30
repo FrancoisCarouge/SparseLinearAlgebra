@@ -1,6 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"structfcarouge_1_1sparse_1_1pattern.xhtml#aa01be8571860e0c50ba8322988ba4ff9":[14,0,0,1,3,11],
 "structfcarouge_1_1sparse_1_1pattern.xhtml#aada75899906c31aa5d2b749047008564":[12,0,0,3,3,17],
 "structfcarouge_1_1sparse_1_1pattern.xhtml#aada75899906c31aa5d2b749047008564":[14,0,0,1,3,17],
 "structfcarouge_1_1sparse_1_1pattern.xhtml#ab63da447690611b815cd2a09a27164e3":[12,0,0,3,3,13],
@@ -249,5 +248,6 @@ var NAVTREEINDEX6 =
 "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml":[14,0,0,2,4,0,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml#ad7f7c5c6bacb71a7124762ad0f21fdf7":[12,0,0,5,25,0,0,0],
 "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml#ad7f7c5c6bacb71a7124762ad0f21fdf7":[14,0,0,2,4,0,0,0],
-"structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml":[12,0,0,5,28,0]
+"structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml":[12,0,0,5,28,0],
+"structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml":[14,0,0,2,5,0]
 };

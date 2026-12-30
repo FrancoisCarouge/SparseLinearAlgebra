@@ -1,6 +1,5 @@
 var utility_8hpp =
 [
-    [ "fcarouge::sparse_linear_algebra::internal::element_t", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a09498d1a813606e03bf8c2c124a3f72e", null ],
     [ "fcarouge::sparse_linear_algebra::internal::absolute", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#ad5e85e15da93dcf0a935faa06a0c25c1", null ],
     [ "fcarouge::sparse_linear_algebra::internal::append_row", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9e51e1ea038d8ce18439571d3dc6c40c", null ],
     [ "fcarouge::sparse_linear_algebra::internal::augment", "namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a5394438da5772db9bf12772eda56aaba", null ],

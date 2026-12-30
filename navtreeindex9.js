@@ -1,6 +1,5 @@
 var NAVTREEINDEX9 =
 {
-"type__fail_8cpp_source.xhtml":[15,0,3,8,9],
 "unit_test_coverage.xhtml":[6],
 "utility_8hpp.xhtml":[15,0,1,0,0,1,1],
 "utility_8hpp_source.xhtml":[15,0,1,0,0,1,1],
