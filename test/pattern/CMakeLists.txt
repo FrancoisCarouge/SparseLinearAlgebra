@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("concept")
+build("constraint")
 build("construction")
 build("named")
 build("position_count")
