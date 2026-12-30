@@ -188,21 +188,21 @@ Variables</h2></td></tr>
 
 <p>An operation and its assignment, then its compound assignment, from the same operands, appended as a Markdown table row. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00088">88</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   89</span>                                                                      {</div>
-<div class="line"><span class="lineno">   90</span>  <span class="keyword">const</span> std::string assigned{<a class="code hl_function" href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">measure</a>(title, lhs, rhs, binary)};</div>
-<div class="line"><span class="lineno">   91</span>  <span class="keyword">const</span> std::string in_place{<a class="code hl_function" href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">measure</a>(title, lhs, rhs, compound)};</div>
-<div class="line"><span class="lineno">   92</span>  std::ofstream results{<span class="stringliteral">&quot;compound_assignment.txt&quot;</span>, std::ios::app};</div>
-<div class="line"><span class="lineno">   93</span> </div>
-<div class="line"><span class="lineno">   94</span>  results &lt;&lt; std::format(<span class="stringliteral">&quot;| {} | {}x{} | {} | {} |\n&quot;</span>, title, <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>, <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>,</div>
-<div class="line"><span class="lineno">   95</span>                         assigned, in_place);</div>
-<div class="line"><span class="lineno">   96</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_a0d7fe923a8c8e3a3acd6acd6e01878ab"><div class="ttname"><a href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::measure</a></div><div class="ttdeci">auto measure(const char *title, auto lhs, const auto &amp;rhs, const auto &amp;operation) -&gt; std::string</div><div class="ttdoc">The median elapsed time in nanoseconds of an operation updating its left operand, and its median abso...</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00064">compound_assignment.cpp:64</a></div></div>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00089">89</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   90</span>                                                                      {</div>
+<div class="line"><span class="lineno">   91</span>  <span class="keyword">const</span> std::string assigned{<a class="code hl_function" href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">measure</a>(title, lhs, rhs, binary)};</div>
+<div class="line"><span class="lineno">   92</span>  <span class="keyword">const</span> std::string in_place{<a class="code hl_function" href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">measure</a>(title, lhs, rhs, compound)};</div>
+<div class="line"><span class="lineno">   93</span>  std::ofstream results{<span class="stringliteral">&quot;compound_assignment.txt&quot;</span>, std::ios::app};</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>  results &lt;&lt; std::format(<span class="stringliteral">&quot;| {} | {}x{} | {} | {} |\n&quot;</span>, title, <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>, <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>,</div>
+<div class="line"><span class="lineno">   96</span>                         assigned, in_place);</div>
+<div class="line"><span class="lineno">   97</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_a0d7fe923a8c8e3a3acd6acd6e01878ab"><div class="ttname"><a href="#a0d7fe923a8c8e3a3acd6acd6e01878ab">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::measure</a></div><div class="ttdeci">auto measure(const char *title, auto lhs, const auto &amp;rhs, const auto &amp;operation) -&gt; std::string</div><div class="ttdoc">The median elapsed time in nanoseconds of an operation updating its left operand, and its median abso...</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00065">compound_assignment.cpp:65</a></div></div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a48621d648e237026057c7fcb583db9b5"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">fcarouge::benchmark::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The order of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00039">configuration.cpp:39</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00088">bench()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">measure()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00039">fcarouge::benchmark::size</a>.</p>
+<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00089">bench()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">measure()</a>, and <a class="el" href="configuration_8cpp_source.xhtml#l00039">fcarouge::benchmark::size</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00088">bench()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00089">bench()</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -245,23 +245,23 @@ template&lt;auto Pattern&gt; </div>
 
 <p>A matrix of the values of the identity. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00115">115</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  115</span>                                                                {</div>
-<div class="line"><span class="lineno">  116</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;double, Pattern&gt;</a> result;</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
-<div class="line"><span class="lineno">  119</span>    result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>()[i] =</div>
-<div class="line"><span class="lineno">  120</span>        Pattern.positions[i].row == Pattern.positions[i].column ? 1. : 0.;</div>
-<div class="line"><span class="lineno">  121</span>  }</div>
-<div class="line"><span class="lineno">  122</span> </div>
-<div class="line"><span class="lineno">  123</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  124</span>}</div>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00116">116</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                                {</div>
+<div class="line"><span class="lineno">  117</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;double, Pattern&gt;</a> result;</div>
+<div class="line"><span class="lineno">  118</span> </div>
+<div class="line"><span class="lineno">  119</span>  <span class="keywordflow">for</span> (std::size_t i{0}; i &lt; Pattern.stored; ++i) {</div>
+<div class="line"><span class="lineno">  120</span>    result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>()[i] =</div>
+<div class="line"><span class="lineno">  121</span>        Pattern.positions[i].row == Pattern.positions[i].column ? 1. : 0.;</div>
+<div class="line"><span class="lineno">  122</span>  }</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  125</span>}</div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml">fcarouge::sparse_matrix</a></div><div class="ttdoc">Compile-time sparsity pattern matrix.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8hpp_source.xhtml#l00091">sparse_linear_algebra.hpp:91</a></div></div>
 <div class="ttc" id="aclassfcarouge_1_1sparse__matrix_xhtml_a8d3d696e9b8bd21f076aaf3b1dca7f06"><div class="ttname"><a href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">fcarouge::sparse_matrix::data</a></div><div class="ttdeci">constexpr auto data() -&gt; std::span&lt; Type, sla::position_count&lt; Pattern &gt; &gt;</div><div class="ttdoc">The stored elements, in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="sparse__linear__algebra_8tpp_source.xhtml#l00292">sparse_linear_algebra.tpp:292</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00115">identity()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00116">identity()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00115">identity()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00116">identity()</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -309,33 +309,33 @@ template&lt;auto Pattern&gt; </div>
 <p>The median elapsed time in nanoseconds of an operation updating its left operand, and its median absolute percentage error in percent, as two Markdown table cells. </p>
 <p>Both operands escape before the operation and the updated one after it, the memory clobbered: the compiler can neither assume their values nor drop a write. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">64</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   65</span>                                                 {</div>
-<div class="line"><span class="lineno">   66</span>  ankerl::nanobench::Bench runner;</div>
-<div class="line"><span class="lineno">   67</span> </div>
-<div class="line"><span class="lineno">   68</span>  runner.output(<span class="keyword">nullptr</span>).title(title).run([&amp;lhs, &amp;rhs, &amp;operation]() -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><span class="lineno">   69</span>    ankerl::nanobench::doNotOptimizeAway(&amp;rhs);</div>
-<div class="line"><span class="lineno">   70</span>    ankerl::nanobench::doNotOptimizeAway(lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>().data());</div>
-<div class="line"><span class="lineno">   71</span>    operation(lhs, rhs);</div>
-<div class="line"><span class="lineno">   72</span>    ankerl::nanobench::doNotOptimizeAway(lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>().data());</div>
-<div class="line"><span class="lineno">   73</span>  });</div>
-<div class="line"><span class="lineno">   74</span> </div>
-<div class="line"><span class="lineno">   75</span>  <span class="keyword">const</span> <span class="keyword">auto</span> &amp;result{runner.results().front()};</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>  <span class="keywordflow">return</span> std::format(</div>
-<div class="line"><span class="lineno">   78</span>      <span class="stringliteral">&quot;{:.2f} | {:.2f}&quot;</span>,</div>
-<div class="line"><span class="lineno">   79</span>      result.median(ankerl::nanobench::Result::Measure::elapsed) *</div>
-<div class="line"><span class="lineno">   80</span>          <a class="code hl_variable" href="#ada6a7fdaa40a0c401ae41622f250a8a9">nanoseconds_per_second</a>,</div>
-<div class="line"><span class="lineno">   81</span>      result.medianAbsolutePercentError(</div>
-<div class="line"><span class="lineno">   82</span>          ankerl::nanobench::Result::Measure::elapsed) *</div>
-<div class="line"><span class="lineno">   83</span>          <a class="code hl_variable" href="#a92baec98a9b67184cad05229d8fb57c0">percent_per_ratio</a>);</div>
-<div class="line"><span class="lineno">   84</span>}</div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_a92baec98a9b67184cad05229d8fb57c0"><div class="ttname"><a href="#a92baec98a9b67184cad05229d8fb57c0">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::percent_per_ratio</a></div><div class="ttdeci">constexpr double percent_per_ratio</div><div class="ttdoc">Percent in a ratio, nanobench reporting its median absolute percentage error as a ratio.</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00055">compound_assignment.cpp:55</a></div></div>
-<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_ada6a7fdaa40a0c401ae41622f250a8a9"><div class="ttname"><a href="#ada6a7fdaa40a0c401ae41622f250a8a9">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::nanoseconds_per_second</a></div><div class="ttdeci">constexpr double nanoseconds_per_second</div><div class="ttdoc">Nanoseconds in a second, nanobench measuring elapsed time in seconds.</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00051">compound_assignment.cpp:51</a></div></div>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">65</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   66</span>                                                 {</div>
+<div class="line"><span class="lineno">   67</span>  ankerl::nanobench::Bench runner;</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>  runner.output(<span class="keyword">nullptr</span>).title(title).run([&amp;lhs, &amp;rhs, &amp;operation]() -&gt; <span class="keywordtype">void</span> {</div>
+<div class="line"><span class="lineno">   70</span>    ankerl::nanobench::doNotOptimizeAway(&amp;rhs);</div>
+<div class="line"><span class="lineno">   71</span>    ankerl::nanobench::doNotOptimizeAway(lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>().data());</div>
+<div class="line"><span class="lineno">   72</span>    operation(lhs, rhs);</div>
+<div class="line"><span class="lineno">   73</span>    ankerl::nanobench::doNotOptimizeAway(lhs.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>().data());</div>
+<div class="line"><span class="lineno">   74</span>  });</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>  <span class="keyword">const</span> <span class="keyword">auto</span> &amp;result{runner.results().front()};</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>  <span class="keywordflow">return</span> std::format(</div>
+<div class="line"><span class="lineno">   79</span>      <span class="stringliteral">&quot;{:.2f} | {:.2f}&quot;</span>,</div>
+<div class="line"><span class="lineno">   80</span>      result.median(ankerl::nanobench::Result::Measure::elapsed) *</div>
+<div class="line"><span class="lineno">   81</span>          <a class="code hl_variable" href="#ada6a7fdaa40a0c401ae41622f250a8a9">nanoseconds_per_second</a>,</div>
+<div class="line"><span class="lineno">   82</span>      result.medianAbsolutePercentError(</div>
+<div class="line"><span class="lineno">   83</span>          ankerl::nanobench::Result::Measure::elapsed) *</div>
+<div class="line"><span class="lineno">   84</span>          <a class="code hl_variable" href="#a92baec98a9b67184cad05229d8fb57c0">percent_per_ratio</a>);</div>
+<div class="line"><span class="lineno">   85</span>}</div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_a92baec98a9b67184cad05229d8fb57c0"><div class="ttname"><a href="#a92baec98a9b67184cad05229d8fb57c0">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::percent_per_ratio</a></div><div class="ttdeci">constexpr double percent_per_ratio</div><div class="ttdoc">Percent in a ratio, nanobench reporting its median absolute percentage error as a ratio.</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00056">compound_assignment.cpp:56</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1benchmark_1_1anonymous__namespace_02compound__assignment_8cpp_03_xhtml_ada6a7fdaa40a0c401ae41622f250a8a9"><div class="ttname"><a href="#ada6a7fdaa40a0c401ae41622f250a8a9">fcarouge::benchmark::anonymous_namespace{compound_assignment.cpp}::nanoseconds_per_second</a></div><div class="ttdeci">constexpr double nanoseconds_per_second</div><div class="ttdoc">Nanoseconds in a second, nanobench measuring elapsed time in seconds.</div><div class="ttdef"><b>Definition</b> <a href="compound__assignment_8cpp_source.xhtml#l00052">compound_assignment.cpp:52</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">measure()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00051">nanoseconds_per_second</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00055">percent_per_ratio</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">measure()</a>, <a class="el" href="compound__assignment_8cpp_source.xhtml#l00052">nanoseconds_per_second</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00056">percent_per_ratio</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00088">bench()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">measure()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00089">bench()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">measure()</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -378,23 +378,23 @@ template&lt;auto Pattern&gt; </div>
 
 <p>A matrix of random stored elements. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00100">100</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  100</span>                                                              {</div>
-<div class="line"><span class="lineno">  101</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;double, Pattern&gt;</a> result;</div>
-<div class="line"><span class="lineno">  102</span>  std::random_device device;</div>
-<div class="line"><span class="lineno">  103</span>  std::mt19937 generator{device()};</div>
-<div class="line"><span class="lineno">  104</span>  std::uniform_real_distribution&lt;&gt; distribution{1., 2.};</div>
-<div class="line"><span class="lineno">  105</span> </div>
-<div class="line"><span class="lineno">  106</span>  <span class="keywordflow">for</span> (<span class="keywordtype">double</span> &amp;element : result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>()) {</div>
-<div class="line"><span class="lineno">  107</span>    element = distribution(generator);</div>
-<div class="line"><span class="lineno">  108</span>  }</div>
-<div class="line"><span class="lineno">  109</span> </div>
-<div class="line"><span class="lineno">  110</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><span class="lineno">  111</span>}</div>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00101">101</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  101</span>                                                              {</div>
+<div class="line"><span class="lineno">  102</span>  <a class="code hl_class" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix&lt;double, Pattern&gt;</a> result;</div>
+<div class="line"><span class="lineno">  103</span>  std::random_device device;</div>
+<div class="line"><span class="lineno">  104</span>  std::mt19937 generator{device()};</div>
+<div class="line"><span class="lineno">  105</span>  std::uniform_real_distribution&lt;&gt; distribution{1., 2.};</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>  <span class="keywordflow">for</span> (<span class="keywordtype">double</span> &amp;element : result.<a class="code hl_function" href="classfcarouge_1_1sparse__matrix.xhtml#a8d3d696e9b8bd21f076aaf3b1dca7f06">data</a>()) {</div>
+<div class="line"><span class="lineno">  108</span>    element = distribution(generator);</div>
+<div class="line"><span class="lineno">  109</span>  }</div>
+<div class="line"><span class="lineno">  110</span> </div>
+<div class="line"><span class="lineno">  111</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><span class="lineno">  112</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00100">random()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__linear__algebra_8tpp_source.xhtml#l00292">fcarouge::sparse_matrix&lt; Type, Pattern &gt;::data()</a>, and <a class="el" href="compound__assignment_8cpp_source.xhtml#l00101">random()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00100">random()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00101">random()</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -431,7 +431,7 @@ template&lt;auto Pattern&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00126">126</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00127">127</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -457,7 +457,7 @@ template&lt;auto Pattern&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    [](<span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">void</span> { lhs += rhs; }}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00127">127</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00128">128</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -483,7 +483,7 @@ template&lt;auto Pattern&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    [](<span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">void</span> { lhs = lhs * rhs; }}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00133">133</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00134">134</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -509,7 +509,7 @@ template&lt;auto Pattern&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    [](<span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">void</span> { lhs *= rhs; }}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00135">135</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00136">136</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -535,9 +535,9 @@ template&lt;auto Pattern&gt; </div>
 
 <p>Nanoseconds in a second, nanobench measuring elapsed time in seconds. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00051">51</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00052">52</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">measure()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">measure()</a>.</p>
 
 </div>
 </div>
@@ -555,7 +555,7 @@ template&lt;auto Pattern&gt; </div>
 
 <p>The benchmark measures, prints, and tears down its counters past its entry point: it opts out of the real-time verification for its lifetime. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00048">48</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -581,9 +581,9 @@ template&lt;auto Pattern&gt; </div>
 
 <p>Percent in a ratio, nanobench reporting its median absolute percentage error as a ratio. </p>
 
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00055">55</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00056">56</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00064">measure()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="compound__assignment_8cpp_source.xhtml#l00065">measure()</a>.</p>
 
 </div>
 </div>
@@ -609,7 +609,7 @@ template&lt;auto Pattern&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    [](<span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">void</span> { lhs = lhs - rhs; }}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00129">129</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00130">130</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>
@@ -635,7 +635,7 @@ template&lt;auto Pattern&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    [](<span class="keyword">auto</span> &amp;lhs, <span class="keyword">const</span> <span class="keyword">auto</span> &amp;rhs) -&gt; <span class="keywordtype">void</span> { lhs -= rhs; }}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00131">131</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="compound__assignment_8cpp_source.xhtml#l00132">132</a> of file <a class="el" href="compound__assignment_8cpp_source.xhtml">compound_assignment.cpp</a>.</p>
 
 </div>
 </div>

@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('product_8cpp.x
 <code>#include &quot;<a class="el" href="sparse__linear__algebra_8hpp_source.xhtml">fcarouge/sparse_linear_algebra.hpp</a>&quot;</code><br />
 <code>#include &lt;nanobench.h&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;format&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;ios&gt;</code><br />
@@ -176,22 +177,22 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section user"><dt>Benchmark</dt><dd>The square matrix-matrix product of a dense, a tridiagonal, and a diagonal pattern, of one size. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="product_8cpp_source.xhtml#l00093">93</a> of file <a class="el" href="product_8cpp_source.xhtml">product.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   93</span>                   {</div>
-<div class="line"><span class="lineno">   94</span>  <span class="keyword">constexpr</span> std::size_t <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>{${SIZE}};</div>
-<div class="line"><span class="lineno">   95</span> </div>
-<div class="line"><span class="lineno">   96</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::dense&lt;size, size&gt;&gt;(</div>
-<div class="line"><span class="lineno">   97</span>      <span class="stringliteral">&quot;dense&quot;</span>);</div>
-<div class="line"><span class="lineno">   98</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::tridiagonal&lt;size&gt;&gt;(</div>
-<div class="line"><span class="lineno">   99</span>      <span class="stringliteral">&quot;tridiagonal&quot;</span>);</div>
-<div class="line"><span class="lineno">  100</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::diagonal&lt;size&gt;&gt;(</div>
-<div class="line"><span class="lineno">  101</span>      <span class="stringliteral">&quot;diagonal&quot;</span>);</div>
-<div class="line"><span class="lineno">  102</span> </div>
-<div class="line"><span class="lineno">  103</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  104</span>}</div>
+<p class="definition">Definition at line <a class="el" href="product_8cpp_source.xhtml#l00094">94</a> of file <a class="el" href="product_8cpp_source.xhtml">product.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   94</span>                   {</div>
+<div class="line"><span class="lineno">   95</span>  <span class="keyword">constexpr</span> std::size_t <a class="code hl_variable" href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">size</a>{${SIZE}};</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::dense&lt;size, size&gt;&gt;(</div>
+<div class="line"><span class="lineno">   98</span>      <span class="stringliteral">&quot;dense&quot;</span>);</div>
+<div class="line"><span class="lineno">   99</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::tridiagonal&lt;size&gt;&gt;(</div>
+<div class="line"><span class="lineno">  100</span>      <span class="stringliteral">&quot;tridiagonal&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span>  fcarouge::benchmark::bench&lt;size, fcarouge::sparse::diagonal&lt;size&gt;&gt;(</div>
+<div class="line"><span class="lineno">  102</span>      <span class="stringliteral">&quot;diagonal&quot;</span>);</div>
+<div class="line"><span class="lineno">  103</span> </div>
+<div class="line"><span class="lineno">  104</span>  <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><span class="lineno">  105</span>}</div>
 <div class="ttc" id="anamespacefcarouge_1_1benchmark_xhtml_a48621d648e237026057c7fcb583db9b5"><div class="ttname"><a href="namespacefcarouge_1_1benchmark.xhtml#a48621d648e237026057c7fcb583db9b5">fcarouge::benchmark::size</a></div><div class="ttdeci">constexpr std::size_t size</div><div class="ttdoc">The order of the square matrices.</div><div class="ttdef"><b>Definition</b> <a href="configuration_8cpp_source.xhtml#l00039">configuration.cpp:39</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00146">main()</a>.</p>
+<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00147">main()</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>

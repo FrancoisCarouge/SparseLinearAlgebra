@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plot_8cpp.xhtm
 <code>#include &lt;cctype&gt;</code><br />
 <code>#include &lt;chrono&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;format&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;iterator&gt;</code><br />
@@ -224,18 +225,18 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section user"><dt>Benchmark</dt><dd>The plots of the sparse library comparison, from the results of its benchmarks. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00250">250</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  250</span>                   {</div>
-<div class="line"><span class="lineno">  251</span>  <span class="keyword">const</span> <span class="keyword">auto</span> generation{fcarouge::benchmark::stamp()};</div>
-<div class="line"><span class="lineno">  252</span> </div>
-<div class="line"><span class="lineno">  253</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;measured : fcarouge::benchmark::operations) {</div>
-<div class="line"><span class="lineno">  254</span>    fcarouge::benchmark::plot(measured, generation);</div>
-<div class="line"><span class="lineno">  255</span>  }</div>
-<div class="line"><span class="lineno">  256</span> </div>
-<div class="line"><span class="lineno">  257</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  258</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plot_8cpp_source.xhtml#l00251">251</a> of file <a class="el" href="plot_8cpp_source.xhtml">plot.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  251</span>                   {</div>
+<div class="line"><span class="lineno">  252</span>  <span class="keyword">const</span> <span class="keyword">auto</span> generation{fcarouge::benchmark::stamp()};</div>
+<div class="line"><span class="lineno">  253</span> </div>
+<div class="line"><span class="lineno">  254</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;measured : fcarouge::benchmark::operations) {</div>
+<div class="line"><span class="lineno">  255</span>    fcarouge::benchmark::plot(measured, generation);</div>
+<div class="line"><span class="lineno">  256</span>  }</div>
+<div class="line"><span class="lineno">  257</span> </div>
+<div class="line"><span class="lineno">  258</span>  <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><span class="lineno">  259</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00146">main()</a>.</p>
+<p class="reference">References <a class="el" href="compound__assignment_8cpp_source.xhtml#l00147">main()</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>
