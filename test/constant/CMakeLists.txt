@@ -31,6 +31,7 @@ For more information, please refer to <https://unlicense.org> ]]
 
 build("literal")
 build("pattern")
+build("shape")
 fail("duplicate_fail")
 fail("inexact_fail")
 fail("literal_decimal_fail")
