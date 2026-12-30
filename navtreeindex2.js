@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"literals_8tpp.xhtml":[15,0,1,0,0,4],
+"literals_8tpp.xhtml#a3c5de2d8984130ac2b159c3f3151c57a":[15,0,1,0,0,4,0],
 "literals_8tpp_source.xhtml":[15,0,1,0,0,4],
 "matrix__frob__norm_2matrix__frob__norm_8cpp.xhtml":[15,0,3,16,1],
 "matrix__frob__norm_2matrix__frob__norm_8cpp_source.xhtml":[15,0,3,16,1],
@@ -78,8 +80,8 @@ var NAVTREEINDEX2 =
 "multiplication__assignment_2scalar__type__fail_8cpp_source.xhtml":[15,0,3,21,4],
 "multiplication__assignment_2shape__fail_8cpp.xhtml":[15,0,3,21,5],
 "multiplication__assignment_2shape__fail_8cpp_source.xhtml":[15,0,3,21,5],
-"named_8cpp.xhtml":[15,0,3,24,6],
-"named_8cpp_source.xhtml":[15,0,3,24,6],
+"named_8cpp.xhtml":[15,0,3,24,7],
+"named_8cpp_source.xhtml":[15,0,3,24,7],
 "namespacefcarouge.xhtml":[12,0,0],
 "namespacefcarouge.xhtml#a174e33315a6bd132335e4e0e8af2db84":[12,0,0,21],
 "namespacefcarouge.xhtml#a1e4a1d4d2ee41ea7229a2f52de83f2c4":[12,0,0,18],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "namespacefcarouge_1_1sparse.xhtml#af0dc3f3d377bbe290434409ffc9d93e9":[12,0,0,3,18],
 "namespacefcarouge_1_1sparse.xhtml#af10895288c494b76fbf8e7862b476564":[12,0,0,3,15],
 "namespacefcarouge_1_1sparse.xhtml#af8fffd67300b5f68645efdab9e7d6dea":[12,0,0,3,5],
-"namespacefcarouge_1_1sparse.xhtml#afe81daf8fd6580a18c807b8189bb509b":[12,0,0,3,10],
-"namespacefcarouge_1_1sparse__linear__algebra.xhtml":[12,0,0,4],
-"namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml":[12,0,0,4,0]
+"namespacefcarouge_1_1sparse.xhtml#afe81daf8fd6580a18c807b8189bb509b":[12,0,0,3,10]
 };

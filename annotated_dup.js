@@ -26,6 +26,11 @@ var annotated_dup =
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1pattern" ],
           [ "unrelated", "structfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1unrelated.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{constraint.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03.xhtml", [
+          [ "constant", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1constant.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1constant" ],
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1pattern" ],
+          [ "position", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02constraint_8cpp_03_1_1position" ]
+        ] ],
         [ "anonymous_namespace{construction.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern" ],
           [ "position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position" ]

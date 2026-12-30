@@ -4,8 +4,10 @@ var NAVTREEINDEX1 =
 "constant__velocity_8cpp.xhtml":[15,0,2,0],
 "constant__velocity_8cpp_source.xhtml":[15,0,2,0],
 "constant_velocity_8cpp-example.xhtml":[16,0],
-"construction_8cpp.xhtml":[15,0,3,24,1],
-"construction_8cpp_source.xhtml":[15,0,3,24,1],
+"constraint_8cpp.xhtml":[15,0,3,24,1],
+"constraint_8cpp_source.xhtml":[15,0,3,24,1],
+"construction_8cpp.xhtml":[15,0,3,24,2],
+"construction_8cpp_source.xhtml":[15,0,3,24,2],
 "constructor_2constructor_8cpp.xhtml":[15,0,3,8,0],
 "constructor_2constructor_8cpp_source.xhtml":[15,0,3,8,0],
 "constructor_2narrowing__fail_8cpp.xhtml":[15,0,3,8,4],
@@ -232,8 +234,8 @@ var NAVTREEINDEX1 =
 "index.xhtml#third-party-acknowledgement":[0,3,7],
 "index.xhtml#use-cases":[0,3,0],
 "index.xhtml#vector-types":[0,2,5,2],
-"index__out__of__range__fail_8cpp.xhtml":[15,0,3,24,4],
-"index__out__of__range__fail_8cpp_source.xhtml":[15,0,3,24,4],
+"index__out__of__range__fail_8cpp.xhtml":[15,0,3,24,5],
+"index__out__of__range__fail_8cpp_source.xhtml":[15,0,3,24,5],
 "inexact__fail_8cpp.xhtml":[15,0,3,6,1],
 "inexact__fail_8cpp_source.xhtml":[15,0,3,6,1],
 "integer__fail_8cpp.xhtml":[15,0,3,16,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "literal__decimal__fail_8cpp.xhtml":[15,0,3,6,3],
 "literal__decimal__fail_8cpp_source.xhtml":[15,0,3,6,3],
 "literal__precision__fail_8cpp.xhtml":[15,0,3,6,4],
-"literal__precision__fail_8cpp_source.xhtml":[15,0,3,6,4],
-"literals_8tpp.xhtml":[15,0,1,0,0,4],
-"literals_8tpp.xhtml#a3c5de2d8984130ac2b159c3f3151c57a":[15,0,1,0,0,4,0]
+"literal__precision__fail_8cpp_source.xhtml":[15,0,3,6,4]
 };

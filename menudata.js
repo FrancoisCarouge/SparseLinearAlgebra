@@ -107,6 +107,7 @@ var menudata={children:[
 {text:"s",url:"namespacemembers_type.xhtml#index_s"},
 {text:"t",url:"namespacemembers_type.xhtml#index_t"},
 {text:"u",url:"namespacemembers_type.xhtml#index_u"},
+{text:"v",url:"namespacemembers_type.xhtml#index_v"},
 {text:"z",url:"namespacemembers_type.xhtml#index_z"}]}]}]},
 {text:"Concepts",url:"concepts.xhtml"},
 {text:"Classes",url:"annotated.xhtml",children:[
