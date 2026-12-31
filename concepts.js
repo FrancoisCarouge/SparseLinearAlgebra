@@ -21,6 +21,9 @@ var concepts =
           [ "common_as", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1common__as.xhtml", null ],
           [ "uncommon", "conceptfcarouge_1_1test_1_1anonymous__namespace_02common__type_8cpp_03_1_1uncommon.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{conversion.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion_8cpp_03.xhtml", [
+          [ "braced", "conceptfcarouge_1_1test_1_1anonymous__namespace_02conversion_8cpp_03_1_1braced.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{convertible.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml", [
           [ "from_rows", "conceptfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1from__rows.xhtml", null ],
           [ "from_integer_rows", "conceptfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1from__integer__rows.xhtml", null ],

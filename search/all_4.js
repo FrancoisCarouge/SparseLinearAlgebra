@@ -12,6 +12,7 @@ var searchData=
   ['benchmarks_9',['Benchmarks',['../dir_44cec6e3ea30e076b9313c4641539d9f.xhtml#benchmarks',1,'Benchmarks'],['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#benchmarks-1',1,'Benchmarks']]],
   ['block_5ftriangular_5fform_10',['block_triangular_form',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a9499df9582503d9e3410b496afc451f4',1,'fcarouge::sparse_linear_algebra::internal']]],
   ['blocks_11',['blocks',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml#a8ef7b1a02afaebadb7487d6bec9cd76c',1,'fcarouge::test::anonymous_namespace{pattern_algebra.cpp}']]],
-  ['bugs_12',['Reporting Bugs',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs',1,'']]],
-  ['build_20run_13',['Development Build &amp;amp; Run',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#development-build--run',1,'']]]
+  ['braced_12',['braced',['../conceptfcarouge_1_1test_1_1anonymous__namespace_02conversion_8cpp_03_1_1braced.xhtml',1,'fcarouge::test::anonymous_namespace{conversion.cpp}']]],
+  ['bugs_13',['Reporting Bugs',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_c_o_n_t_r_i_b_u_t_i_n_g.xhtml#reporting-bugs',1,'']]],
+  ['build_20run_14',['Development Build &amp;amp; Run',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#development-build--run',1,'']]]
 ];

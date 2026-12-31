@@ -58,6 +58,7 @@ var namespacefcarouge_1_1test =
       [ "band", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constructor_8cpp_03.xhtml#aaaf76bbab17423bfc49149b06cfd1524", null ],
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02constructor_8cpp_03.xhtml#aa778e613d53f3f3c6755e709302888cd", null ]
     ] ],
+    [ "anonymous_namespace{conversion.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion_8cpp_03.xhtml", "namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion_8cpp_03" ],
     [ "anonymous_namespace{conversion_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion__fail_8cpp_03.xhtml", [
       [ "test", "namespacefcarouge_1_1test_1_1anonymous__namespace_02conversion__fail_8cpp_03.xhtml#a1ba0372e9adb4183e2e28b4c4ce9f75d", null ]
     ] ],
