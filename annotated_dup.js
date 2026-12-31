@@ -42,6 +42,7 @@ var annotated_dup =
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern" ]
         ] ],
         [ "anonymous_namespace{equal_to.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03.xhtml", [
+          [ "constant", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1constant.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1constant" ],
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1pattern" ]
         ] ],
         [ "anonymous_namespace{inexact_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03.xhtml", [

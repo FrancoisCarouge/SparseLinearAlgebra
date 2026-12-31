@@ -247,7 +247,7 @@ var NAVTREEINDEX0 =
 "configuration_8cpp_source.xhtml":[15,0,0,0,0],
 "constant_2duplicate__fail_8cpp.xhtml":[15,0,3,6,0],
 "constant_2duplicate__fail_8cpp_source.xhtml":[15,0,3,6,0],
-"constant_2matrix_8cpp.xhtml":[15,0,3,6,5],
-"constant_2matrix_8cpp_source.xhtml":[15,0,3,6,5],
-"constant_2range__fail_8cpp.xhtml":[15,0,3,6,7]
+"constant_2equal__to_8cpp.xhtml":[15,0,3,6,1],
+"constant_2equal__to_8cpp_source.xhtml":[15,0,3,6,1],
+"constant_2matrix_8cpp.xhtml":[15,0,3,6,6]
 };
