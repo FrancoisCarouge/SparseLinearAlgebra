@@ -13,6 +13,7 @@ var hierarchy =
     [ "std::integral_constant", null, [
       [ "std::tuple_size< fcarouge::sparse_matrix< Type, Pattern > >", "structstd_1_1tuple__size_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ]
     ] ],
+    [ "fcarouge::test::anonymous_namespace{predicate.cpp}::not_predicate", "structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1not__predicate.xhtml", null ],
     [ "fcarouge::test::anonymous_namespace{operation_count.cpp}::operand", "structfcarouge_1_1test_1_1anonymous__namespace_02operation__count_8cpp_03_1_1operand.xhtml", null ],
     [ "fcarouge::benchmark::operands", "structfcarouge_1_1benchmark_1_1operands.xhtml", null ],
     [ "fcarouge::benchmark::anonymous_namespace{plot.cpp}::operation", "structfcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03_1_1operation.xhtml", null ],
@@ -38,6 +39,10 @@ var hierarchy =
     [ "fcarouge::test::anonymous_namespace{differential.cpp}::differential::quotients_by&lt; Denominators &gt;", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential_1_1quotients__by.xhtml", null ],
     [ "fcarouge::benchmark::random_element", "classfcarouge_1_1benchmark_1_1random__element.xhtml", null ],
     [ "fcarouge::sparse::shape_tag&lt; Rows, Columns &gt;", "structfcarouge_1_1sparse_1_1shape__tag.xhtml", null ],
+    [ "fcarouge::test::anonymous_namespace{predicate.cpp}::stateless", "structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateless.xhtml", [
+      [ "fcarouge::test::anonymous_namespace{predicate.cpp}::not_default", "structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1not__default.xhtml", null ],
+      [ "fcarouge::test::anonymous_namespace{predicate.cpp}::stateful", "structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateful.xhtml", null ]
+    ] ],
     [ "fcarouge::sparse_linear_algebra::internal::storage&lt; Type, Pattern, Rows &gt;", null, [
       [ "fcarouge::sparse_matrix< float, structure >", "classfcarouge_1_1sparse__matrix.xhtml", null ],
       [ "fcarouge::sparse_matrix< float, row_structure >", "classfcarouge_1_1sparse__matrix.xhtml", null ],

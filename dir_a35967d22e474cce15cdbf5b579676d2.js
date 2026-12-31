@@ -9,5 +9,6 @@ var dir_a35967d22e474cce15cdbf5b579676d2 =
     [ "matrix_fail.cpp", "pattern_2matrix__fail_8cpp.xhtml", "pattern_2matrix__fail_8cpp" ],
     [ "named.cpp", "named_8cpp.xhtml", null ],
     [ "out_of_range_fail.cpp", "pattern_2out__of__range__fail_8cpp.xhtml", "pattern_2out__of__range__fail_8cpp" ],
-    [ "position_count.cpp", "position__count_8cpp.xhtml", "position__count_8cpp" ]
+    [ "position_count.cpp", "position__count_8cpp.xhtml", "position__count_8cpp" ],
+    [ "predicate.cpp", "predicate_8cpp.xhtml", "predicate_8cpp" ]
 ];

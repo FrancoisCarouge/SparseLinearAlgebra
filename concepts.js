@@ -50,6 +50,9 @@ var concepts =
         [ "anonymous_namespace{pattern_algebra.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03.xhtml", [
           [ "factorable", "conceptfcarouge_1_1test_1_1anonymous__namespace_02pattern__algebra_8cpp_03_1_1factorable.xhtml", null ]
         ] ],
+        [ "anonymous_namespace{predicate.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03.xhtml", [
+          [ "selects", "conceptfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1selects.xhtml", null ]
+        ] ],
         [ "anonymous_namespace{scalar.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02scalar_8cpp_03.xhtml", [
           [ "divides_by", "conceptfcarouge_1_1test_1_1anonymous__namespace_02scalar_8cpp_03_1_1divides__by.xhtml", null ]
         ] ],

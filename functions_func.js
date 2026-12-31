@@ -7,6 +7,7 @@ var functions_func =
     [ "i", "functions_func_i.xhtml", null ],
     [ "l", "functions_func_l.xhtml", null ],
     [ "m", "functions_func_m.xhtml", null ],
+    [ "n", "functions_func_n.xhtml", null ],
     [ "o", "functions_func_o.xhtml", null ],
     [ "p", "functions_func_p.xhtml", null ],
     [ "s", "functions_func_s.xhtml", null ],
