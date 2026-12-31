@@ -65,6 +65,10 @@ For more information, please refer to <https://unlicense.org> */
 #include <type_traits>
 #include <utility>
 
+#if __STDC_HOSTED__
+#include <format>
+#endif
+
 namespace fcarouge {
 //! @name Types
 //! @{
@@ -574,6 +578,22 @@ template <std::size_t Index, typename Type, auto Pattern>
   requires(fcarouge::sla::pattern_rank<Pattern> <= 1 and
            (Index < Pattern.rows * Pattern.columns))
 struct std::tuple_element<Index, fcarouge::sparse_matrix<Type, Pattern>>;
+
+#if __STDC_HOSTED__
+//! @brief Specialization of the standard formatter for the sparse matrix.
+//!
+//! @details Formats every element, structural zeros included, so that the
+//! format does not depend on the pattern: a singleton as its element, a row
+//! vector as a list of elements, a column vector or a matrix as a list of rows.
+//! Hosted implementation only.
+//!
+//! @complexity Linear in the count of positions, each read in logarithmic time
+//! in the count of stored elements of its row in the worst case, `O(rc log c)`,
+//! in constant time without a structural zero, `O(rc)`. Constant space beyond
+//! the output, `O(1)`.
+template <typename Type, fcarouge::sparsity_pattern auto Pattern, typename Char>
+struct std::formatter<fcarouge::sparse_matrix<Type, Pattern>, Char>;
+#endif // __STDC_HOSTED__
 
 namespace fcarouge {
 //! @}
