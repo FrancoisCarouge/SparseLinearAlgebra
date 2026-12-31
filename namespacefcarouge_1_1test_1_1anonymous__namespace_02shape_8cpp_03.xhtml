@@ -118,6 +118,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacefcaro
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:pattern" id="r_pattern"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structfcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03_1_1pattern.xhtml">pattern</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The positions of the stored elements of a matrix, and its constants.  <a href="structfcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03_1_1pattern.xhtml#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:a29107a0590f5572eaaeb1fbaefb52944" id="r_a29107a0590f5572eaaeb1fbaefb52944"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a29107a0590f5572eaaeb1fbaefb52944">rectangle</a> = <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt;double, <a class="el" href="#abdf6e4faba85cf198a3eaeaf5d9b9212">banded</a>&lt;2, 3, 0, 1&gt;&gt;</td></tr>
@@ -127,15 +132,19 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a0722987e430ffee81ae00c6c59afb4fc" id="r_a0722987e430ffee81ae00c6c59afb4fc"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0722987e430ffee81ae00c6c59afb4fc">corner</a> {<a class="el" href="#a5385c6bfe0dc37beb81de13e54497f01">shape</a>&lt;2, 3&gt;, {{1, 2, 1_c}}}</td></tr>
 <tr class="memitem:ab9d345ea820a6d12976289c65640826b" id="r_ab9d345ea820a6d12976289c65640826b"><td class="memItemLeft">constexpr <a class="el" href="classfcarouge_1_1sparse__matrix.xhtml">sparse_matrix</a>&lt; double, <a class="el" href="#ae4a0cbe5582ab666b4aee74fbae8c260">diagonal</a>&lt; 4 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab9d345ea820a6d12976289c65640826b">square</a></td></tr>
+<tr class="memitem:a5385c6bfe0dc37beb81de13e54497f01" id="r_a5385c6bfe0dc37beb81de13e54497f01"><td class="memTemplParams" colspan="2">template&lt;std::size_t Rows, std::size_t Columns&gt; </td></tr>
+<tr class="memitem:a5385c6bfe0dc37beb81de13e54497f01 template"><td class="memItemLeft">constexpr shape_tag&lt; Rows, Columns &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5385c6bfe0dc37beb81de13e54497f01">shape</a></td></tr>
+<tr class="memdesc:a5385c6bfe0dc37beb81de13e54497f01"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shape of a matrix, the first argument of the construction of a pattern, from which its counts of rows and columns are deduced.  <br /></td></tr>
 <tr class="memitem:abdf6e4faba85cf198a3eaeaf5d9b9212" id="r_abdf6e4faba85cf198a3eaeaf5d9b9212"><td class="memTemplParams" colspan="2">template&lt;std::size_t Rows, std::size_t Columns, std::size_t Lower, std::size_t Upper&gt; </td></tr>
-<tr class="memitem:abdf6e4faba85cf198a3eaeaf5d9b9212 template"><td class="memItemLeft">constexpr pattern&#160;</td><td class="memItemRight"><a class="el" href="#abdf6e4faba85cf198a3eaeaf5d9b9212">banded</a></td></tr>
+<tr class="memitem:abdf6e4faba85cf198a3eaeaf5d9b9212 template"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#abdf6e4faba85cf198a3eaeaf5d9b9212">banded</a></td></tr>
 <tr class="memdesc:abdf6e4faba85cf198a3eaeaf5d9b9212"><td class="mdescLeft">&#160;</td><td class="mdescRight">The positions of the <span class="tt">Lower</span> sub-diagonals, the main diagonal, and the <span class="tt">Upper</span> super-diagonals.  <br /></td></tr>
 <tr class="memitem:ae4a0cbe5582ab666b4aee74fbae8c260" id="r_ae4a0cbe5582ab666b4aee74fbae8c260"><td class="memTemplParams" colspan="2">template&lt;std::size_t Size&gt; </td></tr>
 <tr class="memitem:ae4a0cbe5582ab666b4aee74fbae8c260 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae4a0cbe5582ab666b4aee74fbae8c260">diagonal</a></td></tr>
 <tr class="memdesc:ae4a0cbe5582ab666b4aee74fbae8c260"><td class="mdescLeft">&#160;</td><td class="mdescRight">The main diagonal of a square matrix.  <br /></td></tr>
 <tr class="memitem:a62b8c9f55156b44f717276e36b5337bb" id="r_a62b8c9f55156b44f717276e36b5337bb"><td class="memTemplParams" colspan="2">template&lt;std::size_t Rows, std::size_t Columns&gt; </td></tr>
-<tr class="memitem:a62b8c9f55156b44f717276e36b5337bb template"><td class="memItemLeft">constexpr pattern&#160;</td><td class="memItemRight"><a class="el" href="#a62b8c9f55156b44f717276e36b5337bb">zero</a></td></tr>
+<tr class="memitem:a62b8c9f55156b44f717276e36b5337bb template"><td class="memItemLeft">constexpr <a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a>&#160;</td><td class="memItemRight"><a class="el" href="#a62b8c9f55156b44f717276e36b5337bb">zero</a></td></tr>
 <tr class="memdesc:a62b8c9f55156b44f717276e36b5337bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">No position is stored: the zero matrix.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
@@ -151,7 +160,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="shape_8cpp_source.xhtml">shape.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_2shape_8cpp_source.xhtml#l00045">45</a> of file <a class="el" href="shape_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -167,7 +176,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="shape_8cpp_source.xhtml">shape.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_2shape_8cpp_source.xhtml#l00044">44</a> of file <a class="el" href="shape_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -183,7 +192,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="shape_8cpp_source.xhtml">shape.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_2shape_8cpp_source.xhtml#l00046">46</a> of file <a class="el" href="shape_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -199,7 +208,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="shape_8cpp_source.xhtml">shape.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_2shape_8cpp_source.xhtml#l00047">47</a> of file <a class="el" href="shape_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -216,7 +225,7 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Lower, std::size_
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">pattern <a class="el" href="namespacefcarouge_1_1sparse.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212">fcarouge::sparse::banded</a></td>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> <a class="el" href="namespacefcarouge_1_1sparse.xhtml#abdf6e4faba85cf198a3eaeaf5d9b9212">fcarouge::sparse::banded</a></td>
         </tr>
       </table>
   </td>
@@ -230,6 +239,30 @@ template&lt;std::size_t Rows, std::size_t Columns, std::size_t Lower, std::size_
 <dl class="section user"><dt>Complexity</dt><dd>Linear in the count of positions of the matrix, <span class="tt">O(rc)</span>, at compile time. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00634">634</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0722987e430ffee81ae00c6c59afb4fc" name="a0722987e430ffee81ae00c6c59afb4fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0722987e430ffee81ae00c6c59afb4fc">&#9670;&#160;</a></span>corner</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> fcarouge::test::anonymous_namespace{shape.cpp}::corner {<a class="el" href="#a5385c6bfe0dc37beb81de13e54497f01">shape</a>&lt;2, 3&gt;, {{1, 2, 1_c}}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="constant_2shape_8cpp_source.xhtml#l00040">40</a> of file <a class="el" href="constant_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -262,6 +295,34 @@ template&lt;std::size_t Size&gt; </div>
 
 </div>
 </div>
+<a id="a5385c6bfe0dc37beb81de13e54497f01" name="a5385c6bfe0dc37beb81de13e54497f01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5385c6bfe0dc37beb81de13e54497f01">&#9670;&#160;</a></span>shape</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">shape_tag&lt;Rows, Columns&gt; <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a5385c6bfe0dc37beb81de13e54497f01">fcarouge::sparse::shape</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The shape of a matrix, the first argument of the construction of a pattern, from which its counts of rows and columns are deduced. </p>
+
+<p class="definition">Definition at line <a class="el" href="pattern_8hpp_source.xhtml#l00184">184</a> of file <a class="el" href="pattern_8hpp_source.xhtml">pattern.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ab9d345ea820a6d12976289c65640826b" name="ab9d345ea820a6d12976289c65640826b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9d345ea820a6d12976289c65640826b">&#9670;&#160;</a></span>square</h2>
 
@@ -282,7 +343,7 @@ template&lt;std::size_t Size&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="shape_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="shape_8cpp_source.xhtml">shape.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shape_2shape_8cpp_source.xhtml#l00049">49</a> of file <a class="el" href="shape_2shape_8cpp_source.xhtml">shape.cpp</a>.</p>
 
 </div>
 </div>
@@ -298,7 +359,7 @@ template&lt;std::size_t Rows, std::size_t Columns&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">pattern <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a62b8c9f55156b44f717276e36b5337bb">fcarouge::sparse::zero</a></td>
+          <td class="memname"><a class="el" href="structfcarouge_1_1sparse_1_1pattern.xhtml">pattern</a> <a class="el" href="namespacefcarouge_1_1sparse.xhtml#a62b8c9f55156b44f717276e36b5337bb">fcarouge::sparse::zero</a></td>
         </tr>
       </table>
   </td>

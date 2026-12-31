@@ -41,6 +41,9 @@ var annotated_dup =
         [ "anonymous_namespace{duplicate_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02duplicate__fail_8cpp_03_1_1pattern" ]
         ] ],
+        [ "anonymous_namespace{equal_to.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02equal__to_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{inexact_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02inexact__fail_8cpp_03_1_1pattern" ]
         ] ],
@@ -76,6 +79,9 @@ var annotated_dup =
         ] ],
         [ "anonymous_namespace{result_patterns.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02result__patterns_8cpp_03_1_1pattern" ]
+        ] ],
+        [ "anonymous_namespace{shape.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02shape_8cpp_03_1_1pattern" ]
         ] ],
         [ "anonymous_namespace{write_fail.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03.xhtml", [
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03_1_1pattern" ]
