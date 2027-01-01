@@ -48,7 +48,7 @@ namespace sparse_linear_algebra::internal {
 template <auto Lhs, auto Rhs>
 inline constexpr auto product_terms{
     [] -> std::array<term, sparse::product_term_count<Lhs, Rhs>> {
-      constexpr auto result_pattern{sparse::pattern_product<Lhs, Rhs>};
+      constexpr auto result_pattern{structural_product<Lhs, Rhs>};
       std::array<term, sparse::product_term_count<Lhs, Rhs>> listed{};
       std::array<std::size_t, result_pattern.stored + 1> next{};
       std::size_t index{0};
@@ -197,8 +197,8 @@ constexpr void accumulate_row(std::array<Type, column_count<Rhs>> &accumulator,
 template <auto Lhs, auto Rhs, typename Type>
 [[nodiscard]] constexpr auto row_product(const sparse_matrix<Type, Lhs> &lhs,
                                          const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
-  constexpr auto result_pattern{sparse::pattern_product<Lhs, Rhs>};
+    -> sparse_matrix<Type, structural_product<Lhs, Rhs>> {
+  constexpr auto result_pattern{structural_product<Lhs, Rhs>};
   constexpr const auto &result_bounds{row_bounds<result_pattern>};
   constexpr const auto &result_columns{columns_table<result_pattern>};
 
@@ -226,10 +226,10 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 [[nodiscard]] constexpr auto product(const sparse_matrix<Type, Lhs> &lhs,
                                      const sparse_matrix<Type, Rhs> &rhs,
                                      std::index_sequence<Folds...> folds)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
+    -> sparse_matrix<Type, structural_product<Lhs, Rhs>> {
   static_cast<void>(folds);
 
-  sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> result;
+  sparse_matrix<Type, structural_product<Lhs, Rhs>> result;
 
   (product_fold<Lhs, Rhs, Folds>(
        result.data().data(), lhs.data().data(), rhs.data().data(),
@@ -335,7 +335,7 @@ constexpr void product_row_in_place(sparse_matrix<Type, Lhs> &lhs,
   static_cast<void>(terms);
 
   if constexpr (sizeof...(Terms) > 0) {
-    constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+    constexpr auto product_pattern{structural_product<Lhs, Rhs>};
     constexpr const auto &table{product_terms<Lhs, Rhs>};
     constexpr const auto &starts{product_term_starts<Lhs, Rhs>};
     constexpr std::size_t offset{row_bounds<product_pattern>[Row]};
@@ -379,7 +379,7 @@ constexpr void product_in_place(sparse_matrix<Type, Lhs> &lhs,
 template <auto Lhs, auto Rhs, typename Type>
 constexpr void row_product_in_place(sparse_matrix<Type, Lhs> &lhs,
                                     const sparse_matrix<Type, Rhs> &rhs) {
-  constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+  constexpr auto product_pattern{structural_product<Lhs, Rhs>};
   constexpr const auto &bounds{row_bounds<product_pattern>};
   constexpr const auto &columns{columns_table<product_pattern>};
 
@@ -454,7 +454,7 @@ constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
     product_in_place(lhs, rhs, std::make_index_sequence<row_count<Lhs>>{});
   }
 
-  constexpr auto product_pattern{sparse::pattern_product<Lhs, Rhs>};
+  constexpr auto product_pattern{structural_product<Lhs, Rhs>};
 
   for (const std::size_t index : product_zeros<Lhs, product_pattern>) {
     lhs.data()[index] = Type{};
@@ -467,7 +467,8 @@ constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
 //!
 //! @details The result stores the structural product of the factors' patterns:
 //! a position reached by at least one elementary product. Only the elementary
-//! products the patterns admit are computed.
+//! products the patterns admit are computed. An element only products of two
+//! constants reach is a constant of the result.
 //!
 //! @complexity Linear in the count of stored elements of the result and of
 //! elementary products `t`, `product_term_count`, `O(nnz(result) + t)`.
@@ -477,13 +478,16 @@ constexpr void multiply_in_place(sparse_matrix<Type, Lhs> &lhs,
 //! elementary products, `O(t log t)`, up to 4096 of them, about 800000 steps,
 //! near Clang's default limit of 1048576, and that of its pattern,
 //! `sparse::pattern_product`, `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>> {
-  if constexpr (sparse::product_term_count<Lhs, Rhs> <=
-                sla::unrolled_term_limit) {
+    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs, Type>> {
+  if constexpr (Lhs.constants + Rhs.constants > 0) {
+    return sla::narrowed<sparse::pattern_product<Lhs, Rhs, Type>>(
+        sla::materialized(lhs) * sla::materialized(rhs));
+  } else if constexpr (sparse::product_term_count<Lhs, Rhs> <=
+                       sla::unrolled_term_limit) {
     return sla::product(
         lhs, rhs,
         std::make_index_sequence<sla::product_fold_count<Lhs, Rhs>>{});

@@ -95,17 +95,35 @@ inline constexpr std::size_t product_term_count{sla::term_count<Lhs, Rhs>};
 //! @brief The structural pattern of a matrix product.
 //!
 //! @details A position is stored whenever a term reaches it, even if the values
-//! of the terms may cancel each other out at run time.
+//! of the terms may cancel each other out at run time. A position only products
+//! of two constants reach is a constant: their sum is the one of the run time,
+//! of the element type, which a pattern with constants therefore needs. A sum
+//! of zero is a constant zero, not a structural zero. A sum that a `double`
+//! does not hold exactly, of an extended precision or of a large integer, is
+//! stored.
+//!
+//! @tparam Type The element type of the matrices, only needed with a constant.
 //!
 //! @complexity Linear in the count of positions of the result's shape, and in
 //! the count of stored elements of `Lhs` times the count of 64-bit words of a
 //! row of the result, `O(rc + nnz(Lhs) ⌈c / 64⌉)`, at compile time. Space of a
 //! bit per position of the result's shape and of `Rhs`, `O(rc + kc)`.
-template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
-  requires(Lhs.columns == Rhs.rows)
-inline constexpr auto pattern_product{
-    sla::to_pattern<Lhs.rows, Rhs.columns,
-                    sla::product_positions<Lhs, Rhs>()>()};
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(Lhs.columns == Rhs.rows and (Lhs.constants + Rhs.constants == 0 or
+                                        sla::is_foldable<Type, Lhs, Rhs>))
+inline constexpr auto pattern_product{[] {
+  constexpr auto places{
+      sla::structural_product<sla::materialized_pattern<Lhs>,
+                              sla::materialized_pattern<Rhs>>};
+
+  if constexpr (Lhs.constants == 0 or Rhs.constants == 0) {
+    return places;
+  } else {
+    return sla::with_constants<
+        places, sla::held_constants(sla::constant_product<Type, Lhs, Rhs>())>();
+  }
+}()};
 
 //! @brief The structural rank of a pattern: the largest count of its positions
 //! no two of which share a row or a column.
