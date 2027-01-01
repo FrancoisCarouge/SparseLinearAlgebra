@@ -310,6 +310,16 @@ public:
   operator[](std::integral_constant<std::size_t, Index> index) const
       -> std::add_const_t<Type>;
 
+  //! @brief Reject a compile-time index out of the vector, which would
+  //! otherwise convert to a run-time index.
+  //!
+  //! @tparam Index The index out of the vector.
+  template <std::size_t Index>
+    requires(sla::pattern_rank<Pattern> == 1 and
+             Index >= Pattern.rows * Pattern.columns)
+  void operator[](this auto &&self,
+                  std::integral_constant<std::size_t, Index> index) = delete;
+
   //! @brief Read the element at the given position, by constant value.
   //!
   //! @details A structural zero reads as a zero of the element type. Selected
@@ -383,6 +393,17 @@ public:
   operator[](std::integral_constant<std::size_t, Row> row,
              std::integral_constant<std::size_t, Column> column) const
       -> std::add_const_t<Type>;
+
+  //! @brief Reject a compile-time position out of the matrix, which would
+  //! otherwise convert to a run-time position.
+  //!
+  //! @tparam Row The row of the position.
+  //! @tparam Column The column of the position.
+  template <std::size_t Row, std::size_t Column>
+    requires(Row >= Pattern.rows or Column >= Pattern.columns)
+  void operator[](this auto &&self,
+                  std::integral_constant<std::size_t, Row> row,
+                  std::integral_constant<std::size_t, Column> column) = delete;
 
   //! @brief The stored element at the given compile-time position.
   //!

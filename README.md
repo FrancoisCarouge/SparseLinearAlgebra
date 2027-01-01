@@ -141,7 +141,7 @@ class sparse_matrix;
 | `operator[row, column] const` | Read the element at the run-time position, by constant value. A structural zero reads as `Type{}`. |
 | `operator[row, column]` | Access the element at the run-time position, by reference. Only without a structural zero. |
 | `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>]` | Access the stored element at the compile-time position, by reference. Only for a stored element. The generic access of a linear algebra library by compile-time position. |
-| `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. The generic read of a linear algebra library by compile-time position. |
+| `operator[std::integral_constant<std::size_t, Row>, std::integral_constant<std::size_t, Column>] const` | Read the element at the compile-time position, by constant value. A structural zero reads as `Type{}`. A position out of the matrix does not compile. The generic read of a linear algebra library by compile-time position. |
 | `at<Index>()`, `operator[index]`, `operator[std::integral_constant<std::size_t, Index>]`, and their `const` | The accesses of a row or column vector by a single index, as those by a row and a column. |
 | `at<>()`, `operator[]`, and their `const` | The accesses of a singleton without an index, as those by a row and a column. |
 | `data()` and its `const` | Access the stored elements, in row-major order, as a `std::span` of the count of stored elements, of constant elements for a constant matrix. A structural zero has no element in it. |
