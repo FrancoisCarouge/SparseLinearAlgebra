@@ -70,14 +70,23 @@ inline constexpr auto pattern_intersection{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, false>()>()};
 
-//! @brief The transposed pattern.
+//! @brief The transposed pattern, its constants included.
 //!
 //! @complexity Linear in the counts of stored elements and of columns,
 //! `O(nnz + c)`, at compile time. Space linear in them, `O(nnz + c)`.
-template <sla::stored_only auto Pattern>
-inline constexpr auto pattern_transpose{
-    sla::to_pattern<Pattern.columns, Pattern.rows,
-                    sla::transpose_positions<Pattern>()>()};
+template <sparsity_pattern auto Pattern>
+inline constexpr auto pattern_transpose{[] {
+  constexpr auto places{sla::to_pattern<Pattern.columns, Pattern.rows,
+                                        sla::transpose_positions<Pattern>()>()};
+
+  if constexpr (Pattern.constants == 0) {
+    return places;
+  } else {
+    return pattern<Pattern.columns, Pattern.rows, Pattern.stored,
+                   Pattern.constants>{sla::sorted_positions, places,
+                                      sla::transpose_constants<Pattern>()};
+  }
+}()};
 
 //! @brief The count of elementary products of a matrix product.
 //!

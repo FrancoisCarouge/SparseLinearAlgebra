@@ -80,7 +80,8 @@ transpose_fold(const sparse_matrix<Type, Pattern> &value,
 }
 } // namespace sparse_linear_algebra::internal
 
-//! @brief The transposed matrix, of the transposed pattern.
+//! @brief The transposed matrix, of the transposed pattern, whose constants are
+//! transposed too.
 //!
 //! @details Returns a matrix, by value, rather than a view.
 //!
@@ -89,7 +90,7 @@ transpose_fold(const sparse_matrix<Type, Pattern> &value,
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`. At compile time, that of its pattern,
 //! `sparse::pattern_transpose`, `O(nnz + c)`.
-template <typename Type, sla::stored_only auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>> {
