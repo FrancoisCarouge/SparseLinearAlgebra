@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-31 17:35:16</td>
+            <td class="headerValue">2027-01-01 01:07:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -137,40 +137,40 @@
 <span id="L59"><span class="lineNum">      59</span>                 :             : //! @param rhs_only The operation on the elements stored by the rhs matrix only.</span>
 <span id="L60"><span class="lineNum">      60</span>                 :             : //! An element stored by the lhs matrix only is kept as-is.</span>
 <span id="L61"><span class="lineNum">      61</span>                 :             : template &lt;typename Type, auto Lhs, auto Rhs&gt;</span>
-<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">       93921 : [[nodiscard]] constexpr auto combine(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">      109589 : [[nodiscard]] constexpr auto combine(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L63"><span class="lineNum">      63</span>                 :             :                                      const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L64"><span class="lineNum">      64</span>                 :             :                                      const auto &amp;both, const auto &amp;rhs_only)</span>
 <span id="L65"><span class="lineNum">      65</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_union&lt;Lhs, Rhs&gt;&gt; {</span>
-<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">       93918 :   sparse_matrix&lt;Type, sparse::pattern_union&lt;Lhs, Rhs&gt;&gt; result;</span></span>
-<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">       93921 :   const auto lhs_elements{lhs.data()};</span></span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">       93921 :   const auto rhs_elements{rhs.data()};</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">       93921 :   const auto result_elements{result.data()};</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">      109586 :   sparse_matrix&lt;Type, sparse::pattern_union&lt;Lhs, Rhs&gt;&gt; result;</span></span>
+<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">      109589 :   const auto lhs_elements{lhs.data()};</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">      109589 :   const auto rhs_elements{rhs.data()};</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">      109589 :   const auto result_elements{result.data()};</span></span>
 <span id="L70"><span class="lineNum">      70</span>                 :             : </span>
 <span id="L71"><span class="lineNum">      71</span>                 :             :   // The same patterns store the same positions at the same indexes: the</span>
 <span id="L72"><span class="lineNum">      72</span>                 :             :   // combination is a loop over the stored elements, which the compilers</span>
 <span id="L73"><span class="lineNum">      73</span>                 :             :   // vectorize, rather than a walk through a table of indexes.</span>
 <span id="L74"><span class="lineNum">      74</span>                 :             :   if constexpr (Lhs == Rhs) {</span>
-<span id="L75"><span class="lineNum">      75</span>         [<span class="tlaGBC" title="Branch 0 was taken 2544886 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 39805 times"> + </span>]:<span class="tlaGNC">     2584691 :     for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span></span>
-<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">     2544886 :       result_elements[i] = both(lhs_elements[i], rhs_elements[i]);</span></span>
+<span id="L75"><span class="lineNum">      75</span>         [<span class="tlaGBC" title="Branch 0 was taken 3094262 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48389 times"> + </span>]:<span class="tlaGNC">     3142651 :     for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span></span>
+<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">     3094262 :       result_elements[i] = both(lhs_elements[i], rhs_elements[i]);</span></span>
 <span id="L77"><span class="lineNum">      77</span>                 :             :     }</span>
 <span id="L78"><span class="lineNum">      78</span>                 :             :   } else {</span>
-<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">       54116 :     constexpr const auto &amp;table{union_terms&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">       61200 :     constexpr const auto &amp;table{union_terms&lt;Lhs, Rhs&gt;};</span></span>
 <span id="L80"><span class="lineNum">      80</span>                 :             : </span>
-<span id="L81"><span class="lineNum">      81</span>         [<span class="tlaGBC" title="Branch 0 was taken 431231 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 54116 times"> + </span>]:<span class="tlaGNC">      485347 :     for (const term &amp;element : table.both) {</span></span>
-<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">      431231 :       result_elements[element.result] =</span></span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">      431231 :           both(lhs_elements[element.lhs], rhs_elements[element.rhs]);</span></span>
+<span id="L81"><span class="lineNum">      81</span>         [<span class="tlaGBC" title="Branch 0 was taken 487903 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 61200 times"> + </span>]:<span class="tlaGNC">      549103 :     for (const term &amp;element : table.both) {</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">      487903 :       result_elements[element.result] =</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">      487903 :           both(lhs_elements[element.lhs], rhs_elements[element.rhs]);</span></span>
 <span id="L84"><span class="lineNum">      84</span>                 :             :     }</span>
 <span id="L85"><span class="lineNum">      85</span>                 :             : </span>
-<span id="L86"><span class="lineNum">      86</span>         [<span class="tlaGBC" title="Branch 0 was taken 3011533 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 54116 times"> + </span>]:<span class="tlaGNC">     3065649 :     for (const term &amp;element : table.lhs_only) {</span></span>
-<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">     3011533 :       result_elements[element.result] = lhs_elements[element.lhs];</span></span>
+<span id="L86"><span class="lineNum">      86</span>         [<span class="tlaGBC" title="Branch 0 was taken 3408237 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 61200 times"> + </span>]:<span class="tlaGNC">     3469437 :     for (const term &amp;element : table.lhs_only) {</span></span>
+<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">     3408237 :       result_elements[element.result] = lhs_elements[element.lhs];</span></span>
 <span id="L88"><span class="lineNum">      88</span>                 :             :     }</span>
 <span id="L89"><span class="lineNum">      89</span>                 :             : </span>
-<span id="L90"><span class="lineNum">      90</span>         [<span class="tlaGBC" title="Branch 0 was taken 685 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 54116 times"> + </span>]:<span class="tlaGNC">       54801 :     for (const term &amp;element : table.rhs_only) {</span></span>
+<span id="L90"><span class="lineNum">      90</span>         [<span class="tlaGBC" title="Branch 0 was taken 685 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 61200 times"> + </span>]:<span class="tlaGNC">       61885 :     for (const term &amp;element : table.rhs_only) {</span></span>
 <span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">         685 :       result_elements[element.result] = rhs_only(rhs_elements[element.rhs]);</span></span>
 <span id="L92"><span class="lineNum">      92</span>                 :             :     }</span>
 <span id="L93"><span class="lineNum">      93</span>                 :             :   }</span>
 <span id="L94"><span class="lineNum">      94</span>                 :             : </span>
-<span id="L95"><span class="lineNum">      95</span>                 :<span class="tlaGNC">       93921 :   return result;</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 :<span class="tlaGNC">      109589 :   return result;</span></span>
 <span id="L96"><span class="lineNum">      96</span>                 :             : }</span>
 <span id="L97"><span class="lineNum">      97</span>                 :             : </span>
 <span id="L98"><span class="lineNum">      98</span>                 :             : //! @brief Combine the elements stored by the rhs matrix into those of the lhs</span>
@@ -185,25 +185,25 @@
 <span id="L107"><span class="lineNum">     107</span>                 :             : //! @param rhs The right matrix, of a narrower, or the same, pattern.</span>
 <span id="L108"><span class="lineNum">     108</span>                 :             : //! @param both The operation on the elements stored by both matrices.</span>
 <span id="L109"><span class="lineNum">     109</span>                 :             : template &lt;typename Type, auto Lhs, auto Rhs&gt;</span>
-<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">      238187 : constexpr void combine_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">      259672 : constexpr void combine_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L111"><span class="lineNum">     111</span>                 :             :                                 const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L112"><span class="lineNum">     112</span>                 :             :                                 const auto &amp;both) {</span>
-<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">      238187 :   const auto lhs_elements{lhs.data()};</span></span>
-<span id="L114"><span class="lineNum">     114</span>                 :<span class="tlaGNC">      238187 :   const auto rhs_elements{rhs.data()};</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">      259672 :   const auto lhs_elements{lhs.data()};</span></span>
+<span id="L114"><span class="lineNum">     114</span>                 :<span class="tlaGNC">      259672 :   const auto rhs_elements{rhs.data()};</span></span>
 <span id="L115"><span class="lineNum">     115</span>                 :             : </span>
 <span id="L116"><span class="lineNum">     116</span>                 :             :   if constexpr (Lhs == Rhs) {</span>
-<span id="L117"><span class="lineNum">     117</span>         [<span class="tlaGBC" title="Branch 0 was taken 2606813 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 40731 times"> + </span>]:<span class="tlaGNC">     2647544 :     for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span></span>
-<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">     2606813 :       lhs_elements[i] = both(lhs_elements[i], rhs_elements[i]);</span></span>
+<span id="L117"><span class="lineNum">     117</span>         [<span class="tlaGBC" title="Branch 0 was taken 3128925 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48889 times"> + </span>]:<span class="tlaGNC">     3177814 :     for (std::size_t i{0}; i &lt; Lhs.stored; ++i) {</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">     3128925 :       lhs_elements[i] = both(lhs_elements[i], rhs_elements[i]);</span></span>
 <span id="L119"><span class="lineNum">     119</span>                 :             :     }</span>
 <span id="L120"><span class="lineNum">     120</span>                 :             :   } else {</span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">      197456 :     constexpr const auto &amp;indexes{projection&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">      210783 :     constexpr const auto &amp;indexes{projection&lt;Lhs, Rhs&gt;};</span></span>
 <span id="L122"><span class="lineNum">     122</span>                 :             : </span>
-<span id="L123"><span class="lineNum">     123</span>         [<span class="tlaGBC" title="Branch 0 was taken 1579833 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 197456 times"> + </span>]:<span class="tlaGNC">     1777289 :     for (std::size_t i{0}; i &lt; Rhs.stored; ++i) {</span></span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">     1579833 :       lhs_elements[indexes[i]] =</span></span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">     1579833 :           both(lhs_elements[indexes[i]], rhs_elements[i]);</span></span>
+<span id="L123"><span class="lineNum">     123</span>         [<span class="tlaGBC" title="Branch 0 was taken 1686449 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 210783 times"> + </span>]:<span class="tlaGNC">     1897232 :     for (std::size_t i{0}; i &lt; Rhs.stored; ++i) {</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">     1686449 :       lhs_elements[indexes[i]] =</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">     1686449 :           both(lhs_elements[indexes[i]], rhs_elements[i]);</span></span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :     }</span>
 <span id="L127"><span class="lineNum">     127</span>                 :             :   }</span>
-<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">      238187 : }</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">      259672 : }</span></span>
 <span id="L129"><span class="lineNum">     129</span>                 :             : } // namespace fcarouge::sparse_linear_algebra::internal</span>
 <span id="L130"><span class="lineNum">     130</span>                 :             : </span>
 <span id="L131"><span class="lineNum">     131</span>                 :             : #endif // FCAROUGE_SPARSE_LINEAR_ALGEBRA_INTERNAL_COMBINE_HPP</span>

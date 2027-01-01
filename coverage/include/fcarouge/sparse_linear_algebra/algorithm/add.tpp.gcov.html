@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-31 17:35:16</td>
+            <td class="headerValue">2027-01-01 01:07:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -113,7 +113,7 @@
 <span id="L43"><span class="lineNum">      43</span>              : //! without a position stored by the right term only.</span>
 <span id="L44"><span class="lineNum">      44</span>              : template &lt;typename Type&gt;</span>
 <span id="L45"><span class="lineNum">      45</span>              : inline constexpr auto sum{</span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">     3574761 :     [](const Type &amp;left, const Type &amp;right) -&gt; Type { return left + right; }};</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">     4176433 :     [](const Type &amp;left, const Type &amp;right) -&gt; Type { return left + right; }};</span></span>
 <span id="L47"><span class="lineNum">      47</span>              : </span>
 <span id="L48"><span class="lineNum">      48</span>              : //! @brief The element stored by the right term only, copied.</span>
 <span id="L49"><span class="lineNum">      49</span>              : template &lt;typename Type&gt;</span>
@@ -132,10 +132,10 @@
 <span id="L62"><span class="lineNum">      62</span>              : //! counts of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.</span>
 <span id="L63"><span class="lineNum">      63</span>              : template &lt;typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs&gt;</span>
 <span id="L64"><span class="lineNum">      64</span>              :   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)</span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">       46943 : [[nodiscard]] constexpr auto operator+(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">       53707 : [[nodiscard]] constexpr auto operator+(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L66"><span class="lineNum">      66</span>              :                                        const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
 <span id="L67"><span class="lineNum">      67</span>              :     -&gt; sparse_matrix&lt;Type, sparse::pattern_union&lt;Lhs, Rhs&gt;&gt; {</span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">       46943 :   return sla::combine(lhs, rhs, sla::sum&lt;Type&gt;, sla::identity&lt;Type&gt;);</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">       53707 :   return sla::combine(lhs, rhs, sla::sum&lt;Type&gt;, sla::identity&lt;Type&gt;);</span></span>
 <span id="L69"><span class="lineNum">      69</span>              : }</span>
 <span id="L70"><span class="lineNum">      70</span>              : </span>
 <span id="L71"><span class="lineNum">      71</span>              : //! @brief Addition assignment of a matrix of the same shape, whose stored</span>
@@ -155,12 +155,12 @@
 <span id="L85"><span class="lineNum">      85</span>              : //! of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.</span>
 <span id="L86"><span class="lineNum">      86</span>              : template &lt;typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs&gt;</span>
 <span id="L87"><span class="lineNum">      87</span>              :   requires sparse::is_subset_of&lt;Rhs, Lhs&gt;</span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">      119226 : constexpr auto operator+=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">      130222 : constexpr auto operator+=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L89"><span class="lineNum">      89</span>              :                           const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
 <span id="L90"><span class="lineNum">      90</span>              :     -&gt; sparse_matrix&lt;Type, Lhs&gt; &amp; {</span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">      119226 :   sla::combine_in_place(lhs, rhs, sla::sum&lt;Type&gt;);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">      130222 :   sla::combine_in_place(lhs, rhs, sla::sum&lt;Type&gt;);</span></span>
 <span id="L92"><span class="lineNum">      92</span>              : </span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">      119226 :   return lhs;</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">      130222 :   return lhs;</span></span>
 <span id="L94"><span class="lineNum">      94</span>              : }</span>
 <span id="L95"><span class="lineNum">      95</span>              : } // namespace fcarouge</span>
 <span id="L96"><span class="lineNum">      96</span>              : </span>

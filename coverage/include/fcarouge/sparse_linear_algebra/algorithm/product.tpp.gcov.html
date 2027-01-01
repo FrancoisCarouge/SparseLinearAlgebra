@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-31 17:35:16</td>
+            <td class="headerValue">2027-01-01 01:07:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -202,21 +202,21 @@
 <span id="L124"><span class="lineNum">     124</span>                 :             : //! line.</span>
 <span id="L125"><span class="lineNum">     125</span>                 :             : template &lt;auto Lhs, auto Rhs, std::size_t Fold, typename Type,</span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :           std::size_t... Terms&gt;</span>
-<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">      167359 : constexpr void product_fold(Type *result, const Type *lhs, const Type *rhs,</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">      203213 : constexpr void product_fold(Type *result, const Type *lhs, const Type *rhs,</span></span>
 <span id="L128"><span class="lineNum">     128</span>                 :             :                             std::index_sequence&lt;Terms...&gt; terms) {</span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :   static_cast&lt;void&gt;(terms);</span>
 <span id="L130"><span class="lineNum">     130</span>                 :             : </span>
-<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">      167359 :   constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">      167359 :   constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">      167359 :   constexpr std::size_t first{Fold * fold_size};</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">      203213 :   constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">      203213 :   constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">      203213 :   constexpr std::size_t first{Fold * fold_size};</span></span>
 <span id="L134"><span class="lineNum">     134</span>                 :             : </span>
 <span id="L135"><span class="lineNum">     135</span>                 :             :   ((starts[first + Terms]</span>
-<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">     9774144 :         ? result[table[first + Terms].result] =</span></span>
-<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">     1286595 :               lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]</span></span>
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">     1119239 :         : result[table[first + Terms].result] +=</span></span>
-<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">     1141402 :           lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]),</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">    12258604 :         ? result[table[first + Terms].result] =</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">     1588144 :               lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">     1384934 :         : result[table[first + Terms].result] +=</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">     1412268 :           lhs[table[first + Terms].lhs] * rhs[table[first + Terms].rhs]),</span></span>
 <span id="L140"><span class="lineNum">     140</span>                 :             :    ...);</span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">      167359 : }</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">      203213 : }</span></span>
 <span id="L142"><span class="lineNum">     142</span>                 :             : </span>
 <span id="L143"><span class="lineNum">     143</span>                 :             : //! @brief The most elementary products a matrix product expands at compile</span>
 <span id="L144"><span class="lineNum">     144</span>                 :             : //! time, beyond which it accumulates them in a loop.</span>
@@ -301,20 +301,20 @@
 <span id="L223"><span class="lineNum">     223</span>                 :             : </span>
 <span id="L224"><span class="lineNum">     224</span>                 :             : //! @brief A matrix product, of all its elementary products.</span>
 <span id="L225"><span class="lineNum">     225</span>                 :             : template &lt;auto Lhs, auto Rhs, typename Type, std::size_t... Folds&gt;</span>
-<span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">      159855 : [[nodiscard]] constexpr auto product(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">      193773 : [[nodiscard]] constexpr auto product(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L227"><span class="lineNum">     227</span>                 :             :                                      const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L228"><span class="lineNum">     228</span>                 :             :                                      std::index_sequence&lt;Folds...&gt; folds)</span>
 <span id="L229"><span class="lineNum">     229</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; {</span>
 <span id="L230"><span class="lineNum">     230</span>                 :             :   static_cast&lt;void&gt;(folds);</span>
 <span id="L231"><span class="lineNum">     231</span>                 :             : </span>
-<span id="L232"><span class="lineNum">     232</span>                 :<span class="tlaGNC">      159804 :   sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; result;</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :<span class="tlaGNC">      193722 :   sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; result;</span></span>
 <span id="L233"><span class="lineNum">     233</span>                 :             : </span>
-<span id="L234"><span class="lineNum">     234</span>                 :<span class="tlaGNC">      502077 :   (product_fold&lt;Lhs, Rhs, Folds&gt;(</span></span>
-<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC">      502077 :        result.data().data(), lhs.data().data(), rhs.data().data(),</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :<span class="tlaGNC">      609639 :   (product_fold&lt;Lhs, Rhs, Folds&gt;(</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC">      609639 :        result.data().data(), lhs.data().data(), rhs.data().data(),</span></span>
 <span id="L236"><span class="lineNum">     236</span>                 :             :        std::make_index_sequence&lt;product_fold_term_count&lt;Lhs, Rhs, Folds&gt;&gt;{}),</span>
 <span id="L237"><span class="lineNum">     237</span>                 :             :    ...);</span>
 <span id="L238"><span class="lineNum">     238</span>                 :             : </span>
-<span id="L239"><span class="lineNum">     239</span>                 :<span class="tlaGNC">      159855 :   return result;</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 :<span class="tlaGNC">      193773 :   return result;</span></span>
 <span id="L240"><span class="lineNum">     240</span>                 :             : }</span>
 <span id="L241"><span class="lineNum">     241</span>                 :             : </span>
 <span id="L242"><span class="lineNum">     242</span>                 :             : //! @brief The index of the first elementary product of each row of a matrix</span>
@@ -377,9 +377,9 @@
 <span id="L299"><span class="lineNum">     299</span>                 :             : //! @details The same index for the same pattern, rather than a read of a table</span>
 <span id="L300"><span class="lineNum">     300</span>                 :             : //! of every index, which the program would hold.</span>
 <span id="L301"><span class="lineNum">     301</span>                 :             : template &lt;auto Lhs, auto Product&gt;</span>
-<span id="L302"><span class="lineNum">     302</span>                 :<span class="tlaGNC">      265238 : [[nodiscard]] constexpr auto product_index(std::size_t index) -&gt; std::size_t {</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :<span class="tlaGNC">      330054 : [[nodiscard]] constexpr auto product_index(std::size_t index) -&gt; std::size_t {</span></span>
 <span id="L303"><span class="lineNum">     303</span>                 :             :   if constexpr (Lhs == Product) {</span>
-<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">      264951 :     return index;</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">      329767 :     return index;</span></span>
 <span id="L305"><span class="lineNum">     305</span>                 :             :   } else {</span>
 <span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">         287 :     return projection&lt;Lhs, Product&gt;[index];</span></span>
 <span id="L307"><span class="lineNum">     307</span>                 :             :   }</span>
@@ -407,50 +407,50 @@
 <span id="L329"><span class="lineNum">     329</span>                 :             : //! the replaced rows are no longer read.</span>
 <span id="L330"><span class="lineNum">     330</span>                 :             : template &lt;auto Lhs, auto Rhs, std::size_t Row, typename Type,</span>
 <span id="L331"><span class="lineNum">     331</span>                 :             :           std::size_t... Terms&gt;</span>
-<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">       50747 : constexpr void product_row_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">       62979 : constexpr void product_row_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L333"><span class="lineNum">     333</span>                 :             :                                     const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L334"><span class="lineNum">     334</span>                 :             :                                     std::index_sequence&lt;Terms...&gt; terms) {</span>
 <span id="L335"><span class="lineNum">     335</span>                 :             :   static_cast&lt;void&gt;(terms);</span>
 <span id="L336"><span class="lineNum">     336</span>                 :             : </span>
 <span id="L337"><span class="lineNum">     337</span>                 :             :   if constexpr (sizeof...(Terms) &gt; 0) {</span>
-<span id="L338"><span class="lineNum">     338</span>                 :<span class="tlaGNC">       50682 :     constexpr auto product_pattern{sparse::pattern_product&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">       50682 :     constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L340"><span class="lineNum">     340</span>                 :<span class="tlaGNC">       50682 :     constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
-<span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">       50682 :     constexpr std::size_t offset{row_bounds&lt;product_pattern&gt;[Row]};</span></span>
-<span id="L342"><span class="lineNum">     342</span>                 :<span class="tlaGNC">       50682 :     constexpr std::size_t first{product_row_term_bounds&lt;Lhs, Rhs&gt;[Row]};</span></span>
-<span id="L343"><span class="lineNum">     343</span>                 :<span class="tlaGNC">       50682 :     const auto lhs_elements{lhs.data()};</span></span>
-<span id="L344"><span class="lineNum">     344</span>                 :<span class="tlaGNC">       50682 :     const auto rhs_elements{rhs.data()};</span></span>
-<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">       50682 :     std::array&lt;Type, product_row_size&lt;product_pattern, Row&gt;&gt; buffer{};</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :<span class="tlaGNC">       62914 :     constexpr auto product_pattern{sparse::pattern_product&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">       62914 :     constexpr const auto &amp;table{product_terms&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :<span class="tlaGNC">       62914 :     constexpr const auto &amp;starts{product_term_starts&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">       62914 :     constexpr std::size_t offset{row_bounds&lt;product_pattern&gt;[Row]};</span></span>
+<span id="L342"><span class="lineNum">     342</span>                 :<span class="tlaGNC">       62914 :     constexpr std::size_t first{product_row_term_bounds&lt;Lhs, Rhs&gt;[Row]};</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :<span class="tlaGNC">       62914 :     const auto lhs_elements{lhs.data()};</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :<span class="tlaGNC">       62914 :     const auto rhs_elements{rhs.data()};</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">       62914 :     std::array&lt;Type, product_row_size&lt;product_pattern, Row&gt;&gt; buffer{};</span></span>
 <span id="L346"><span class="lineNum">     346</span>                 :             : </span>
-<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">     1257847 :     static_cast&lt;void&gt;(std::array&lt;bool, sizeof...(Terms)&gt;{</span></span>
-<span id="L348"><span class="lineNum">     348</span>                 :<span class="tlaGNC">      994326 :         (static_cast&lt;void&gt;(starts[first + Terms]</span></span>
-<span id="L349"><span class="lineNum">     349</span>                 :<span class="tlaGNC">      263521 :                                ? buffer[table[first + Terms].result - offset] =</span></span>
-<span id="L350"><span class="lineNum">     350</span>                 :<span class="tlaGNC">      527042 :                                      lhs_elements[table[first + Terms].lhs] *</span></span>
-<span id="L351"><span class="lineNum">     351</span>                 :<span class="tlaGNC">      263521 :                                      rhs_elements[table[first + Terms].rhs]</span></span>
-<span id="L352"><span class="lineNum">     352</span>                 :<span class="tlaGNC">      994326 :                                : buffer[table[first + Terms].result - offset] +=</span></span>
-<span id="L353"><span class="lineNum">     353</span>                 :<span class="tlaGNC">     1988652 :                                  lhs_elements[table[first + Terms].lhs] *</span></span>
-<span id="L354"><span class="lineNum">     354</span>                 :<span class="tlaGNC">      994326 :                                  rhs_elements[table[first + Terms].rhs]),</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">     1578135 :     static_cast&lt;void&gt;(std::array&lt;bool, sizeof...(Terms)&gt;{</span></span>
+<span id="L348"><span class="lineNum">     348</span>                 :<span class="tlaGNC">     1249798 :         (static_cast&lt;void&gt;(starts[first + Terms]</span></span>
+<span id="L349"><span class="lineNum">     349</span>                 :<span class="tlaGNC">      328337 :                                ? buffer[table[first + Terms].result - offset] =</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :<span class="tlaGNC">      656674 :                                      lhs_elements[table[first + Terms].lhs] *</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :<span class="tlaGNC">      328337 :                                      rhs_elements[table[first + Terms].rhs]</span></span>
+<span id="L352"><span class="lineNum">     352</span>                 :<span class="tlaGNC">     1249798 :                                : buffer[table[first + Terms].result - offset] +=</span></span>
+<span id="L353"><span class="lineNum">     353</span>                 :<span class="tlaGNC">     2499596 :                                  lhs_elements[table[first + Terms].lhs] *</span></span>
+<span id="L354"><span class="lineNum">     354</span>                 :<span class="tlaGNC">     1249798 :                                  rhs_elements[table[first + Terms].rhs]),</span></span>
 <span id="L355"><span class="lineNum">     355</span>                 :             :          true)...});</span>
 <span id="L356"><span class="lineNum">     356</span>                 :             : </span>
-<span id="L357"><span class="lineNum">     357</span>         [<span class="tlaGBC" title="Branch 0 was taken 263521 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 50682 times"> + </span>]:<span class="tlaGNC">      364885 :     for (std::size_t i{0}; i &lt; buffer.size(); ++i) {</span></span>
-<span id="L358"><span class="lineNum">     358</span>         [<span class="tlaGBC" title="Branch 0 was taken 263508 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">      263521 :       lhs_elements[product_index&lt;Lhs, product_pattern&gt;(offset + i)] = buffer[i];</span></span>
+<span id="L357"><span class="lineNum">     357</span>         [<span class="tlaGBC" title="Branch 0 was taken 328337 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 62914 times"> + </span>]:<span class="tlaGNC">      454165 :     for (std::size_t i{0}; i &lt; buffer.size(); ++i) {</span></span>
+<span id="L358"><span class="lineNum">     358</span>         [<span class="tlaGBC" title="Branch 0 was taken 328324 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">      328337 :       lhs_elements[product_index&lt;Lhs, product_pattern&gt;(offset + i)] = buffer[i];</span></span>
 <span id="L359"><span class="lineNum">     359</span>                 :             :     }</span>
 <span id="L360"><span class="lineNum">     360</span>                 :             :   }</span>
-<span id="L361"><span class="lineNum">     361</span>                 :<span class="tlaGNC">       50747 : }</span></span>
+<span id="L361"><span class="lineNum">     361</span>                 :<span class="tlaGNC">       62979 : }</span></span>
 <span id="L362"><span class="lineNum">     362</span>                 :             : </span>
 <span id="L363"><span class="lineNum">     363</span>                 :             : //! @brief A matrix product in place of its left factor, of all its elementary</span>
 <span id="L364"><span class="lineNum">     364</span>                 :             : //! products, a row at a time.</span>
 <span id="L365"><span class="lineNum">     365</span>                 :             : template &lt;auto Lhs, auto Rhs, typename Type, std::size_t... Rows&gt;</span>
-<span id="L366"><span class="lineNum">     366</span>                 :<span class="tlaGNC">        6371 : constexpr void product_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L366"><span class="lineNum">     366</span>                 :<span class="tlaGNC">        7900 : constexpr void product_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L367"><span class="lineNum">     367</span>                 :             :                                 const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs,</span>
 <span id="L368"><span class="lineNum">     368</span>                 :             :                                 std::index_sequence&lt;Rows...&gt; rows) {</span>
 <span id="L369"><span class="lineNum">     369</span>                 :             :   static_cast&lt;void&gt;(rows);</span>
 <span id="L370"><span class="lineNum">     370</span>                 :             : </span>
-<span id="L371"><span class="lineNum">     371</span>                 :<span class="tlaGNC">        6371 :   (product_row_in_place&lt;Lhs, Rhs, Rows&gt;(</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 :<span class="tlaGNC">        7900 :   (product_row_in_place&lt;Lhs, Rhs, Rows&gt;(</span></span>
 <span id="L372"><span class="lineNum">     372</span>                 :             :        lhs, rhs,</span>
 <span id="L373"><span class="lineNum">     373</span>                 :             :        std::make_index_sequence&lt;product_row_term_count&lt;Lhs, Rhs, Rows&gt;&gt;{}),</span>
 <span id="L374"><span class="lineNum">     374</span>                 :             :    ...);</span>
-<span id="L375"><span class="lineNum">     375</span>                 :<span class="tlaGNC">        6371 : }</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :<span class="tlaGNC">        7900 : }</span></span>
 <span id="L376"><span class="lineNum">     376</span>                 :             : </span>
 <span id="L377"><span class="lineNum">     377</span>                 :             : //! @brief A matrix product in place of its left factor, accumulated a row at a</span>
 <span id="L378"><span class="lineNum">     378</span>                 :             : //! time.</span>
@@ -485,9 +485,9 @@
 <span id="L407"><span class="lineNum">     407</span>                 :             : //! knowing that no write changes it. A dense matrix is scaled by whole rows,</span>
 <span id="L408"><span class="lineNum">     408</span>                 :             : //! without a table of columns.</span>
 <span id="L409"><span class="lineNum">     409</span>                 :             : template &lt;auto Lhs, auto Rhs, typename Type&gt;</span>
-<span id="L410"><span class="lineNum">     410</span>                 :<span class="tlaGNC">       21547 : constexpr void scale_columns(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L410"><span class="lineNum">     410</span>                 :<span class="tlaGNC">       27058 : constexpr void scale_columns(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L411"><span class="lineNum">     411</span>                 :             :                              const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs) {</span>
-<span id="L412"><span class="lineNum">     412</span>                 :<span class="tlaGNC">       21547 :   const auto lhs_elements{lhs.data()};</span></span>
+<span id="L412"><span class="lineNum">     412</span>                 :<span class="tlaGNC">       27058 :   const auto lhs_elements{lhs.data()};</span></span>
 <span id="L413"><span class="lineNum">     413</span>                 :             : </span>
 <span id="L414"><span class="lineNum">     414</span>                 :             :   if constexpr (Lhs == Rhs) {</span>
 <span id="L415"><span class="lineNum">     415</span>                 :<span class="tlaGNC">           3 :     const auto rhs_elements{rhs.data()};</span></span>
@@ -496,15 +496,15 @@
 <span id="L418"><span class="lineNum">     418</span>                 :<span class="tlaGNC">           8 :       lhs_elements[i] = lhs_elements[i] * rhs_elements[i];</span></span>
 <span id="L419"><span class="lineNum">     419</span>                 :             :     }</span>
 <span id="L420"><span class="lineNum">     420</span>                 :             :   } else {</span>
-<span id="L421"><span class="lineNum">     421</span>                 :<span class="tlaGNC">       21544 :     const sparse_matrix&lt;Type, Rhs&gt; diagonal{rhs};</span></span>
-<span id="L422"><span class="lineNum">     422</span>                 :<span class="tlaGNC">       21544 :     const auto factors{diagonal.data()};</span></span>
+<span id="L421"><span class="lineNum">     421</span>                 :<span class="tlaGNC">       27055 :     const sparse_matrix&lt;Type, Rhs&gt; diagonal{rhs};</span></span>
+<span id="L422"><span class="lineNum">     422</span>                 :<span class="tlaGNC">       27055 :     const auto factors{diagonal.data()};</span></span>
 <span id="L423"><span class="lineNum">     423</span>                 :             : </span>
 <span id="L424"><span class="lineNum">     424</span>                 :             :     if constexpr (is_dense&lt;Lhs&gt;) {</span>
-<span id="L425"><span class="lineNum">     425</span>         [<span class="tlaGBC" title="Branch 0 was taken 172255 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 21534 times"> + </span>]:<span class="tlaGNC">      193789 :       for (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</span></span>
-<span id="L426"><span class="lineNum">     426</span>         [<span class="tlaGBC" title="Branch 0 was taken 1377999 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 172255 times"> + </span>]:<span class="tlaGNC">     1550254 :         for (std::size_t column{0}; column &lt; Lhs.columns; ++column) {</span></span>
-<span id="L427"><span class="lineNum">     427</span>                 :<span class="tlaGNC">     1377999 :           const std::size_t index{(row * Lhs.columns) + column};</span></span>
+<span id="L425"><span class="lineNum">     425</span>         [<span class="tlaGBC" title="Branch 0 was taken 216343 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 27045 times"> + </span>]:<span class="tlaGNC">      243388 :       for (std::size_t row{0}; row &lt; Lhs.rows; ++row) {</span></span>
+<span id="L426"><span class="lineNum">     426</span>         [<span class="tlaGBC" title="Branch 0 was taken 1730703 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 216343 times"> + </span>]:<span class="tlaGNC">     1947046 :         for (std::size_t column{0}; column &lt; Lhs.columns; ++column) {</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :<span class="tlaGNC">     1730703 :           const std::size_t index{(row * Lhs.columns) + column};</span></span>
 <span id="L428"><span class="lineNum">     428</span>                 :             : </span>
-<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">     1377999 :           lhs_elements[index] = lhs_elements[index] * factors[column];</span></span>
+<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">     1730703 :           lhs_elements[index] = lhs_elements[index] * factors[column];</span></span>
 <span id="L430"><span class="lineNum">     430</span>                 :             :         }</span>
 <span id="L431"><span class="lineNum">     431</span>                 :             :       }</span>
 <span id="L432"><span class="lineNum">     432</span>                 :             :     } else {</span>
@@ -515,7 +515,7 @@
 <span id="L437"><span class="lineNum">     437</span>                 :             :       }</span>
 <span id="L438"><span class="lineNum">     438</span>                 :             :     }</span>
 <span id="L439"><span class="lineNum">     439</span>                 :             :   }</span>
-<span id="L440"><span class="lineNum">     440</span>                 :<span class="tlaGNC">       21547 : }</span></span>
+<span id="L440"><span class="lineNum">     440</span>                 :<span class="tlaGNC">       27058 : }</span></span>
 <span id="L441"><span class="lineNum">     441</span>                 :             : </span>
 <span id="L442"><span class="lineNum">     442</span>                 :             : //! @brief A matrix product in place of its left factor, the right factor being</span>
 <span id="L443"><span class="lineNum">     443</span>                 :             : //! another matrix.</span>
@@ -524,20 +524,20 @@
 <span id="L446"><span class="lineNum">     446</span>                 :             : //! multiplication, beyond which they accumulate in a loop. The elements the</span>
 <span id="L447"><span class="lineNum">     447</span>                 :             : //! product does not store are zeros, as assigning it makes them.</span>
 <span id="L448"><span class="lineNum">     448</span>                 :             : template &lt;auto Lhs, auto Rhs, typename Type&gt;</span>
-<span id="L449"><span class="lineNum">     449</span>                 :<span class="tlaGNC">        6377 : constexpr void multiply_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L449"><span class="lineNum">     449</span>                 :<span class="tlaGNC">        7906 : constexpr void multiply_in_place(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L450"><span class="lineNum">     450</span>                 :             :                                  const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs) {</span>
 <span id="L451"><span class="lineNum">     451</span>                 :             :   if constexpr (sparse::product_term_count&lt;Lhs, Rhs&gt; &gt; unrolled_term_limit) {</span>
 <span id="L452"><span class="lineNum">     452</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           6 :     row_product_in_place(lhs, rhs);</span></span>
 <span id="L453"><span class="lineNum">     453</span>                 :             :   } else {</span>
-<span id="L454"><span class="lineNum">     454</span>         [<span class="tlaGBC" title="Branch 0 was taken 6371 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        6371 :     product_in_place(lhs, rhs, std::make_index_sequence&lt;row_count&lt;Lhs&gt;&gt;{});</span></span>
+<span id="L454"><span class="lineNum">     454</span>         [<span class="tlaGBC" title="Branch 0 was taken 7900 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        7900 :     product_in_place(lhs, rhs, std::make_index_sequence&lt;row_count&lt;Lhs&gt;&gt;{});</span></span>
 <span id="L455"><span class="lineNum">     455</span>                 :             :   }</span>
 <span id="L456"><span class="lineNum">     456</span>                 :             : </span>
-<span id="L457"><span class="lineNum">     457</span>                 :<span class="tlaGNC">        6377 :   constexpr auto product_pattern{sparse::pattern_product&lt;Lhs, Rhs&gt;};</span></span>
+<span id="L457"><span class="lineNum">     457</span>                 :<span class="tlaGNC">        7906 :   constexpr auto product_pattern{sparse::pattern_product&lt;Lhs, Rhs&gt;};</span></span>
 <span id="L458"><span class="lineNum">     458</span>                 :             : </span>
-<span id="L459"><span class="lineNum">     459</span>         [<span class="tlaGBC" title="Branch 0 was taken 89 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6377 times"> + </span>]:<span class="tlaGNC">        6466 :   for (const std::size_t index : product_zeros&lt;Lhs, product_pattern&gt;) {</span></span>
+<span id="L459"><span class="lineNum">     459</span>         [<span class="tlaGBC" title="Branch 0 was taken 89 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7906 times"> + </span>]:<span class="tlaGNC">        7995 :   for (const std::size_t index : product_zeros&lt;Lhs, product_pattern&gt;) {</span></span>
 <span id="L460"><span class="lineNum">     460</span>                 :<span class="tlaGNC">          89 :     lhs.data()[index] = Type{};</span></span>
 <span id="L461"><span class="lineNum">     461</span>                 :             :   }</span>
-<span id="L462"><span class="lineNum">     462</span>                 :<span class="tlaGNC">        6377 : }</span></span>
+<span id="L462"><span class="lineNum">     462</span>                 :<span class="tlaGNC">        7906 : }</span></span>
 <span id="L463"><span class="lineNum">     463</span>                 :             : } // namespace sparse_linear_algebra::internal</span>
 <span id="L464"><span class="lineNum">     464</span>                 :             : </span>
 <span id="L465"><span class="lineNum">     465</span>                 :             : //! @brief Matrix multiplication, of matrices and vectors of compatible shapes,</span>
@@ -557,14 +557,14 @@
 <span id="L479"><span class="lineNum">     479</span>                 :             : //! `sparse::pattern_product`, `O(rc + nnz(lhs) ⌈c / 64⌉)`, beyond.</span>
 <span id="L480"><span class="lineNum">     480</span>                 :             : template &lt;typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs&gt;</span>
 <span id="L481"><span class="lineNum">     481</span>                 :             :   requires(Lhs.columns == Rhs.rows)</span>
-<span id="L482"><span class="lineNum">     482</span>                 :<span class="tlaGNC">      159867 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L482"><span class="lineNum">     482</span>                 :<span class="tlaGNC">      193785 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L483"><span class="lineNum">     483</span>                 :             :                                        const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
 <span id="L484"><span class="lineNum">     484</span>                 :             :     -&gt; sparse_matrix&lt;Type, sparse::pattern_product&lt;Lhs, Rhs&gt;&gt; {</span>
 <span id="L485"><span class="lineNum">     485</span>                 :             :   if constexpr (sparse::product_term_count&lt;Lhs, Rhs&gt; &lt;=</span>
 <span id="L486"><span class="lineNum">     486</span>                 :             :                 sla::unrolled_term_limit) {</span>
-<span id="L487"><span class="lineNum">     487</span>                 :<span class="tlaGNC">      159855 :     return sla::product(</span></span>
+<span id="L487"><span class="lineNum">     487</span>                 :<span class="tlaGNC">      193773 :     return sla::product(</span></span>
 <span id="L488"><span class="lineNum">     488</span>                 :             :         lhs, rhs,</span>
-<span id="L489"><span class="lineNum">     489</span>                 :<span class="tlaGNC">      159855 :         std::make_index_sequence&lt;sla::product_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
+<span id="L489"><span class="lineNum">     489</span>                 :<span class="tlaGNC">      193773 :         std::make_index_sequence&lt;sla::product_fold_count&lt;Lhs, Rhs&gt;&gt;{});</span></span>
 <span id="L490"><span class="lineNum">     490</span>                 :             :   } else {</span>
 <span id="L491"><span class="lineNum">     491</span>                 :<span class="tlaGNC">          12 :     return sla::row_product(lhs, rhs);</span></span>
 <span id="L492"><span class="lineNum">     492</span>                 :             :   }</span>
@@ -583,17 +583,17 @@
 <span id="L505"><span class="lineNum">     505</span>                 :             : //! space, `O(1)`.</span>
 <span id="L506"><span class="lineNum">     506</span>                 :             : template &lt;typename Type, sla::stored_only auto Pattern, typename Scalar&gt;</span>
 <span id="L507"><span class="lineNum">     507</span>                 :             :   requires sla::is_lossless&lt;Scalar, Type&gt;</span>
-<span id="L508"><span class="lineNum">     508</span>                 :<span class="tlaGNC">       79904 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</span></span>
+<span id="L508"><span class="lineNum">     508</span>                 :<span class="tlaGNC">      108270 : [[nodiscard]] constexpr auto operator*(const sparse_matrix&lt;Type, Pattern&gt; &amp;lhs,</span></span>
 <span id="L509"><span class="lineNum">     509</span>                 :             :                                        const Scalar &amp;rhs)</span>
 <span id="L510"><span class="lineNum">     510</span>                 :             :     -&gt; sparse_matrix&lt;Type, Pattern&gt; {</span>
-<span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC">       79904 :   const Type factor{static_cast&lt;Type&gt;(rhs)};</span></span>
-<span id="L512"><span class="lineNum">     512</span>                 :<span class="tlaGNC">       79904 :   sparse_matrix&lt;Type, Pattern&gt; result{lhs};</span></span>
+<span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC">      108270 :   const Type factor{static_cast&lt;Type&gt;(rhs)};</span></span>
+<span id="L512"><span class="lineNum">     512</span>                 :<span class="tlaGNC">      108270 :   sparse_matrix&lt;Type, Pattern&gt; result{lhs};</span></span>
 <span id="L513"><span class="lineNum">     513</span>                 :             : </span>
-<span id="L514"><span class="lineNum">     514</span>         [<span class="tlaGBC" title="Branch 0 was taken 5109291 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 79904 times"> + </span>]:<span class="tlaGNC">     5269099 :   for (Type &amp;element : result.data()) {</span></span>
-<span id="L515"><span class="lineNum">     515</span>                 :<span class="tlaGNC">     5109291 :     element = element * factor;</span></span>
+<span id="L514"><span class="lineNum">     514</span>         [<span class="tlaGBC" title="Branch 0 was taken 6924715 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 108270 times"> + </span>]:<span class="tlaGNC">     7141255 :   for (Type &amp;element : result.data()) {</span></span>
+<span id="L515"><span class="lineNum">     515</span>                 :<span class="tlaGNC">     6924715 :     element = element * factor;</span></span>
 <span id="L516"><span class="lineNum">     516</span>                 :             :   }</span>
 <span id="L517"><span class="lineNum">     517</span>                 :             : </span>
-<span id="L518"><span class="lineNum">     518</span>                 :<span class="tlaGNC">       79904 :   return result;</span></span>
+<span id="L518"><span class="lineNum">     518</span>                 :<span class="tlaGNC">      108270 :   return result;</span></span>
 <span id="L519"><span class="lineNum">     519</span>                 :             : }</span>
 <span id="L520"><span class="lineNum">     520</span>                 :             : </span>
 <span id="L521"><span class="lineNum">     521</span>                 :             : //! @brief Scaling by a scalar factor, on the left, of the same pattern.</span>
@@ -646,25 +646,25 @@
 <span id="L568"><span class="lineNum">     568</span>                 :             : template &lt;typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs&gt;</span>
 <span id="L569"><span class="lineNum">     569</span>                 :             :   requires(Lhs.columns == Rhs.rows) and</span>
 <span id="L570"><span class="lineNum">     570</span>                 :             :           sparse::is_subset_of&lt;sparse::pattern_product&lt;Lhs, Rhs&gt;, Lhs&gt;</span>
-<span id="L571"><span class="lineNum">     571</span>                 :<span class="tlaGNC">       27927 : constexpr auto operator*=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
+<span id="L571"><span class="lineNum">     571</span>                 :<span class="tlaGNC">       34967 : constexpr auto operator*=(sparse_matrix&lt;Type, Lhs&gt; &amp;lhs,</span></span>
 <span id="L572"><span class="lineNum">     572</span>                 :             :                           const sparse_matrix&lt;Type, Rhs&gt; &amp;rhs)</span>
 <span id="L573"><span class="lineNum">     573</span>                 :             :     -&gt; sparse_matrix&lt;Type, Lhs&gt; &amp; {</span>
 <span id="L574"><span class="lineNum">     574</span>                 :             :   if constexpr (Rhs == sparse::diagonal&lt;sla::column_count&lt;Rhs&gt;&gt;) {</span>
-<span id="L575"><span class="lineNum">     575</span>                 :<span class="tlaGNC">       21547 :     sla::scale_columns(lhs, rhs);</span></span>
+<span id="L575"><span class="lineNum">     575</span>                 :<span class="tlaGNC">       27058 :     sla::scale_columns(lhs, rhs);</span></span>
 <span id="L576"><span class="lineNum">     576</span>                 :             :   } else if constexpr (sla::is_product_apart&lt;Lhs, Rhs&gt;) {</span>
 <span id="L577"><span class="lineNum">     577</span>                 :<span class="tlaGNC">           3 :     lhs = lhs * rhs;</span></span>
 <span id="L578"><span class="lineNum">     578</span>                 :             :   } else if constexpr (Lhs == Rhs) {</span>
 <span id="L579"><span class="lineNum">     579</span>                 :             :     // Only factors of the same pattern, thus of the same type, can be the same</span>
 <span id="L580"><span class="lineNum">     580</span>                 :             :     // matrix: the right factor would then change with each row of the product.</span>
 <span id="L581"><span class="lineNum">     581</span>                 :             :     // A copy whether or not they are, as a test would expand the product twice.</span>
-<span id="L582"><span class="lineNum">     582</span>                 :<span class="tlaGNC">        6342 :     const sparse_matrix&lt;Type, Rhs&gt; factor{rhs};</span></span>
+<span id="L582"><span class="lineNum">     582</span>                 :<span class="tlaGNC">        7871 :     const sparse_matrix&lt;Type, Rhs&gt; factor{rhs};</span></span>
 <span id="L583"><span class="lineNum">     583</span>                 :             : </span>
-<span id="L584"><span class="lineNum">     584</span>         [<span class="tlaGBC" title="Branch 0 was taken 6344 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        6344 :     sla::multiply_in_place(lhs, factor);</span></span>
+<span id="L584"><span class="lineNum">     584</span>         [<span class="tlaGBC" title="Branch 0 was taken 7873 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        7873 :     sla::multiply_in_place(lhs, factor);</span></span>
 <span id="L585"><span class="lineNum">     585</span>                 :             :   } else {</span>
 <span id="L586"><span class="lineNum">     586</span>                 :<span class="tlaGNC">          33 :     sla::multiply_in_place(lhs, rhs);</span></span>
 <span id="L587"><span class="lineNum">     587</span>                 :             :   }</span>
 <span id="L588"><span class="lineNum">     588</span>                 :             : </span>
-<span id="L589"><span class="lineNum">     589</span>                 :<span class="tlaGNC">       27927 :   return lhs;</span></span>
+<span id="L589"><span class="lineNum">     589</span>                 :<span class="tlaGNC">       34967 :   return lhs;</span></span>
 <span id="L590"><span class="lineNum">     590</span>                 :             : }</span>
 <span id="L591"><span class="lineNum">     591</span>                 :             : </span>
 <span id="L592"><span class="lineNum">     592</span>                 :             : //! @brief Scaling assignment by a scalar factor, of the same pattern.</span>
@@ -683,16 +683,16 @@
 <span id="L605"><span class="lineNum">     605</span>                 :             : //! space, `O(1)`.</span>
 <span id="L606"><span class="lineNum">     606</span>                 :             : template &lt;typename Type, sla::stored_only auto Pattern, typename Scalar&gt;</span>
 <span id="L607"><span class="lineNum">     607</span>                 :             :   requires sla::is_lossless&lt;Scalar, Type&gt;</span>
-<span id="L608"><span class="lineNum">     608</span>                 :<span class="tlaGNC">       83814 : constexpr auto operator*=(sparse_matrix&lt;Type, Pattern&gt; &amp;lhs, const Scalar &amp;rhs)</span></span>
+<span id="L608"><span class="lineNum">     608</span>                 :<span class="tlaGNC">      115277 : constexpr auto operator*=(sparse_matrix&lt;Type, Pattern&gt; &amp;lhs, const Scalar &amp;rhs)</span></span>
 <span id="L609"><span class="lineNum">     609</span>                 :             :     -&gt; sparse_matrix&lt;Type, Pattern&gt; &amp; {</span>
 <span id="L610"><span class="lineNum">     610</span>                 :             :   // A copy, before the first element changes: the factor may be one of them.</span>
-<span id="L611"><span class="lineNum">     611</span>                 :<span class="tlaGNC">       83814 :   const Type factor{static_cast&lt;Type&gt;(rhs)};</span></span>
+<span id="L611"><span class="lineNum">     611</span>                 :<span class="tlaGNC">      115277 :   const Type factor{static_cast&lt;Type&gt;(rhs)};</span></span>
 <span id="L612"><span class="lineNum">     612</span>                 :             : </span>
-<span id="L613"><span class="lineNum">     613</span>         [<span class="tlaGBC" title="Branch 0 was taken 5363919 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 83814 times"> + </span>]:<span class="tlaGNC">     5531547 :   for (Type &amp;element : lhs.data()) {</span></span>
-<span id="L614"><span class="lineNum">     614</span>                 :<span class="tlaGNC">     5363919 :     element = element * factor;</span></span>
+<span id="L613"><span class="lineNum">     613</span>         [<span class="tlaGBC" title="Branch 0 was taken 7377551 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 115277 times"> + </span>]:<span class="tlaGNC">     7608105 :   for (Type &amp;element : lhs.data()) {</span></span>
+<span id="L614"><span class="lineNum">     614</span>                 :<span class="tlaGNC">     7377551 :     element = element * factor;</span></span>
 <span id="L615"><span class="lineNum">     615</span>                 :             :   }</span>
 <span id="L616"><span class="lineNum">     616</span>                 :             : </span>
-<span id="L617"><span class="lineNum">     617</span>                 :<span class="tlaGNC">       83814 :   return lhs;</span></span>
+<span id="L617"><span class="lineNum">     617</span>                 :<span class="tlaGNC">      115277 :   return lhs;</span></span>
 <span id="L618"><span class="lineNum">     618</span>                 :             : }</span>
 <span id="L619"><span class="lineNum">     619</span>                 :             : } // namespace fcarouge</span>
 <span id="L620"><span class="lineNum">     620</span>                 :             : </span>

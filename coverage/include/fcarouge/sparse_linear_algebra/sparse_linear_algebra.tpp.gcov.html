@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-31 17:35:16</td>
+            <td class="headerValue">2027-01-01 01:07:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -376,16 +376,16 @@
 <span id="L298"><span class="lineNum">     298</span>                 :             : </span>
 <span id="L299"><span class="lineNum">     299</span>                 :             : template &lt;typename Type, auto Pattern&gt;</span>
 <span id="L300"><span class="lineNum">     300</span>                 :             :   requires sparsity_pattern&lt;decltype(Pattern)&gt;</span>
-<span id="L301"><span class="lineNum">     301</span>                 :<span class="tlaGNC">     1865088 : constexpr auto sparse_matrix&lt;Type, Pattern&gt;::data()</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :<span class="tlaGNC">     2249757 : constexpr auto sparse_matrix&lt;Type, Pattern&gt;::data()</span></span>
 <span id="L302"><span class="lineNum">     302</span>                 :             :     -&gt; std::span&lt;Type, sla::position_count&lt;Pattern&gt;&gt; {</span>
-<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">     1865088 :   return values;</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">     2249757 :   return values;</span></span>
 <span id="L304"><span class="lineNum">     304</span>                 :             : }</span>
 <span id="L305"><span class="lineNum">     305</span>                 :             : </span>
 <span id="L306"><span class="lineNum">     306</span>                 :             : template &lt;typename Type, auto Pattern&gt;</span>
 <span id="L307"><span class="lineNum">     307</span>                 :             :   requires sparsity_pattern&lt;decltype(Pattern)&gt;</span>
-<span id="L308"><span class="lineNum">     308</span>                 :<span class="tlaGNC">      836237 : constexpr auto sparse_matrix&lt;Type, Pattern&gt;::data() const</span></span>
+<span id="L308"><span class="lineNum">     308</span>                 :<span class="tlaGNC">      978509 : constexpr auto sparse_matrix&lt;Type, Pattern&gt;::data() const</span></span>
 <span id="L309"><span class="lineNum">     309</span>                 :             :     -&gt; std::span&lt;const Type, sla::position_count&lt;Pattern&gt;&gt; {</span>
-<span id="L310"><span class="lineNum">     310</span>                 :<span class="tlaGNC">      836237 :   return values;</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :<span class="tlaGNC">      978509 :   return values;</span></span>
 <span id="L311"><span class="lineNum">     311</span>                 :             : }</span>
 <span id="L312"><span class="lineNum">     312</span>                 :             : } // namespace fcarouge</span>
 <span id="L313"><span class="lineNum">     313</span>                 :             : </span>
