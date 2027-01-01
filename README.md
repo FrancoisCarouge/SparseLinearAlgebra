@@ -316,7 +316,7 @@ The operations below are supported, named after those of `std::linalg`. They ret
 | `+=` | Adds a matrix in place. The pattern of the left operand, which stores every position of the right operand. |
 | `-=` | Subtracts a matrix in place. The pattern of the left operand, which stores every position of the right operand. |
 | `*=` | Multiplies by a matrix in place. The pattern of the left operand, which stores every position of the product. Or scales by a scalar `Type` holds exactly. The same pattern. |
-| `==` | Compares every position of two matrices of the same shape: a structural zero equals a stored zero. No pattern: returns a boolean. |
+| `==` | Compares every position of two matrices of the same shape: a structural zero equals a stored zero, and a constant a stored element of its value. No pattern: returns a boolean. |
 | `transposed` | Exchanges the rows and columns of a matrix. The transposed pattern. Returns a matrix, not a view. |
 | `dot` | Sums the products of the elements of two vectors of the same size, of any orientation. No pattern: returns an element. |
 | `matrix_frob_norm` | Computes the square root of the sum of the squared elements, floating-point only. No pattern: returns an element. |
@@ -328,7 +328,7 @@ The operations below are supported, named after those of `std::linalg`. They ret
 
 The following are not supported yet:
 
-- The operations of a matrix with [constants](#constant-literal): convert it first to a matrix storing them, `sparse_matrix<double, dense<2, 2>>{motion}`. Nor does any matrix convert to a pattern with constants.
+- The operations of a matrix with [constants](#constant-literal) other than the comparison, the dot product, and the norms: convert it first to a matrix storing them, `sparse_matrix<double, dense<2, 2>>{motion}`. Nor does any matrix convert to a pattern with constants.
 - The `std::linalg` out-parameter algorithms: `add`, `matrix_product`, `matrix_rank_1_update`, `matrix_vector_product`, and `scale`.
 
 ### Concepts

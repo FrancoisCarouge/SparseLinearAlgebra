@@ -31,4 +31,5 @@ For more information, please refer to <https://unlicense.org> ]]
 
 fail("matrix_fail")
 fail("size_fail")
+pass("constant")
 pass("dot")

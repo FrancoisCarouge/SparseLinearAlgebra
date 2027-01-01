@@ -40,7 +40,8 @@ For more information, please refer to <https://unlicense.org> */
 namespace fcarouge {
 //! @brief The Frobenius norm of a matrix.
 //!
-//! @details The square root of the sum of the squares of the stored elements.
+//! @details The square root of the sum of the squares of the stored elements
+//! and of the constants.
 //! Only for a floating-point element type: an integer has no exact square root.
 //!
 //! @note At compile time, and on a freestanding implementation, the square
@@ -51,16 +52,20 @@ namespace fcarouge {
 //!
 //! @complexity Linear in the count of stored elements, `O(nnz)`. Constant
 //! space, `O(1)`.
-template <std::floating_point Type, sla::stored_only auto Pattern>
+template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type {
-  Type result{};
+  if constexpr (Pattern.constants > 0) {
+    return matrix_frob_norm(sla::materialized(value));
+  } else {
+    Type result{};
 
-  for (const Type &element : value.data()) {
-    result += element * element;
+    for (const Type &element : value.data()) {
+      result += element * element;
+    }
+
+    return sla::square_root(result);
   }
-
-  return sla::square_root(result);
 }
 } // namespace fcarouge
 

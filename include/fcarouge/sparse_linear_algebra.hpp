@@ -44,8 +44,8 @@ For more information, please refer to <https://unlicense.org> */
 //! without a structural zero behaves as any dense storage.
 //!
 //! A pattern may also list constants: elements without memory either, whose
-//! values are known at compile time. No operation takes a matrix with constants
-//! yet.
+//! values are known at compile time. Not every operation takes a matrix with
+//! constants yet.
 //!
 //! @note Freestanding compatible. The formatting support requires a hosted
 //! implementation.
@@ -649,26 +649,26 @@ namespace fcarouge {
 //! @name Algorithms
 //! @{
 
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires((Lhs.rows == 1 or Lhs.columns == 1) and
            (Rhs.rows == 1 or Rhs.columns == 1) and
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type;
 
-template <std::floating_point Type, sla::stored_only auto Pattern>
+template <std::floating_point Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_frob_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sla::stored_only auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_inf_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sla::stored_only auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 matrix_one_norm(const sparse_matrix<Type, Pattern> &value) -> Type;
 
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
