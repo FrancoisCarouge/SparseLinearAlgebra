@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__2home_2run
 <h2 class="doxsection"><a class="anchor" id="added"></a>
 Added</h2>
 <ul>
-<li>Constants: a pattern lists the elements of a matrix whose values are known at compile time, with the <span class="tt">_c</span> literal, <span class="tt">{0, 0, 1_c}</span>, after its stored positions. They take no memory, and read as their values. No operation takes a matrix with constants yet.</li>
+<li>Constants: a pattern lists the elements of a matrix whose values are known at compile time, with the <span class="tt">_c</span> literal, <span class="tt">{0, 0, 1_c}</span>, after its stored positions. They take no memory, and read as their values. No operation takes a matrix with constants yet: convert it to a matrix storing them.</li>
 <li>The compound assignments <span class="tt">+=</span> and <span class="tt">-=</span> by a matrix, and <span class="tt">*=</span> by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.</li>
 <li>The vectors and singletons: their access by a single index or none, the construction of a vector from every element and of its pattern from its indexes, the assignment and conversion of a singleton from and to its element, and the <span class="tt">sparse_row_vector</span> and <span class="tt">sparse_column_vector</span> aliases.</li>
 <li>The tuple protocol of the vectors and singletons, for structured bindings.</li>

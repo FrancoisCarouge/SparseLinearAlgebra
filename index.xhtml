@@ -232,7 +232,7 @@ Member Functions</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(explicit constructor)</span>  </td><td class="markdownTableBodyNone">Construct from every row, each a braced list of every column: each stored element a value <span class="tt">Type</span> holds exactly, each structural zero the <a class="el" href="#structural-zero-literal" title="Structural Zero Literal">`0_o` literal</a>, each constant its own <a class="el" href="#constant-literal" title="Constant Literal">`_c` literal</a>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">(conversion constructor)</span>  </td><td class="markdownTableBodyNone">Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type <span class="tt">Type</span> holds every value of exactly.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">(conversion constructor)</span>  </td><td class="markdownTableBodyNone">Implicitly convert from a matrix of the same shape, whose stored positions and <a class="el" href="#constant-literal" title="Constant Literal">constants</a> this pattern all stores, and whose element type <span class="tt">Type</span> holds every value of exactly.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">(explicit constructor)</span>  </td><td class="markdownTableBodyNone">Construct a row or column vector with a structural zero from every element, in order: each stored element a value <span class="tt">Type</span> holds exactly, each structural zero <span class="tt">0_o</span>.  </td></tr>
 <tr class="markdownTableRowEven">
@@ -418,9 +418,9 @@ Constant Literal</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">constexpr</span> pattern transition{shape&lt;2, 2&gt;, {{0, 1}}, {{0, 0, 1_c}, {1, 1, 1_c}}};</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">const</span> sparse_matrix&lt;double, transition&gt; <a class="code hl_variable" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03.xhtml#ac36a7f4ee88284644ce30b06ece787df">motion</a>{{1_c, 0.1},  <span class="comment">// Stores 0.1 only.</span></div>
+<div class="line"><span class="keyword">const</span> sparse_matrix&lt;double, transition&gt; <a class="code hl_typedef" href="namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml#a2510403afa65b734e49831a7f2968361">motion</a>{{1_c, 0.1},  <span class="comment">// Stores 0.1 only.</span></div>
 <div class="line">                                               {0_o, 1_c}}; <span class="comment">//</span></div>
-<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03_xhtml_ac36a7f4ee88284644ce30b06ece787df"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02matrix_8cpp_03.xhtml#ac36a7f4ee88284644ce30b06ece787df">fcarouge::test::anonymous_namespace{matrix.cpp}::motion</a></div><div class="ttdeci">constexpr transition_matrix motion</div><div class="ttdef"><b>Definition</b> <a href="constant_2matrix_8cpp_source.xhtml#l00062">matrix.cpp:62</a></div></div>
+<div class="ttc" id="anamespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_xhtml_a2510403afa65b734e49831a7f2968361"><div class="ttname"><a href="namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml#a2510403afa65b734e49831a7f2968361">fcarouge::test::anonymous_namespace{convertible.cpp}::motion</a></div><div class="ttdeci">sparse_matrix&lt; Type, transition &gt; motion</div><div class="ttdef"><b>Definition</b> <a href="constant_2convertible_8cpp_source.xhtml#l00048">convertible.cpp:48</a></div></div>
 </div><!-- fragment --><p>The element type, an arithmetic type, holds each constant exactly: <span class="tt">0.1_c</span> is a constant of a <span class="tt">double</span> matrix, not of a <span class="tt">float</span> one. A constant zero, <span class="tt">0_c</span>, is a value, not the structural zero <span class="tt">0_o</span>: neither compiles in the place of the other.</p>
 <h2 class="doxsection"><a class="anchor" id="element-access"></a>
 Element Access</h2>
@@ -439,7 +439,7 @@ Element Access</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Construction from every row  </td><td class="markdownTableBodyNone">Yes, of a value <span class="tt">Type</span> holds exactly.  </td><td class="markdownTableBodyNone">Yes, <span class="tt">0_o</span>.  </td><td class="markdownTableBodyNone">Yes, its own literal: <span class="tt">1_c</span>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Conversion from a matrix of a narrower pattern  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, zero.  </td><td class="markdownTableBodyNone">Not yet.  </td></tr>
+<td class="markdownTableBodyNone">Conversion from a matrix of a narrower pattern  </td><td class="markdownTableBodyNone">Yes.  </td><td class="markdownTableBodyNone">Yes, zero.  </td><td class="markdownTableBodyNone">Yes, to a stored element.  </td></tr>
 </table>
 <p>A row or column vector is also accessed by a single index, <span class="tt">at&lt;i&gt;()</span> and <span class="tt">operator[i]</span>, and constructed from every element, <span class="tt">{1., 0_o, 3.}</span>; a singleton is accessed without an index, <span class="tt">at&lt;&gt;()</span> and <span class="tt">operator[]</span>, and explicitly converts to its element. The same rules apply.</p>
 <p>A row or column vector, and a singleton, is also a tuple of every element, structural zeros included, decomposed by a structured binding, <span class="tt">auto &amp;[x, y, z]{vector};</span>, or accessed by <span class="tt">get&lt;i&gt;(vector)</span>. The same rules apply: a binding of a structural zero is a constant zero.</p>
@@ -485,7 +485,7 @@ Operations</h2>
 </table>
 <p>The following are not supported yet:</p>
 <ul>
-<li>The operations and the conversions of a matrix with <a class="el" href="#constant-literal" title="Constant Literal">constants</a>: it is only constructed, read, written, and formatted.</li>
+<li>The operations of a matrix with <a class="el" href="#constant-literal" title="Constant Literal">constants</a>: convert it first to a matrix storing them, <span class="tt">sparse_matrix&lt;double, dense&lt;2, 2&gt;&gt;{motion}</span>. Nor does any matrix convert to a pattern with constants.</li>
 <li>The <span class="tt">std::linalg</span> out-parameter algorithms: <span class="tt">add</span>, <span class="tt">matrix_product</span>, <span class="tt">matrix_rank_1_update</span>, <span class="tt">matrix_vector_product</span>, and <span class="tt"><a class="el" href="configuration_8cpp.xhtml#a2513d1cbee320444567bfacf7266eab1">scale</a></span>.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="concepts"></a>

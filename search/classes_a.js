@@ -42,6 +42,7 @@ var searchData=
   ['sparse_5fmatrix_3c_20type_2c_20sla_3a_3avector_5fpattern_3c_20size_2c_201_2c_20indexes_2e_2e_2e_20_3e_20_3e_39',['sparse_matrix&lt; Type, sla::vector_pattern&lt; Size, 1, Indexes... &gt; &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
   ['sparse_5fmatrix_3c_20type_2c_20sla_3a_3avector_5fpattern_3c_20size_2c_201_2c_20indexes_2e_2e_2e_20_3e_20_3e_3c_20double_2c_203_2c_202_2c_200_20_3e_40',['sparse_matrix&lt; Type, sla::vector_pattern&lt; Size, 1, Indexes... &gt; &gt;&lt; double, 3, 2, 0 &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
   ['sparse_5fmatrix_3c_20type_2c_20sla_3a_3avector_5fpattern_3c_20size_2c_201_2c_20indexes_2e_2e_2e_20_3e_20_3e_3c_20double_2c_203_2c_202_2c_202_20_3e_41',['sparse_matrix&lt; Type, sla::vector_pattern&lt; Size, 1, Indexes... &gt; &gt;&lt; double, 3, 2, 2 &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
-  ['stateful_42',['stateful',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateful.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]],
-  ['stateless_43',['stateless',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateless.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]]
+  ['sparse_5fmatrix_3c_20type_2c_20transition_20_3e_42',['sparse_matrix&lt; Type, transition &gt;',['../classfcarouge_1_1sparse__matrix.xhtml',1,'fcarouge']]],
+  ['stateful_43',['stateful',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateful.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]],
+  ['stateless_44',['stateless',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1stateless.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]]
 ];

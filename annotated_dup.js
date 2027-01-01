@@ -35,6 +35,9 @@ var annotated_dup =
           [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1pattern" ],
           [ "position", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02construction_8cpp_03_1_1position" ]
         ] ],
+        [ "anonymous_namespace{convertible.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03.xhtml", [
+          [ "pattern", "structfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1pattern.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02convertible_8cpp_03_1_1pattern" ]
+        ] ],
         [ "anonymous_namespace{differential.cpp}", "namespacefcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03.xhtml", [
           [ "differential", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential.xhtml", "structfcarouge_1_1test_1_1anonymous__namespace_02differential_8cpp_03_1_1differential" ]
         ] ],
