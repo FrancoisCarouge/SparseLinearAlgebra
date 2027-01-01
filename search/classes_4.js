@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['not_5fdefault_0',['not_default',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1not__default.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]],
-  ['not_5fpredicate_1',['not_predicate',['../structfcarouge_1_1test_1_1anonymous__namespace_02predicate_8cpp_03_1_1not__predicate.xhtml',1,'fcarouge::test::anonymous_namespace{predicate.cpp}']]]
+  ['formatter_3c_20fcarouge_3a_3asparse_5fmatrix_3c_20type_2c_20pattern_20_3e_2c_20char_20_3e_0',['formatter&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt;, Char &gt;',['../structstd_1_1formatter_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_00_01_char_01_4.xhtml',1,'std']]]
 ];

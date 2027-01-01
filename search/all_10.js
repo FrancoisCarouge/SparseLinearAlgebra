@@ -2,7 +2,7 @@ var searchData=
 [
   ['packages_0',['Installation Packages',['../md__2home_2runner_2work_2_sparse_linear_algebra_2_sparse_linear_algebra_2_i_n_s_t_a_l_l.xhtml#installation-packages',1,'']]],
   ['parameters_1',['Parameters',['../index.xhtml#template-parameters',1,'Template Parameters'],['../index.xhtml#template-parameters-1',1,'Template Parameters']]],
-  ['parse_2',['parse',['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a115c6701f9bd5a5bae829cbde46762ab',1,'fcarouge::sparse_linear_algebra::internal']]],
+  ['parse_2',['parse',['../structstd_1_1formatter_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_00_01_char_01_4.xhtml#abff9c5f178e01f5c1b2e72fd1f5480ca',1,'std::formatter&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt;, Char &gt;::parse()'],['../namespacefcarouge_1_1sparse__linear__algebra_1_1internal.xhtml#a115c6701f9bd5a5bae829cbde46762ab',1,'fcarouge::sparse_linear_algebra::internal::parse()']]],
   ['partial_3',['partial',['../namespacefcarouge_1_1test_1_1anonymous__namespace_02write__fail_8cpp_03.xhtml#a9eeab38fa3004df0dd1f77abb42c7c43',1,'fcarouge::test::anonymous_namespace{write_fail.cpp}']]],
   ['party_20acknowledgement_4',['Third Party Acknowledgement',['../index.xhtml#third-party-acknowledgement',1,'']]],
   ['pastels_5',['pastels',['../namespacefcarouge_1_1benchmark_1_1anonymous__namespace_02plot_8cpp_03.xhtml#a8c3eb6f03f4b1bd7138c0f5612a0a791',1,'fcarouge::benchmark::anonymous_namespace{plot.cpp}']]],

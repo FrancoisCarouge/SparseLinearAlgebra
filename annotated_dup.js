@@ -93,6 +93,7 @@ var annotated_dup =
     ] ],
     [ "std", null, [
       [ "common_type&lt; fcarouge::sparse_matrix&lt; LhsType, Lhs &gt;, fcarouge::sparse_matrix&lt; RhsType, Rhs &gt; &gt;", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60.xhtml", "structstd_1_1common__type_3_01fcarouge_1_1sparse__matrix_3_01_lhs_type_00_01_lhs_01_4_00_01fcaro0c189dfd163e6968a45d078e3a0e6e60" ],
+      [ "formatter&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt;, Char &gt;", "structstd_1_1formatter_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_00_01_char_01_4.xhtml", "structstd_1_1formatter_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_00_01_char_01_4" ],
       [ "tuple_element&lt; Index, fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", "structstd_1_1tuple__element_3_01_index_00_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4" ],
       [ "tuple_size&lt; fcarouge::sparse_matrix&lt; Type, Pattern &gt; &gt;", "structstd_1_1tuple__size_3_01fcarouge_1_1sparse__matrix_3_01_type_00_01_pattern_01_4_01_4.xhtml", null ]
     ] ]
