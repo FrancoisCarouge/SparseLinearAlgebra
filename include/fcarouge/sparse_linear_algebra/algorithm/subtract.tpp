@@ -56,17 +56,24 @@ namespace fcarouge {
 //!
 //! @details The result stores the union of the terms' patterns. An element
 //! stored by both terms costs one subtraction, an element stored by the left
-//! term only is copied, an element stored by the right term only is negated.
+//! term only is copied, an element stored by the right term only is negated. A
+//! difference of two constants, or a constant of one term only, is a constant
+//! of the result.
 //!
 //! @complexity Linear in the count of stored elements of the result,
 //! `O(nnz(result))`. Constant space, `O(1)`. At compile time, linear in the
 //! counts of stored elements of both terms, `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>> {
-  return sla::combine(lhs, rhs, sla::difference<Type>, sla::negation<Type>);
+    -> sparse_matrix<Type, sparse::pattern_difference<Lhs, Rhs, Type>> {
+  if constexpr (Lhs.constants + Rhs.constants > 0) {
+    return sla::narrowed<sparse::pattern_difference<Lhs, Rhs, Type>>(
+        sla::materialized(lhs) - sla::materialized(rhs));
+  } else {
+    return sla::combine(lhs, rhs, sla::difference<Type>, sla::negation<Type>);
+  }
 }
 
 //! @brief Subtraction assignment of a matrix of the same shape, whose stored

@@ -48,7 +48,7 @@ namespace fcarouge::sparse {
 //! @{
 
 //! @brief The positions stored by either pattern of the same shape: the pattern
-//! of a sum or a difference.
+//! of a sum or a difference without a constant.
 //!
 //! @complexity Linear in the counts of stored elements of both patterns,
 //! `O(nnz(Lhs) + nnz(Rhs))`, at compile time. Space linear in them,
@@ -58,6 +58,81 @@ template <sla::stored_only auto Lhs, sla::stored_only auto Rhs>
 inline constexpr auto pattern_union{
     sla::to_pattern<Lhs.rows, Lhs.columns,
                     sla::merge_positions<Lhs, Rhs, true>()>()};
+
+//! @brief The pattern of the sum of two matrices of the same shape: the union
+//! of their patterns, a constant at each position neither stores.
+//!
+//! @details The sum of two constants is the one of the run time, of the element
+//! type, which a pattern with constants therefore needs. A sum of zero is a
+//! constant zero, not a structural zero. A sum that a `double` does not hold
+//! exactly, of an extended precision or of a large integer, is stored.
+//!
+//! @tparam Type The element type of the matrices, only needed with a constant.
+//!
+//! @complexity Linear in the counts of stored elements and constants of both
+//! patterns, `O(nnz(Lhs) + nnz(Rhs))`, times the logarithm of the count of
+//! stored elements for each constant, at compile time. Space linear in them.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(
+      Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
+      (Lhs.constants + Rhs.constants == 0 or sla::is_foldable<Type, Lhs, Rhs>))
+inline constexpr auto pattern_sum{[] {
+  if constexpr (Lhs.constants + Rhs.constants == 0) {
+    return pattern_union<Lhs, Rhs>;
+  } else {
+    constexpr auto computed{sla::constants_beside<Type, Lhs, Rhs> +
+                            sla::constants_beside<Type, Rhs, Lhs>};
+
+    return sla::with_constants<pattern_union<sla::materialized_pattern<Lhs>,
+                                             sla::materialized_pattern<Rhs>>,
+                               sla::held_constants(computed)>();
+  }
+}()};
+
+//! @brief The pattern of the difference of two matrices of the same shape: as
+//! that of their sum, `pattern_sum`.
+//!
+//! @tparam Type The element type of the matrices, only needed with a constant.
+//!
+//! @complexity That of `pattern_sum`.
+template <sparsity_pattern auto Lhs, sparsity_pattern auto Rhs,
+          typename Type = void>
+  requires(
+      Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns and
+      (Lhs.constants + Rhs.constants == 0 or sla::is_foldable<Type, Lhs, Rhs>))
+inline constexpr auto pattern_difference{[] {
+  if constexpr (Lhs.constants + Rhs.constants == 0) {
+    return pattern_union<Lhs, Rhs>;
+  } else {
+    constexpr auto computed{sla::constants_beside<Type, Lhs, Rhs> -
+                            sla::constants_beside<Type, Rhs, Lhs>};
+
+    return sla::with_constants<pattern_union<sla::materialized_pattern<Lhs>,
+                                             sla::materialized_pattern<Rhs>>,
+                               sla::held_constants(computed)>();
+  }
+}()};
+
+//! @brief The pattern of a negated matrix: the same, its constants negated.
+//!
+//! @tparam Type The element type of the matrix, only needed with a constant:
+//! the opposite of a zero is a negative zero, or the zero of an integer type.
+//!
+//! @complexity Linear in the count of stored elements and constants, `O(nnz)`,
+//! at compile time. Space linear in it, `O(nnz)`.
+template <sparsity_pattern auto Pattern, typename Type = void>
+  requires(Pattern.constants == 0 or sla::is_foldable<Type, Pattern>)
+inline constexpr auto pattern_negation{[] {
+  if constexpr (Pattern.constants == 0) {
+    return Pattern;
+  } else {
+    constexpr auto computed{-sla::constants<Type, Pattern>};
+
+    return sla::with_constants<sla::materialized_pattern<Pattern>,
+                               sla::held_constants(computed)>();
+  }
+}()};
 
 //! @brief The positions stored by both patterns of the same shape.
 //!

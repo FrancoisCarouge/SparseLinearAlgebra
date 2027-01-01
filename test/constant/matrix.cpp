@@ -134,14 +134,11 @@ static_assert(static_cast<double>(unit{}) == 1.);
 static_assert(sparse_matrix<int, transition>{3}[1, 1] == 1);
 static_assert(sparse_matrix<float, transition>{0.5F}.at<0, 0>() == 1.F);
 
-//! @brief Whether each operation takes a matrix, a singleton, of which every
-//! operation is defined.
+//! @brief Whether each operation not supporting the constants yet takes a
+//! matrix, a singleton, of which every operation is defined.
 template <typename Matrix>
 inline constexpr std::array operations{
     requires(const Matrix &value) { value == value; },
-    requires(const Matrix &value) { value + value; },
-    requires(const Matrix &value) { value - value; },
-    requires(const Matrix &value) { -value; },
     requires(const Matrix &value) { value * value; },
     requires(const Matrix &value) { value * 2.; },
     requires(const Matrix &value) { 2. * value; },
@@ -157,8 +154,8 @@ inline constexpr std::array operations{
     requires(const Matrix &value) { matrix_inf_norm(value); },
     requires(const Matrix &value) { matrix_one_norm(value); }};
 
-//! @test Verifies no operation takes a matrix with constants yet, rather than
-//! ignore them, nor does a conversion.
+//! @test Verifies these operations do not take a matrix with constants, rather
+//! than ignore them, nor does a conversion.
 using stored = sparse_matrix<double, sparse::dense<1, 1>>;
 
 static_assert(std::ranges::all_of(operations<stored>, std::identity{}));
