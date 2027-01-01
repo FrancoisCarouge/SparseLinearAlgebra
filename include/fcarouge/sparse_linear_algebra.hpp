@@ -674,22 +674,22 @@ template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool;
 
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator+(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>>;
+    -> sparse_matrix<Type, sparse::pattern_sum<Lhs, Rhs, Type>>;
 
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator-(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_union<Lhs, Rhs>>;
+    -> sparse_matrix<Type, sparse::pattern_difference<Lhs, Rhs, Type>>;
 
-template <typename Type, sla::stored_only auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 operator-(const sparse_matrix<Type, Pattern> &value)
-    -> sparse_matrix<Type, Pattern>;
+    -> sparse_matrix<Type, sparse::pattern_negation<Pattern, Type>>;
 
 template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
   requires(Lhs.columns == Rhs.rows)

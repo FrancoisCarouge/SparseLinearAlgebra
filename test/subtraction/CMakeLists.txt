@@ -30,4 +30,5 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 fail("shape_fail")
+pass("constant")
 pass("subtraction")

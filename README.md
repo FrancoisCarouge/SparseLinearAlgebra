@@ -226,11 +226,13 @@ The examples draw the stored positions filled and the structural zeros empty: th
 
 ### Pattern Algebra
 
-The operations use these compile-time computations to find which positions of their result are stored. They do not take a pattern with constants yet. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
+The operations use these compile-time computations to find which positions of their result are stored. Only `pattern_sum`, `pattern_difference`, and `pattern_negation` take a pattern with constants yet. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
 
 | Variable | Example | Definition |
 | --- | --- | --- |
-| `pattern_union<Lhs, Rhs>` | ![The union of a first row and a last column: the first row and the last column.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_union.svg) | The positions stored by either pattern. It is the pattern of a sum or a difference. Both patterns have the same shape. |
+| `pattern_union<Lhs, Rhs>` | ![The union of a first row and a last column: the first row and the last column.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_union.svg) | The positions stored by either pattern. It is the pattern of a sum or a difference without constants. Both patterns have the same shape. |
+| `pattern_sum<Lhs, Rhs, Type>`, `pattern_difference<Lhs, Rhs, Type>` | The sum of two constants `1_c` is the constant `2_c`, and their difference the constant `0_c`. | The pattern of the sum or the difference of matrices of element type `Type`, only needed with constants. A position stored by neither pattern, and constant in either, is a constant. Both patterns have the same shape. |
+| `pattern_negation<Pattern, Type>` | The opposite of the constant `1_c` is the constant `-1_c`. | The pattern with its constants negated, in the element type `Type`, only needed with constants. |
 | `pattern_intersection<Lhs, Rhs>` | ![The intersection of a lower and an upper triangular pattern: the diagonal.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_intersection.svg) | The positions stored by both patterns. Both patterns have the same shape. |
 | `pattern_transpose<Pattern>` | ![The transpose of a 2 by 3 pattern: a 3 by 2 pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_transpose.svg) | The pattern with its rows and columns swapped. |
 | `pattern_product<Lhs, Rhs>` | ![The product of two tridiagonal patterns: a band of two sub-diagonals and two super-diagonals.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_product.svg) | The pattern of the matrix product `Lhs * Rhs`. A position is stored when at least one elementary product adds to it, even if the values could cancel out at run time. |
@@ -240,6 +242,8 @@ The operations use these compile-time computations to find which positions of th
 | `pattern_cholesky<Pattern>` | ![The Cholesky factor of an arrow pattern, of a dense first row and column: the whole lower triangle, filled in.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_cholesky.svg) | The pattern of the lower triangular factor `L` of a symmetric positive definite matrix, `A = L * transposed(L)`. `Pattern` is structurally symmetric and stores its diagonal. A position is stored when the elimination reaches it. The order of the rows and columns decides the fill-in: the example fills the whole lower triangle, and the same arrow with its dense row and column last fills nothing. |
 | `is_subset_of<Inner, Outer>` | ![The diagonal pattern is a subset of the tridiagonal pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/is_subset_of.svg) | Whether `Outer` stores every position that `Inner` stores. Patterns of different shapes are not subsets. |
 | `is_structurally_symmetric<Pattern>` | ![A pattern that mirrors itself across its main diagonal, and one that does not.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/is_structurally_symmetric.svg) | Whether the pattern is square and is its own mirror image across the main diagonal. It is about positions only: a matrix of this pattern may still have different values at mirrored positions. |
+
+A sum, a difference, or a negation of constants only is a constant. The compiler computes it in the element type, with the value of the same operation at run time: constants that cancel each other out leave the constant zero, not a structural zero, and a result overflowing the element type does not compile. An element that a stored element takes part in is stored, and computed at run time only. So is a result that a `double` may not hold exactly, of a `long double` or of an integer from 2⁵³.
 
 The examples draw the stored positions filled and the structural zeros empty. The dots mark the positions the structural rank picks, and the dashed line is the main diagonal.
 
@@ -309,8 +313,8 @@ The operations below are supported, named after those of `std::linalg`. They ret
 
 | Operation | Definition |
 | --- | --- |
-| `+` | Adds two matrices of the same shape. The union of the patterns. |
-| `-` | Subtracts two matrices of the same shape. The union of the patterns. Unary, negates a matrix. The same pattern. |
+| `+` | Adds two matrices of the same shape. The union of the patterns. A sum of constants only is a constant. |
+| `-` | Subtracts two matrices of the same shape. The union of the patterns. A difference of constants only is a constant. Unary, negates a matrix. The same pattern, its constants negated. |
 | `*` | Multiplies two matrices. The structural product of the patterns. Or scales a matrix by a scalar `Type` holds exactly. The same pattern. |
 | `/` | Divides by a square matrix of full structural rank: the solution `x` of `x * rhs = lhs`. The structural quotient of the patterns. Or divides a matrix by a scalar `Type` holds exactly. The same pattern. |
 | `+=` | Adds a matrix in place. The pattern of the left operand, which stores every position of the right operand. |
@@ -328,7 +332,7 @@ The operations below are supported, named after those of `std::linalg`. They ret
 
 The following are not supported yet:
 
-- The operations and the conversions of a matrix with [constants](#constant-literal): it is only constructed, read, written, and formatted.
+- The conversions of a matrix with [constants](#constant-literal), and its operations other than the sum, the difference, and the negation.
 - The `std::linalg` out-parameter algorithms: `add`, `matrix_product`, `matrix_rank_1_update`, `matrix_vector_product`, and `scale`.
 
 ### Concepts
@@ -373,6 +377,7 @@ In theory there is no difference between theory and practice, while in practice 
 
 - **Fixed structure.** The sparsity pattern is part of the type. The compiler computes the indexes, the result patterns, and the terms of each operation, so a matrix stores only its values. The cost is compile time, and an element that cancels out to zero at run time stays stored.
 - **Structural zeros are never computed.** A non-finite operand does not propagate through a structural zero: it stays a zero where a dense `0 * infinity` is not-a-number. The exception is an irreducible block of a division's denominator, eliminated densely with partial pivoting, a structural zero taking part as a zero.
+- **Constants round as the run time does by default.** A constant result is computed at compile time in the element type, rounded to nearest, and its value is that of IEEE 754 arithmetic. It may differ from the run time when the program changes the rounding mode, and it raises no floating-point exception flag.
 - **Signed zeros follow the computed terms.** A sum of products starts at its first product, not at a zero: negative zero products sum to a negative zero, where `std::linalg::dot` and the BLAS give a positive zero. An element stored by one operand only is copied, or negated as a subtrahend, and an empty sum is a positive zero (IEEE 754 §9.4).
 - **Only lossless implicit conversions.** A scalar or a matrix converts implicitly only to a type holding all its values: `float` to `double`, not back, so `0.5F`, not `0.5`, scales a `float` matrix. A lossy conversion is an explicit `static_cast`. Matrices of different element types do not mix, and a class's own conversion operator escapes the check.
 - **Freestanding.** No hosted-only header, exception, run-time type information, or memory allocation, as the freestanding and bare-metal Cortex-M4 builds verify. Only the formatting support needs a hosted implementation. At compile time and when freestanding, the Frobenius norm uses its own square root, which may differ from `std::sqrt` in the last digit.

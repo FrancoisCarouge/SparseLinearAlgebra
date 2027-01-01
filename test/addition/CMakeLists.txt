@@ -29,6 +29,11 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+fail("constant_infinity_fail")
+fail("constant_overflow_fail")
 fail("representation_fail")
 fail("shape_fail")
 pass("addition")
+pass("constant")
+pass("constant_large")
+pass("constant_type")

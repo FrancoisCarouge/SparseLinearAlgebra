@@ -446,6 +446,36 @@ struct pattern {
     }
   }
 
+  //! @brief The pattern of the stored positions of another, and of constants
+  //! already in strictly ascending row-major order, beside these positions.
+  //!
+  //! @details The construction of the pattern algebra's results: not verified.
+  //!
+  //! @param tag The tag of the construction from sorted constants.
+  //! @param places The pattern of the stored positions.
+  //! @param sorted The constants, in strictly ascending row-major order.
+  //!
+  //! @tparam Size The count of the given constants.
+  //!
+  //! @complexity Linear in the counts of stored elements and of constants,
+  //! `O(nnz)`. Constant space beyond the pattern, `O(1)`.
+  template <std::size_t Size>
+    requires(Size > 0 and Size == Constants)
+  consteval pattern([[maybe_unused]] sla::sorted_positions_tag tag,
+                    const pattern<Rows, Columns, Count> &places,
+                    const std::array<constant, Size> &sorted) {
+    // Each position and constant is a new value, of its fields, as above.
+    for (std::size_t i{0}; i < Count; ++i) {
+      positions[i] = {places.positions[i].row, places.positions[i].column};
+    }
+
+    for (std::size_t i{0}; i < Size; ++i) {
+      constant_values[i].row = sorted[i].row;
+      constant_values[i].column = sorted[i].column;
+      constant_values[i].value = sorted[i].value;
+    }
+  }
+
   //! @brief The pattern of the positions satisfying a predicate.
   //!
   //! @param dimensions The shape of the matrix.
