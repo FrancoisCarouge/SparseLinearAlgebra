@@ -6,7 +6,7 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 
 ### Added
 
-- Constants: a pattern lists the elements of a matrix whose values are known at compile time, with the `_c` literal, `{0, 0, 1_c}`, after its stored positions. They take no memory, and read as their values. No operation takes a matrix with constants yet.
+- Constants: a pattern lists the elements of a matrix whose values are known at compile time, with the `_c` literal, `{0, 0, 1_c}`, after its stored positions. They take no memory, and read as their values. The matrix product takes a matrix with constants. An element that only products of constants reach is a constant, computed in the element type: the `pattern_product` pattern algebra. No other operation does yet.
 - The compound assignments `+=` and `-=` by a matrix, and `*=` by a matrix or a scalar, in place, where the pattern of the assigned matrix stores the result's.
 - The vectors and singletons: their access by a single index or none, the construction of a vector from every element and of its pattern from its indexes, the assignment and conversion of a singleton from and to its element, and the `sparse_row_vector` and `sparse_column_vector` aliases.
 - The tuple protocol of the vectors and singletons, for structured bindings.

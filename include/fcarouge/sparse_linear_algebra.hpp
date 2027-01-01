@@ -691,11 +691,11 @@ template <typename Type, sla::stored_only auto Pattern>
 operator-(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.columns == Rhs.rows)
 [[nodiscard]] constexpr auto operator*(const sparse_matrix<Type, Lhs> &lhs,
                                        const sparse_matrix<Type, Rhs> &rhs)
-    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs>>;
+    -> sparse_matrix<Type, sparse::pattern_product<Lhs, Rhs, Type>>;
 
 template <typename Type, sla::stored_only auto Pattern, typename Scalar>
   requires sla::is_lossless<Scalar, Type>

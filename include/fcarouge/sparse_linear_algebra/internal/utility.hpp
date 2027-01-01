@@ -555,6 +555,22 @@ template <std::size_t Capacity> struct position_list {
   }
 };
 
+//! @brief A list of constants, in ascending order, under construction.
+template <std::size_t Capacity> struct constant_list {
+  //! @brief The positions of the constants.
+  position_list<Capacity> positions{};
+
+  //! @brief The values of the constants, in the order of their positions. One
+  //! unused value without a capacity, as for the positions of a pattern.
+  std::array<double, (Capacity > 0 ? Capacity : 1)> values{};
+
+  //! @brief Append a constant.
+  constexpr void push(sparse::position position, double value) {
+    values[positions.size] = value;
+    positions.push(position);
+  }
+};
+
 //! @brief The pattern of the positions of a list.
 //!
 //! @details The list is in strictly ascending row-major order, by
@@ -607,6 +623,19 @@ template <auto Lhs, auto Rhs, bool KeepAll>
 
   return list;
 }
+
+//! @brief The pattern storing every element of a pattern, its constants
+//! included: the pattern itself, without a constant.
+template <auto Pattern>
+inline constexpr auto materialized_pattern{[] {
+  if constexpr (Pattern.constants == 0) {
+    return Pattern;
+  } else {
+    return to_pattern<
+        row_count<Pattern>, column_count<Pattern>,
+        merge_positions<Pattern, constant_positions(Pattern), true>()>();
+  }
+}()};
 
 //! @brief For each stored element of a pattern, the index of its position in
 //! the transposed pattern.
@@ -700,6 +729,93 @@ inline constexpr bool lists_transposed{[] -> bool {
   return true;
 }()};
 
+//! @brief Whether the constants of patterns can be combined in an element type,
+//! which holds each of them.
+//!
+//! @details Patterns without a constant need no type. A constraint tests that
+//! first, and does not name this value for them: every value named after a
+//! pattern costs MSVC memory.
+template <typename Type, auto... Patterns>
+inline constexpr bool is_foldable{
+    (holds<Type>(Patterns.constant_values) and ...)};
+
+//! @brief Called by constants overflowing a floating-point element type, as an
+//! integer one does: never defined, its call ends the constant evaluation, and
+//! is the name the compiler's diagnostic reports.
+void constant_overflow();
+
+//! @brief The computed values a constant can hold: a `double` of the same
+//! value.
+//!
+//! @details The others, of an extended precision or of a large integer, are
+//! left to the run time.
+template <typename Type, auto Pattern>
+[[nodiscard]] consteval auto
+held_constants(const sparse_matrix<Type, Pattern> &computed) {
+  constexpr double integer_limit{9007199254740992.};
+  constant_list<position_count<Pattern>> list;
+  const auto elements{computed.data()};
+
+  for (std::size_t i{0}; i < Pattern.stored; ++i) {
+    const auto value{static_cast<double>(elements[i])};
+
+    if constexpr (std::floating_point<Type>) {
+      constexpr Type infinity{std::numeric_limits<Type>::infinity()};
+
+      if (not(-infinity < elements[i] and elements[i] < infinity)) {
+        constant_overflow();
+      }
+
+      if (static_cast<Type>(value) == elements[i]) {
+        list.push(Pattern.positions[i], value);
+      }
+    } else if (-integer_limit < value and value < integer_limit) {
+      list.push(Pattern.positions[i], value);
+    }
+  }
+
+  return list;
+}
+
+//! @brief The pattern of a result: the given constants, and a stored element at
+//! each other position of a pattern.
+template <auto Pattern, auto Constants>
+[[nodiscard]] consteval auto with_constants() {
+  constexpr auto stored{[] {
+    position_list<position_count<Pattern>> list;
+    std::size_t next{0};
+
+    for (std::size_t i{0}; i < position_count<Pattern>; ++i) {
+      if (next < Constants.positions.size and
+          Constants.positions.items[next] == Pattern.positions[i]) {
+        ++next;
+      } else {
+        list.push(Pattern.positions[i]);
+      }
+    }
+
+    return list;
+  }()};
+  constexpr auto places{
+      to_pattern<row_count<Pattern>, column_count<Pattern>, stored>()};
+
+  if constexpr (Constants.positions.size == 0) {
+    return places;
+  } else {
+    std::array<sparse::constant, Constants.positions.size> values{};
+
+    for (std::size_t i{0}; i < Constants.positions.size; ++i) {
+      values[i].row = Constants.positions.items[i].row;
+      values[i].column = Constants.positions.items[i].column;
+      values[i].value = Constants.values[i];
+    }
+
+    return sparse::pattern<row_count<Pattern>, column_count<Pattern>,
+                           stored.size, Constants.positions.size>{
+        sorted_positions, places, values};
+  }
+}
+
 //! @brief The count of elementary products of a matrix product.
 template <auto Lhs, auto Rhs>
 inline constexpr std::size_t term_count{[] -> std::size_t {
@@ -782,6 +898,16 @@ template <auto Lhs, auto Rhs> [[nodiscard]] consteval auto product_positions() {
   return list;
 }
 
+//! @brief The pattern of a matrix product, of the stored elements of its
+//! factors alone.
+//!
+//! @details That of `sparse::pattern_product` without its element type: the
+//! same value for every type, computed once.
+template <auto Lhs, auto Rhs>
+inline constexpr auto structural_product{
+    to_pattern<row_count<Lhs>, column_count<Rhs>,
+               product_positions<Lhs, Rhs>()>()};
+
 //! @brief For each position of `To`, its stored element index in `From`, or
 //! `absent`.
 //!
@@ -808,6 +934,88 @@ inline constexpr auto projection{[] {
 
   return result;
 }()};
+
+//! @brief The positions of a matrix product of constants that no stored element
+//! of either factor reaches.
+template <auto Lhs, auto Rhs>
+[[nodiscard]] consteval auto constant_product_positions() {
+  constexpr const auto &places{
+      structural_product<constant_positions(Lhs), constant_positions(Rhs)>};
+  constexpr const auto &reached_by_lhs{
+      projection<structural_product<Lhs, materialized_pattern<Rhs>>, places>};
+  constexpr const auto &reached_by_rhs{
+      projection<structural_product<materialized_pattern<Lhs>, Rhs>, places>};
+  position_list<position_count<places>> list;
+
+  for (std::size_t i{0}; i < position_count<places>; ++i) {
+    if (reached_by_lhs[i] == sparse::absent and
+        reached_by_rhs[i] == sparse::absent) {
+      list.push(places.positions[i]);
+    }
+  }
+
+  return list;
+}
+
+//! @brief The pattern of the positions of a matrix product of constants that no
+//! stored element of either factor reaches.
+template <auto Lhs, auto Rhs>
+inline constexpr auto constant_product_pattern{
+    to_pattern<row_count<Lhs>, column_count<Rhs>,
+               constant_product_positions<Lhs, Rhs>()>()};
+
+//! @brief The matrix product of the constants of two patterns, at the positions
+//! no stored element reaches.
+//!
+//! @details The elementary products of a position accumulate in the order of
+//! the run-time product, the first one starting it, and round as they do. Those
+//! of the other positions are not computed: an integer overflow of their own,
+//! which the stored element may compensate, would end the compilation. They are
+//! walked a row at a time, rather than searched for each position, within the
+//! compilers' limits of constant evaluation for large products.
+template <typename Type, auto Lhs, auto Rhs>
+[[nodiscard]] consteval auto constant_product() {
+  constexpr const auto &result_pattern{constant_product_pattern<Lhs, Rhs>};
+  constexpr const auto &result_bounds{row_bounds<result_pattern>};
+  constexpr const auto &lhs_bounds{row_bounds<constant_positions(Lhs)>};
+  constexpr const auto &rhs_bounds{row_bounds<constant_positions(Rhs)>};
+  sparse_matrix<Type, result_pattern> result;
+  std::array<bool, position_count<result_pattern>> started{};
+  const auto elements{result.data()};
+  const auto lhs_elements{constants<Type, Lhs>.data()};
+  const auto rhs_elements{constants<Type, Rhs>.data()};
+
+  for (std::size_t row{0}; row < row_count<Lhs>; ++row) {
+    std::array<std::size_t, column_count<Rhs>> indexes{};
+
+    indexes.fill(sparse::absent);
+
+    for (std::size_t i{result_bounds[row]}; i < result_bounds[row + 1]; ++i) {
+      indexes[result_pattern.positions[i].column] = i;
+    }
+
+    for (std::size_t i{lhs_bounds[row]}; i < lhs_bounds[row + 1]; ++i) {
+      const std::size_t inner{Lhs.constant_values[i].column};
+
+      for (std::size_t j{rhs_bounds[inner]}; j < rhs_bounds[inner + 1]; ++j) {
+        const std::size_t index{indexes[Rhs.constant_values[j].column]};
+
+        if (index == sparse::absent) {
+          continue;
+        }
+
+        if (started[index]) {
+          elements[index] += lhs_elements[i] * rhs_elements[j];
+        } else {
+          elements[index] = lhs_elements[i] * rhs_elements[j];
+          started[index] = true;
+        }
+      }
+    }
+  }
+
+  return result;
+}
 
 //! @brief An elementary product of a matrix product, or of a dot product: the
 //! index of the result element it accumulates into, and the indexes of its two
@@ -839,6 +1047,61 @@ template <std::size_t Count, std::size_t Fold>
 inline constexpr std::size_t fold_term_count{
     Count - (Fold * fold_size) < fold_size ? Count - (Fold * fold_size)
                                            : fold_size};
+
+//! @brief The matrix storing every element of a matrix: itself, without a
+//! constant.
+template <typename Type, auto Pattern>
+  requires(Pattern.constants == 0)
+[[nodiscard]] constexpr auto
+materialized(const sparse_matrix<Type, Pattern> &value)
+    -> const sparse_matrix<Type, Pattern> & {
+  return value;
+}
+
+//! @brief Copy the stored elements of a matrix into the matrix storing its
+//! constants too, each copy an expression of compile-time indexes.
+template <typename Type, auto Pattern, auto To, std::size_t... Elements>
+constexpr void materialize_fold(sparse_matrix<Type, To> &result,
+                                const sparse_matrix<Type, Pattern> &value,
+                                std::index_sequence<Elements...> elements) {
+  static_cast<void>(value);
+  static_cast<void>(elements);
+
+  ((result.data()[projection<To, Pattern>[Elements]] = value.data()[Elements]),
+   ...);
+}
+
+//! @brief The matrix storing every element of a matrix, its constants included.
+//!
+//! @details The operand of an operation on every element, stored or constant,
+//! which then computes as if each was stored. It starts as a matrix known at
+//! compile time, whose constants the compilers propagate into the operation. A
+//! small matrix expands its copies at compile time, in a single fold
+//! expression, within Clang's expression nesting limit; a larger one loops.
+template <typename Type, auto Pattern>
+  requires(Pattern.constants > 0)
+[[nodiscard]] constexpr auto
+materialized(const sparse_matrix<Type, Pattern> &value)
+    -> sparse_matrix<Type, materialized_pattern<Pattern>> {
+  constexpr sparse_matrix<Type, materialized_pattern<Pattern>> initial{
+      constants<Type, Pattern>};
+  sparse_matrix<Type, materialized_pattern<Pattern>> result{initial};
+
+  if constexpr (Pattern.stored <= fold_size) {
+    materialize_fold(result, value, std::make_index_sequence<Pattern.stored>{});
+  } else {
+    constexpr const auto &indexes{
+        projection<materialized_pattern<Pattern>, Pattern>};
+    const auto elements{value.data()};
+    const auto result_elements{result.data()};
+
+    for (std::size_t i{0}; i < Pattern.stored; ++i) {
+      result_elements[indexes[i]] = elements[i];
+    }
+  }
+
+  return result;
+}
 
 //! @brief The counts of positions of a pattern stored by both of two other
 //! patterns, by the left one only, and by the right one only.
@@ -913,6 +1176,48 @@ inline constexpr auto stored_terms{[] {
 
   return result;
 }()};
+
+//! @brief Copy the stored elements of a matrix from another storing them, each
+//! copy an expression of compile-time indexes.
+template <typename Type, auto Pattern, auto From, std::size_t... Elements>
+constexpr void narrow_fold(sparse_matrix<Type, Pattern> &result,
+                           const sparse_matrix<Type, From> &value,
+                           std::index_sequence<Elements...> elements) {
+  static_cast<void>(result);
+  static_cast<void>(value);
+  static_cast<void>(elements);
+
+  ((result.data()[Elements] =
+        value.data()[projection<From, Pattern>[Elements]]),
+   ...);
+}
+
+//! @brief The matrix of a pattern, from the matrix storing every element of it:
+//! its stored elements alone, as the pattern has its constants.
+//!
+//! @details The compilers do not compute the elements a small matrix drops: its
+//! copies expand at compile time, as those of `materialized`.
+template <auto Pattern, typename Type>
+[[nodiscard]] constexpr auto
+narrowed(const sparse_matrix<Type, materialized_pattern<Pattern>> &value)
+    -> sparse_matrix<Type, Pattern> {
+  sparse_matrix<Type, Pattern> result;
+
+  if constexpr (Pattern.stored <= fold_size) {
+    narrow_fold(result, value, std::make_index_sequence<Pattern.stored>{});
+  } else {
+    constexpr const auto &indexes{
+        projection<materialized_pattern<Pattern>, Pattern>};
+    const auto elements{value.data()};
+    const auto result_elements{result.data()};
+
+    for (std::size_t i{0}; i < Pattern.stored; ++i) {
+      result_elements[i] = elements[indexes[i]];
+    }
+  }
+
+  return result;
+}
 
 //! @brief The position along a vector of the given stored element.
 template <auto Pattern>
