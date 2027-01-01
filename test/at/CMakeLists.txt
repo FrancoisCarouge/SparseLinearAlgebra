@@ -30,6 +30,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 build("access")
+build("out_of_range")
 fail("assign_fail")
 fail("class_assign_fail")
 fail("class_constant_index_fail")

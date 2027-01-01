@@ -25,6 +25,10 @@ All notable changes to SparseLinearAlgebra are documented here. The format follo
 - A sum of elementary products, of a matrix or a dot product, starts at its first product rather than adding it to a zero: a negative zero product stays a negative zero, and each result element takes an addition fewer.
 - The one norm of a pattern with structural zeros, and a run-time read of an element, take less flash: their run-time code reads only the columns and the row bounds of the pattern, never the pattern itself. A run-time read searches the row of the element only.
 
+### Fixed
+
+- A compile-time position out of the matrix, or index out of a vector, given to `operator[]` as an `std::integral_constant`, does not compile. It converted to a run-time one, which wrote another element or out of the storage of a dense matrix.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added
