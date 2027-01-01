@@ -167,15 +167,16 @@ public:
              (sla::is_lossless<Values, Type> and ...))
   constexpr explicit sparse_matrix(const Values &...stored);
 
-  //! @brief Convert from a matrix whose stored positions are all stored by
-  //! this pattern, and whose elements the element type holds exactly, which
-  //! cannot lose an element nor a value.
+  //! @brief Convert from a matrix whose stored positions and constants are all
+  //! stored by this pattern, and whose elements the element type holds exactly,
+  //! which cannot lose an element nor a value.
   //!
-  //! @details The positions this pattern stores and the other does not are
-  //! zero. Between arithmetic types, the element type holds every value of the
-  //! other: for example, `float` converts to `double`, `int` to `double`, but
-  //! `double` does not convert to `float`, nor `int` to `float`. A class
-  //! element type converts implicitly and without a narrowing conversion.
+  //! @details The constants of the other matrix become stored elements. The
+  //! positions this pattern stores and the other does not are zero. Between
+  //! arithmetic types, the element type holds every value of the other: for
+  //! example, `float` converts to `double`, `int` to `double`, but `double`
+  //! does not convert to `float`, nor `int` to `float`. A class element type
+  //! converts implicitly and without a narrowing conversion.
   //!
   //! @tparam OtherType The element type of the other matrix.
   //! @tparam Other The pattern of the other matrix.
@@ -186,9 +187,8 @@ public:
   //! space, `O(1)`. At compile time, linear in the counts of stored elements of
   //! both patterns, `O(nnz(other) + nnz)`.
   template <typename OtherType, auto Other>
-    requires(sla::stored_only<decltype(Other)> and
-             sla::stored_only<decltype(Pattern)> and
-             sparse::is_subset_of<Other, Pattern> and
+    requires(sla::stored_only<decltype(Pattern)> and
+             sparse::is_subset_of<sla::materialized_pattern<Other>, Pattern> and
              sla::is_lossless<OtherType, Type>)
   constexpr explicit(false)
       sparse_matrix(const sparse_matrix<OtherType, Other> &other);

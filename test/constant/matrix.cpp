@@ -158,12 +158,11 @@ inline constexpr std::array operations{
     requires(const Matrix &value) { matrix_one_norm(value); }};
 
 //! @test Verifies no operation takes a matrix with constants yet, rather than
-//! ignore them, nor does a conversion.
+//! ignore them, nor does a conversion to one.
 using stored = sparse_matrix<double, sparse::dense<1, 1>>;
 
 static_assert(std::ranges::all_of(operations<stored>, std::identity{}));
 static_assert(std::ranges::none_of(operations<unit>, std::identity{}));
-static_assert(not std::constructible_from<stored, unit>);
 static_assert(not std::constructible_from<unit, stored>);
 static_assert(std::same_as<std::common_type_t<unit, unit>, unit>);
 

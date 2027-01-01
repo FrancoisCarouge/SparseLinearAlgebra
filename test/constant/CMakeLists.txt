@@ -29,6 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org> ]]
 
+build("convertible")
 build("equal_to")
 build("literal")
 build("pattern")
@@ -39,4 +40,5 @@ fail("literal_decimal_fail")
 fail("literal_precision_fail")
 fail("range_fail")
 fail("write_fail")
+pass("conversion")
 pass("matrix")

@@ -60,14 +60,18 @@ constexpr sparse_matrix<Type, Pattern>::sparse_matrix(const Values &...stored) {
 template <typename Type, auto Pattern>
   requires sparsity_pattern<decltype(Pattern)>
 template <typename OtherType, auto Other>
-  requires(sla::stored_only<decltype(Other)> and
-           sla::stored_only<decltype(Pattern)> and
-           sparse::is_subset_of<Other, Pattern> and
+  requires(sla::stored_only<decltype(Pattern)> and
+           sparse::is_subset_of<sla::materialized_pattern<Other>, Pattern> and
            sla::is_lossless<OtherType, Type>)
 constexpr sparse_matrix<Type, Pattern>::sparse_matrix(
     const sparse_matrix<OtherType, Other> &other) {
   constexpr const auto &table{sla::stored_terms<Other, Pattern, Pattern>};
   const auto other_elements{other.data()};
+
+  // The constants are converted as the matrix storing them.
+  if constexpr (Other.constants > 0) {
+    values = sparse_matrix{sla::constants<OtherType, Other>}.values;
+  }
 
   for (const sla::term &element : table.both) {
     values[element.result] = static_cast<Type>(other_elements[element.lhs]);
