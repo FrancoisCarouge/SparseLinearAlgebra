@@ -113,7 +113,8 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 
 //! @brief The dot product of two vectors of the same size, of any orientation.
 //!
-//! @details The sum of the products of the elements stored by both vectors,
+//! @details The sum of the products of the elements of both vectors, stored or
+//! constant,
 //! from the first, or a positive zero without any, as the IEEE 754 reduction
 //! operations of no term (§9.4).
 //!
@@ -129,14 +130,18 @@ template <auto Lhs, auto Rhs, typename Type, std::size_t... Folds>
 //! `O(min(nnz(lhs), nnz(rhs)))`. Constant space, `O(1)`. At compile time,
 //! linear in the counts of stored elements of both vectors,
 //! `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires((Lhs.rows == 1 or Lhs.columns == 1) and
            (Rhs.rows == 1 or Rhs.columns == 1) and
            Lhs.rows * Lhs.columns == Rhs.rows * Rhs.columns)
 [[nodiscard]] constexpr auto dot(const sparse_matrix<Type, Lhs> &lhs,
                                  const sparse_matrix<Type, Rhs> &rhs) -> Type {
-  return sla::dot_product(
-      lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  if constexpr (Lhs.constants + Rhs.constants > 0) {
+    return dot(sla::materialized(lhs), sla::materialized(rhs));
+  } else {
+    return sla::dot_product(
+        lhs, rhs, std::make_index_sequence<sla::dot_fold_count<Lhs, Rhs>>{});
+  }
 }
 } // namespace fcarouge
 

@@ -30,4 +30,5 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org> ]]
 
 fail("integer_fail")
+pass("constant")
 pass("matrix_frob_norm")

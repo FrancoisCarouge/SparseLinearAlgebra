@@ -853,6 +853,61 @@ inline constexpr std::size_t fold_term_count{
     Count - (Fold * fold_size) < fold_size ? Count - (Fold * fold_size)
                                            : fold_size};
 
+//! @brief The matrix storing every element of a matrix: itself, without a
+//! constant.
+template <typename Type, auto Pattern>
+  requires(Pattern.constants == 0)
+[[nodiscard]] constexpr auto
+materialized(const sparse_matrix<Type, Pattern> &value)
+    -> const sparse_matrix<Type, Pattern> & {
+  return value;
+}
+
+//! @brief Copy the stored elements of a matrix into the matrix storing its
+//! constants too, each copy an expression of compile-time indexes.
+template <typename Type, auto Pattern, auto To, std::size_t... Elements>
+constexpr void materialize_fold(sparse_matrix<Type, To> &result,
+                                const sparse_matrix<Type, Pattern> &value,
+                                std::index_sequence<Elements...> elements) {
+  static_cast<void>(value);
+  static_cast<void>(elements);
+
+  ((result.data()[projection<To, Pattern>[Elements]] = value.data()[Elements]),
+   ...);
+}
+
+//! @brief The matrix storing every element of a matrix, its constants included.
+//!
+//! @details The operand of an operation on every element, stored or constant,
+//! which then computes as if each was stored. It starts as a matrix known at
+//! compile time, whose constants the compilers propagate into the operation. A
+//! small matrix expands its copies at compile time, in a single fold
+//! expression, within Clang's expression nesting limit; a larger one loops.
+template <typename Type, auto Pattern>
+  requires(Pattern.constants > 0)
+[[nodiscard]] constexpr auto
+materialized(const sparse_matrix<Type, Pattern> &value)
+    -> sparse_matrix<Type, materialized_pattern<Pattern>> {
+  constexpr sparse_matrix<Type, materialized_pattern<Pattern>> initial{
+      constants<Type, Pattern>};
+  sparse_matrix<Type, materialized_pattern<Pattern>> result{initial};
+
+  if constexpr (Pattern.stored <= fold_size) {
+    materialize_fold(result, value, std::make_index_sequence<Pattern.stored>{});
+  } else {
+    constexpr const auto &indexes{
+        projection<materialized_pattern<Pattern>, Pattern>};
+    const auto elements{value.data()};
+    const auto result_elements{result.data()};
+
+    for (std::size_t i{0}; i < Pattern.stored; ++i) {
+      result_elements[indexes[i]] = elements[i];
+    }
+  }
+
+  return result;
+}
+
 //! @brief The counts of positions of a pattern stored by both of two other
 //! patterns, by the left one only, and by the right one only.
 struct stored_counts {

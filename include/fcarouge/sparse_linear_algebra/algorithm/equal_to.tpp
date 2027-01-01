@@ -44,50 +44,54 @@ namespace fcarouge {
 //! patterns.
 //!
 //! @details Compares values, not patterns: a structural zero equals a stored
-//! zero.
+//! zero, and a constant a stored element of its value.
 //!
 //! @complexity Linear in the count of stored elements of the union of the
 //! patterns, `O(nnz(lhs) + nnz(rhs))`. Constant space, `O(1)`. At compile time,
 //! linear in the counts of stored elements of both operands,
 //! `O(nnz(lhs) + nnz(rhs))`.
-template <typename Type, sla::stored_only auto Lhs, sla::stored_only auto Rhs>
+template <typename Type, sparsity_pattern auto Lhs, sparsity_pattern auto Rhs>
   requires(Lhs.rows == Rhs.rows and Lhs.columns == Rhs.columns)
 [[nodiscard]] constexpr auto operator==(const sparse_matrix<Type, Lhs> &lhs,
                                         const sparse_matrix<Type, Rhs> &rhs)
     -> bool {
-  const auto lhs_elements{lhs.data()};
-  const auto rhs_elements{rhs.data()};
-
-  // The same patterns store the same positions at the same indexes.
-  if constexpr (Lhs == Rhs) {
-    for (std::size_t i{0}; i < Lhs.stored; ++i) {
-      if (not(lhs_elements[i] == rhs_elements[i])) {
-        return false;
-      }
-    }
+  if constexpr (Lhs.constants + Rhs.constants > 0) {
+    return sla::materialized(lhs) == sla::materialized(rhs);
   } else {
-    constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
+    const auto lhs_elements{lhs.data()};
+    const auto rhs_elements{rhs.data()};
 
-    for (const sla::term &element : table.both) {
-      if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
-        return false;
+    // The same patterns store the same positions at the same indexes.
+    if constexpr (Lhs == Rhs) {
+      for (std::size_t i{0}; i < Lhs.stored; ++i) {
+        if (not(lhs_elements[i] == rhs_elements[i])) {
+          return false;
+        }
+      }
+    } else {
+      constexpr const auto &table{sla::union_terms<Lhs, Rhs>};
+
+      for (const sla::term &element : table.both) {
+        if (not(lhs_elements[element.lhs] == rhs_elements[element.rhs])) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.lhs_only) {
+        if (not(lhs_elements[element.lhs] == Type{})) {
+          return false;
+        }
+      }
+
+      for (const sla::term &element : table.rhs_only) {
+        if (not(Type{} == rhs_elements[element.rhs])) {
+          return false;
+        }
       }
     }
 
-    for (const sla::term &element : table.lhs_only) {
-      if (not(lhs_elements[element.lhs] == Type{})) {
-        return false;
-      }
-    }
-
-    for (const sla::term &element : table.rhs_only) {
-      if (not(Type{} == rhs_elements[element.rhs])) {
-        return false;
-      }
-    }
+    return true;
   }
-
-  return true;
 }
 } // namespace fcarouge
 
