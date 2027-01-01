@@ -608,6 +608,19 @@ template <auto Lhs, auto Rhs, bool KeepAll>
   return list;
 }
 
+//! @brief The pattern storing every element of a pattern, its constants
+//! included: the pattern itself, without a constant.
+template <auto Pattern>
+inline constexpr auto materialized_pattern{[] {
+  if constexpr (Pattern.constants == 0) {
+    return Pattern;
+  } else {
+    return to_pattern<
+        row_count<Pattern>, column_count<Pattern>,
+        merge_positions<Pattern, constant_positions(Pattern), true>()>();
+  }
+}()};
+
 //! @brief For each stored element of a pattern, the index of its position in
 //! the transposed pattern.
 //!

@@ -132,7 +132,7 @@ class sparse_matrix;
 | `(default constructor)` | Construct a matrix whose stored elements are zeros. |
 | `(explicit constructor)` | Construct from every stored element, in row-major order. `Type` holds each one exactly, and there is at least one. |
 | `(explicit constructor)` | Construct from every row, each a braced list of every column: each stored element a value `Type` holds exactly, each structural zero the [`0_o` literal](#structural-zero-literal), each constant its own [`_c` literal](#constant-literal). |
-| `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions this pattern all stores, and whose element type `Type` holds every value of exactly. |
+| `(conversion constructor)` | Implicitly convert from a matrix of the same shape, whose stored positions and [constants](#constant-literal) this pattern all stores, and whose element type `Type` holds every value of exactly. |
 | `(explicit constructor)` | Construct a row or column vector with a structural zero from every element, in order: each stored element a value `Type` holds exactly, each structural zero `0_o`. |
 | `operator=(value)` | Assign the element of a stored singleton, a value `Type` holds exactly. |
 | `explicit operator Type() const` | Read the element of a singleton. A structural zero reads as `Type{}`. |
@@ -295,7 +295,7 @@ A structural zero has nothing to refer to. A read is by constant value, and a wr
 | Write: `operator[i, j] = value` | Without a structural zero or a constant only: its position is only known at run time. | Does not compile. | Does not compile. |
 | Construction from the stored elements | Yes, in row-major order. | Takes no value. | Takes no value. |
 | Construction from every row | Yes, of a value `Type` holds exactly. | Yes, `0_o`. | Yes, its own literal: `1_c`. |
-| Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. | Not yet. |
+| Conversion from a matrix of a narrower pattern | Yes. | Yes, zero. | Yes, to a stored element. |
 
 A row or column vector is also accessed by a single index, `at<i>()` and `operator[i]`, and constructed from every element, `{1., 0_o, 3.}`; a singleton is accessed without an index, `at<>()` and `operator[]`, and explicitly converts to its element. The same rules apply.
 
@@ -328,7 +328,7 @@ The operations below are supported, named after those of `std::linalg`. They ret
 
 The following are not supported yet:
 
-- The operations and the conversions of a matrix with [constants](#constant-literal): it is only constructed, read, written, and formatted.
+- The operations of a matrix with [constants](#constant-literal): convert it first to a matrix storing them, `sparse_matrix<double, dense<2, 2>>{motion}`. Nor does any matrix convert to a pattern with constants.
 - The `std::linalg` out-parameter algorithms: `add`, `matrix_product`, `matrix_rank_1_update`, `matrix_vector_product`, and `scale`.
 
 ### Concepts
