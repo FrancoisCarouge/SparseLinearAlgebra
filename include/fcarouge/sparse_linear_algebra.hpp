@@ -746,7 +746,7 @@ template <typename Type, sla::stored_only auto Pattern, typename Scalar>
                                        const Scalar &rhs)
     -> sparse_matrix<Type, Pattern>;
 
-template <typename Type, sla::stored_only auto Pattern>
+template <typename Type, sparsity_pattern auto Pattern>
 [[nodiscard]] constexpr auto
 transposed(const sparse_matrix<Type, Pattern> &value)
     -> sparse_matrix<Type, sparse::pattern_transpose<Pattern>>;

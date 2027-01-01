@@ -226,13 +226,13 @@ The examples draw the stored positions filled and the structural zeros empty: th
 
 ### Pattern Algebra
 
-The operations use these compile-time computations to find which positions of their result are stored. They do not take a pattern with constants yet. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
+The operations use these compile-time computations to find which positions of their result are stored. Only `pattern_transpose` takes a pattern with constants yet. Each is a variable template of the `fcarouge::sparse` namespace, which you can also use directly, for example in a `static_assert`.
 
 | Variable | Example | Definition |
 | --- | --- | --- |
 | `pattern_union<Lhs, Rhs>` | ![The union of a first row and a last column: the first row and the last column.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_union.svg) | The positions stored by either pattern. It is the pattern of a sum or a difference. Both patterns have the same shape. |
 | `pattern_intersection<Lhs, Rhs>` | ![The intersection of a lower and an upper triangular pattern: the diagonal.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_intersection.svg) | The positions stored by both patterns. Both patterns have the same shape. |
-| `pattern_transpose<Pattern>` | ![The transpose of a 2 by 3 pattern: a 3 by 2 pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_transpose.svg) | The pattern with its rows and columns swapped. |
+| `pattern_transpose<Pattern>` | ![The transpose of a 2 by 3 pattern: a 3 by 2 pattern.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_transpose.svg) | The pattern with its rows and columns swapped, its constants included. |
 | `pattern_product<Lhs, Rhs>` | ![The product of two tridiagonal patterns: a band of two sub-diagonals and two super-diagonals.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/pattern_product.svg) | The pattern of the matrix product `Lhs * Rhs`. A position is stored when at least one elementary product adds to it, even if the values could cancel out at run time. |
 | `product_term_count<Lhs, Rhs>` | ![The product of two 3 by 3 tridiagonal patterns: 17 elementary products.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/product_term_count.svg) | The count of elementary products of the matrix product `Lhs * Rhs`. The example shows the count reaching each position. |
 | `structural_rank<Pattern>` | ![A pattern of structural rank 2.](https://francoiscarouge.github.io/SparseLinearAlgebra/sparse_linear_algebra/pattern_algebra/structural_rank.svg) | The most stored positions that can be picked with no two in the same row or column. When a square pattern's structural rank is below its size, every matrix of that pattern is singular, whatever its values. |
@@ -328,7 +328,7 @@ The operations below are supported, named after those of `std::linalg`. They ret
 
 The following are not supported yet:
 
-- The operations and the conversions of a matrix with [constants](#constant-literal): it is only constructed, read, written, and formatted.
+- The conversions of a matrix with [constants](#constant-literal), and its operations other than the transposition.
 - The `std::linalg` out-parameter algorithms: `add`, `matrix_product`, `matrix_rank_1_update`, `matrix_vector_product`, and `scale`.
 
 ### Concepts

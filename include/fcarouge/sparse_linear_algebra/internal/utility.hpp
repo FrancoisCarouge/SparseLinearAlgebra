@@ -652,6 +652,23 @@ template <auto Pattern> [[nodiscard]] consteval auto transpose_positions() {
   return list;
 }
 
+//! @brief The constants of the transposed pattern, in ascending order.
+template <auto Pattern> [[nodiscard]] consteval auto transpose_constants() {
+  constexpr auto places{constant_positions(Pattern)};
+  std::array<sparse::constant, Pattern.constants> result{};
+
+  for (std::size_t i{0}; i < Pattern.constants; ++i) {
+    const sparse::constant &listed{Pattern.constant_values[i]};
+    sparse::constant &mirrored{result[transpose_places<places>[i]]};
+
+    mirrored.row = listed.column;
+    mirrored.column = listed.row;
+    mirrored.value = listed.value;
+  }
+
+  return result;
+}
+
 //! @brief Whether a pattern stores every position of another, of the same
 //! shape.
 //!
